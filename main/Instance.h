@@ -9,7 +9,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 /** @file Instance.h @brief The AbstractInstance and Instance classes. */
 
-#if defined (_MSC_VER) && !defined (AsyncFw_STATIC_LIBS)
+#if defined(_MSC_VER) && !defined(AsyncFw_STATIC_LIBS)
   #if defined(AsyncFw_BUILD_LIBS)
     #define AsyncFw_INSTANCE static __declspec(dllexport) Instance
   #else
@@ -24,23 +24,19 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 namespace AsyncFw {
 /** @class AbstractInstance Instance.h <AsyncFw/Instance> @brief Abstract base class for global default service providers and managed instances. */
 class AbstractInstance {
-public:
-  /** @brief Destroys stored values across all registered global instances. */
-  static void destroyValues();
+  friend class MainThread;
 
 protected:
+  /** @brief Destroys stored values across all registered global instances. */
+  static void destroyValues();
   /** @brief Constructs an abstract instance registry entry with a specific type and name. */
   AbstractInstance(const std::type_info &);
-
   /** @brief Pure virtual destructor requiring an explicit implementation body. */
   virtual ~AbstractInstance() = 0;
-
   /** @brief Destroys the underlying instance value. @return True if the value was alive and successfully destroyed. */
   virtual bool destroyValue() = 0;
-
   /** @brief Hook callback method executed immediately after the instance value is created. */
   virtual void created();
-
   /** @brief Searches the internal registry (populated by AbstractInstance constructors) for the entry whose registered std::type_info matches the given one. @param ti The std::type_info of the target class. @return Pointer to the matching AbstractInstance. */
   static AbstractInstance *findInstance(const std::type_info &);
 

@@ -23,6 +23,7 @@ struct AbstractInstance::Private {
 
   private:
     ~List();
+    std::mutex mutex;
   } list;
   Private(const std::type_info &ti) : ti(ti) {}
   const std::type_info &ti;
@@ -48,12 +49,14 @@ AbstractInstance::Private::List::~List() {
 }
 
 void AbstractInstance::Private::List::append(AbstractInstance *_i) {
+  std::lock_guard<std::mutex> lock(mutex);
   std::vector<AbstractInstance *>::iterator it = std::lower_bound(list.begin(), list.end(), _i, [](const AbstractInstance *i1, const AbstractInstance *i2) { return i1->private_.ti.before(i2->private_.ti); });
   list.insert(it, _i);
   lsTrace() << _i->private_.ti.name();
 }
 
 void AbstractInstance::Private::List::remove(AbstractInstance *_i) {
+  std::lock_guard<std::mutex> lock(mutex);
   lsTrace() << _i->private_.ti.name();
   if (list.empty()) {
     lsError() << "instance list empty";
@@ -73,6 +76,7 @@ AbstractInstance::~AbstractInstance() {
 void AbstractInstance::created() { lsDebug() << LogStream::Color::Cyan << private_.ti.name(); }
 
 AbstractInstance *AbstractInstance::findInstance(const std::type_info &ti) {
+  std::lock_guard<std::mutex> lock(Private::list.mutex);
   std::vector<AbstractInstance *>::iterator it = std::lower_bound(Private::list.begin(), Private::list.end(), ti, [](const AbstractInstance *i, const std::type_info &ti) { return i->private_.ti.before(ti); });
   return *it;
 }
