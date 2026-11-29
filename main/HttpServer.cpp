@@ -416,7 +416,7 @@ HttpServer::HttpRule::~HttpRule() {
   if (exec) delete exec;
 }
 
-HttpServer::HttpRule::HttpRule(HttpRule &&r) : method(r.method) {
+HttpServer::HttpRule::HttpRule(HttpRule &&r) noexcept : method(r.method) {
   exec = r.exec;
   r.exec = nullptr;
 }

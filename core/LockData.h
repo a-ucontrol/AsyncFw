@@ -41,7 +41,7 @@ struct LockData {
   LockData(_T &data, _M &mutex) : LockData(&data, mutex) {}
   /** @brief Move constructor that transfers the critical section ownership from an rvalue LockData state.
   @details The source is left without lock ownership and with a null data pointer. */
-  LockData(LockData &&locked) : data_(locked.data_), mutex_(locked.mutex_) {
+  LockData(LockData &&locked) noexcept : data_(locked.data_), mutex_(locked.mutex_) {
     locked.data_ = nullptr;
     locked.mutex_ = nullptr;
   }

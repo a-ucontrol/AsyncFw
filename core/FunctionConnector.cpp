@@ -46,7 +46,7 @@ AbstractFunctionConnector::Connection::~Connection() {
 
 FunctionConnectionGuard::FunctionConnectionGuard() : connection_(nullptr), list_(nullptr) {}
 
-FunctionConnectionGuard::FunctionConnectionGuard(FunctionConnectionGuard &&guard) : connection_(guard.connection_), list_(guard.list_) {
+FunctionConnectionGuard::FunctionConnectionGuard(FunctionConnectionGuard &&guard) noexcept : connection_(guard.connection_), list_(guard.list_) {
   guard.connection_ = nullptr;
   guard.list_ = nullptr;
   if (connection_) connection_->guard_ = this;
@@ -84,13 +84,14 @@ void FunctionConnectionGuard::operator=(AbstractFunctionConnector::Connection &c
   connection_->guard_ = this;
 }
 
-void FunctionConnectionGuard::operator=(FunctionConnectionGuard &&guard) {
+FunctionConnectionGuard &FunctionConnectionGuard::operator=(FunctionConnectionGuard &&guard) & noexcept {
   if (list_) destroyConnection();
   connection_ = guard.connection_;
   list_ = guard.list_;
   guard.connection_ = nullptr;
   guard.list_ = nullptr;
   if (connection_) connection_->guard_ = this;
+  return *this;
 }
 
 void FunctionConnectionGuardList::operator+=(FunctionConnectionGuard &&guard) { push_back(std::move(guard)); }

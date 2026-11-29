@@ -39,6 +39,15 @@ static_assert(!std::is_move_assignable_v<AsyncFw::DataStream>);
 static_assert(std::is_copy_assignable_v<AsyncFw::TlsContext>);
 static_assert(!std::is_move_assignable_v<AsyncFw::TlsContext>);
 
+static_assert(std::is_nothrow_move_constructible_v<AsyncFw::FunctionConnectionGuard>);
+static_assert(std::is_nothrow_move_assignable_v<AsyncFw::FunctionConnectionGuard>);
+static_assert(std::movable<AsyncFw::FunctionConnectionGuard>);
+
+static_assert(std::is_nothrow_move_constructible_v<AsyncFw::LockData<int &>>);
+static_assert(std::is_nothrow_move_constructible_v<AsyncFw::LockData<int &, AsyncFw::Mode::Lock::Shared>>);
+static_assert(!std::is_nothrow_move_assignable_v<AsyncFw::LockData<int &>>);
+static_assert(!std::is_nothrow_move_assignable_v<AsyncFw::LockData<int &, AsyncFw::Mode::Lock::Shared>>);
+
 using namespace AsyncFw;
 using Conn = AbstractFunctionConnector::Connection;
 

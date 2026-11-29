@@ -226,7 +226,7 @@ private:
   public:
     const Request::Method method;
     ~HttpRule();
-    HttpRule(HttpRule &&);
+    HttpRule(HttpRule &&) noexcept;
 
   private:
     template <typename T>
