@@ -299,11 +299,11 @@ $(function(){initNavTree('HttpServer_8h_source.html','',''); });
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>  <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keyword">const</span> <a class="code hl_enumeration" href="classAsyncFw_1_1HttpServer_1_1Request.html#a41d6c54e0fbca4f6d6bc65abb6a97827">Request::Method</a> method;</div>
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    ~HttpRule();</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    HttpRule(HttpRule &amp;&amp;);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    HttpRule(HttpRule &amp;&amp;) noexcept;</div>
 <div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>  <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    HttpRule(<span class="keyword">const</span> <a class="code hl_enumeration" href="classAsyncFw_1_1HttpServer_1_1Request.html#a41d6c54e0fbca4f6d6bc65abb6a97827">Request::Method</a> method, T &amp;f) : method(method), exec(new Invocable&lt;void(const Request &amp;)&gt;::Function(std::forward&lt;T&gt;(f))) {}</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>  private:</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    template &lt;typename T&gt;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    HttpRule(const Request::Method method, T &amp;f) : method(method), exec(new Invocable&lt;<span class="keywordtype">void</span>(const Request &amp;)&gt;::Function(std::forward&lt;T&gt;(f))) {}</div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    HttpRule(HttpRule &amp;) = <span class="keyword">delete</span>;</div>
 <div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    Invocable&lt;void(<span class="keyword">const</span> Request &amp;)&gt;::Abstract *exec = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>  };</div>

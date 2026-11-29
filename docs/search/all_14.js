@@ -8,7 +8,7 @@ var searchData=
   ['listensocket_2eh_5',['ListenSocket.h',['../ListenSocket_8h.html',1,'']]],
   ['llipv4_6',['llipv4',['../structAsyncFw_1_1MulticastDns_1_1Host.html#a153d28d6f64ff9992efef53a035d35c3',1,'AsyncFw::MulticastDns::Host']]],
   ['lock_7',['Lock',['../LockData_8h.html#ab8bc20e4f7d757a564b0c386069ca560',1,'AsyncFw::Mode']]],
-  ['lockdata_8',['LockData',['../structAsyncFw_1_1LockData.html',1,'AsyncFw::LockData&lt; T, M &gt;'],['../structAsyncFw_1_1LockData.html#a3123d789ca69c7028677594d404766e0',1,'AsyncFw::LockData::LockData(_T *data, _M &amp;mutex)'],['../structAsyncFw_1_1LockData.html#ae066580f33d5932bc97ba2a421d85adf',1,'AsyncFw::LockData::LockData(_T &amp;data, _M &amp;mutex)'],['../structAsyncFw_1_1LockData.html#afa4dfef5ad6c272e06008b3bc03d302e',1,'AsyncFw::LockData::LockData(LockData &amp;&amp;locked)']]],
+  ['lockdata_8',['LockData',['../structAsyncFw_1_1LockData.html',1,'AsyncFw::LockData&lt; T, M &gt;'],['../structAsyncFw_1_1LockData.html#a3123d789ca69c7028677594d404766e0',1,'AsyncFw::LockData::LockData(_T *data, _M &amp;mutex)'],['../structAsyncFw_1_1LockData.html#ae066580f33d5932bc97ba2a421d85adf',1,'AsyncFw::LockData::LockData(_T &amp;data, _M &amp;mutex)'],['../structAsyncFw_1_1LockData.html#a402e4925dc556fd3e9bb9b5c0caf1bc9',1,'AsyncFw::LockData::LockData(LockData &amp;&amp;locked) noexcept']]],
   ['lockdata_2eh_9',['LockData.h',['../LockData_8h.html',1,'']]],
   ['lockguard_10',['LockGuard',['../classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c',1,'AsyncFw::AbstractThread']]],
   ['lockguard_11',['lockGuard',['../classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d',1,'AsyncFw::AbstractThread']]],

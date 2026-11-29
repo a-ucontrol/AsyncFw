@@ -109,9 +109,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac48d8cd651992f0587eaa4fce726edaf" id="r_ac48d8cd651992f0587eaa4fce726edaf"><td class="memItemLeft"><a id="ac48d8cd651992f0587eaa4fce726edaf" name="ac48d8cd651992f0587eaa4fce726edaf"></a>
 &#160;</td><td class="memItemRight"><b>FunctionConnectionGuard</b> ()</td></tr>
 <tr class="memdesc:ac48d8cd651992f0587eaa4fce726edaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty, uninitialized connection guard. <br /></td></tr>
-<tr class="memitem:adcf72c33d343877b8bfa41036cb2e710" id="r_adcf72c33d343877b8bfa41036cb2e710"><td class="memItemLeft"><a id="adcf72c33d343877b8bfa41036cb2e710" name="adcf72c33d343877b8bfa41036cb2e710"></a>
-&#160;</td><td class="memItemRight"><b>FunctionConnectionGuard</b> (FunctionConnectionGuard &amp;&amp;)</td></tr>
-<tr class="memdesc:adcf72c33d343877b8bfa41036cb2e710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor. Transfers connection ownership from another guard. <br /></td></tr>
+<tr class="memitem:a0aaa3ffd528336a8a123ff6420dad19e" id="r_a0aaa3ffd528336a8a123ff6420dad19e"><td class="memItemLeft"><a id="a0aaa3ffd528336a8a123ff6420dad19e" name="a0aaa3ffd528336a8a123ff6420dad19e"></a>
+&#160;</td><td class="memItemRight"><b>FunctionConnectionGuard</b> (FunctionConnectionGuard &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a0aaa3ffd528336a8a123ff6420dad19e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor. Transfers connection ownership from another guard. <br /></td></tr>
 <tr class="memitem:ad81a16802c1e93b812c25fa1545da727" id="r_ad81a16802c1e93b812c25fa1545da727"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad81a16802c1e93b812c25fa1545da727">FunctionConnectionGuard</a> (<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp;)</td></tr>
 <tr class="memdesc:ad81a16802c1e93b812c25fa1545da727"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a guard and binds it to an active connection.  <br /></td></tr>
 <tr class="memitem:a67c18ab01bdae4da0513e49c8b092597" id="r_a67c18ab01bdae4da0513e49c8b092597"><td class="memItemLeft"><a id="a67c18ab01bdae4da0513e49c8b092597" name="a67c18ab01bdae4da0513e49c8b092597"></a>
@@ -119,8 +119,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a67c18ab01bdae4da0513e49c8b092597"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. Automatically triggers disconnection and frees connection resources. <br /></td></tr>
 <tr class="memitem:a6dcd772a1fc087de360b5d0b4588f83e" id="r_a6dcd772a1fc087de360b5d0b4588f83e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6dcd772a1fc087de360b5d0b4588f83e">operator=</a> (<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp;)</td></tr>
 <tr class="memdesc:a6dcd772a1fc087de360b5d0b4588f83e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns a new active connection to this guard. Disconnects previously managed connection.  <br /></td></tr>
-<tr class="memitem:aa887547d9a0d2889e172893ae9421a8d" id="r_aa887547d9a0d2889e172893ae9421a8d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa887547d9a0d2889e172893ae9421a8d">operator=</a> (<a class="el" href="#ac48d8cd651992f0587eaa4fce726edaf">FunctionConnectionGuard</a> &amp;&amp;)</td></tr>
-<tr class="memdesc:aa887547d9a0d2889e172893ae9421a8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment operator. Safely releases current connection and takes ownership of another.  <br /></td></tr>
+<tr class="memitem:aa971035395b350184667841e5231dec8" id="r_aa971035395b350184667841e5231dec8"><td class="memItemLeft"><a class="el" href="#ac48d8cd651992f0587eaa4fce726edaf">FunctionConnectionGuard</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa971035395b350184667841e5231dec8">operator=</a> (<a class="el" href="#ac48d8cd651992f0587eaa4fce726edaf">FunctionConnectionGuard</a> &amp;&amp;) &amp;noexcept</td></tr>
+<tr class="memdesc:aa971035395b350184667841e5231dec8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment operator. Safely releases current connection and takes ownership of another.  <br /></td></tr>
 <tr class="memitem:acf91863f12533d5e289f9b2c085ea71f" id="r_acf91863f12533d5e289f9b2c085ea71f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acf91863f12533d5e289f9b2c085ea71f">operator bool</a> () const</td></tr>
 <tr class="memdesc:acf91863f12533d5e289f9b2c085ea71f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the guard is currently managing an active connection.  <br /></td></tr>
 </table>
@@ -199,19 +199,27 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="aa887547d9a0d2889e172893ae9421a8d" name="aa887547d9a0d2889e172893ae9421a8d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa887547d9a0d2889e172893ae9421a8d">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="aa971035395b350184667841e5231dec8" name="aa971035395b350184667841e5231dec8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa971035395b350184667841e5231dec8">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void FunctionConnectionGuard::operator= </td>
+          <td class="memname"><a class="el" href="#ac48d8cd651992f0587eaa4fce726edaf">FunctionConnectionGuard</a> &amp; FunctionConnectionGuard::operator= </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#ac48d8cd651992f0587eaa4fce726edaf">FunctionConnectionGuard</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>guard</em></span></td><td>)</td>
-          <td></td>
+          <td> &amp;</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Move assignment operator. Safely releases current connection and takes ownership of another. </p>
@@ -225,7 +233,7 @@ Public Member Functions</h2></td></tr>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1FunctionConnectionGuard_aa887547d9a0d2889e172893ae9421a8d_cgraph.svg" width="475" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1FunctionConnectionGuard_aa971035395b350184667841e5231dec8_cgraph.svg" width="475" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

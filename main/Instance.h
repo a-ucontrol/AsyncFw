@@ -47,7 +47,7 @@ private:
 
 /** @class Instance Instance.h <AsyncFw/Instance> @brief A template-based global registry wrapper for managing application-wide default objects (Global Default Instances).
 @details Unlike a strict Singleton pattern, the underlying class (e.g., ThreadPool) remains a standard class that can be instantiated multiple times independently. This wrapper acts as a Service Locator, managing a single engine-wide global default instance.
-@warning The static create() methods are **NOT thread-safe for concurrent instantiation**. All global default instances MUST be explicitly initialized (via create()) inside the primary execution thread (typically within main()) *BEFORE* any background worker threads or event loops are launched.
+@warning Concurrent operations (such as create(), get(), set(), or destroy()) on the **same** Instance<T> are NOT thread-safe. Each global default instance MUST be initialized inside a single thread *BEFORE* any background worker threads access it via get().
 @par Example
 @snippet Instance/main.cpp snippet */
 template <typename T>

@@ -118,8 +118,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae066580f33d5932bc97ba2a421d85adf" id="r_ae066580f33d5932bc97ba2a421d85adf"><td class="memItemLeft"><a id="ae066580f33d5932bc97ba2a421d85adf" name="ae066580f33d5932bc97ba2a421d85adf"></a>
 &#160;</td><td class="memItemRight"><b>LockData</b> (_T &amp;data, _M &amp;mutex)</td></tr>
 <tr class="memdesc:ae066580f33d5932bc97ba2a421d85adf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the carrier by taking the address of an lvalue reference. Delegates to the pointer overload. <br /></td></tr>
-<tr class="memitem:afa4dfef5ad6c272e06008b3bc03d302e" id="r_afa4dfef5ad6c272e06008b3bc03d302e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afa4dfef5ad6c272e06008b3bc03d302e">LockData</a> (LockData &amp;&amp;locked)</td></tr>
-<tr class="memdesc:afa4dfef5ad6c272e06008b3bc03d302e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor that transfers the critical section ownership from an rvalue <a class="el" href="structAsyncFw_1_1LockData.html" title="A zero-copy RAII carrier that couples a synchronized resource view with its active lock guard.">LockData</a> state.  <br /></td></tr>
+<tr class="memitem:a402e4925dc556fd3e9bb9b5c0caf1bc9" id="r_a402e4925dc556fd3e9bb9b5c0caf1bc9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a402e4925dc556fd3e9bb9b5c0caf1bc9">LockData</a> (LockData &amp;&amp;locked) noexcept</td></tr>
+<tr class="memdesc:a402e4925dc556fd3e9bb9b5c0caf1bc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor that transfers the critical section ownership from an rvalue <a class="el" href="structAsyncFw_1_1LockData.html" title="A zero-copy RAII carrier that couples a synchronized resource view with its active lock guard.">LockData</a> state.  <br /></td></tr>
 <tr class="memitem:a0844d740fdb993a3227bfe55cd4012ea" id="r_a0844d740fdb993a3227bfe55cd4012ea"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0844d740fdb993a3227bfe55cd4012ea">~LockData</a> ()</td></tr>
 <tr class="memdesc:a0844d740fdb993a3227bfe55cd4012ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor that releases the acquired lock if this instance still retains its ownership.  <br /></td></tr>
 <tr class="memitem:ac721cfbf389f784194c5500d5cc55910" id="r_ac721cfbf389f784194c5500d5cc55910"><td class="memItemLeft">_T *&#160;</td><td class="memItemRight"><a class="el" href="#ac721cfbf389f784194c5500d5cc55910">operator-&gt;</a> () const</td></tr>
@@ -206,8 +206,8 @@ template&lt;typename T, <a class="el" href="LockData_8h.html#ab8bc20e4f7d757a564
 
 </div>
 </div>
-<a id="afa4dfef5ad6c272e06008b3bc03d302e" name="afa4dfef5ad6c272e06008b3bc03d302e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa4dfef5ad6c272e06008b3bc03d302e">&#9670;&#160;</a></span>LockData() <span class="overload">[2/2]</span></h2>
+<a id="a402e4925dc556fd3e9bb9b5c0caf1bc9" name="a402e4925dc556fd3e9bb9b5c0caf1bc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a402e4925dc556fd3e9bb9b5c0caf1bc9">&#9670;&#160;</a></span>LockData() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -226,7 +226,7 @@ template&lt;typename T, <a class="el" href="LockData_8h.html#ab8bc20e4f7d757a564
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -237,7 +237,7 @@ template&lt;typename T, <a class="el" href="LockData_8h.html#ab8bc20e4f7d757a564
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structAsyncFw_1_1LockData_afa4dfef5ad6c272e06008b3bc03d302e_cgraph.svg" width="356" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structAsyncFw_1_1LockData_a402e4925dc556fd3e9bb9b5c0caf1bc9_cgraph.svg" width="356" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
