@@ -26,7 +26,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 using namespace AsyncFw;
 
 struct HttpServer::Private {
-  static inline std::map<std::string, std::string> mimeTypes {
+  static inline std::unordered_map<std::string, std::string> mimeTypes {
       {"3g2", "video/3gpp2"},
       {"3gp", "video/3gpp"},
       {"3gpp", "video/3gpp"},
@@ -658,7 +658,7 @@ bool HttpServer::Response::send(const std::string &fn) {
       if (mimeType_.empty()) {
         std::string ext = std::filesystem::path(fn).extension().string();
         if (!ext.empty()) ext = ext.substr(1);
-        std::map<std::string, std::string>::iterator it = Private::mimeTypes.find(ext);
+        std::unordered_map<std::string, std::string>::iterator it = Private::mimeTypes.find(ext);
         mimeType_ = (it != Private::mimeTypes.end()) ? it->second : "application/octet-stream";
       }
       uint64_t size = std::filesystem::file_size(fn, ec);

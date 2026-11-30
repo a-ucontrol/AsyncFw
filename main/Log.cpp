@@ -66,33 +66,36 @@ void AbstractLog::setHideDuplicates(bool b) {
 }
 
 void AbstractLog::setLevel(int i) {
-  thread_->invoke([this, i]() { level = i; }, true);
+  AbstractThread::LockGuard lock = thread_->lockGuard();
+  level = i;
 }
 
 void AbstractLog::setConsoleLevel(int i) {
-  thread_->invoke([this, i]() { consoleLevel = i; }, true);
+  AbstractThread::LockGuard lock = thread_->lockGuard();
+  consoleLevel = i;
 }
 
 void AbstractLog::setFilter(const std::vector<std::string> &f) {
-  thread_->invoke([this, f]() { filter = f; }, true);
+  AbstractThread::LockGuard lock = thread_->lockGuard();
+  filter = f;
 }
 
 void AbstractLog::append(const Message &m) {
   int i = m.type & 0x07;
-  if (i > level && i > consoleLevel) return;
-  if (!filter.empty()) {
-    bool b = false;
-    for (const std::string &str : filter) {
-      if (m.name == str) {
-        b = true;
-        break;
-      }
-    }
-    if (!b) return;
-  }
   int size;
   {  //lock scope
     AbstractThread::LockGuard lock = thread_->lockGuard();
+    if (i > level && i > consoleLevel) return;
+    if (!filter.empty()) {
+      bool b = false;
+      for (const std::string &str : filter) {
+        if (m.name == str) {
+          b = true;
+          break;
+        }
+      }
+      if (!b) return;
+    }
     size = messages.size();
     if (size >= queueLimit) {
       console_msg("AbstractLog", "many messages in queue");

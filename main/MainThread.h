@@ -84,7 +84,7 @@ public:
     if (mt_.exit_pipe[1] >= 0) ::write(mt_.exit_pipe[1], &_c, 1);
   #endif
 #else
-    (*mt_.exitTask)();
+    mt_.invoke([]() { (*mt_.exitTask)(); });
 #endif
   }
   /** @brief Signals the master event loop to terminate gracefully with a specific exit code. @param code The exit code returned by exec(). */

@@ -10,7 +10,6 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 /** @file HttpServer.h @brief The HttpServer class. */
 
 #include <map>
-#include <memory>
 
 #include "../core/TlsContext.h"
 #include "HttpSocket.h"

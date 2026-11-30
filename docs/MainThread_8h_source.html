@@ -184,7 +184,7 @@ $(function(){initNavTree('MainThread_8h_source.html','',''); });
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">if</span> (mt_.exit_pipe[1] &gt;= 0) ::write(mt_.exit_pipe[1], &amp;_c, 1);</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="preprocessor">  #endif</span></div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    (*mt_.exitTask)();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    mt_.invoke([]() { (*mt_.exitTask)(); });</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  }</div>
 </div>
