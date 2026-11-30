@@ -671,11 +671,12 @@ bool HttpServer::Response::send(const std::string &fn) {
         return true;
       }
     }
+    lsWarning() << "send file error";
     statusCode_ = Response::StatusCode::BadRequest;
     trace() << LogStream::Color::Green << header();
     socket_->write(header());
     destroy();
-    return true;
+    return false;
   }
   trace() << LogStream::Color::Green << header();
   socket_->write(header());
