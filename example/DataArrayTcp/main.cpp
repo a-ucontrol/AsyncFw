@@ -6,6 +6,30 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 */
 
 //! [snippet]
+
+/*
+Ownership rules for DataArrayTcpServer / DataArrayTcpClient
+-----------------------------------------------------------
+The pool (server/client) owns its worker threads; each live
+ connection gets its own worker. These rules keep the model safe:
+
+ 1) A DataArraySocket belongs to its worker thread. Never `delete` it:
+    only pool->destroySocket(socket) closes, unregisters and destroys it
+    across the right threads.
+ 2) On the server side, socketStateChanged(Unconnected) triggers the
+    framework's own disconnect handling (disconnected() + destroySocket)
+    — don't touch a disconnected socket from outside.
+ 3) On the client side, destroySocket(socket) is safe to call from any
+    thread at any time; destroying the last socket reaps the worker.
+ 4) Observe state through pool-level signals
+    (DataArrayAbstractTcp::received, connection state on the owner),
+    not by reaching into socket internals from foreign threads.
+ 5) pool->sockets(visitor) runs the visitor on each worker's thread; the
+    socket pointers are valid ONLY inside the visitor call.
+ 6) Destroying the server/client closes all sockets and stops the
+    workers — never keep raw socket pointers across that.
+*/
+
 #include <AsyncFw/MainThread>
 #include <AsyncFw/DataArrayTcpServer>
 #include <AsyncFw/DataArrayTcpClient>

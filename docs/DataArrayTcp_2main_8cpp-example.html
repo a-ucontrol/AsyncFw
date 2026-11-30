@@ -106,6 +106,30 @@ $(function(){initNavTree('DataArrayTcp_2main_8cpp-example.html','',''); });
 <div class="line"><span class="comment">See {Link: LICENSE file https://mit-license.org} in the project root for full license information.</span></div>
 <div class="line"><span class="comment">*/</span></div>
 <div class="line"></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*</span></div>
+<div class="line"><span class="comment">Ownership rules for DataArrayTcpServer / DataArrayTcpClient</span></div>
+<div class="line"><span class="comment">-----------------------------------------------------------</span></div>
+<div class="line"><span class="comment">The pool (server/client) owns its worker threads; each live</span></div>
+<div class="line"><span class="comment"> connection gets its own worker. These rules keep the model safe:</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment"> 1) A DataArraySocket belongs to its worker thread. Never `delete` it:</span></div>
+<div class="line"><span class="comment">    only pool-&gt;destroySocket(socket) closes, unregisters and destroys it</span></div>
+<div class="line"><span class="comment">    across the right threads.</span></div>
+<div class="line"><span class="comment"> 2) On the server side, socketStateChanged(Unconnected) triggers the</span></div>
+<div class="line"><span class="comment">    framework&#39;s own disconnect handling (disconnected() + destroySocket)</span></div>
+<div class="line"><span class="comment">    — don&#39;t touch a disconnected socket from outside.</span></div>
+<div class="line"><span class="comment"> 3) On the client side, destroySocket(socket) is safe to call from any</span></div>
+<div class="line"><span class="comment">    thread at any time; destroying the last socket reaps the worker.</span></div>
+<div class="line"><span class="comment"> 4) Observe state through pool-level signals</span></div>
+<div class="line"><span class="comment">    (DataArrayAbstractTcp::received, connection state on the owner),</span></div>
+<div class="line"><span class="comment">    not by reaching into socket internals from foreign threads.</span></div>
+<div class="line"><span class="comment"> 5) pool-&gt;sockets(visitor) runs the visitor on each worker&#39;s thread; the</span></div>
+<div class="line"><span class="comment">    socket pointers are valid ONLY inside the visitor call.</span></div>
+<div class="line"><span class="comment"> 6) Destroying the server/client closes all sockets and stops the</span></div>
+<div class="line"><span class="comment">    workers — never keep raw socket pointers across that.</span></div>
+<div class="line"><span class="comment">*/</span></div>
+<div class="line"> </div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/MainThread&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/DataArrayTcpServer&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/DataArrayTcpClient&gt;</span></div>
