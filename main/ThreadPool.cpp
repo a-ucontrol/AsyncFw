@@ -57,7 +57,7 @@ AbstractThreadPool::AbstractThreadPool(const std::string &name) : private_(*new 
 }
 
 AbstractThreadPool::~AbstractThreadPool() {
-  AbstractThreadPool::quit();
+  if(thread_) AbstractThreadPool::quit();
   {  //lock scope
     std::lock_guard<std::mutex> lock(Private::list.mutex);
     std::vector<AbstractThreadPool *>::iterator it = std::lower_bound(Private::list.begin(), Private::list.end(), this, Private::Compare());
