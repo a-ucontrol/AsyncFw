@@ -1,5 +1,8 @@
 <map id="AsyncFw::DataArrayTcpServer::quit" name="AsyncFw::DataArrayTcpServer::quit">
-<area shape="rect" id="Node000001" title="Stops the server and terminates all active worker threads and connections." alt="" coords="5,5,207,48"/>
+<area shape="rect" id="Node000001" title="Stops the server and terminates all active worker threads and connections." alt="" coords="5,51,207,93"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1DataArrayTcpServer.html#a322e0207f5e60a9d6567e1098f5dbece" title="Closes the listening socket, preventing new connections while keeping current ones active." alt="" coords="255,5,456,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,24,242,27,237,27,207,29"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,51,242,47,237,49,208,56"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1DataArrayAbstractTcp.html#a3b407bdbb590f94c270406f564fb3e90" title="Count&#45;only overload, returns the number of live DataArraySocket instances across all workers of this ..." alt="" coords="259,96,452,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,88,247,97,241,97,207,93"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="309,94,306,86,314,77,331,71,355,69,382,72,400,81,394,80,381,77,355,75,332,77,317,81,312,87,313,97"/>
 </map>

@@ -28,6 +28,7 @@ DataArrayTcpServer::~DataArrayTcpServer() {
 
 void DataArrayTcpServer::quit() {
   close();
+  sockets([](const DataArraySocket *socket) { const_cast<DataArraySocket *>(socket)->close(); });
   DataArrayAbstractTcp::quit();
 }
 
