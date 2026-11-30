@@ -21,6 +21,7 @@ DataArrayTcpServer::DataArrayTcpServer(const std::string &name) : DataArrayAbstr
 }
 
 DataArrayTcpServer::~DataArrayTcpServer() {
+  // Must run here (before member destruction) to drain any pending tasks on the owner thread, e.g. disconnected().
   DataArrayTcpServer::quit();
   lsTrace();
 }

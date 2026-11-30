@@ -69,32 +69,26 @@ AbstractThreadPool::~AbstractThreadPool() {
 }
 
 void AbstractThreadPool::quit() {
-  {  //lock scope
-    std::lock_guard<std::mutex> lock(mutex);
-    if (threads_.empty() && private_.quit_tasks.empty()) return;
-  }
   auto _f = [this]() {
-    Thread *t;
+    Thread *_thread;
+    Thread::AbstractTask *_task;
     for (;;) {
       {  //lock scope
         std::lock_guard<std::mutex> lock(mutex);
-        if (threads_.empty()) break;
-        t = threads_.back();
-        threads_.pop_back();
+        _thread = threads_.empty() ? nullptr : threads_.back();
+        if (_thread) threads_.pop_back();
+        else {
+          _task = private_.quit_tasks.empty() ? nullptr : private_.quit_tasks.front();
+          if (_task) private_.quit_tasks.pop();
+        }
       }
-      t->stop();  // ~Thread()'s vptr reset must not race with a running exec() on another thread. stop() blocks until exec() returns.
-      delete t;
-    }
-    Thread::AbstractTask *_t;
-    for (;;) {
-      {  //lock scope
-        std::lock_guard<std::mutex> lock(mutex);
-        if (private_.quit_tasks.empty()) break;
-        _t = private_.quit_tasks.front();
-        private_.quit_tasks.pop();
-      }
-      (*_t)();
-      delete _t;
+      if (_thread) {
+        _thread->stop();  // ~Thread()'s vptr reset must not race with a running exec() on another thread. stop() blocks until exec() returns.
+        delete _thread;
+      } else if (_task) {
+        (*_task)();
+        delete _task;
+      } else break;
     }
   };
   if (!thread_->invoke(_f, true)) _f();
