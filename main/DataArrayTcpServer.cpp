@@ -23,7 +23,6 @@ DataArrayTcpServer::DataArrayTcpServer(const std::string &name) : DataArrayAbstr
 DataArrayTcpServer::~DataArrayTcpServer() {
   // Must run here (before member destruction) to drain any pending tasks on the owner thread, e.g. disconnected().
   DataArrayTcpServer::quit();
-  thread_ = nullptr;
   lsTrace();
 }
 
@@ -71,7 +70,7 @@ void DataArrayTcpServer::Thread::createSocket(int socketDescriptor, bool encrypt
 
   DataArrayTcpServer *_server = server();
   tcpSocket->stateChanged.connect([_server, tcpSocket](AbstractSocket::State state) {
-    if (state != AbstractSocket::State::Unconnected || !_server->thread_) return;
+    if (state != AbstractSocket::State::Unconnected) return;
     _server->thread_->invoke([_server, tcpSocket]() { _server->disconnected(tcpSocket); });
     Thread *thread = static_cast<Thread *>(tcpSocket->thread());
     thread->destroySocket(tcpSocket);
