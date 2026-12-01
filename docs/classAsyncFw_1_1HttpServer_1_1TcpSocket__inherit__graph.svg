@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1HttpSocket.html" target="_top" xlink:title="The HttpSocket class.">
+<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1HttpSocket.html" target="_top" xlink:title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption.">
 <polygon fill="white" stroke="#666666" points="128.5,-88 15.75,-88 15.75,-68 128.5,-68 128.5,-88"/>
 <text xml:space="preserve" text-anchor="middle" x="72.12" y="-74.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 </a>

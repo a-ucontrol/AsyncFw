@@ -1,0 +1,5 @@
+<map id="AsyncFw::HttpSocket::writeEvent" name="AsyncFw::HttpSocket::writeEvent">
+<area shape="rect" id="Node000001" title="Drives chunked file streaming or emits writeContent() when the write buffer has space." alt="" coords="204,5,354,48"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="5,5,156,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,27,156,29,156,24,191,26"/>
+</map>

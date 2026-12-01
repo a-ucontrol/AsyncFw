@@ -23,7 +23,7 @@
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="758,200,598,118,599,112,763,199"/>
 <area shape="rect" id="Node000009" href="$classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1" title="Constructs a persistent circular archive database with physical disk backing." alt="" coords="488,207,622,233"/>
 <area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="697,221,623,223,622,217,702,219"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff" title="Schedules the socket for deferred asynchronous destruction." alt="" coords="237,5,387,48"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff" title="Schedules deferred asynchronous destruction of the socket on its owning thread." alt="" coords="237,5,387,48"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="458,68,388,50,387,45,462,66"/>
 <area shape="rect" id="Node000008" href="$classAsyncFw_1_1DataArrayAbstractTcp_1_1Thread.html#ab6df6de1f9828a772e5968477ce5dffa" title="Performs cleanup routines and safely removes a socket from the thread loop." alt="" coords="216,72,408,115"/>
 <area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="450,95,410,96,408,91,455,92"/>

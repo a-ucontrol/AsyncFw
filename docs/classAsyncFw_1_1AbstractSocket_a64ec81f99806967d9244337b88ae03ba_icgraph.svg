@@ -97,7 +97,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" target="_top" xlink:title="Core internal event handler reacting to raw descriptor readiness signals.">
+<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" target="_top" xlink:title="Completes TLS handshake if configured and arms the read timeout timer.">
 <polygon fill="white" stroke="#666666" points="279.5,-220 166.75,-220 166.75,-188 279.5,-188 279.5,-220"/>
 <text xml:space="preserve" text-anchor="start" x="174.75" y="-206.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="223.12" y="-194.5" font-family="Helvetica,sans-Serif" font-size="10.00">::activateEvent</text>
@@ -182,7 +182,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3" target="_top" xlink:title="Called when there is data to read.">
+<g id="a_Node000009"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3" target="_top" xlink:title="Parses incoming HTTP headers, Content&#45;Length bodies, and chunked frames.">
 <polygon fill="white" stroke="#666666" points="279.5,-32 166.75,-32 166.75,0 279.5,0 279.5,-32"/>
 <text xml:space="preserve" text-anchor="start" x="174.75" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="223.12" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::readEvent</text>

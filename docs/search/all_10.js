@@ -1,7 +1,7 @@
 var searchData=
 [
   ['hastls_0',['hasTls',['../classAsyncFw_1_1HttpServer.html#a1e3e419d07c51b25f0f4910db1e21b1f',1,'AsyncFw::HttpServer']]],
-  ['header_1',['header',['../classAsyncFw_1_1HttpServer_1_1Response.html#a5dd46db3eac7d1a07948d072e71c11f2',1,'AsyncFw::HttpServer::Response']]],
+  ['header_1',['header',['../classAsyncFw_1_1HttpServer_1_1Response.html#a5dd46db3eac7d1a07948d072e71c11f2',1,'AsyncFw::HttpServer::Response::header()'],['../classAsyncFw_1_1HttpSocket.html#a9cd5b1825fdfbc215da56e8d782c6e63',1,'AsyncFw::HttpSocket::header()']]],
   ['headeritemvalue_2',['headerItemValue',['../classAsyncFw_1_1HttpServer_1_1Request.html#aa7be1f1b63b631ba9cbf133b4f2ddc9c',1,'AsyncFw::HttpServer::Request']]],
   ['helpers_3',['Coroutine API Helpers',['../group__coroutine__api.html',1,'']]],
   ['host_4',['Host',['../structAsyncFw_1_1MulticastDns_1_1Host.html',1,'AsyncFw::MulticastDns']]],

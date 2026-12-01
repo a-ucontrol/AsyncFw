@@ -1,5 +1,5 @@
 <map id="AsyncFw::HttpSocket::connect" name="AsyncFw::HttpSocket::connect">
-<area shape="rect" id="Node000001" title="Initiates an outbound client TCP connection, automatically determining the TLS role." alt="" coords="5,139,156,181"/>
+<area shape="rect" id="Node000001" title="Initiates an asynchronous connection to the specified host and port on the socket&#39;s thread." alt="" coords="5,139,156,181"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html#a3dd69e137ca3cf50f90607c17bbdc312" title="Return local address bound to this socket interface." alt="" coords="666,5,841,48"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,136,283,95,443,57,550,41,654,33,648,34,551,46,445,63,285,101,150,141"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractTlsSocket.html#a2d9c3d5d540b82fb516f5c56def48a02" title="Initiates an outbound client TCP connection, automatically determining the TLS role." alt="" coords="204,139,396,181"/>

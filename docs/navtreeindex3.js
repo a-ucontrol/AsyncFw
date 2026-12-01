@@ -1,5 +1,17 @@
 var NAVTREEINDEX3 =
 {
+"structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c":[2,0,0,3,1],
+"structAsyncFw_1_1AnyData.html#adc2b97818be013fcf912ca9c8e086fa3":[2,0,0,3,5],
+"structAsyncFw_1_1AnyData.html#aebf00018fdebd3ad5e628f349f09f0e2":[2,0,0,3,4],
+"structAsyncFw_1_1AnyData.html#af4204174192d3b8c2f83dda18366a953":[2,0,0,3,3],
+"structAsyncFw_1_1ApplicationNotifier_1_1Value.html":[2,0,0,17,0],
+"structAsyncFw_1_1CoroutineAwait.html":[2,0,0,20],
+"structAsyncFw_1_1CoroutineInvokeAwait.html":[2,0,0,21],
+"structAsyncFw_1_1CoroutineTask.html":[2,0,0,19],
+"structAsyncFw_1_1CoroutineTask.html#a820a0a3410c4a14a71ad3599f46c1bb0":[2,0,0,19,1],
+"structAsyncFw_1_1CoroutineTask_1_1promise__type.html":[2,0,0,19,0],
+"structAsyncFw_1_1CoroutineTask_1_1promise__type.html#a6ef8c84c53068677172b21f5e08aa0b7":[2,0,0,19,0,0],
+"structAsyncFw_1_1FunctionConnector_1_1Policy.html":[2,0,0,9,0],
 "structAsyncFw_1_1LockData.html":[2,0,0,12],
 "structAsyncFw_1_1LockData.html#a0844d740fdb993a3227bfe55cd4012ea":[2,0,0,12,3],
 "structAsyncFw_1_1LockData.html#a141d5c6d5897d1095c3e8d3859feb14c":[2,0,0,12,5],

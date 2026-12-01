@@ -1,5 +1,5 @@
 <map id="AsyncFw::HttpSocket::activateEvent" name="AsyncFw::HttpSocket::activateEvent">
-<area shape="rect" id="Node000001" title="Core internal event handler reacting to raw descriptor readiness signals." alt="" coords="5,268,156,310"/>
+<area shape="rect" id="Node000001" title="Completes TLS handshake if configured and arms the read timeout timer." alt="" coords="5,268,156,310"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8" title="Core internal event handler reacting to raw descriptor readiness signals." alt="" coords="204,268,396,310"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,286,190,287,186,290,157,291"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractSocket.html#aac7ad6c4f9815d9b8b0817d38864d06d" title="Called when established connection." alt="" coords="684,44,859,86"/>

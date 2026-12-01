@@ -78,7 +78,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b" target="_top" xlink:title="Called when writing to the socket is possible.">
+<g id="a_Node000008"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b" target="_top" xlink:title="Drives chunked file streaming or emits writeContent() when the write buffer has space.">
 <polygon fill="white" stroke="#666666" points="450.75,-32 338,-32 338,0 450.75,0 450.75,-32"/>
 <text xml:space="preserve" text-anchor="start" x="346" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="394.38" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::writeEvent</text>
@@ -107,9 +107,9 @@
 <g id="Node000005" class="node">
 <title>Node5</title>
 <g id="a_Node000005"><a xlink:href="classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8" target="_top" xlink:title="Core internal event handler reacting to raw descriptor readiness signals.">
-<polygon fill="white" stroke="#666666" points="293,-107 148.75,-107 148.75,-75 293,-75 293,-107"/>
-<text xml:space="preserve" text-anchor="start" x="156.75" y="-93.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractTlsSocket</text>
-<text xml:space="preserve" text-anchor="middle" x="220.88" y="-81.5" font-family="Helvetica,sans-Serif" font-size="10.00">::activateEvent</text>
+<polygon fill="white" stroke="#666666" points="293,-132 148.75,-132 148.75,-100 293,-100 293,-132"/>
+<text xml:space="preserve" text-anchor="start" x="156.75" y="-118.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractTlsSocket</text>
+<text xml:space="preserve" text-anchor="middle" x="220.88" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">::activateEvent</text>
 </a>
 </g>
 </g>
@@ -117,8 +117,8 @@
 <g id="edge4_Node000004_Node000005" class="edge">
 <title>Node4&#45;&gt;Node5</title>
 <g id="a_edge4_Node000004_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M317.37,-77.08C309.4,-78.24 301.32,-79.42 293.4,-80.57"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="317.65,-80.58 327.04,-75.67 316.64,-73.65 317.65,-80.58"/>
+<path fill="none" stroke="#63b8ff" d="M326.41,-85.52C310.55,-90.15 293.79,-95.03 278.45,-99.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="327.15,-88.95 335.77,-82.8 325.19,-82.23 327.15,-88.95"/>
 </a>
 </g>
 </g>
@@ -126,9 +126,9 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="classAsyncFw_1_1AbstractTlsSocket.html#a84a79c1f921e96efd6b4f47cd7cd91e0" target="_top" xlink:title="Low&#45;level encryption routing path proxying outgoing payload directly up to SSL_write().">
-<polygon fill="white" stroke="#666666" points="293,-57 148.75,-57 148.75,-25 293,-25 293,-57"/>
-<text xml:space="preserve" text-anchor="start" x="156.75" y="-43.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractTlsSocket</text>
-<text xml:space="preserve" text-anchor="middle" x="220.88" y="-31.5" font-family="Helvetica,sans-Serif" font-size="10.00">::write_fd</text>
+<polygon fill="white" stroke="#666666" points="293,-82 148.75,-82 148.75,-50 293,-50 293,-82"/>
+<text xml:space="preserve" text-anchor="start" x="156.75" y="-68.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractTlsSocket</text>
+<text xml:space="preserve" text-anchor="middle" x="220.88" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00">::write_fd</text>
 </a>
 </g>
 </g>
@@ -136,18 +136,18 @@
 <g id="edge7_Node000004_Node000007" class="edge">
 <title>Node4&#45;&gt;Node7</title>
 <g id="a_edge7_Node000004_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M317.37,-54.92C309.4,-53.76 301.32,-52.58 293.4,-51.43"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="316.64,-58.35 327.04,-56.33 317.65,-51.42 316.64,-58.35"/>
+<path fill="none" stroke="#63b8ff" d="M317.1,-66C309.22,-66 301.23,-66 293.4,-66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="317.02,-69.5 327.02,-66 317.02,-62.5 317.02,-69.5"/>
 </a>
 </g>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" target="_top" xlink:title="Core internal event handler reacting to raw descriptor readiness signals.">
-<polygon fill="white" stroke="#666666" points="112.75,-107 0,-107 0,-75 112.75,-75 112.75,-107"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-93.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
-<text xml:space="preserve" text-anchor="middle" x="56.38" y="-81.5" font-family="Helvetica,sans-Serif" font-size="10.00">::activateEvent</text>
+<g id="a_Node000006"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" target="_top" xlink:title="Completes TLS handshake if configured and arms the read timeout timer.">
+<polygon fill="white" stroke="#666666" points="112.75,-132 0,-132 0,-100 112.75,-100 112.75,-132"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-118.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
+<text xml:space="preserve" text-anchor="middle" x="56.38" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">::activateEvent</text>
 </a>
 </g>
 </g>
@@ -155,8 +155,27 @@
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M137.35,-91C129.09,-91 120.85,-91 112.96,-91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="137.09,-94.5 147.09,-91 137.09,-87.5 137.09,-94.5"/>
+<path fill="none" stroke="#63b8ff" d="M137.35,-116C129.09,-116 120.85,-116 112.96,-116"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="137.09,-119.5 147.09,-116 137.09,-112.5 137.09,-119.5"/>
+</a>
+</g>
+</g>
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" target="_top" xlink:title="Opens a local file and streams its contents asynchronously over the socket.">
+<polygon fill="white" stroke="#666666" points="277.25,-32 164.5,-32 164.5,0 277.25,0 277.25,-32"/>
+<text xml:space="preserve" text-anchor="start" x="172.5" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
+<text xml:space="preserve" text-anchor="middle" x="220.88" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::sendFile</text>
+</a>
+</g>
+</g>
+<!-- Node8&#45;&gt;Node9 -->
+<g id="edge9_Node000008_Node000009" class="edge">
+<title>Node8&#45;&gt;Node9</title>
+<g id="a_edge9_Node000008_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M326.64,-16C310.41,-16 293.23,-16 277.57,-16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="326.18,-19.5 336.18,-16 326.18,-12.5 326.18,-19.5"/>
 </a>
 </g>
 </g>

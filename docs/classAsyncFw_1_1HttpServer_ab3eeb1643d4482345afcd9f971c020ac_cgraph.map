@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Explicitly severs connections with active sockets holding custom user metadata matching data." alt="" coords="5,35,153,77"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpServer.html#ad7dae50cc3787112980fa7075a60f811" title="Disconnects a specific client socket and clears it from the internally managed pool." alt="" coords="201,35,351,77"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,53,188,56,183,56,153,59"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb" title="Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe." alt="" coords="399,35,549,77"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb" title="Gracefully shuts down the TLS/TCP connection on the socket&#39;s thread." alt="" coords="399,35,549,77"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,53,386,56,381,56,351,59"/>
 <area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d" title="Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe." alt="" coords="597,35,790,77"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="549,53,584,56,579,56,550,59"/>

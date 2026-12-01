@@ -92,6 +92,7 @@
 #include <AsyncFw/PollNotifier>
 #include <AsyncFw/AddressResolver>
 #include <AsyncFw/Timer>
+#include <AsyncFw/HttpServer>
 
 using namespace AsyncFw;
 
@@ -1778,6 +1779,84 @@ void test_da_destroy_socket_owner_quit_race() {
   EXPECT_MSG(finalThreads == baselineThreads, "orphaned threads left in AbstractThread::threads(): before=" + std::to_string(baselineThreads) + " after=" + std::to_string(finalThreads));
 }
 
+// ============================================================================
+// HttpServer TLS handshake failure — readTimeout timer must not outlive socket
+// ============================================================================
+//
+// Regression for HttpSocket::activateEvent() UAF:
+//   1. Client connects to TLS-enabled HttpServer and sends non-TLS bytes
+//      (or closes during handshake).
+//   2. AbstractTlsSocket::activateEvent() fails SSL_accept(), calls close(),
+//      which transitions HttpServer::TcpSocket to Unconnected -> destroy().
+//   3. Without the fix, HttpSocket::activateEvent() still armed the
+//      readTimeout timer after AbstractTlsSocket::activateEvent() returned,
+//      and destroy() cleared AbstractSocket::thread_ before ~HttpSocket(),
+//      leaving the timer active on a freed TcpSocket -> SIGSEGV / ASan UAF
+//      when readTimeout fires.
+void test_https_handshake_fail_timer_uaf(AbstractThread *poolOwner) {
+  lsNotice() << "=== HttpServer TLS handshake failure timer UAF ===";
+
+  TlsContext srvTls;
+  EXPECT_MSG(srvTls.generateKey("prime256v1"), "generateKey failed");
+  EXPECT_MSG(srvTls.generateCertificate({{"CN", "localhost"}}, "DNS:localhost,IP:127.0.0.1"), "generateCertificate failed");
+  srvTls.setVerifyPeer(false);
+
+  HttpServer *server = nullptr;
+  uint16_t port = 0;
+
+  poolOwner->invoke([&]() {
+    server = new HttpServer;
+    server->setTlsContext(srvTls);
+    server->setReadTimeout(50);  // short timeout so the regression triggers quickly
+    if (server->listen(0)) port = server->port();
+  }, true);
+
+  EXPECT_MSG(server != nullptr && port > 0, "HttpServer TLS listen failed");
+  if (!server || port == 0) {
+    if (server) poolOwner->invoke([&]() { delete server; }, true);
+    return;
+  }
+
+  // 1. Plain TCP client sends invalid (non-TLS) data -> SSL_accept fails -> TcpSocket destroyed
+  int fd1 = ::socket(AF_INET, SOCK_STREAM, 0);
+  EXPECT(fd1 >= 0);
+  if (fd1 >= 0) {
+    sockaddr_in sa {};
+    sa.sin_family = AF_INET;
+    sa.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    sa.sin_port = htons(port);
+    if (::connect(fd1, reinterpret_cast<sockaddr *>(&sa), sizeof(sa)) == 0) {
+      const char garbage[] = "GET / HTTP/1.1\r\nHost: localhost\r\n\r\n";
+      (void)!::write(fd1, garbage, sizeof(garbage) - 1);
+    }
+    ::close(fd1);
+  }
+
+  // 2. Plain TCP client connects and immediately closes without sending ClientHello
+  int fd2 = ::socket(AF_INET, SOCK_STREAM, 0);
+  EXPECT(fd2 >= 0);
+  if (fd2 >= 0) {
+    sockaddr_in sa {};
+    sa.sin_family = AF_INET;
+    sa.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    sa.sin_port = htons(port);
+    (void)::connect(fd2, reinterpret_cast<sockaddr *>(&sa), sizeof(sa));
+    ::close(fd2);
+  }
+
+  // Wait longer than readTimeout (50ms) while poolOwner's event loop ticks.
+  // Before the fix, the orphaned timer fires here on the destroyed TcpSocket.
+  std::this_thread::sleep_for(std::chrono::milliseconds(150));
+  poolOwner->invoke([]() {}, true);
+
+  poolOwner->invoke([&]() {
+    server->close();
+    delete server;
+  }, true);
+
+  EXPECT(true);
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -1849,6 +1928,7 @@ int main(int, char **) {
 
     test_timer_single_and_guard();
     test_da_destroy_socket_owner_quit_race();
+    test_https_handshake_fail_timer_uaf(&poolOwner);
 
     // ---- quit() from a foreign thread (destroys the pool) ------------
     // Must run last: it tears down `dac`'s pool entirely. Since we

@@ -1,5 +1,5 @@
 <map id="AsyncFw::HttpSocket::disconnect" name="AsyncFw::HttpSocket::disconnect">
-<area shape="rect" id="Node000001" title="Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe." alt="" coords="5,35,156,77"/>
+<area shape="rect" id="Node000001" title="Gracefully shuts down the TLS/TCP connection on the socket&#39;s thread." alt="" coords="5,35,156,77"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d" title="Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe." alt="" coords="204,35,396,77"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,53,190,56,185,56,156,59"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractSocket.html#a96c331ff22db7a34923c34f575075e6a" title="Disconnects the socket from the remote host gracefully." alt="" coords="444,35,618,77"/>

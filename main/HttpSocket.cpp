@@ -41,7 +41,6 @@ HttpSocket *HttpSocket::create(AsyncFw::Thread *_t) {
 HttpSocket::HttpSocket() : AbstractTlsSocket(), private_(*new Private()) { lsTrace(); }
 
 HttpSocket::~HttpSocket() {
-  if (private_.tid_ != -1 && thread_) thread_->removeTimer(private_.tid_);
   delete &private_;
   lsTrace();
 }
@@ -49,6 +48,10 @@ HttpSocket::~HttpSocket() {
 void HttpSocket::stateEvent() {
   lsTrace() << *this << LogStream::Color::DarkMagenta << "state:" << static_cast<int>(state_);
   if (state_ == Unconnected) {
+    if (private_.tid_ != -1) {
+      thread_->removeTimer(private_.tid_);
+      private_.tid_ = -1;
+    }
     if (!private_.full_ && !private_.received_.empty()) {
       private_.full_ = true;
       received(private_.received_);
@@ -61,7 +64,7 @@ void HttpSocket::stateEvent() {
 
 void HttpSocket::activateEvent() {
   AbstractTlsSocket::activateEvent();
-  if (private_.tid_ != -1 || private_.readTimeout_ <= 0) return;
+  if (private_.tid_ != -1 || private_.readTimeout_ <= 0 || (state_ != State::Connected && state_ != State::Active)) return;
   private_.tid_ = thread_->appendTimerTask(private_.readTimeout_, [this]() {
     thread_->removeTimer(private_.tid_);
     private_.tid_ = -1;
@@ -250,17 +253,11 @@ void HttpSocket::disconnect() {
 }
 
 void HttpSocket::close() {
-  thread_->invoke([this]() {
-    if (private_.tid_ != -1) {
-      thread_->removeTimer(private_.tid_);
-      private_.tid_ = -1;
-    }
-    AbstractTlsSocket::close();
-  }, true);
+  thread_->invoke([this]() { AbstractTlsSocket::close(); });
 }
 
 void HttpSocket::destroy() {
-  thread_->invoke([this]() { AbstractTlsSocket::destroy(); }, true);
+  thread_->invoke([this]() { AbstractTlsSocket::destroy(); });
 }
 
 DataArrayView HttpSocket::header() { return private_.received_.view(0, private_.headerSize_); }

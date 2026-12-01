@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Called when there is data to read.">
+<g id="a_Node000001"><a xlink:title="Parses incoming HTTP headers, Content&#45;Length bodies, and chunked frames.">
 <polygon fill="#999999" stroke="#666666" points="266.75,-32 154,-32 154,0 266.75,0 266.75,-32"/>
 <text xml:space="preserve" text-anchor="start" x="162" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="210.38" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::readEvent</text>

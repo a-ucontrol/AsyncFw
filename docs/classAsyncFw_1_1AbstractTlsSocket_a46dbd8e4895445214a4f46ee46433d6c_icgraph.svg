@@ -40,7 +40,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a96932e5f6b5f84c4f204b0e6e4ef8472" target="_top" xlink:title="Immediately releases OpenSSL session pointers and forcefully closes the system&#45;level descriptor.">
+<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a96932e5f6b5f84c4f204b0e6e4ef8472" target="_top" xlink:title="Immediately closes the socket and cancels any active read timeout timer.">
 <polygon fill="white" stroke="#666666" points="277.25,-82 164.5,-82 164.5,-50 277.25,-50 277.25,-82"/>
 <text xml:space="preserve" text-anchor="start" x="172.5" y="-68.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="220.88" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00">::close</text>
@@ -78,7 +78,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" target="_top" xlink:title="Core internal event handler reacting to raw descriptor readiness signals.">
+<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" target="_top" xlink:title="Completes TLS handshake if configured and arms the read timeout timer.">
 <polygon fill="white" stroke="#666666" points="112.75,-132 0,-132 0,-100 112.75,-100 112.75,-132"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-118.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="56.38" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">::activateEvent</text>

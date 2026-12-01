@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Core internal event handler reacting to raw descriptor readiness signals.">
+<g id="a_Node000001"><a xlink:title="Completes TLS handshake if configured and arms the read timeout timer.">
 <polygon fill="#999999" stroke="#666666" points="112.75,-220 0,-220 0,-188 112.75,-188 112.75,-220"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-206.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="56.38" y="-194.5" font-family="Helvetica,sans-Serif" font-size="10.00">::activateEvent</text>

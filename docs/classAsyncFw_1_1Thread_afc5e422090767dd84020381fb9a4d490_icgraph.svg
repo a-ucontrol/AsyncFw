@@ -75,7 +75,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff" target="_top" xlink:title="Schedules the socket for deferred asynchronous destruction.">
+<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff" target="_top" xlink:title="Schedules deferred asynchronous destruction of the socket on its owning thread.">
 <polygon fill="white" stroke="#666666" points="286.25,-234 173.5,-234 173.5,-202 286.25,-202 286.25,-234"/>
 <text xml:space="preserve" text-anchor="start" x="181.5" y="-220.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="229.88" y="-208.5" font-family="Helvetica,sans-Serif" font-size="10.00">::destroy</text>

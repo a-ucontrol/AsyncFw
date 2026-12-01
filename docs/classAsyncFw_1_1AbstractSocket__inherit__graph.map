@@ -8,7 +8,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="295,45,296,81,291,79,292,50"/>
 <area shape="rect" id="Node000004" href="$classAsyncFw_1_1DataArraySocket.html" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support...." alt="" coords="5,229,190,256"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,193,116,231,112,227,167,189"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1HttpSocket.html" title="The HttpSocket class." alt="" coords="214,229,365,256"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption." alt="" coords="214,229,365,256"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="223,188,276,229,270,229,221,193"/>
 <area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpServer_1_1TcpSocket.html" title=" " alt="" coords="216,304,363,347"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="291,270,292,305,287,302,288,274"/>

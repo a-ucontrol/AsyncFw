@@ -15,7 +15,8 @@ var searchData=
   ['write_12',['Write',['../classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a6084632d3ad9ef3f0bce55a0751c817b',1,'AsyncFw::AbstractSocket']]],
   ['write_13',['write',['../classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482',1,'AsyncFw::AbstractSocket::write(const uint8_t *, int)'],['../classAsyncFw_1_1AbstractSocket.html#a4ad7bcd91ec7a91270d83bf583d62be1',1,'AsyncFw::AbstractSocket::write(const DataArray &amp;)'],['../classAsyncFw_1_1File.html#a0cd5ad18548cd40cd34f2146a63bb147',1,'AsyncFw::File::write(const DataArray &amp;)'],['../classAsyncFw_1_1File.html#a2965e419210567f0a2f81f30b0862ee6',1,'AsyncFw::File::write(const char *, std::streamsize)']]],
   ['write_5ffd_14',['write_fd',['../classAsyncFw_1_1AbstractSocket.html#a4659df5988d2af771d4feee9edec55d8',1,'AsyncFw::AbstractSocket::write_fd()'],['../classAsyncFw_1_1AbstractTlsSocket.html#a84a79c1f921e96efd6b4f47cd7cd91e0',1,'AsyncFw::AbstractTlsSocket::write_fd()']]],
-  ['writeevent_15',['writeEvent',['../classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90',1,'AsyncFw::AbstractSocket::writeEvent()'],['../classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b',1,'AsyncFw::HttpSocket::writeEvent()']]],
-  ['writemessage_16',['writeMessage',['../classAsyncFw_1_1Log.html#ab990350e0de8b9a9c6153f7c67b7a527',1,'AsyncFw::Log']]],
-  ['writetoarray_17',['writeToArray',['../classAsyncFw_1_1Rrd.html#a4aa5bc0099565061c0fc1c72cf99d8c6',1,'AsyncFw::Rrd']]]
+  ['writecontent_15',['writeContent',['../classAsyncFw_1_1HttpSocket.html#a5d8fad76594203d424e1c65dbcdd3785',1,'AsyncFw::HttpSocket']]],
+  ['writeevent_16',['writeEvent',['../classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90',1,'AsyncFw::AbstractSocket::writeEvent()'],['../classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b',1,'AsyncFw::HttpSocket::writeEvent()']]],
+  ['writemessage_17',['writeMessage',['../classAsyncFw_1_1Log.html#ab990350e0de8b9a9c6153f7c67b7a527',1,'AsyncFw::Log']]],
+  ['writetoarray_18',['writeToArray',['../classAsyncFw_1_1Rrd.html#a4aa5bc0099565061c0fc1c72cf99d8c6',1,'AsyncFw::Rrd']]]
 ];

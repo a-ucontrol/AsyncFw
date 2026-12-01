@@ -40,7 +40,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb" target="_top" xlink:title="Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe.">
+<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb" target="_top" xlink:title="Gracefully shuts down the TLS/TCP connection on the socket&#39;s thread.">
 <polygon fill="white" stroke="#666666" points="408,-32 295.25,-32 295.25,0 408,0 408,-32"/>
 <text xml:space="preserve" text-anchor="start" x="303.25" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="351.62" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::disconnect</text>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Schedules the socket for deferred asynchronous destruction.">
+<g id="a_Node000001"><a xlink:title="Schedules deferred asynchronous destruction of the socket on its owning thread.">
 <polygon fill="#999999" stroke="#666666" points="112.75,-109 0,-109 0,-77 112.75,-77 112.75,-109"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-95.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="56.38" y="-83.5" font-family="Helvetica,sans-Serif" font-size="10.00">::destroy</text>

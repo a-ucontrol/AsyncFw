@@ -1,6 +1,6 @@
 <map id="AsyncFw::HttpServer::TcpSocket" name="AsyncFw::HttpServer::TcpSocket">
 <area shape="rect" id="Node000001" title=" " alt="" coords="28,304,175,347"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html" title="The HttpSocket class." alt="" coords="26,229,177,256"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption." alt="" coords="26,229,177,256"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,270,104,305,99,303,100,274"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractTlsSocket.html" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="5,155,198,181"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,195,104,230,99,228,100,200"/>
