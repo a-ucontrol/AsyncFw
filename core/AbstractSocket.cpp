@@ -650,7 +650,7 @@ void AbstractSocket::pollEvent(int _e) {
       close();
       return;
     }
-    warning_if(AbstractSocket::read_available_fd() > 0) << LogStream::Color::Red << "socket not empty after read";
+    warning_if(fd_ == -1 || AbstractSocket::read_available_fd() > 0) << LogStream::Color::Red << "socket closed or not empty after read" << fd_;
   }
   if (_e & (AbstractThread::PollHup | AbstractThread::PollErr
 #if defined EPOLL_EDGE_TRIGGERED || defined IO_URING_WAIT

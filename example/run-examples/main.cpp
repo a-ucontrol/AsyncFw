@@ -94,12 +94,12 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
+  app = EXAMPLES_PATH "SocketExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
 
   if (_socket) {
-    app = EXAMPLES_PATH "SocketExample";
-    logInfo() << "Start:" << app;
-    process.start(app);
-    process.wait();
     app = EXAMPLES_PATH "HttpSocketExample";
     logInfo() << "Start:" << app;
     process.start(app);
@@ -150,7 +150,6 @@ void run_examples(bool _socket) {
   process.wait();
 #endif
 
-
   if (!ok) {
     logAlert() << "-ERROR!-";
     logAlert() << "=ERROR!=\n" << err;
@@ -160,7 +159,7 @@ void run_examples(bool _socket) {
   AsyncFw::MainThread::exit(ok ? 0 : -1);
 }
 
-int main(int argc, char * argv[]) {
+int main(int argc, char *argv[]) {
 #ifdef USE_QAPPLICATION
   QCoreApplication app(argc, argv);
 #endif

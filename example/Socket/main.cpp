@@ -6,81 +6,134 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 */
 
 //! [snippet]
-#include <AsyncFw/Thread>
 #include <AsyncFw/AbstractTlsSocket>
+#include <AsyncFw/ListenSocket>
 #include <AsyncFw/TlsContext>
-#include <AsyncFw/LogStream>
-#include <AsyncFw/AddressResolver>
+#include <AsyncFw/Coroutine>
 #include <AsyncFw/MainThread>
+#include <AsyncFw/LogStream>
 
-class TcpSocket : public AsyncFw::AbstractTlsSocket {
+class TlsEchoSocket : public AsyncFw::AbstractTlsSocket {
 public:
-  void stateEvent() {
-    logDebug() << "State event:" << static_cast<int>(state_);
-    if (state_ == Active) {
-      logDebug() << "Send request";
-      write("GET /a-ucontrol/AsyncFw HTTP/1.1\r\nHost:github.com\r\nConnection:close\r\n\r\n");
-    } else if (error() >= Closed) {
-      if (error() != Closed) logError() << errorString();
-      else {
-        logNotice() << "Received:" << da;
-        logDebug() << da.view(0, 512) << "...";
-      }
-      if (h) {
-        h.promise().resume_queued();
-        h = {};
-        return;
-      }
-      AsyncFw::MainThread::exit(0);
-    }
-  }
-  void readEvent() {
-    AsyncFw::DataArray _da = read();
-    logTrace() << "Read event:" << _da.size() << std::endl << _da.view(0, 256);
-    da += _da;
-  }
+  TlsEchoSocket() = default;
+
+  void setServerMode(bool server) { server_ = server; }
 
   AsyncFw::CoroutineAwait<void> coConnect(const std::string &address, uint16_t port) {
     return AsyncFw::CoroutineAwait<void>([this, address, port](AsyncFw::CoroutineHandle _h) {
-      h = _h;
+      h_ = _h;
       connect(address, port);
     });
   }
 
+  AsyncFw::CoroutineAwait<AsyncFw::DataArray> coRead() {
+    return AsyncFw::CoroutineAwait<AsyncFw::DataArray>([this](AsyncFw::CoroutineHandle _h) {
+      if (!rxBuffer_.empty()) {
+        _h.promise().setData(std::move(rxBuffer_));
+        rxBuffer_.clear();
+        _h.resume();
+        return;
+      }
+      readHandle_ = _h;
+    });
+  }
+
+protected:
+  void stateEvent() override {
+    logDebug() << (server_ ? "Server" : "Client") << "state:" << static_cast<int>(state_);
+    if (state_ == Active) {
+      if (h_) {
+        h_.promise().resume_queued();
+        h_ = {};
+      }
+    } else if (state_ == Unconnected) {
+      if (error() != None && error() != Closed) logError() << errorString();
+      if (h_) {
+        h_.promise().resume_queued();
+        h_ = {};
+      }
+      if (readHandle_) {
+        readHandle_.promise().setData(AsyncFw::DataArray {});
+        readHandle_.promise().resume_queued();
+        readHandle_ = {};
+      }
+      if (server_) destroy();
+    }
+  }
+
+  void readEvent() override {
+    AsyncFw::DataArray _da = read();
+    if (_da.empty()) return;
+    if (server_) {
+      logInfo() << "Server received:" << _da;
+      write(_da);
+      return;
+    }
+    if (readHandle_) {
+      readHandle_.promise().setData(std::move(_da));
+      readHandle_.promise().resume_queued();
+      readHandle_ = {};
+    } else {
+      rxBuffer_ += _da;
+    }
+  }
+
 private:
-  AsyncFw::CoroutineHandle h;
-  AsyncFw::DataArray da;
+  bool server_ = false;
+  AsyncFw::CoroutineHandle h_;
+  AsyncFw::CoroutineHandle readHandle_;
+  AsyncFw::DataArray rxBuffer_;
 };
 
 int main(int, char **) {
-  AsyncFw::TlsContext context;
+  // 1. Prepare self-signed TLS credentials for local server and client
+  AsyncFw::TlsContext srvCtx;
+  srvCtx.generateKey(2048);
+  srvCtx.generateCertificate({{"CN", "localhost"}}, "DNS:localhost,IP:127.0.0.1");
+  srvCtx.setVerifyPeer(false);
 
-  if (!context.setDefaultVerifyPaths()) {
-    logError("Can't set default verify paths");
+  AsyncFw::TlsContext cliCtx;
+  cliCtx.appendTrusted(srvCtx.certificate());
+  cliCtx.setVerifyName("localhost");
+
+  // 2. Start local TLS echo server
+  AsyncFw::ListenSocket listener;
+  listener.incoming.connect([&srvCtx](int fd, const std::string &address, bool *accept) {
+    logInfo() << "Incoming connection from" << address;
+    auto *peer = new TlsEchoSocket();
+    peer->setServerMode(true);
+    peer->setContext(srvCtx);
+    peer->setDescriptor(fd);
+    *accept = true;
+  });
+
+  if (!listener.listen("127.0.0.1", 10443)) {
+    logError("Listen failed");
     return -1;
   }
-  context.setVerifyName("github.com");
-  TcpSocket socket;
-  socket.setContext(context);
 
-  auto coroTask {[&socket]() -> AsyncFw::CoroutineTask {
-    AsyncFw::AddressResolver addressInfo;
-    AsyncFw::AddressResolver::Result list = co_await addressInfo.coResolve("github.com");
-    if (list.empty()) {
-      logError("Resolve error");
+  // 3. Connect client via C++20 coroutine, exchange encrypted message, and exit
+  TlsEchoSocket client;
+  client.setContext(cliCtx);
+
+  auto clientTask = [&client]() -> AsyncFw::CoroutineTask {
+    co_await client.coConnect("127.0.0.1", 10443);
+    if (client.error() != AsyncFw::AbstractSocket::None) {
       AsyncFw::MainThread::exit(-1);
       co_return;
     }
-    for (const std::string &_s : list) logNotice() << _s;
-    co_await socket.coConnect(list[0], 443);
-    AsyncFw::MainThread::exit(0);
-  }};
-  coroTask();
+
+    client.write("Hello over TLS!");
+    AsyncFw::DataArray reply = co_await client.coRead();
+    logNotice() << "Client received echo:" << reply;
+
+    client.disconnect();
+    AsyncFw::MainThread::exit(reply == AsyncFw::DataArray("Hello over TLS!") ? 0 : -1);
+  };
+  clientTask();
 
   logNotice() << "Start Application";
-
   int ret = AsyncFw::MainThread::exec();
-
   logNotice() << "End Application" << ret;
   return ret;
 }
