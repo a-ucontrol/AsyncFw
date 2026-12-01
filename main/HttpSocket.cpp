@@ -257,7 +257,7 @@ void HttpSocket::close() {
 }
 
 void HttpSocket::destroy() {
-  thread_->invoke([this]() { AbstractTlsSocket::destroy(); });
+  thread_->invoke([this]() { AbstractTlsSocket::destroy(); }, true);
 }
 
 DataArrayView HttpSocket::header() { return private_.received_.view(0, private_.headerSize_); }
