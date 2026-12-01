@@ -253,7 +253,7 @@ void HttpSocket::disconnect() {
 }
 
 void HttpSocket::close() {
-  thread_->invoke([this]() { AbstractTlsSocket::close(); });
+  thread_->invoke([this]() { AbstractTlsSocket::close(); }, true);
 }
 
 void HttpSocket::destroy() {
