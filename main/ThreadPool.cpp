@@ -77,18 +77,18 @@ void AbstractThreadPool::quit() {
         std::lock_guard<std::mutex> lock(mutex);
         _thread = threads_.empty() ? nullptr : threads_.back();
         if (_thread) threads_.pop_back();
-        else {
-          _task = private_.quit_tasks.empty() ? nullptr : private_.quit_tasks.front();
-          if (_task) private_.quit_tasks.pop();
-        }
+        _task = private_.quit_tasks.empty() ? nullptr : private_.quit_tasks.front();
+        if (_task) private_.quit_tasks.pop();
       }
+      if (!_thread && !_task) break;
       if (_thread) {
         _thread->stop();  // ~Thread()'s vptr reset must not race with a running exec() on another thread. stop() blocks until exec() returns.
         delete _thread;
-      } else if (_task) {
+      }
+      if (_task) {
         (*_task)();
         delete _task;
-      } else break;
+      }
     }
   };
   if (!thread_->invoke(_f, true)) _f();
