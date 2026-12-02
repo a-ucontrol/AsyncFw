@@ -572,8 +572,7 @@ void HttpServer::received(TcpSocket *socket, const std::string_view &ba) {
     if (req.private_.request.versionMajor == 1 && req.private_.request.versionMinor == 0) {
       socket->connectionClose = true;
       req.response_->version = "1.0";
-    }
-    req.response_->cors_headers_enabled = cors_request_enabled;
+    } else req.response_->cors_headers_enabled = cors_request_enabled;
 
     if (!execRule(req)) {
       req.response_->setStatusCode(Response::StatusCode::BadRequest);

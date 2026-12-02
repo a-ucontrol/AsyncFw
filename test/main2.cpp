@@ -1898,7 +1898,6 @@ void test_http_uip_file_download(AbstractThread *poolOwner) {
 
   poolOwner->invoke([&]() {
     server = new HttpServer(dir);
-    server->setEnableCorsRequests(false);
     if (server->listen(0)) port = server->port();
   }, true);
 
