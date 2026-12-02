@@ -15,7 +15,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #endif
 #include "core/extend_trace.hpp"
 
-#define SOCKET_WRITE_SIZE (1024 * 16)
+#define SOCKET_WRITE_SIZE (1024 * 4)
 
 using namespace AsyncFw;
 
@@ -249,15 +249,15 @@ bool HttpSocket::connect(const std::string &address, uint16_t port) {
 }
 
 void HttpSocket::disconnect() {
-  thread_->invoke([this]() { AbstractTlsSocket::disconnect(); });
+  thread_->invoke([this]() { AbstractTlsSocket::disconnect(); }, true);
 }
 
 void HttpSocket::close() {
-  thread_->invoke([this]() { AbstractTlsSocket::close(); });
+  thread_->invoke([this]() { AbstractTlsSocket::close(); }, true);
 }
 
 void HttpSocket::destroy() {
-  thread_->invoke([this]() { AbstractTlsSocket::destroy(); });
+  thread_->invoke([this]() { AbstractTlsSocket::destroy(); }, true);
 }
 
 DataArrayView HttpSocket::header() { return private_.received_.view(0, private_.headerSize_); }
