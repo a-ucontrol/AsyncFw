@@ -82,6 +82,9 @@
 #include <thread>
 #include <vector>
 
+#include <filesystem>
+#include <fstream>
+
 #include <AsyncFw/ThreadPool>
 #include <AsyncFw/Thread>
 #include <AsyncFw/LogStream>
@@ -1857,6 +1860,135 @@ void test_https_handshake_fail_timer_uaf(AbstractThread *poolOwner) {
   EXPECT(true);
 }
 
+// ============================================================================
+// HttpServer HTTP/1.0 file transfer with small-window uIP-like client
+// ============================================================================
+//
+// Reproduces the exact wget_uip client scenario (UIP_CONF_BUFFER_SIZE = 420 ->
+// UIP_RECEIVE_WINDOW = 366 bytes, HTTP/1.0):
+//   1. Client sends an HTTP/1.0 GET request for a ~64 KiB file (> 16 KiB
+//      SOCKET_WRITE_SIZE) and advertises a tiny TCP receive window.
+//   2. Server sends headers + file in chunks and calls disconnect()
+//      (HTTP/1.0 -> connectionClose = true) as soon as the file is queued
+//      into the kernel send buffer.
+//   3. With the old SHUT_RDWR + close(), the kernel could abort/truncate
+//      the remaining in-flight data before the slow small-window client
+//      drained it. With SHUT_WR + PollIn half-close, the server waits for
+//      the client to drain every byte and send its own FIN.
+void test_http_uip_file_download(AbstractThread *poolOwner) {
+  lsNotice() << "=== HttpServer HTTP/1.0 uIP small-window file download ===";
+
+  const std::string dir = "/tmp/AsyncFw-test-http-uip";
+  const std::string filePath = dir + "/payload.bin";
+  std::error_code ec;
+  std::filesystem::remove_all(dir, ec);
+  std::filesystem::create_directories(dir, ec);
+
+  // 64 KiB payload (> 16 KiB SOCKET_WRITE_SIZE) with deterministic pattern
+  constexpr std::size_t kPayloadSize = 64 * 1024;
+  std::string expectedPayload(kPayloadSize, '\0');
+  for (std::size_t i = 0; i < kPayloadSize; ++i) { expectedPayload[i] = static_cast<char>((i * 131 + 17) & 0xFF); }
+  {
+    std::ofstream out(filePath, std::ios::binary);
+    out.write(expectedPayload.data(), expectedPayload.size());
+  }
+
+  HttpServer *server = nullptr;
+  uint16_t port = 0;
+
+  poolOwner->invoke([&]() {
+    server = new HttpServer(dir);
+    server->setEnableCorsRequests(false);
+    if (server->listen(0)) port = server->port();
+  }, true);
+
+  EXPECT_MSG(server != nullptr && port > 0, "HttpServer listen failed");
+  if (!server || port == 0) {
+    if (server) poolOwner->invoke([&]() { delete server; }, true);
+    std::filesystem::remove_all(dir, ec);
+    return;
+  }
+
+  int fd = ::socket(AF_INET, SOCK_STREAM, 0);
+  EXPECT_MSG(fd >= 0, "client socket() failed");
+  if (fd >= 0) {
+    // Advertise a tiny receive window mimicking uIP (UIP_RECEIVE_WINDOW = 366)
+    int rcvbuf = 1024;
+    ::setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof(rcvbuf));
+
+    struct timeval tv {5, 0};
+    ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+
+    sockaddr_in sa {};
+    sa.sin_family = AF_INET;
+    sa.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    sa.sin_port = htons(port);
+
+    int rc = ::connect(fd, reinterpret_cast<sockaddr *>(&sa), sizeof(sa));
+    EXPECT_MSG(rc == 0, "connect() to HttpServer failed");
+
+    if (rc == 0) {
+      const std::string req =
+          "GET /payload.bin HTTP/1.0\r\n"
+          "Host: 127.0.0.1\r\n"
+          "User-Agent: uIP/1.0\r\n\r\n";
+      ssize_t sent = ::write(fd, req.data(), req.size());
+      EXPECT_MSG(sent == static_cast<ssize_t>(req.size()), "write() request failed");
+
+      // Give the server time to read the file into the kernel send buffer and
+      // call disconnect() -> shutdown(SHUT_WR) while the client has not yet
+      // drained the window.
+      std::this_thread::sleep_for(std::chrono::milliseconds(30));
+
+      constexpr std::size_t kUipWindow = 366;
+      char buf[kUipWindow];
+      std::string rawResponse;
+      rawResponse.reserve(kPayloadSize + 512);
+
+      bool gotCleanEof = false;
+      bool gotReadError = false;
+      for (;;) {
+        ssize_t n = ::recv(fd, buf, sizeof(buf), 0);
+        if (n > 0) {
+          rawResponse.append(buf, static_cast<std::size_t>(n));
+          // Pace reads to emulate uIP stop-and-wait poll loop
+          std::this_thread::sleep_for(std::chrono::microseconds(200));
+        } else if (n == 0) {
+          gotCleanEof = true;
+          break;
+        } else {
+          gotReadError = true;
+          lsError() << "uIP recv() error errno=" << errno;
+          break;
+        }
+      }
+
+      EXPECT_MSG(gotCleanEof && !gotReadError, "expected clean FIN (EOF) after full file transfer, gotReadError=" + std::to_string(gotReadError));
+
+      std::size_t hdrEnd = rawResponse.find("\r\n\r\n");
+      EXPECT_MSG(hdrEnd != std::string::npos, "HTTP header terminator not found");
+      if (hdrEnd != std::string::npos) {
+        std::string header = rawResponse.substr(0, hdrEnd);
+        std::string body = rawResponse.substr(hdrEnd + 4);
+        EXPECT_MSG(header.find("HTTP/1.0 200") != std::string::npos, "unexpected status line in header: " + header);
+        EXPECT_MSG(header.find("Content-Length: " + std::to_string(kPayloadSize)) != std::string::npos, "missing/wrong Content-Length in header: " + header);
+        EXPECT_MSG(body.size() == kPayloadSize, "downloaded size mismatch: got " + std::to_string(body.size()) + ", expected " + std::to_string(kPayloadSize));
+        EXPECT_MSG(body == expectedPayload, "downloaded payload content corrupted");
+      }
+    }
+    ::close(fd);
+  }
+
+  // Let poolOwner process the client's FIN and destroy the server TcpSocket
+  std::this_thread::sleep_for(std::chrono::milliseconds(30));
+  poolOwner->invoke([&]() {
+    server->close();
+    delete server;
+  }, true);
+
+  std::filesystem::remove_all(dir, ec);
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -1929,6 +2061,7 @@ int main(int, char **) {
     test_timer_single_and_guard();
     test_da_destroy_socket_owner_quit_race();
     test_https_handshake_fail_timer_uaf(&poolOwner);
+    test_http_uip_file_download(&poolOwner);
 
     // ---- quit() from a foreign thread (destroys the pool) ------------
     // Must run last: it tears down `dac`'s pool entirely. Since we

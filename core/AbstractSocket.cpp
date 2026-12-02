@@ -29,7 +29,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
   #define close_fd ::closesocket
   #define setsockopt_ptr reinterpret_cast<const char *>
-  #define SHUT_RDWR SD_BOTH
+  #define SHUT_WR SD_SEND
   #undef errno
   #define errno WSAGetLastError()
   #undef EAGAIN
@@ -332,14 +332,15 @@ void AbstractSocket::disconnect() {
     lsError("already closing");
     return;
   }
+  if (state_ != State::Active) {
+    lsWarning("not active");
+    close();
+    return;
+  }
   state_ = State::Closing;
   stateEvent();
   trace() << LogStream::Color::Red << fd_;
-  if (private_.wda.empty()) {
-    thread_->removePollDescriptor(fd_);
-    shutdown(fd_, SHUT_RDWR);
-    close();
-  }
+  if (private_.wda.empty()) shutdown(fd_, SHUT_WR);
 }
 
 DataArray &AbstractSocket::peek() {
@@ -447,7 +448,7 @@ int AbstractSocket::write(const DataArray &da) { return write(da.data(), da.size
 
 void AbstractSocket::close() {
   if (fd_ == -1) return;
-  if (state_ != State::Closing) thread_->removePollDescriptor(fd_);
+  thread_->removePollDescriptor(fd_);
   lsTrace() << LogStream::Color::Red << fd_;
   int _fd = fd_;
   changeDescriptor(-1);
@@ -674,11 +675,7 @@ void AbstractSocket::pollEvent(int _e) {
       thread_->modifyPollDescriptor(fd_, AbstractThread::PollIn);
       private_.flags &= ~0x80;
       trace() << LogStream::Color::Magenta << "(AbstractThread::PollIn)";
-      if (state_ == State::Closing) {
-        thread_->removePollDescriptor(fd_);
-        shutdown(fd_, SHUT_RDWR);
-        close();
-      }
+      if (state_ == State::Closing) shutdown(fd_, SHUT_WR);
       return;
     }
     int r = (private_.flags & Network) ? AbstractSocket::write_fd(private_.wda.data(), private_.wda.size()) : write_fd(private_.wda.data(), private_.wda.size());
