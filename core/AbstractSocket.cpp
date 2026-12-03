@@ -222,8 +222,6 @@ void AbstractSocket::setDescriptor(int fd) {
 #else
   u_long _nb = 1;
   ioctlsocket(fd, FIONBIO, &_nb);
-  int _val = 0;
-  if (setsockopt(fd, SOL_SOCKET, SO_SNDBUF, setsockopt_ptr(&_val), sizeof(_val)) < 0) lsError("set SO_SNDBUF");
 #endif
   socklen_t _l;
   /*
@@ -264,8 +262,6 @@ bool AbstractSocket::connect(const std::string &address, uint16_t port) {
 #else
   u_long _nb = 1;
   ioctlsocket(_fd, FIONBIO, &_nb);
-  int _val = 0;
-  if (setsockopt(_fd, SOL_SOCKET, SO_SNDBUF, setsockopt_ptr(&_val), sizeof(_val)) < 0) lsError("set SO_SNDBUF");
 #endif
   /*
   int _val = 1;
