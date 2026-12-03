@@ -25,7 +25,7 @@ struct HttpSocket::Private {
   int progress_;
   std::size_t headerSize_;
   std::size_t contentLength_ = std::string::npos;
-  int readTimeout_ = 10000;
+  int idleTimeout_ = 10000;
   std::size_t maxReadSize_ = 16 * 1024 * 1024;
   int tid_ = -1;
   bool full_ = false;
@@ -57,15 +57,16 @@ void HttpSocket::stateEvent() {
       received(private_.received_);
     }
   } else if (state_ == State::Active) {
-    if (private_.tid_ != -1) thread_->modifyTimer(private_.tid_, private_.readTimeout_);
+    if (private_.tid_ != -1) thread_->modifyTimer(private_.tid_, private_.idleTimeout_);
   }
   stateChanged(state_);
 }
 
 void HttpSocket::activateEvent() {
   AbstractTlsSocket::activateEvent();
-  if (private_.tid_ != -1 || private_.readTimeout_ <= 0 || (state_ != State::Connected && state_ != State::Active)) return;
-  private_.tid_ = thread_->appendTimerTask(private_.readTimeout_, [this]() {
+  if (private_.tid_ != -1 || private_.idleTimeout_ <= 0 || (state_ != State::Connected && state_ != State::Active)) return;
+  private_.tid_ = thread_->appendTimerTask(private_.idleTimeout_, [this]() {
+    lsError() << "close by timeout";
     thread_->removeTimer(private_.tid_);
     private_.tid_ = -1;
     close();
@@ -84,7 +85,7 @@ void HttpSocket::readEvent() {
     return;
   }
 
-  if (private_.tid_ != -1) thread_->modifyTimer(private_.tid_, private_.readTimeout_);
+  if (private_.tid_ != -1) thread_->modifyTimer(private_.tid_, private_.idleTimeout_);
 
   if (private_.received_.empty()) {
     std::size_t i = _da.view().find("\r\n\r\n");
@@ -220,6 +221,7 @@ void HttpSocket::readEvent() {
 
 void HttpSocket::writeEvent() {
   lsTrace();
+  if (private_.tid_ != -1) thread_->modifyTimer(private_.tid_, private_.idleTimeout_);
   if (private_.full_) clearReceived();
   if (pendingWrite() >= SOCKET_WRITE_SIZE) return;
   if (private_.file_.isOpen()) {
@@ -286,7 +288,7 @@ void HttpSocket::sendFile(const std::string &fn) {
   writeEvent();
 }
 
-void HttpSocket::setReadTimeout(int timeout) { private_.readTimeout_ = timeout; }
+void HttpSocket::setIdleTimeout(int timeout) { private_.idleTimeout_ = timeout; }
 
 void HttpSocket::setMaxReadSize(std::size_t size) { private_.maxReadSize_ = size; }
 

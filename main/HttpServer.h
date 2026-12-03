@@ -310,8 +310,11 @@ public:
   void setTlsContext(const AsyncFw::TlsContext &);
   /** @brief Toggles whether automatic default responses for CORS validation logic (OPTIONS requests) are enabled globally. */
   void setEnableCorsRequests(bool);
-
-  void setReadTimeout(int);
+  /** @brief Sets the inactivity timeout per socket in milliseconds.
+  @param timeout Timeout duration in milliseconds (0 disables the timeout, default is 10000 ms). */
+  void setIdleTimeout(int);
+  /** @brief Sets the maximum allowed size per socket for a single incoming HTTP message (headers + body).
+  @param size Maximum message size in bytes (default is 16 MiB). */
   void setMaxReadSize(std::size_t);
 
   /** @brief Accessor to fetch the globally managed singleton instance reference of the active HttpServer. */

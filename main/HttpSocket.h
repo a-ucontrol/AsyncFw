@@ -52,10 +52,9 @@ public:
   @details Emits progress() updates as chunks are written and automatically disconnects if connectionClose is set or a read error occurs.
   @param fn Path to the regular file to transmit. */
   void sendFile(const std::string &);
-
-  /** @brief Sets the inactivity read timeout in milliseconds.
-  @param timeout Timeout duration in milliseconds (0 disables the timeout; default is 10000 ms). */
-  void setReadTimeout(int);
+  /** @brief Sets the inactivity timeout in milliseconds.
+  @param timeout Timeout duration in milliseconds (0 disables the timeout, default is 10000 ms). */
+  void setIdleTimeout(int);
   /** @brief Sets the maximum allowed size for a single incoming HTTP message (headers + body).
   @param size Maximum message size in bytes (default is 16 MiB). */
   void setMaxReadSize(std::size_t);
