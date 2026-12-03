@@ -1810,7 +1810,7 @@ void test_https_handshake_fail_timer_uaf(AbstractThread *poolOwner) {
   poolOwner->invoke([&]() {
     server = new HttpServer;
     server->setTlsContext(srvTls);
-    server->setReadTimeout(50);  // short timeout so the regression triggers quickly
+    server->setIdleTimeout(50);  // short timeout so the regression triggers quickly
     if (server->listen(0)) port = server->port();
   }, true);
 

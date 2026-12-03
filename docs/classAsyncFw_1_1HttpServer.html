@@ -173,10 +173,10 @@ void&#160;</td><td class="memItemRight"><b>setTlsContext</b> (const <a class="el
 <tr class="memitem:a6806aba6259233c939f9c44f577314ce" id="r_a6806aba6259233c939f9c44f577314ce"><td class="memItemLeft"><a id="a6806aba6259233c939f9c44f577314ce" name="a6806aba6259233c939f9c44f577314ce"></a>
 void&#160;</td><td class="memItemRight"><b>setEnableCorsRequests</b> (bool)</td></tr>
 <tr class="memdesc:a6806aba6259233c939f9c44f577314ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggles whether automatic default responses for CORS validation logic (OPTIONS requests) are enabled globally. <br /></td></tr>
-<tr class="memitem:a058fc3f6c0a7848234dbffc0e20b2fc9" id="r_a058fc3f6c0a7848234dbffc0e20b2fc9"><td class="memItemLeft"><a id="a058fc3f6c0a7848234dbffc0e20b2fc9" name="a058fc3f6c0a7848234dbffc0e20b2fc9"></a>
-void&#160;</td><td class="memItemRight"><b>setReadTimeout</b> (int)</td></tr>
-<tr class="memitem:afbbfda75535a64bc57a95ba3cf3fd8ea" id="r_afbbfda75535a64bc57a95ba3cf3fd8ea"><td class="memItemLeft"><a id="afbbfda75535a64bc57a95ba3cf3fd8ea" name="afbbfda75535a64bc57a95ba3cf3fd8ea"></a>
-void&#160;</td><td class="memItemRight"><b>setMaxReadSize</b> (std::size_t)</td></tr>
+<tr class="memitem:adb8da390e08eaa9448e6e3146e410884" id="r_adb8da390e08eaa9448e6e3146e410884"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adb8da390e08eaa9448e6e3146e410884">setIdleTimeout</a> (int)</td></tr>
+<tr class="memdesc:adb8da390e08eaa9448e6e3146e410884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the inactivity timeout per socket in milliseconds.  <br /></td></tr>
+<tr class="memitem:afbbfda75535a64bc57a95ba3cf3fd8ea" id="r_afbbfda75535a64bc57a95ba3cf3fd8ea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afbbfda75535a64bc57a95ba3cf3fd8ea">setMaxReadSize</a> (std::size_t)</td></tr>
+<tr class="memdesc:afbbfda75535a64bc57a95ba3cf3fd8ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the maximum allowed size per socket for a single incoming HTTP message (headers + body).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -599,6 +599,56 @@ template&lt;typename T&gt; </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpServer_ab3eeb1643d4482345afcd9f971c020ac_cgraph.svg" width="1463" height="83"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="adb8da390e08eaa9448e6e3146e410884" name="adb8da390e08eaa9448e6e3146e410884"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb8da390e08eaa9448e6e3146e410884">&#9670;&#160;</a></span>setIdleTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HttpServer::setIdleTimeout </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>timeout</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the inactivity timeout per socket in milliseconds. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>Timeout duration in milliseconds (0 disables the timeout, default is 10000 ms). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afbbfda75535a64bc57a95ba3cf3fd8ea" name="afbbfda75535a64bc57a95ba3cf3fd8ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbbfda75535a64bc57a95ba3cf3fd8ea">&#9670;&#160;</a></span>setMaxReadSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HttpServer::setMaxReadSize </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the maximum allowed size per socket for a single incoming HTTP message (headers + body). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>Maximum message size in bytes (default is 16 MiB). </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

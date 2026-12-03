@@ -19,6 +19,8 @@ var classAsyncFw_1_1HttpServer =
     [ "hasTls", "classAsyncFw_1_1HttpServer.html#a1e3e419d07c51b25f0f4910db1e21b1f", null ],
     [ "setTlsContext", "classAsyncFw_1_1HttpServer.html#a313be3a920c19f58526ee184744699c1", null ],
     [ "setEnableCorsRequests", "classAsyncFw_1_1HttpServer.html#a6806aba6259233c939f9c44f577314ce", null ],
+    [ "setIdleTimeout", "classAsyncFw_1_1HttpServer.html#adb8da390e08eaa9448e6e3146e410884", null ],
+    [ "setMaxReadSize", "classAsyncFw_1_1HttpServer.html#afbbfda75535a64bc57a95ba3cf3fd8ea", null ],
     [ "incoming", "classAsyncFw_1_1HttpServer.html#ab0370ceb3eec1973e97a19d65552845b", null ],
     [ "webSocketReceived", "classAsyncFw_1_1HttpServer.html#a69e68d6cc98b72d331fcbdf068a37761", null ]
 ];
