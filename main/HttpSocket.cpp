@@ -66,7 +66,7 @@ void HttpSocket::activateEvent() {
   AbstractTlsSocket::activateEvent();
   if (private_.tid != -1 || private_.idleTimeout <= 0 || (state_ != State::Connected && state_ != State::Active)) return;
   private_.tid = thread_->appendTimerTask(private_.idleTimeout, [this]() {
-    lsError() << "close by timeout";
+    lsTrace() << LogStream::Color::DarkRed << "close by timeout";
     thread_->removeTimer(private_.tid);
     private_.tid = -1;
     close();
