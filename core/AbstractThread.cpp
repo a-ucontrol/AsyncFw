@@ -684,6 +684,9 @@ void AbstractThread::exec() {
             eventfd_t _v;
             eventfd_read(private_.WAKE_FD, &_v);
   #elif defined SOCKET_CLOSE_WAKE
+    #ifndef _WIN32
+            close_fd(private_.WAKE_FD);
+    #endif
             private_.WAKE_FD = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
   #else
             char _c;
