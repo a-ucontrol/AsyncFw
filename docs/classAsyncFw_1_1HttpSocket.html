@@ -366,7 +366,8 @@ Additional Inherited Members</h2></td></tr>
 <div class="line">      logDebug() &lt;&lt; <span class="stringliteral">&quot;Send request&quot;</span>;</div>
 <div class="line">      socket-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482">write</a>(<span class="stringliteral">&quot;GET &quot;</span> GET_FILE <span class="stringliteral">&quot; HTTP/1.1\r\nHost:&quot;</span> SERVER_NAME <span class="stringliteral">&quot;\r\n\r\n&quot;</span>);</div>
 <div class="line">    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (state == <a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">AsyncFw::AbstractSocket::State::Unconnected</a>) {</div>
-<div class="line">      <span class="keywordflow">if</span> (socket-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a7dec1397dbd20b891e20aeb14a253779">errorString</a>().empty()) logInfo() &lt;&lt; <span class="stringliteral">&quot;Unconnected&quot;</span>;</div>
+<div class="line">      <a class="code hl_enumeration" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">AsyncFw::AbstractSocket::Error</a> _error = socket-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a>();</div>
+<div class="line">      <span class="keywordflow">if</span> (_error == <a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a18bbf4b02f65dbe6f74715ae7b4682a6">AsyncFw::AbstractSocket::Error::Closed</a>) logInfo() &lt;&lt; <span class="stringliteral">&quot;Unconnected&quot;</span>;</div>
 <div class="line">      <span class="keywordflow">else</span> { logError() &lt;&lt; socket-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a7dec1397dbd20b891e20aeb14a253779">errorString</a>(); }</div>
 <div class="line">      <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a>(0);</div>
 <div class="line">    }</div>
@@ -660,7 +661,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Gracefully shuts down the TLS/TCP connection on the socket's thread. </p>
 
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d">AsyncFw::AbstractTlsSocket</a>.</p>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a37">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#a27">HttpSocket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a37">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#a30">HttpSocket/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary" style="display:block;">
@@ -770,7 +771,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Returns a non-owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF). </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> pointing to the raw HTTP headers. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a24">HttpSocket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a27">HttpSocket/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-14" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary" style="display:block;">
@@ -798,7 +799,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Returns a non-owning view of the assembled HTTP message body. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> pointing to the payload bytes. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a25">HttpSocket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a28">HttpSocket/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-15" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-15-summary" class="dynsummary" style="display:block;">
@@ -917,7 +918,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Emitted when a complete HTTP message (headers and body) has been received. </p>
 <dl class="section note"><dt>Note</dt><dd>The passed <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> reference remains valid until the next read/write cycle clears the internal receive buffer. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a35">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#a22">HttpSocket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a35">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#a25">HttpSocket/main.cpp</a>.</dd>
 </dl>
 
 </div>

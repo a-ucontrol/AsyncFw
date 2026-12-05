@@ -49,7 +49,8 @@ int main(int, char **) {
       logDebug() << "Send request";
       socket->write("GET " GET_FILE " HTTP/1.1\r\nHost:" SERVER_NAME "\r\n\r\n");
     } else if (state == AsyncFw::AbstractSocket::State::Unconnected) {
-      if (socket->errorString().empty()) logInfo() << "Unconnected";
+      AsyncFw::AbstractSocket::Error _error = socket->error();
+      if (_error == AsyncFw::AbstractSocket::Error::Closed) logInfo() << "Unconnected";
       else { logError() << socket->errorString(); }
       AsyncFw::MainThread::exit(0);
     }
