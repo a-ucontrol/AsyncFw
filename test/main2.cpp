@@ -1633,155 +1633,6 @@ void test_address_resolver_tcp_fallback_iterations() {
   EXPECT_MSG(maxMs < 1000, "max iteration took " + std::to_string(maxMs) + "ms");
 }
 
-#endif  // !_WIN32
-
-// ============================================================================
-// Group T. Timer::Single & Timer::SingleGuard
-// ============================================================================
-void test_timer_single_and_guard() {
-  lsNotice() << "=== Timer::Single & Timer::SingleGuard ===";
-
-  Thread t("timer-single-test");
-  t.start();
-
-  std::atomic<int> firedFireAndForget {0};
-  std::atomic<int> firedCancelled {0};
-  std::atomic<int> firedGuardScope {0};
-  std::atomic<int> firedGuardReassignedOld {0};
-  std::atomic<int> firedGuardReassignedNew {0};
-  std::atomic<int> firedDirectInitGuard {0};
-  std::atomic<bool> done {false};
-
-  t.invoke([&]() {
-    AbstractThread::Waiter waiter;
-
-    // 1. Fire-and-forget: временный Single не отменяется при разрушении
-    Timer::single(10, [&]() { ++firedFireAndForget; });
-
-    // 2. Явная отмена через cancel()
-    auto st1 = Timer::single(20, [&]() { ++firedCancelled; });
-    EXPECT(static_cast<bool>(st1));
-    st1.cancel();
-    EXPECT(!static_cast<bool>(st1));
-    st1.cancel();  // повторный вызов безопасен
-
-    // 3. Автоматическая отмена при выходе за скоуп (SingleGuard)
-    {
-      Timer::SingleGuard st2;
-      st2 = Timer::single(30, [&]() { ++firedGuardScope; });
-      EXPECT(static_cast<bool>(st2));
-    }
-
-    // 4. Перезапуск / переприсваивание (старый отменяется, срабатывает только новый)
-    Timer::SingleGuard st3;
-    st3 = Timer::single(40, [&]() { ++firedGuardReassignedOld; });
-    st3 = Timer::single(50, [&]() {
-      ++firedGuardReassignedNew;
-      waiter.complete();
-    });
-
-    // 5. Прямая инициализация SingleGuard (если добавлен конструктор SingleGuard(Single &&))
-    // {
-    //   Timer::SingleGuard st4 = Timer::single(25, [&]() { ++firedDirectInitGuard; });
-    // }
-
-    waiter.wait();
-    // После срабатывания st3 должен автоматически сброситься в false
-    EXPECT(!static_cast<bool>(st3));
-    done = true;
-  }, true);
-
-  EXPECT(done.load());
-  EXPECT_MSG(firedFireAndForget.load() == 1, "fire-and-forget timer must fire once");
-  EXPECT_MSG(firedCancelled.load() == 0, "explicitly cancelled Single must not fire");
-  EXPECT_MSG(firedGuardScope.load() == 0, "SingleGuard must cancel timer on scope exit");
-  EXPECT_MSG(firedGuardReassignedOld.load() == 0, "reassigned SingleGuard must cancel previous timer");
-  EXPECT_MSG(firedGuardReassignedNew.load() == 1, "reassigned SingleGuard must fire new timer");
-  EXPECT_MSG(firedDirectInitGuard.load() == 0, "direct-initialized SingleGuard must cancel on scope exit");
-}
-
-// ============================================================================
-// Worker re-attachment when pool owner stops mid-destroySocket()
-// ============================================================================
-//
-// Reproduces the race window in DataArrayTcpClient::destroySocket():
-//   1. Caller checks `thread_->running()` (true) and calls `removeThread(thread)`.
-//   2. Caller blocks on `thread->invoke(..., true)` to destroy the socket.
-//   3. Before `thread->destroy()` posts the delete-task to `pool->thread_`,
-//      the pool owner quits and transitions to Finished.
-//   4. `pool->thread_->invoke(...)` inside `AbstractThreadPool::Thread::destroy()`
-//      returns false and re-attaches the worker via `pool->appendThread(this)`
-//      so `~DataArrayTcpClient()` / `~AbstractThreadPool::quit()` stops and deletes
-//      it cleanly instead of leaking it into static teardown.
-void test_da_destroy_socket_owner_quit_race() {
-  lsNotice() << "=== destroySocket() vs pool owner quit() race window ===";
-  constexpr int kIterations = 25;
-
-  size_t baselineThreads = 0;
-  {
-    auto locked = AbstractThread::threads();
-    baselineThreads = locked->size();
-  }
-
-  for (int i = 0; i < kIterations; ++i) {
-    Thread poolOwner("RacePoolOwner");
-    poolOwner.start();
-
-    DataArrayTcpClient *client = nullptr;
-    poolOwner.invoke([&client]() {
-      client = new DataArrayTcpClient("RaceClient");
-      client->setReconnectTimeout(0);
-    }, true);
-    EXPECT_MSG(client != nullptr, "client alloc failed at iter " + std::to_string(i));
-    if (!client) {
-      poolOwner.quit();
-      poolOwner.waitFinished();
-      break;
-    }
-
-    DataArraySocket *socket = client->createSocket();
-    EXPECT_MSG(socket != nullptr, "createSocket failed at iter " + std::to_string(i));
-    AbstractThread *worker = socket->thread();
-
-    std::atomic<bool> workerBusy {false};
-    std::atomic<bool> destroyEntered {false};
-
-    // Hold the worker briefly so `destroySocket()` pauses at `thread->invoke(..., true)`
-    // after `removeThread(thread)` and before `thread->destroy()`.
-    worker->invoke([&workerBusy, &destroyEntered]() {
-      workerBusy.store(true, std::memory_order_release);
-      while (!destroyEntered.load(std::memory_order_acquire)) { std::this_thread::yield(); }
-      std::this_thread::sleep_for(std::chrono::milliseconds(2));
-    });
-
-    while (!workerBusy.load(std::memory_order_acquire)) { std::this_thread::yield(); }
-
-    std::thread destroyer([client, socket, &destroyEntered]() {
-      std::this_thread::sleep_for(std::chrono::microseconds(200));
-      destroyEntered.store(true, std::memory_order_release);
-      client->destroySocket(socket);
-    });
-
-    while (!destroyEntered.load(std::memory_order_acquire)) { std::this_thread::yield(); }
-    std::this_thread::sleep_for(std::chrono::microseconds(500));
-    poolOwner.quit();
-    poolOwner.waitFinished();
-
-    destroyer.join();
-
-    // Owner event loop is already Finished; delete client directly so
-    // `~AbstractThreadPool::quit()` stops and deletes the re-attached worker.
-    delete client;
-  }
-
-  size_t finalThreads = 0;
-  {
-    auto locked = AbstractThread::threads();
-    finalThreads = locked->size();
-  }
-  EXPECT_MSG(finalThreads == baselineThreads, "orphaned threads left in AbstractThread::threads(): before=" + std::to_string(baselineThreads) + " after=" + std::to_string(finalThreads));
-}
-
 // ============================================================================
 // HttpServer TLS handshake failure — readTimeout timer must not outlive socket
 // ============================================================================
@@ -1987,10 +1838,161 @@ void test_http_uip_file_download(AbstractThread *poolOwner) {
   std::filesystem::remove_all(dir, ec);
 }
 
+#endif  // !_WIN32
+
+// ============================================================================
+// Group T. Timer::Single & Timer::SingleGuard
+// ============================================================================
+void test_timer_single_and_guard() {
+  lsNotice() << "=== Timer::Single & Timer::SingleGuard ===";
+
+  Thread t("timer-single-test");
+  t.start();
+
+  std::atomic<int> firedFireAndForget {0};
+  std::atomic<int> firedCancelled {0};
+  std::atomic<int> firedGuardScope {0};
+  std::atomic<int> firedGuardReassignedOld {0};
+  std::atomic<int> firedGuardReassignedNew {0};
+  std::atomic<int> firedDirectInitGuard {0};
+  std::atomic<bool> done {false};
+
+  t.invoke([&]() {
+    AbstractThread::Waiter waiter;
+
+    // 1. Fire-and-forget: временный Single не отменяется при разрушении
+    Timer::single(10, [&]() { ++firedFireAndForget; });
+
+    // 2. Явная отмена через cancel()
+    auto st1 = Timer::single(20, [&]() { ++firedCancelled; });
+    EXPECT(static_cast<bool>(st1));
+    st1.cancel();
+    EXPECT(!static_cast<bool>(st1));
+    st1.cancel();  // повторный вызов безопасен
+
+    // 3. Автоматическая отмена при выходе за скоуп (SingleGuard)
+    {
+      Timer::SingleGuard st2;
+      st2 = Timer::single(30, [&]() { ++firedGuardScope; });
+      EXPECT(static_cast<bool>(st2));
+    }
+
+    // 4. Перезапуск / переприсваивание (старый отменяется, срабатывает только новый)
+    Timer::SingleGuard st3;
+    st3 = Timer::single(40, [&]() { ++firedGuardReassignedOld; });
+    st3 = Timer::single(50, [&]() {
+      ++firedGuardReassignedNew;
+      waiter.complete();
+    });
+
+    // 5. Прямая инициализация SingleGuard (если добавлен конструктор SingleGuard(Single &&))
+    // {
+    //   Timer::SingleGuard st4 = Timer::single(25, [&]() { ++firedDirectInitGuard; });
+    // }
+
+    waiter.wait();
+    // После срабатывания st3 должен автоматически сброситься в false
+    EXPECT(!static_cast<bool>(st3));
+    done = true;
+  }, true);
+
+  EXPECT(done.load());
+  EXPECT_MSG(firedFireAndForget.load() == 1, "fire-and-forget timer must fire once");
+  EXPECT_MSG(firedCancelled.load() == 0, "explicitly cancelled Single must not fire");
+  EXPECT_MSG(firedGuardScope.load() == 0, "SingleGuard must cancel timer on scope exit");
+  EXPECT_MSG(firedGuardReassignedOld.load() == 0, "reassigned SingleGuard must cancel previous timer");
+  EXPECT_MSG(firedGuardReassignedNew.load() == 1, "reassigned SingleGuard must fire new timer");
+  EXPECT_MSG(firedDirectInitGuard.load() == 0, "direct-initialized SingleGuard must cancel on scope exit");
+}
+
+// ============================================================================
+// Worker re-attachment when pool owner stops mid-destroySocket()
+// ============================================================================
+//
+// Reproduces the race window in DataArrayTcpClient::destroySocket():
+//   1. Caller checks `thread_->running()` (true) and calls `removeThread(thread)`.
+//   2. Caller blocks on `thread->invoke(..., true)` to destroy the socket.
+//   3. Before `thread->destroy()` posts the delete-task to `pool->thread_`,
+//      the pool owner quits and transitions to Finished.
+//   4. `pool->thread_->invoke(...)` inside `AbstractThreadPool::Thread::destroy()`
+//      returns false and re-attaches the worker via `pool->appendThread(this)`
+//      so `~DataArrayTcpClient()` / `~AbstractThreadPool::quit()` stops and deletes
+//      it cleanly instead of leaking it into static teardown.
+void test_da_destroy_socket_owner_quit_race() {
+  lsNotice() << "=== destroySocket() vs pool owner quit() race window ===";
+  constexpr int kIterations = 25;
+
+  size_t baselineThreads = 0;
+  {
+    auto locked = AbstractThread::threads();
+    baselineThreads = locked->size();
+  }
+
+  for (int i = 0; i < kIterations; ++i) {
+    Thread poolOwner("RacePoolOwner");
+    poolOwner.start();
+
+    DataArrayTcpClient *client = nullptr;
+    poolOwner.invoke([&client]() {
+      client = new DataArrayTcpClient("RaceClient");
+      client->setReconnectTimeout(0);
+    }, true);
+    EXPECT_MSG(client != nullptr, "client alloc failed at iter " + std::to_string(i));
+    if (!client) {
+      poolOwner.quit();
+      poolOwner.waitFinished();
+      break;
+    }
+
+    DataArraySocket *socket = client->createSocket();
+    EXPECT_MSG(socket != nullptr, "createSocket failed at iter " + std::to_string(i));
+    AbstractThread *worker = socket->thread();
+
+    std::atomic<bool> workerBusy {false};
+    std::atomic<bool> destroyEntered {false};
+
+    // Hold the worker briefly so `destroySocket()` pauses at `thread->invoke(..., true)`
+    // after `removeThread(thread)` and before `thread->destroy()`.
+    worker->invoke([&workerBusy, &destroyEntered]() {
+      workerBusy.store(true, std::memory_order_release);
+      while (!destroyEntered.load(std::memory_order_acquire)) { std::this_thread::yield(); }
+      std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    });
+
+    while (!workerBusy.load(std::memory_order_acquire)) { std::this_thread::yield(); }
+
+    std::thread destroyer([client, socket, &destroyEntered]() {
+      std::this_thread::sleep_for(std::chrono::microseconds(200));
+      destroyEntered.store(true, std::memory_order_release);
+      client->destroySocket(socket);
+    });
+
+    while (!destroyEntered.load(std::memory_order_acquire)) { std::this_thread::yield(); }
+    std::this_thread::sleep_for(std::chrono::microseconds(500));
+    poolOwner.quit();
+    poolOwner.waitFinished();
+
+    destroyer.join();
+
+    // Owner event loop is already Finished; delete client directly so
+    // `~AbstractThreadPool::quit()` stops and deletes the re-attached worker.
+    delete client;
+  }
+
+  size_t finalThreads = 0;
+  {
+    auto locked = AbstractThread::threads();
+    finalThreads = locked->size();
+  }
+  EXPECT_MSG(finalThreads == baselineThreads, "orphaned threads left in AbstractThread::threads(): before=" + std::to_string(baselineThreads) + " after=" + std::to_string(finalThreads));
+}
+
 }  // namespace
 
 int main(int, char **) {
   LogStream::setCompleted(&log_output);
+  test_timer_single_and_guard();
+  test_da_destroy_socket_owner_quit_race();
 
 #ifdef _WIN32
   lsNotice() << "tests-main2: skipped on Windows (no POSIX raw sockets)";
@@ -2056,8 +2058,6 @@ int main(int, char **) {
     test_address_resolver_tcp_fallback();
     test_address_resolver_tcp_fallback_iterations();
 
-    test_timer_single_and_guard();
-    test_da_destroy_socket_owner_quit_race();
     test_https_handshake_fail_timer_uaf(&poolOwner);
     test_http_uip_file_download(&poolOwner);
 
