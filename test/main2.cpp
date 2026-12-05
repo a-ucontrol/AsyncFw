@@ -1868,13 +1868,12 @@ void test_https_handshake_fail_timer_uaf(AbstractThread *poolOwner) {
 // UIP_RECEIVE_WINDOW = 366 bytes, HTTP/1.0):
 //   1. Client sends an HTTP/1.0 GET request for a ~64 KiB file (> 16 KiB
 //      SOCKET_WRITE_SIZE) and advertises a tiny TCP receive window.
-//   2. Server sends headers + file in chunks and calls disconnect()
-//      (HTTP/1.0 -> connectionClose = true) as soon as the file is queued
-//      into the kernel send buffer.
-//   3. With the old SHUT_RDWR + close(), the kernel could abort/truncate
-//      the remaining in-flight data before the slow small-window client
-//      drained it. With SHUT_WR + PollIn half-close, the server waits for
-//      the client to drain every byte and send its own FIN.
+//   2. Server sends headers + file in chunks; the kernel send buffer fills up
+//      and the remainder is queued in AbstractSocket's write buffer (wda)
+//      before HttpSocket calls disconnect() (HTTP/1.0 -> connectionClose = true).
+//   3. disconnect() transitions the socket to State::Closing without closing
+//      the fd prematurely, letting PollOut drain wda completely into the
+//      kernel send buffer before issuing shutdown(SHUT_RDWR).
 void test_http_uip_file_download(AbstractThread *poolOwner) {
   lsNotice() << "=== HttpServer HTTP/1.0 uIP small-window file download ===";
 

@@ -29,7 +29,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
   #define close_fd ::closesocket
   #define setsockopt_ptr reinterpret_cast<const char *>
-  #define SHUT_WR SD_SEND
+  #define SHUT_RDWR SD_BOTH
   #undef errno
   #define errno WSAGetLastError()
   #undef EAGAIN
@@ -340,7 +340,7 @@ void AbstractSocket::disconnect() {
   state_ = State::Closing;
   stateEvent();
   trace() << LogStream::Color::Red << fd_;
-  if (private_.wda.empty()) shutdown(fd_, SHUT_WR);
+  if (private_.wda.empty()) shutdown(fd_, SHUT_RDWR);
 }
 
 DataArray &AbstractSocket::peek() {
@@ -675,7 +675,7 @@ void AbstractSocket::pollEvent(int _e) {
       thread_->modifyPollDescriptor(fd_, AbstractThread::PollIn);
       private_.flags &= ~0x80;
       trace() << LogStream::Color::Magenta << "(AbstractThread::PollIn)";
-      if (state_ == State::Closing) shutdown(fd_, SHUT_WR);
+      if (state_ == State::Closing) shutdown(fd_, SHUT_RDWR);
       return;
     }
     int r = (private_.flags & Network) ? AbstractSocket::write_fd(private_.wda.data(), private_.wda.size()) : write_fd(private_.wda.data(), private_.wda.size());

@@ -14,6 +14,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 using namespace AsyncFw;
 
 int main(int argc, char *argv[]) {
+  bool _tst = argc == 2 && std::string(argv[1]) == "--tst";
   HttpServer _http {HTTP_SERVER_HOME};
 
   _http.setPeek([](const HttpServer::Request &request, std::any) {
@@ -26,17 +27,16 @@ int main(int argc, char *argv[]) {
     return true;
   });
 
-  _http.addRoute("/quit", HttpServer::Request::Method::Get, [](const HttpServer::Request &request) {
+  _http.addRoute("/quit", HttpServer::Request::Method::Get, [_tst, &_http](const HttpServer::Request &request) {
     HttpServer::Response *resp = request.response();
     resp->setMimeType("octet-stream");
     resp->setStatusCode(HttpServer::Response::StatusCode::Ok);
     resp->send();
-    MainThread::exit();
+    _http.close();
+    if (!_tst) MainThread::exit();
   });
 
-  _http.listen(18080);
-
-  if (argc == 2 && std::string(argv[1]) == "--tst") {
+  if (_tst) {
     TlsContext ca;
     ca.generateKey(2048);
     ca.generateCertificate({{"CN", "HttpServerExample-CA"}});
@@ -54,19 +54,26 @@ int main(int argc, char *argv[]) {
 
     _http.setTlsContext(srvTls);
 
+    _http.listen(18080);
+
     HttpSocket *_socket = HttpSocket::create();
     _socket->setContext(cliTls);
     _socket->stateChanged.connect([_socket](const AsyncFw::AbstractSocket::State state) {
       if (state == AsyncFw::AbstractSocket::State::Active) {
         logDebug() << "Send request";
         _socket->write("GET / HTTP/1.1\r\n\r\n");
+        return;
       }
+      if (state == AsyncFw::AbstractSocket::State::Unconnected) MainThread::exit();
     });
     _socket->received.connect<AbstractFunctionConnector::Connection::Queued>([_socket](const AsyncFw::DataArray &_da) {
       lsDebug() << _da.view(0, _da.size() > 1024 ? 1024 : _da.size());
       if (_da.view(9, 3) == "403") {
         logDebug() << "Send quit";
         _socket->write("GET /quit HTTP/1.1\r\n\r\n");
+        return;
+      }
+      if (_da.view(9, 3) == "200" && _da.view().find("Content-Length: 0") != std::string_view::npos) {
         _socket->disconnect();
         return;
       }
@@ -74,7 +81,7 @@ int main(int argc, char *argv[]) {
       _socket->write("GET /quit HTTP/1.1\r\nID: A1\r\n\r\n");
     });
     _socket->connect("127.0.0.1", 18080);
-  }
+  } else _http.listen(18080);
 
   lsNotice() << "Start Application";
   int ret = MainThread::exec();
