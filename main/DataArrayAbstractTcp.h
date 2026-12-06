@@ -35,7 +35,7 @@ public:
   int sockets() { return sockets(nullptr); }
   /** @brief Constructs a new DataArrayAbstractTcp instance. @param name Name identifier for the underlying thread pool. */
   DataArrayAbstractTcp(const std::string &);
-  void init(int readTimeout = 30000, int waitKeepAliveAnswerTimeout = 0, int waitForEncryptionTimeout = 10000, int maxThreads = 4, int maxSockets = 8, int maxReadBuffers = 16, int maxReadSize = 16 * 1024 * 1024, int maxWriteBuffers = 16, int maxWriteSize = 16 * 1024 * 1024, int socketReadBufferSize = 1024 * 512) {
+  void init(int readTimeout = 30000, int waitKeepAliveAnswerTimeout = 0, int waitForEncryptionTimeout = 10000, int maxThreads = 4, int maxSockets = 8, int maxReadBuffers = 16, int maxReadSize = 16 * 1024 * 1024, int maxWriteBuffers = 16, int maxWriteSize = 16 * 1024 * 1024) {
     this->readTimeout = readTimeout;
     this->waitKeepAliveAnswerTimeout = waitKeepAliveAnswerTimeout;
     this->waitForEncryptionTimeout = waitForEncryptionTimeout;
@@ -45,7 +45,6 @@ public:
     this->maxReadSize = maxReadSize;
     this->maxWriteBuffers = maxWriteBuffers;
     this->maxWriteSize = maxWriteSize;
-    this->socketReadBufferSize = socketReadBufferSize;
   }
   /** @brief Asynchronously transmits a DataArray packet through a given socket context. @param socket Pointer to the target DataArraySocket. @param data Reference to the DataArray containing payload data. @param id Packet identification tag. @return True on success. */
   bool transmit(const DataArraySocket *, const DataArray &, uint32_t);
@@ -90,7 +89,6 @@ protected:
   int waitForEncryptionTimeout;   /**< TLS handshake maximum window in milliseconds. */
   std::size_t maxThreads;         /**< Allowed thread capacity configuration limit. */
   std::size_t maxSockets;         /**< Absolute global count threshold for sockets. */
-  int socketReadBufferSize;       /**< System level network chunk buffer capability size. */
   int maxReadBuffers;             /**< Maximum incoming buffer blocks allocated per socket. */
   int maxReadSize;                /**< Absolute maximum byte bounds for inbound data allocation. */
   int maxWriteBuffers;            /**< Maximum outbound frame descriptors allocated per socket. */
