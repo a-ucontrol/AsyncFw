@@ -78,7 +78,7 @@ public:
       }
       return true;
     }
-    if (std::this_thread::get_id() == id()) {
+    if (current() == this) {
       processTasks();
       function();
       return true;
@@ -151,12 +151,8 @@ public:
   void waitFinished() const;
   /** @brief Returns the number of tasks in the queue, plus one if there are running task. */
   int workLoad() const;
-
-  /** @brief Returns unique identifier of managed thread. */
-  std::thread::id id() const;
   /** @brief Returns name of managed thread */
   std::string name() const;
-
   /** @brief Locks the managed thread and returns a LockGuard variable. The thread is unblocked after this variable is destroyed. */
   LockGuard lockGuard() const;
 
@@ -165,8 +161,10 @@ protected:
   AbstractThread(const std::string &);
   virtual ~AbstractThread() = 0;
 
-  void setId();
-  void clearId();
+  void setStarted();
+  void setRunning();
+  void setFinished();
+
   /** @brief Run manage loop. */
   void exec();
   /** @brief Stop manage loop and wait for finished. */

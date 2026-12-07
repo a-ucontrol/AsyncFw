@@ -31,35 +31,27 @@ int main(int, char **) {
 
   _t->invoke([_t]() {
     AsyncFw::ThreadPool::sync(_t, []() {
-      AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
       std::this_thread::sleep_for(std::chrono::milliseconds(10));
-      logInfo() << "sync run in thread" << ct->name() << ct->id();
+      logInfo() << "sync run in thread" << AsyncFw::AbstractThread::current()->name();
     });
   });
 
   AsyncFw::ThreadPool::async([]() {
-    AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    logInfo() << "async run in thread" << ct->name() << ct->id();
+    logInfo() << "async run in thread" << AsyncFw::AbstractThread::current()->name();
   });
 
   AsyncFw::ThreadPool::async([]() {
-    AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    logInfo() << "async run in thread" << ct->name() << ct->id();
-  }, []() {
-    AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-    logNotice() << "result without value, run in thread" << ct->name() << ct->id();
-  });
+    logInfo() << "async run in thread" << AsyncFw::AbstractThread::current()->name();
+  }, []() { logNotice() << "result without value, run in thread" << AsyncFw::AbstractThread::current()->name(); });
 
   AsyncFw::ThreadPool::async([]() {
-    AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
     std::this_thread::sleep_for(std::chrono::milliseconds(15));
-    logInfo() << "async run in thread" << ct->name() << ct->id();
+    logInfo() << "async run in thread" << AsyncFw::AbstractThread::current()->name();
     return 1;
   }, [](int r) {
-    AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-    logNotice() << "result:" << r << "run in thread" << ct->name() << ct->id();
+    logNotice() << "result:" << r << "run in thread" << AsyncFw::AbstractThread::current()->name();
     AsyncFw::MainThread::exit(0);
   });
 

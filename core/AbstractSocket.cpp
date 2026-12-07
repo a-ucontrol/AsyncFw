@@ -42,9 +42,9 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 #if defined CHECK_EXECUTION_THREAD
   #define checkCurrentThread() \
-    if (std::this_thread::get_id() != thread_->id()) lsError() << "executed from different thread"
+    if (AbstractThread::current() != thread_) lsError() << "executed from different thread"
   #define checkDifferentThread() \
-    if (std::this_thread::get_id() == thread_->id()) lsError() << "executed from own thread"
+    if (AbstractThread::current() == thread_) lsError() << "executed from own thread"
 #else
   #define checkCurrentThread()
   #define checkDifferentThread()

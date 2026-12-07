@@ -1063,8 +1063,8 @@ void test_coroutine_coInvoke_thread_lvalue_tst() {
 
     std::atomic<bool> finished {false};
     std::atomic<int> seenVal {-1};
-    std::atomic<std::thread::id> observed {};
-    const std::thread::id expected = target.id();
+    std::atomic<AbstractThread *> observed {};
+    const AbstractThread *expected = &target;
 
     Thread driver("co-driver-lv");
     driver.start();
@@ -1075,7 +1075,7 @@ void test_coroutine_coInvoke_thread_lvalue_tst() {
         int m0 = TST::moves_.load();
         co_await coInvoke(&target, [&](TST t) {
           seenVal = t.val;
-          observed = std::this_thread::get_id();
+          observed = AbstractThread::current();
         }, arg);
         int c = TST::copies_.load() - c0;
         int m = TST::moves_.load() - m0;

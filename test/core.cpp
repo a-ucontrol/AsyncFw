@@ -772,12 +772,12 @@ void test_tst_emit_from_std_thread_queued() {
     FunctionConnector<TST> fc;
     std::atomic<int> hits {0};
     std::atomic<int> invalidHits {0};
-    std::atomic<std::thread::id> observed {};
+    std::atomic<AbstractThread *> observed {};
 
     target.invoke([&]() {
       fc.connect<Conn::Queued>([&](TST t) {
         if (t.val != 7) ++invalidHits;
-        observed = std::this_thread::get_id();
+        observed = AbstractThread::current();
         ++hits;
       });
     }, true);
@@ -790,7 +790,7 @@ void test_tst_emit_from_std_thread_queued() {
 
     EXPECT(wait_for([&] { return hits.load() == 1; }));
     EXPECT(invalidHits.load() == 0);
-    EXPECT(observed.load() == target.id());
+    EXPECT(observed.load() == &target);
   }
   EXPECT(meter.liveDelta() == 0);
 }

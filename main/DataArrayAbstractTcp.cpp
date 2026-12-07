@@ -72,7 +72,7 @@ int DataArrayAbstractTcp::sockets(Invocable<void(const DataArraySocket *)>::Abst
 
 #if defined CHECK_EXECUTION_THREAD
   #define checkCurrentThread() \
-    if (std::this_thread::get_id() != id()) lsError() << "executed from different thread"
+    if (current() != this) lsError() << "executed from different thread"
 #else
   #define checkCurrentThread()
 #endif

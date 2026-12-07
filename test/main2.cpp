@@ -798,30 +798,30 @@ void test_sockets_visitor_runs_on_worker(AbstractThread *poolOwner) {
     if (s) sockets.push_back(s);
   }
 
-  // Collect worker ids up front. threads() returns a LockData; copy ids
+  // Collect worker ptr up front. threads() returns a LockData; copy ptr
   // and release the lock before sockets() to avoid holding pool->mutex
   // while sockets() itself locks it.
-  std::vector<std::thread::id> workerIds;
+  std::vector<AbstractThread *> workerPtrs;
   {
     auto locked = client->threads();
-    for (AbstractThreadPool::Thread *t : *locked) workerIds.push_back(t->id());
+    for (AbstractThreadPool::Thread *t : *locked) workerPtrs.push_back(t);
   }
 
   std::mutex m;
-  std::vector<std::thread::id> observed;
+  std::vector<AbstractThread *> observed;
 
   int total = client->sockets([&m, &observed](const DataArraySocket *) {
     std::lock_guard<std::mutex> l(m);
-    observed.push_back(std::this_thread::get_id());
+    observed.push_back(AbstractThread::current());
   });
 
   bool mismatch = false;
   {
     std::lock_guard<std::mutex> l(m);
-    for (std::thread::id oid : observed) {
+    for (AbstractThread *op : observed) {
       bool found = false;
-      for (std::thread::id wid : workerIds) {
-        if (wid == oid) {
+      for (AbstractThread *wp : workerPtrs) {
+        if (wp == op) {
           found = true;
           break;
         }
@@ -833,7 +833,7 @@ void test_sockets_visitor_runs_on_worker(AbstractThread *poolOwner) {
     }
   }
 
-  lsInfo() << "total:" << total << "observed:" << observed.size() << "workers:" << workerIds.size() << "mismatch:" << mismatch;
+  lsInfo() << "total:" << total << "observed:" << observed.size() << "workers:" << workerPtrs.size() << "mismatch:" << mismatch;
   EXPECT(total == 8);
   EXPECT(observed.size() == 8);
   EXPECT(!mismatch);

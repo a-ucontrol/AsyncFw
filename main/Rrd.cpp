@@ -250,7 +250,7 @@ void Rrd::save(const std::string &fn) {
     console_msg("Rrd", "save error, empty file name");
     return;
   }
-  if (std::this_thread::get_id() != thread_->id()) {
+  if (AbstractThread::current() != thread_) {
     if (thread_->invoke([this, fn]() { saveToFile(fn); }, true)) return;
     console_msg("Rrd", "save executed from different thread and own thread not running");
   }

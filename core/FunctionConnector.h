@@ -150,7 +150,7 @@ public:
       }
     }
     for (const Invoke &i : _il) {
-      if (i.t == Connection::Direct || (i.t != Connection::Queued && i.thread->id() == std::this_thread::get_id())) {
+      if (i.t == Connection::Direct || (i.t != Connection::Queued && AbstractThread::current() == i.thread)) {
         i.f->invoke(args...);
         if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
         continue;

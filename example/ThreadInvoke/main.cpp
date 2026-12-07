@@ -16,23 +16,16 @@ int main(int, char **) {
   thread1.start();
   thread2.start();
 
-  logDebug() << "Main id:" << _mainThread->id();
-  logDebug() << "T1 id:" << thread1.id();
-  logDebug() << "T2 id:" << thread2.id();
-
   thread1.invoke([&thread2, _mainThread]() {
-    AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-    logInfo() << "run in thread" << ct->name() << ct->id();
+    logInfo() << "run in thread" << AsyncFw::AbstractThread::current()->name();
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
 
     thread2.invoke([_mainThread]() {
-      AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-      logInfo() << "run in thread" << ct->name() << ct->id();
+      logInfo() << "run in thread" << AsyncFw::AbstractThread::current()->name();
       std::this_thread::sleep_for(std::chrono::milliseconds(10));
 
       _mainThread->invoke([]() {
-        AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-        logInfo() << "run in thread" << ct->name() << ct->id();
+        logInfo() << "run in thread" << AsyncFw::AbstractThread::current()->name();
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
         logInfo() << "exit application";
         AsyncFw::MainThread::exit(0);

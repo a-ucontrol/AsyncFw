@@ -44,9 +44,9 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 #if defined CHECK_EXECUTION_THREAD
   #define checkCurrentThread() \
-    if (std::this_thread::get_id() != id()) lsError() << "executed from different thread"
+    if (current() != this) lsError() << "executed from different thread"
   #define checkDifferentThread() \
-    if (std::this_thread::get_id() == id()) lsError() << "executed from own thread"
+    if (current() == this) lsError() << "executed from own thread"
 #else
   #define checkCurrentThread()
   #define checkDifferentThread()
@@ -119,7 +119,7 @@ int pipe2(int fds[2], int flags) {
 using namespace AsyncFw;
 
 struct AbstractThread::Private {
-  enum State : uint8_t { None = 0, WaitStarted = 0x01, Running = 0x02, WaitInterrupted = 0x04, Interrupted = 0x08, WaitFinished = 0x10, Finished = 0x20 };
+  enum State : uint8_t { None = 0, WaitStarted = 0x01, Started = 0x02, Running = 0x04, WaitInterrupted = 0x08, Interrupted = 0x10, WaitFinished = 0x20, Finished = 0x40 };
   struct Timer {
     int id;
     std::chrono::milliseconds timeout;
@@ -204,7 +204,7 @@ struct AbstractThread::Private {
   void process_polls();
   void process_timers();
   int state = None;
-  std::thread::id id;
+
   std::string name;
   std::queue<AbstractTask *> process_tasks_;
   std::queue<ProcessTimerTask> process_timer_tasks_;
@@ -213,7 +213,6 @@ struct AbstractThread::Private {
 
   struct Compare {
     bool operator()(const AbstractThread *, const AbstractThread *) const;
-    bool operator()(const AbstractThread *t, std::thread::id id) const { return t->private_.id < id; }
     bool operator()(const Timer &t, int id) const { return t.id < id; }
     bool operator()(const PollTask *d, int fd) const { return d->fd < fd; }
     bool operator()(const ProcessPollTask d, int fd) const { return d.fd < fd; }
@@ -222,45 +221,29 @@ struct AbstractThread::Private {
 #endif
   };
 
+  void setStarted(AbstractThread *);
+  void setFinished();
+
+  static inline thread_local AbstractThread *current;
+
   static struct List : public std::vector<AbstractThread *> {
     ~List();
-    void setId(AbstractThread *);
-    void clearId(const std::thread::id &);
     std::mutex mutex;
   } list;
 };
 
 InitPriority(AbstractThread::Private::List, AbstractThread::Private::list, 1);
 
-void AbstractThread::Private::List::setId(AbstractThread *thread) {
-  std::thread::id _id = std::this_thread::get_id();
-  std::vector<AbstractThread *>::iterator it = std::lower_bound(list.begin(), list.end(), thread, Compare());
-  if (it != list.end() && (*it) == thread) {
-    Private::list.erase(it);
-    thread->private_.id = _id;
-    it = std::lower_bound(Private::list.begin(), Private::list.end(), thread, Private::Compare());
-    list.insert(it, thread);
-    return;
-  }
-  lsError() << "thread not found:" << _id;
+bool AbstractThread::Private::Compare::operator()(const AbstractThread *t1, const AbstractThread *t2) const { return t1 < t2; }
+
+void AbstractThread::Private::setStarted(AbstractThread *thread) {
+  Private::current = thread;
+  state = Private::Started;
 }
 
-void AbstractThread::Private::List::clearId(const std::thread::id &id) {
-  std::vector<AbstractThread *>::iterator it = std::lower_bound(Private::list.begin(), Private::list.end(), id, Private::Compare());
-  if (it != Private::list.end() && (*it)->private_.id == id) {
-    AbstractThread *_t = (*it);
-    _t->private_.id = {};
-    Private::list.erase(it);
-    it = std::lower_bound(Private::list.begin(), Private::list.end(), _t, Private::Compare());
-    Private::list.insert(it, _t);
-    return;
-  }
-  lsError() << "thread not found:" << LogStream::Color::Magenta << id;
-}
-
-bool AbstractThread::Private::Compare::operator()(const AbstractThread *t1, const AbstractThread *t2) const {
-  if (t1->private_.id != t2->private_.id) return t1->private_.id < t2->private_.id;
-  return t1 < t2;
+void AbstractThread::Private::setFinished() {
+  state = Private::Finished;
+  Private::current = nullptr;
 }
 
 void AbstractThread::Private::process_tasks() {
@@ -328,7 +311,7 @@ void AbstractThread::Waiter::complete() {
     return;
   }
 #ifndef LS_NO_WARNING
-  if (thread_->id() != std::this_thread::get_id()) { lsWarning() << "executed from a thread other than the one that called wait()"; }
+  if (current() != thread_) { lsWarning() << "executed from a thread other than the one that called wait()"; }
 #endif
   thread_->quit();
   thread_ = nullptr;
@@ -420,7 +403,7 @@ AbstractThread::AbstractThread(const std::string &name) : private_(*new Private)
 
 AbstractThread::~AbstractThread() {
   stop();
-  lsTrace() << LOG_THREAD_NAME << LogStream::Color::Magenta << private_.id << LogStream::Color::Default << "-" << private_.tasks.size() << private_.timers.size() << private_.poll_tasks.size() << "-" << private_.process_tasks_.size() << private_.process_timer_tasks_.size() << private_.process_poll_tasks_.size();
+  lsTrace() << LOG_THREAD_NAME << "-" << private_.tasks.size() << private_.timers.size() << private_.poll_tasks.size() << "-" << private_.process_tasks_.size() << private_.process_timer_tasks_.size() << private_.process_poll_tasks_.size();
   if (!private_.tasks.empty()) {
     lsTrace() << LogStream::Color::DarkRed << "task list not empty" << private_.tasks.size();
     std::swap(private_.process_tasks_, private_.tasks);
@@ -476,16 +459,7 @@ AbstractThread::~AbstractThread() {
   delete &private_;
 }
 
-AbstractThread *AbstractThread::current() {
-  std::thread::id _id = std::this_thread::get_id();
-  {  //lock scope
-    LockGuard lock(Private::list.mutex);
-    std::vector<AbstractThread *>::iterator it = std::lower_bound(Private::list.begin(), Private::list.end(), _id, Private::Compare());
-    if (it != Private::list.end() && (*it)->private_.id == _id) return (*it);
-  }
-  lsError() << "thread not found:" << _id;
-  return nullptr;
-}
+AbstractThread *AbstractThread::current() { return Private::current; }
 
 LockData<const std::vector<AbstractThread *>> AbstractThread::threads() { return {Private::list, Private::list.mutex}; }
 
@@ -495,7 +469,7 @@ void AbstractThread::finishedEvent() { lsDebug() << LOG_THREAD_NAME; }
 
 bool AbstractThread::running() const {
   LockGuard lock(private_.mutex);
-  return private_.state > Private::WaitStarted && private_.state < Private::WaitFinished;
+  return private_.state > Private::Started && private_.state < Private::WaitFinished;
 }
 
 void AbstractThread::requestInterrupt() {
@@ -549,17 +523,11 @@ void AbstractThread::waitFinished() const {
   while (private_.state != Private::Finished) private_.condition_variable.wait(lock);
 }
 
-void AbstractThread::setId() {
-  LockGuard lock_list(Private::list.mutex);
-  LockGuard lock(private_.mutex);
-  private_.list.setId(this);
-}
+void AbstractThread::setStarted() { private_.setStarted(this); }
 
-void AbstractThread::clearId() {
-  LockGuard lock_list(Private::list.mutex);
-  LockGuard lock(private_.mutex);
-  private_.list.clearId(std::this_thread::get_id());
-}
+void AbstractThread::setRunning() { /*private_.state = Private::Running;*/ }
+
+void AbstractThread::setFinished() { private_.setFinished(); }
 
 void AbstractThread::exec() {
   int _nested;
@@ -847,10 +815,9 @@ void AbstractThread::exec() {
 void AbstractThread::stop() {
   {  //lock scope
     LockGuard lock(private_.mutex);
-    // Here, the private_.id field must be protected by a mutex - in casethe quit() method was previously called without a subsequent call to waitFinished(), оtherwise, a data race.
-    warning_if(std::this_thread::get_id() == private_.id) << LogStream::Color::Red << "executed from own thread" << LOG_THREAD_NAME;
-    if (!private_.state || private_.state == Private::Finished || private_.id == std::thread::id {}) return;
-    trace() << LogStream::Color::Red << LOG_THREAD_NAME << "stopping running thread:" << private_.id << "from:" << std::this_thread::get_id();
+    warning_if(Private::current == this) << LogStream::Color::Red << "executed from own thread" << LOG_THREAD_NAME;
+    if (!private_.state || private_.state == Private::Finished) return;
+    trace() << LogStream::Color::Red << LOG_THREAD_NAME << "stopping running thread:" << private_.name << "from:" << (current() ? current()->name() : "unknown");
   }
   quit();  // Always call quit(), as there might be a nested exec().
   waitFinished();
@@ -878,7 +845,7 @@ void AbstractThread::processTasks() const {
 
 void AbstractThread::Private::wake() {
   if (wake_) return;
-  warning_if(state & Finished || std::this_thread::get_id() == id) << LogStream::Color::Red << '(' + name + ')' << static_cast<int>(state);
+  warning_if(state & Finished) << LogStream::Color::Red << '(' + name + ')' << static_cast<int>(state);
   wake_ = true;
   trace() << LogStream::Color::Cyan << poll_tasks.empty();
   if (poll_tasks.empty()) {
@@ -918,7 +885,7 @@ void AbstractThread::Private::wake() {
 bool AbstractThread::invokeTask(AbstractTask *task) const {
   {  //lock scope
     LockGuard lock(private_.mutex);
-    trace_if(!private_.state) << LogStream::Color::Red << "thread not running" << LOG_THREAD_NAME << private_.id;
+    trace_if(!private_.state) << LogStream::Color::Red << "thread not running" << LOG_THREAD_NAME;
     if (private_.state < Private::Finished) {
       if (private_.state == Private::Interrupted) private_.state = Private::Running;
       private_.tasks.push(task);
@@ -933,24 +900,21 @@ bool AbstractThread::invokeTask(AbstractTask *task) const {
 
 void AbstractThread::start() {
   std::unique_lock<std::mutex> lock(private_.mutex);
-  if ((private_.state && private_.state != Private::Finished) || private_.id != std::thread::id()) {
+  if (private_.state && private_.state != Private::Finished) {
     console_msg("AbstractThread " + LOG_THREAD_NAME, "thread already running or starting, or thread id not null");
     return;
   }
   private_.state = Private::WaitStarted;
   std::thread t {[this]() {
     {  //lock scope
-      LockGuard lock_list(Private::list.mutex);
       LockGuard lock(private_.mutex);
-      private_.list.setId(this);
+      private_.setStarted(this);
       private_.condition_variable.notify_all();
     }
     exec();
     {  //lock scope
-      LockGuard lock_list(Private::list.mutex);
       LockGuard lock(private_.mutex);
-      private_.list.clearId(std::this_thread::get_id());
-      private_.state = Private::Finished;
+      private_.setFinished();
       private_.condition_variable.notify_all();
     }
   }};
@@ -965,8 +929,6 @@ int AbstractThread::workLoad() const {
   trace() << n;
   return n;
 }
-
-std::thread::id AbstractThread::id() const { return private_.id; }
 
 std::string AbstractThread::name() const { return private_.name; }
 
@@ -1258,6 +1220,6 @@ void AbstractThread::removePollDescriptor(int fd) {
 namespace AsyncFw {
 LogStream &operator<<(LogStream &log, const AbstractThread &t) {
   AbstractThread::LockGuard lock = t.lockGuard();
-  return (log << '(' + t.private_.name + ')' << t.private_.id << t.private_.state << '-' << t.private_.tasks.size() << t.private_.timers.size() << t.private_.poll_tasks.size());
+  return (log << '(' + t.private_.name + ')' << t.private_.state << '-' << t.private_.tasks.size() << t.private_.timers.size() << t.private_.poll_tasks.size());
 }
 }  // namespace AsyncFw

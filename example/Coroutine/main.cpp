@@ -13,18 +13,15 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 AsyncFw::CoroutineTask task() {
   AsyncFw::CoroutineAwait<void> await([](AsyncFw::CoroutineHandle h) {
     AsyncFw::ThreadPool::async([]() {
-      AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-      logInfo() << "task: run in thread" << ct->name() << ct->id();
+      logInfo() << "task: run in thread" << AsyncFw::AbstractThread::current()->name();
       std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }, [h]() {
-      AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-      logInfo() << "task: resume in thread" << ct->name() << ct->id();
+      logInfo() << "task: resume in thread" << AsyncFw::AbstractThread::current()->name();
       h.resume();
     });
   });
   co_await await;
-  AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-  logNotice() << "task: resumed in thread" << ct->name() << ct->id();
+  logNotice() << "task: resumed in thread" << AsyncFw::AbstractThread::current()->name();
 }
 
 int main(int, char **) {
@@ -35,18 +32,15 @@ int main(int, char **) {
   auto coro_task([]() -> AsyncFw::CoroutineTask {
     AsyncFw::CoroutineAwait<void> await([](AsyncFw::CoroutineHandle h) {
       AsyncFw::ThreadPool::async([]() {
-        AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-        logInfo() << "coro_task: run in thread" << ct->name() << ct->id();
+        logInfo() << "coro_task: run in thread" << AsyncFw::AbstractThread::current()->name();
         std::this_thread::sleep_for(std::chrono::milliseconds(15));
       }, [h]() {
-        AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-        logInfo() << "coro_task: resume in thread" << ct->name() << ct->id();
+        logInfo() << "coro_task: resume in thread" << AsyncFw::AbstractThread::current()->name();
         h.resume();
       });
     });
     co_await await;
-    AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-    logNotice() << "coro_task: resumed in thread" << ct->name() << ct->id();
+    logNotice() << "coro_task: resumed in thread" << AsyncFw::AbstractThread::current()->name();
     AsyncFw::MainThread::exit(0);
   });
 
