@@ -161,10 +161,14 @@ protected:
   AbstractThread(const std::string &);
   virtual ~AbstractThread() = 0;
 
-  void setStarted();
-  void setRunning();
-  void setFinished();
-
+  /** @brief Makes this AbstractThread the current context of the calling thread.
+  @details Sets the thread-local pointer returned by current() to this object and changes its state to Started.
+  @note Does not acquire the internal mutex. The caller is responsible for synchronizing access to the thread state. */
+  void makeCurrent();
+  /** @brief Removes this AbstractThread as the current context of the calling thread.
+  @details Clears the thread-local pointer returned by current() and changes its state to Finished.
+  @note Does not acquire the internal mutex. The caller is responsible for synchronizing access to the thread state. */
+  void doneCurrent();
   /** @brief Run manage loop. */
   void exec();
   /** @brief Stop manage loop and wait for finished. */

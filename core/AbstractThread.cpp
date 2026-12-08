@@ -221,8 +221,8 @@ struct AbstractThread::Private {
 #endif
   };
 
-  void setStarted(AbstractThread *);
-  void setFinished();
+  void makeCurrent(AbstractThread *);
+  void doneCurrent();
 
   static inline thread_local AbstractThread *current;
 
@@ -236,12 +236,12 @@ InitPriority(AbstractThread::Private::List, AbstractThread::Private::list, 1);
 
 bool AbstractThread::Private::Compare::operator()(const AbstractThread *t1, const AbstractThread *t2) const { return t1 < t2; }
 
-void AbstractThread::Private::setStarted(AbstractThread *thread) {
+void AbstractThread::Private::makeCurrent(AbstractThread *thread) {
   Private::current = thread;
   state = Private::Started;
 }
 
-void AbstractThread::Private::setFinished() {
+void AbstractThread::Private::doneCurrent() {
   state = Private::Finished;
   Private::current = nullptr;
 }
@@ -469,7 +469,7 @@ void AbstractThread::finishedEvent() { lsDebug() << LOG_THREAD_NAME; }
 
 bool AbstractThread::running() const {
   LockGuard lock(private_.mutex);
-  return private_.state > Private::Started && private_.state < Private::WaitFinished;
+  return private_.state >= Private::Running && private_.state < Private::WaitFinished;
 }
 
 void AbstractThread::requestInterrupt() {
@@ -523,11 +523,8 @@ void AbstractThread::waitFinished() const {
   while (private_.state != Private::Finished) private_.condition_variable.wait(lock);
 }
 
-void AbstractThread::setStarted() { private_.setStarted(this); }
-
-void AbstractThread::setRunning() { /*private_.state = Private::Running;*/ }
-
-void AbstractThread::setFinished() { private_.setFinished(); }
+void AbstractThread::makeCurrent() { private_.makeCurrent(this); }
+void AbstractThread::doneCurrent() { private_.doneCurrent(); }
 
 void AbstractThread::exec() {
   int _nested;
@@ -908,18 +905,18 @@ void AbstractThread::start() {
   std::thread t {[this]() {
     {  //lock scope
       LockGuard lock(private_.mutex);
-      private_.setStarted(this);
+      private_.makeCurrent(this);
       private_.condition_variable.notify_all();
     }
     exec();
     {  //lock scope
       LockGuard lock(private_.mutex);
-      private_.setFinished();
+      private_.doneCurrent();
       private_.condition_variable.notify_all();
     }
   }};
   t.detach();
-  private_.condition_variable.wait(lock);
+  while (private_.state == Private::WaitStarted) private_.condition_variable.wait(lock);
 }
 
 int AbstractThread::workLoad() const {

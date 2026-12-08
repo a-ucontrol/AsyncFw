@@ -62,7 +62,10 @@ public:
     mt_.Thread::exec();
     return mt_.code_.load(std::memory_order_relaxed);
 #else
-    mt_.setRunning();
+    {  //lock scope
+      LockGuard lock = mt_.lockGuard();
+      mt_.state_ = 1;
+    }
     if (!qApp) return -1;
     mt_.invoke([]() { mt_.startedEvent(); });
     return qApp->exec();
@@ -103,13 +106,16 @@ public:
 
 private:
   MainThread() : Thread("Main") {
-    setStarted();
+    makeCurrent();
     setExitTask([]() { quit(); });
 #ifdef USE_QAPPLICATION
     AbstractThread::current()->invoke([this]() {
       QObject::connect(qApp, &QCoreApplication::aboutToQuit, [this]() {
         finishedEvent();
-        setFinished();
+        {  //lock scope
+          LockGuard lock = lockGuard();
+          state_ = 2;
+        }
         qApp->processEvents();
       });
     });
@@ -150,7 +156,7 @@ private:
 #endif
     delete exitTask;
     AbstractInstance::destroyValues();
-    setFinished();
+    doneCurrent();
 #ifdef USE_QAPPLICATION
     for (const std::shared_ptr<Poll> &_n : notifiers) { delete _n->task; }
     for (const Timer &_t : timers) { delete _t.task; }
@@ -163,6 +169,11 @@ private:
     AbstractTask *task;
   };
   std::vector<Timer> timers;
+
+  bool running() const override {
+    LockGuard lock = lockGuard();
+    return state_ == 1;
+  }
 
   virtual int appendTimer(int msec, AbstractTask *task) override {
     int id = 0;
@@ -224,7 +235,7 @@ private:
 
   bool invokeTask(AbstractTask *task) const override {
     LockGuard lock = lockGuard();
-    if (!running()) return false;
+    if (state_ == 2) return false;
     QMetaObject::invokeMethod(const_cast<MainThread *>(this), [task]() {
       (*task)();
       delete task;
@@ -294,6 +305,9 @@ private:
   #else
   int exit_pipe[2] = {-1, -1};
   #endif
+#endif
+#ifdef USE_QAPPLICATION
+  int state_ = 0;
 #endif
   static MainThread mt_;
 };
