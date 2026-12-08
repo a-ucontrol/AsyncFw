@@ -387,7 +387,10 @@ AbstractThread::AbstractThread(const std::string &name) : private_(*new Private)
   event.data.ptr = &private_.wake_fd;
   epoll_ctl(private_.epoll_fd, EPOLL_CTL_ADD, private_.WAKE_FD, &event);
 #elif defined IO_URING_WAIT
-  if (io_uring_queue_init(IO_URING_QUEUE_SIZE, &private_.ring, 0) < 0) lsError() << "io_uring init failed";
+  {  //lock scope
+    LockGuard lock(Private::list.mutex);
+    if (io_uring_queue_init(IO_URING_QUEUE_SIZE, &private_.ring, 0) < 0) lsError() << "io_uring init failed";
+  }
   #ifdef EVENTFD_WAKE
   struct io_uring_sqe *sqe = io_uring_get_sqe(&private_.ring);
   if (sqe) {
