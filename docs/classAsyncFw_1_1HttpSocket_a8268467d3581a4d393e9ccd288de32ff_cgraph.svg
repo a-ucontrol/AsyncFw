@@ -12,9 +12,9 @@
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Schedules deferred asynchronous destruction of the socket on its owning thread.">
-<polygon fill="#999999" stroke="#666666" points="112.75,-109 0,-109 0,-77 112.75,-77 112.75,-109"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-95.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
-<text xml:space="preserve" text-anchor="middle" x="56.38" y="-83.5" font-family="Helvetica,sans-Serif" font-size="10.00">::destroy</text>
+<polygon fill="#999999" stroke="#666666" points="112.75,-126 0,-126 0,-94 112.75,-94 112.75,-126"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-112.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
+<text xml:space="preserve" text-anchor="middle" x="56.38" y="-100.5" font-family="Helvetica,sans-Serif" font-size="10.00">::destroy</text>
 </a>
 </g>
 </g>
@@ -22,9 +22,9 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#a73a200f0008dbf9f820bdb2b8a0054cf" target="_top" xlink:title="Schedules the socket for deferred asynchronous destruction.">
-<polygon fill="white" stroke="#666666" points="279.5,-109 148.75,-109 148.75,-77 279.5,-77 279.5,-109"/>
-<text xml:space="preserve" text-anchor="start" x="156.75" y="-95.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractSocket</text>
-<text xml:space="preserve" text-anchor="middle" x="214.12" y="-83.5" font-family="Helvetica,sans-Serif" font-size="10.00">::destroy</text>
+<polygon fill="white" stroke="#666666" points="279.5,-126 148.75,-126 148.75,-94 279.5,-94 279.5,-126"/>
+<text xml:space="preserve" text-anchor="start" x="156.75" y="-112.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractSocket</text>
+<text xml:space="preserve" text-anchor="middle" x="214.12" y="-100.5" font-family="Helvetica,sans-Serif" font-size="10.00">::destroy</text>
 </a>
 </g>
 </g>
@@ -32,8 +32,8 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M113.16,-93C120.94,-93 129.03,-93 137.09,-93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="136.93,-96.5 146.93,-93 136.93,-89.5 136.93,-96.5"/>
+<path fill="none" stroke="#63b8ff" d="M113.16,-110C120.94,-110 129.03,-110 137.09,-110"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="136.93,-113.5 146.93,-110 136.93,-106.5 136.93,-113.5"/>
 </a>
 </g>
 </g>
@@ -41,9 +41,9 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#a77c0a9ea7c5061c406673bbe8b18d60d" target="_top" xlink:title="Closes the network connection and unsubscribes from thread polling events.">
-<polygon fill="white" stroke="#666666" points="446.25,-161 315.5,-161 315.5,-129 446.25,-129 446.25,-161"/>
-<text xml:space="preserve" text-anchor="start" x="323.5" y="-147.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractSocket</text>
-<text xml:space="preserve" text-anchor="middle" x="380.88" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00">::close</text>
+<polygon fill="white" stroke="#666666" points="446.25,-170 315.5,-170 315.5,-138 446.25,-138 446.25,-170"/>
+<text xml:space="preserve" text-anchor="start" x="323.5" y="-156.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractSocket</text>
+<text xml:space="preserve" text-anchor="middle" x="380.88" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">::close</text>
 </a>
 </g>
 </g>
@@ -51,8 +51,8 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M267.25,-109.45C283.11,-114.46 300.69,-120.01 317.17,-125.21"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="315.77,-128.44 326.36,-128.11 317.88,-121.76 315.77,-128.44"/>
+<path fill="none" stroke="#63b8ff" d="M276.47,-126.38C286.48,-129.06 296.94,-131.85 307.19,-134.59"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="306.18,-137.94 316.74,-137.14 307.98,-131.18 306.18,-137.94"/>
 </a>
 </g>
 </g>
@@ -60,8 +60,8 @@
 <g id="Node000005" class="node">
 <title>Node5</title>
 <g id="a_Node000005"><a xlink:href="classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a" target="_top" xlink:title="Returns a pointer to the AsyncFw::Thread that manages the currently executing thread.">
-<polygon fill="white" stroke="#666666" points="445.5,-103 316.25,-103 316.25,-83 445.5,-83 445.5,-103"/>
-<text xml:space="preserve" text-anchor="middle" x="380.88" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::Thread::current</text>
+<polygon fill="white" stroke="#666666" points="445.5,-120 316.25,-120 316.25,-100 445.5,-100 445.5,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="380.88" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::Thread::current</text>
 </a>
 </g>
 </g>
@@ -69,8 +69,8 @@
 <g id="edge4_Node000002_Node000005" class="edge">
 <title>Node2&#45;&gt;Node5</title>
 <g id="a_edge4_Node000002_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M279.77,-93C287.95,-93 296.37,-93 304.7,-93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="304.45,-96.5 314.45,-93 304.45,-89.5 304.45,-96.5"/>
+<path fill="none" stroke="#63b8ff" d="M279.77,-110C287.95,-110 296.37,-110 304.7,-110"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="304.45,-113.5 314.45,-110 304.45,-106.5 304.45,-113.5"/>
 </a>
 </g>
 </g>
@@ -78,9 +78,9 @@
 <g id="Node000010" class="node">
 <title>Node10</title>
 <g id="a_Node000010"><a xlink:href="classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" target="_top" xlink:title="Runs a function in a managed thread.">
-<polygon fill="white" stroke="#666666" points="445.88,-54 315.88,-54 315.88,-22 445.88,-22 445.88,-54"/>
-<text xml:space="preserve" text-anchor="start" x="323.88" y="-40.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
-<text xml:space="preserve" text-anchor="middle" x="380.88" y="-28.5" font-family="Helvetica,sans-Serif" font-size="10.00">::invoke</text>
+<polygon fill="white" stroke="#666666" points="445.88,-82 315.88,-82 315.88,-50 445.88,-50 445.88,-82"/>
+<text xml:space="preserve" text-anchor="start" x="323.88" y="-68.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
+<text xml:space="preserve" text-anchor="middle" x="380.88" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00">::invoke</text>
 </a>
 </g>
 </g>
@@ -88,8 +88,8 @@
 <g id="edge11_Node000002_Node000010" class="edge">
 <title>Node2&#45;&gt;Node10</title>
 <g id="a_edge11_Node000002_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M264.11,-76.65C281.55,-70.82 301.4,-64.2 319.67,-58.1"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="320.7,-61.45 329.07,-54.96 318.48,-54.81 320.7,-61.45"/>
+<path fill="none" stroke="#63b8ff" d="M276.47,-93.62C286.48,-90.94 296.94,-88.15 307.19,-85.41"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="307.98,-88.82 316.74,-82.86 306.18,-82.06 307.98,-88.82"/>
 </a>
 </g>
 </g>
@@ -107,8 +107,8 @@
 <g id="edge3_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M446.52,-148.53C454.42,-148.96 462.55,-149.41 470.6,-149.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="470.21,-153.33 480.39,-150.38 470.59,-146.34 470.21,-153.33"/>
+<path fill="none" stroke="#63b8ff" d="M446.52,-154C454.42,-154 462.55,-154 470.6,-154"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="470.39,-157.5 480.39,-154 470.39,-150.5 470.39,-157.5"/>
 </a>
 </g>
 </g>
@@ -116,9 +116,9 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" target="_top" xlink:title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread.">
-<polygon fill="white" stroke="#666666" points="612.62,-120 482.62,-120 482.62,-88 612.62,-88 612.62,-120"/>
-<text xml:space="preserve" text-anchor="start" x="490.62" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
-<text xml:space="preserve" text-anchor="middle" x="547.62" y="-94.5" font-family="Helvetica,sans-Serif" font-size="10.00">::current</text>
+<polygon fill="white" stroke="#666666" points="612.62,-82 482.62,-82 482.62,-50 612.62,-50 612.62,-82"/>
+<text xml:space="preserve" text-anchor="start" x="490.62" y="-68.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
+<text xml:space="preserve" text-anchor="middle" x="547.62" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00">::current</text>
 </a>
 </g>
 </g>
@@ -126,8 +126,8 @@
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M445.57,-97.25C453.85,-97.81 462.4,-98.38 470.85,-98.94"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="470.56,-102.43 480.77,-99.6 471.03,-95.44 470.56,-102.43"/>
+<path fill="none" stroke="#63b8ff" d="M420.92,-99.57C436.83,-95.32 455.76,-90.27 474.04,-85.39"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="474.78,-88.81 483.54,-82.85 472.97,-82.05 474.78,-88.81"/>
 </a>
 </g>
 </g>
@@ -135,8 +135,8 @@
 <g id="Node000009" class="node">
 <title>Node9</title>
 <g id="a_Node000009"><a xlink:href="classAsyncFw_1_1Thread.html#afc5e422090767dd84020381fb9a4d490" target="_top" xlink:title="Constructs a thread.">
-<polygon fill="white" stroke="#666666" points="612.25,-70 483,-70 483,-50 612.25,-50 612.25,-70"/>
-<text xml:space="preserve" text-anchor="middle" x="547.62" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::Thread::Thread</text>
+<polygon fill="white" stroke="#666666" points="612.25,-120 483,-120 483,-100 612.25,-100 612.25,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="547.62" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::Thread::Thread</text>
 </a>
 </g>
 </g>
@@ -144,8 +144,8 @@
 <g id="edge8_Node000005_Node000009" class="edge">
 <title>Node5&#45;&gt;Node9</title>
 <g id="a_edge8_Node000005_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M434,-82.56C449.63,-79.43 466.94,-75.96 483.21,-72.7"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="483.67,-76.18 492.79,-70.78 482.29,-69.32 483.67,-76.18"/>
+<path fill="none" stroke="#63b8ff" d="M445.57,-110C454.01,-110 462.72,-110 471.33,-110"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="471.04,-113.5 481.04,-110 471.04,-106.5 471.04,-113.5"/>
 </a>
 </g>
 </g>
@@ -153,9 +153,9 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" target="_top" xlink:title="Constructs a thread.">
-<polygon fill="white" stroke="#666666" points="779,-120 649,-120 649,-88 779,-88 779,-120"/>
-<text xml:space="preserve" text-anchor="start" x="657" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
-<text xml:space="preserve" text-anchor="middle" x="714" y="-94.5" font-family="Helvetica,sans-Serif" font-size="10.00">::AbstractThread</text>
+<polygon fill="white" stroke="#666666" points="779,-82 649,-82 649,-50 779,-50 779,-82"/>
+<text xml:space="preserve" text-anchor="start" x="657" y="-68.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
+<text xml:space="preserve" text-anchor="middle" x="714" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00">::AbstractThread</text>
 </a>
 </g>
 </g>
@@ -163,8 +163,8 @@
 <g id="edge6_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
 <g id="a_edge6_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M613.12,-104C621.07,-104 629.24,-104 637.34,-104"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="637.18,-107.5 647.18,-104 637.18,-100.5 637.18,-107.5"/>
+<path fill="none" stroke="#63b8ff" d="M613.12,-66C621.07,-66 629.24,-66 637.34,-66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="637.18,-69.5 647.18,-66 637.18,-62.5 637.18,-69.5"/>
 </a>
 </g>
 </g>
@@ -172,9 +172,9 @@
 <g id="Node000008" class="node">
 <title>Node8</title>
 <g id="a_Node000008"><a xlink:href="classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" target="_top" xlink:title="Returns name of managed thread.">
-<polygon fill="white" stroke="#666666" points="945,-98 815,-98 815,-66 945,-66 945,-98"/>
-<text xml:space="preserve" text-anchor="start" x="823" y="-84.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
-<text xml:space="preserve" text-anchor="middle" x="880" y="-72.5" font-family="Helvetica,sans-Serif" font-size="10.00">::name</text>
+<polygon fill="white" stroke="#666666" points="945,-104 815,-104 815,-72 945,-72 945,-104"/>
+<text xml:space="preserve" text-anchor="start" x="823" y="-90.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractThread</text>
+<text xml:space="preserve" text-anchor="middle" x="880" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00">::name</text>
 </a>
 </g>
 </g>
@@ -182,8 +182,8 @@
 <g id="edge7_Node000007_Node000008" class="edge">
 <title>Node7&#45;&gt;Node8</title>
 <g id="a_edge7_Node000007_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M779.35,-95.37C787.21,-94.31 795.31,-93.23 803.33,-92.15"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="803.62,-95.64 813.07,-90.84 802.69,-88.71 803.62,-95.64"/>
+<path fill="none" stroke="#63b8ff" d="M779.35,-74.63C787.21,-75.69 795.31,-76.77 803.33,-77.85"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="802.69,-81.29 813.07,-79.16 803.62,-74.36 802.69,-81.29"/>
 </a>
 </g>
 </g>
@@ -191,8 +191,8 @@
 <g id="edge9_Node000009_Node000007" class="edge">
 <title>Node9&#45;&gt;Node7</title>
 <g id="a_edge9_Node000009_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M587.58,-70.43C603.46,-74.68 622.34,-79.73 640.58,-84.61"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="639.49,-87.94 650.05,-87.15 641.3,-81.18 639.49,-87.94"/>
+<path fill="none" stroke="#63b8ff" d="M587.58,-99.57C603.46,-95.32 622.34,-90.27 640.58,-85.39"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="641.3,-88.82 650.05,-82.85 639.49,-82.06 641.3,-88.82"/>
 </a>
 </g>
 </g>
@@ -200,8 +200,17 @@
 <g id="edge10_Node000009_Node000008" class="edge">
 <title>Node9&#45;&gt;Node8</title>
 <g id="a_edge10_Node000009_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M612.72,-64.27C667.25,-67.9 745.67,-73.12 803.29,-76.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="802.8,-80.43 813.01,-77.61 803.27,-73.45 802.8,-80.43"/>
+<path fill="none" stroke="#63b8ff" d="M612.72,-105.73C667.25,-102.1 745.67,-96.88 803.29,-93.04"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="803.27,-96.55 813.01,-92.39 802.8,-89.57 803.27,-96.55"/>
+</a>
+</g>
+</g>
+<!-- Node10&#45;&gt;Node6 -->
+<g id="edge12_Node000010_Node000006" class="edge">
+<title>Node10&#45;&gt;Node6</title>
+<g id="a_edge12_Node000010_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M446.04,-66C454.24,-66 462.7,-66 471.05,-66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="470.85,-69.5 480.85,-66 470.85,-62.5 470.85,-69.5"/>
 </a>
 </g>
 </g>
@@ -216,11 +225,11 @@
 </g>
 </g>
 <!-- Node10&#45;&gt;Node11 -->
-<g id="edge12_Node000010_Node000011" class="edge">
+<g id="edge13_Node000010_Node000011" class="edge">
 <title>Node10&#45;&gt;Node11</title>
-<g id="a_edge12_Node000010_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M446.04,-29.43C454.24,-28.34 462.7,-27.21 471.05,-26.09"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="471.41,-29.57 480.86,-24.78 470.49,-22.64 471.41,-29.57"/>
+<g id="a_edge13_Node000010_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M435.82,-49.63C450.39,-45.2 466.32,-40.37 481.44,-35.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="482.28,-39.19 490.83,-32.93 480.24,-32.49 482.28,-39.19"/>
 </a>
 </g>
 </g>

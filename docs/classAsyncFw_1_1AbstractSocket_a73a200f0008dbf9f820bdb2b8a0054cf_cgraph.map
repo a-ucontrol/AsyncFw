@@ -1,23 +1,24 @@
 <map id="AsyncFw::AbstractSocket::destroy" name="AsyncFw::AbstractSocket::destroy">
-<area shape="rect" id="Node000001" title="Schedules the socket for deferred asynchronous destruction." alt="" coords="5,87,180,129"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html#a77c0a9ea7c5061c406673bbe8b18d60d" title="Closes the network connection and unsubscribes from thread polling events." alt="" coords="228,17,402,60"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,84,232,64,228,67,164,88"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a" title="Returns a pointer to the AsyncFw::Thread that manages the currently executing thread." alt="" coords="229,95,401,121"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="179,105,216,107,211,109,181,111"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="228,160,402,203"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="159,127,236,154,231,155,159,132"/>
+<area shape="rect" id="Node000001" title="Schedules the socket for deferred asynchronous destruction." alt="" coords="5,64,180,107"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html#a77c0a9ea7c5061c406673bbe8b18d60d" title="Closes the network connection and unsubscribes from thread polling events." alt="" coords="228,5,402,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,61,219,51,214,54,177,66"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a" title="Returns a pointer to the AsyncFw::Thread that manages the currently executing thread." alt="" coords="229,72,401,99"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="179,83,216,84,211,86,181,88"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="228,123,402,165"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="175,105,219,117,214,119,176,110"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractSocket.html#a5db12267a6d2241e81f570463f2d7ef5" title="Called when the connection state changes." alt="" coords="450,5,624,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,31,437,31,432,33,403,37"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="450,72,624,115"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="401,100,437,100,432,101,402,105"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1Thread.html#afc5e422090767dd84020381fb9a4d490" title="Constructs a thread." alt="" coords="451,139,623,165"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="386,119,454,135,449,135,386,125"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="672,72,846,115"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="624,91,659,93,654,94,625,96"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="894,101,1067,144"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="846,102,881,109,875,109,846,108"/>
-<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="590,135,658,120,664,119,591,141"/>
-<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="624,144,881,129,875,130,624,149"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,24,437,26,432,27,403,29"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="450,123,624,165"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="368,97,442,118,436,118,368,102"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1Thread.html#afc5e422090767dd84020381fb9a4d490" title="Constructs a thread." alt="" coords="451,72,623,99"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="401,83,438,85,433,86,402,88"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="672,123,846,165"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="624,141,659,144,654,144,625,147"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="894,93,1067,136"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="846,130,875,129,881,128,846,135"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="591,97,664,118,658,118,590,102"/>
+<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="624,88,881,107,875,108,624,94"/>
+<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="401,141,438,144,432,144,402,147"/>
 <area shape="rect" id="Node000010" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="450,189,624,232"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="402,190,438,197,432,197,402,195"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="388,163,452,184,446,184,388,168"/>
 </map>

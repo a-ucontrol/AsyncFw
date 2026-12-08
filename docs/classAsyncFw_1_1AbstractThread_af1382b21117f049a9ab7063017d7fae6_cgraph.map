@@ -1,5 +1,11 @@
 <map id="AsyncFw::AbstractThread::invoke" name="AsyncFw::AbstractThread::invoke">
-<area shape="rect" id="Node000001" title="Runs a function in a managed thread." alt="" coords="5,5,179,48"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="227,5,400,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,24,214,26,208,27,179,29"/>
+<area shape="rect" id="Node000001" title="Runs a function in a managed thread." alt="" coords="5,39,179,81"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="227,5,400,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,44,214,41,209,43,180,50"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="227,72,400,115"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="179,70,214,78,208,78,179,76"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="448,5,621,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,24,435,26,430,27,401,29"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="669,5,843,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="622,24,656,26,651,27,622,29"/>
 </map>

@@ -33,5 +33,6 @@ var searchData=
   ['disconnectfromhost_30',['disconnectFromHost',['../classAsyncFw_1_1DataArrayAbstractTcp.html#aa9d59be7845d746853397e1905880434',1,'AsyncFw::DataArrayAbstractTcp::disconnectFromHost()'],['../classAsyncFw_1_1HttpServer.html#ad7dae50cc3787112980fa7075a60f811',1,'AsyncFw::HttpServer::disconnectFromHost()'],['../classAsyncFw_1_1RrdClient.html#a7437419c70ea6d55a6a701211b4582a2',1,'AsyncFw::RrdClient::disconnectFromHost()']]],
   ['dispatch_3a_20coinvoke_31',['3. Coroutines and RPC-Style Dispatch: &lt;span class=&quot;tt&quot;&gt;coInvoke&lt;/span&gt;',['../index.html#autotoc_md5',1,'']]],
   ['distribution_3a_20threadpool_32',['6. Task Distribution: &lt;span class=&quot;tt&quot;&gt;ThreadPool&lt;/span&gt;',['../index.html#autotoc_md8',1,'']]],
-  ['dns_20sd_3a_20multicastdns_33',['9. mDNS / DNS-SD: &lt;span class=&quot;tt&quot;&gt;MulticastDns&lt;/span&gt;',['../index.html#autotoc_md11',1,'']]]
+  ['dns_20sd_3a_20multicastdns_33',['9. mDNS / DNS-SD: &lt;span class=&quot;tt&quot;&gt;MulticastDns&lt;/span&gt;',['../index.html#autotoc_md11',1,'']]],
+  ['donecurrent_34',['doneCurrent',['../classAsyncFw_1_1AbstractThread.html#ac9af6937610f1942d0aa12963b997b6b',1,'AsyncFw::AbstractThread']]]
 ];

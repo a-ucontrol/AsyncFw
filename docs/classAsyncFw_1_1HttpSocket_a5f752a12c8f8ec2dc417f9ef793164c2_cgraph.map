@@ -1,7 +1,13 @@
 <map id="AsyncFw::HttpSocket::create" name="AsyncFw::HttpSocket::create">
-<area shape="rect" id="Node000001" title="Creates a new HttpSocket instance bound to the specified thread." alt="" coords="5,5,156,48"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="204,5,377,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,24,191,26,185,27,156,29"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="425,5,598,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,24,412,27,407,27,378,29"/>
+<area shape="rect" id="Node000001" title="Creates a new HttpSocket instance bound to the specified thread." alt="" coords="5,39,156,81"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="204,39,377,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,57,191,59,186,61,156,63"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="425,5,598,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,44,412,42,407,42,378,50"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="425,72,598,115"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="378,70,412,78,407,78,377,76"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="646,5,820,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="599,24,633,26,628,27,599,29"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="868,5,1041,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="820,24,855,27,849,27,820,29"/>
 </map>

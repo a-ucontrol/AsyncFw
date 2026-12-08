@@ -168,9 +168,6 @@ void&#160;</td><td class="memItemRight"><b>waitFinished</b> () const</td></tr>
 <tr class="memitem:a474577d15fa4b52abee863b44a0b7f89 inherit pub_methods_classAsyncFw_1_1AbstractThread" id="r_a474577d15fa4b52abee863b44a0b7f89"><td class="memItemLeft">
 int&#160;</td><td class="memItemRight"><b>workLoad</b> () const</td></tr>
 <tr class="memdesc:a474577d15fa4b52abee863b44a0b7f89 inherit pub_methods_classAsyncFw_1_1AbstractThread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of tasks in the queue, plus one if there are running task. <br /></td></tr>
-<tr class="memitem:a41d1cf92e033bcc11e2394cb949e031a inherit pub_methods_classAsyncFw_1_1AbstractThread" id="r_a41d1cf92e033bcc11e2394cb949e031a"><td class="memItemLeft">
-std::thread::id&#160;</td><td class="memItemRight"><b>id</b> () const</td></tr>
-<tr class="memdesc:a41d1cf92e033bcc11e2394cb949e031a inherit pub_methods_classAsyncFw_1_1AbstractThread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns unique identifier of managed thread. <br /></td></tr>
 <tr class="memitem:a0cd916251e061aaf3d456575ef052edd inherit pub_methods_classAsyncFw_1_1AbstractThread" id="r_a0cd916251e061aaf3d456575ef052edd"><td class="memItemLeft">
 std::string&#160;</td><td class="memItemRight"><b>name</b> () const</td></tr>
 <tr class="memdesc:a0cd916251e061aaf3d456575ef052edd inherit pub_methods_classAsyncFw_1_1AbstractThread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns name of managed thread. <br /></td></tr>
@@ -208,10 +205,10 @@ Protected Member Functions</h2></td></tr>
 <tr class="inherit_header pro_methods_classAsyncFw_1_1AbstractThread"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classAsyncFw_1_1AbstractThread')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classAsyncFw_1_1AbstractThread.html">AsyncFw::AbstractThread</a></td></tr>
 <tr class="memitem:a8c9202c90ac101522f26c4260cb01b59 inherit pro_methods_classAsyncFw_1_1AbstractThread" id="r_a8c9202c90ac101522f26c4260cb01b59"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59">AbstractThread</a> (const std::string &amp;)</td></tr>
 <tr class="memdesc:a8c9202c90ac101522f26c4260cb01b59 inherit pro_methods_classAsyncFw_1_1AbstractThread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a thread.  <br /></td></tr>
-<tr class="memitem:ab61c0a69425ecd8a83d8825050c2f077 inherit pro_methods_classAsyncFw_1_1AbstractThread" id="r_ab61c0a69425ecd8a83d8825050c2f077"><td class="memItemLeft">
-void&#160;</td><td class="memItemRight"><b>setId</b> ()</td></tr>
-<tr class="memitem:a70d927fa19d4005ebaaef2584d9e1869 inherit pro_methods_classAsyncFw_1_1AbstractThread" id="r_a70d927fa19d4005ebaaef2584d9e1869"><td class="memItemLeft">
-void&#160;</td><td class="memItemRight"><b>clearId</b> ()</td></tr>
+<tr class="memitem:a3ebe9d32e469108c64f6df947206481c inherit pro_methods_classAsyncFw_1_1AbstractThread" id="r_a3ebe9d32e469108c64f6df947206481c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractThread.html#a3ebe9d32e469108c64f6df947206481c">makeCurrent</a> ()</td></tr>
+<tr class="memdesc:a3ebe9d32e469108c64f6df947206481c inherit pro_methods_classAsyncFw_1_1AbstractThread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes this <a class="el" href="classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management.">AbstractThread</a> the current context of the calling thread.  <br /></td></tr>
+<tr class="memitem:ac9af6937610f1942d0aa12963b997b6b inherit pro_methods_classAsyncFw_1_1AbstractThread" id="r_ac9af6937610f1942d0aa12963b997b6b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractThread.html#ac9af6937610f1942d0aa12963b997b6b">doneCurrent</a> ()</td></tr>
+<tr class="memdesc:ac9af6937610f1942d0aa12963b997b6b inherit pro_methods_classAsyncFw_1_1AbstractThread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes this <a class="el" href="classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management.">AbstractThread</a> as the current context of the calling thread.  <br /></td></tr>
 <tr class="memitem:a1abe0f5c637dcc6af5aff00c5291bd4f inherit pro_methods_classAsyncFw_1_1AbstractThread" id="r_a1abe0f5c637dcc6af5aff00c5291bd4f"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>exec</b> ()</td></tr>
 <tr class="memdesc:a1abe0f5c637dcc6af5aff00c5291bd4f inherit pro_methods_classAsyncFw_1_1AbstractThread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run manage loop. <br /></td></tr>
@@ -381,7 +378,7 @@ using&#160;</td><td class="memItemRight"><b>AbstractPollTask</b> = Invocable&lt;
 
 <p>Signal emitted within the newly spawned thread context immediately after its event loop starts. </p>
 <dl class="section note"><dt>Note</dt><dd>Defaults to a Direct connection policy. Subscribers execute instantly inside the target thread frame unless explicitly overridden. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ApplicationNotifier_2main_8cpp-example.html#a8">ApplicationNotifier/main.cpp</a>, <a class="el" href="Cache_2main_8cpp-example.html#a6">Cache/main.cpp</a>, and <a class="el" href="ThreadPool_2main_8cpp-example.html#a15">ThreadPool/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ApplicationNotifier_2main_8cpp-example.html#a8">ApplicationNotifier/main.cpp</a>, <a class="el" href="Cache_2main_8cpp-example.html#a6">Cache/main.cpp</a>, and <a class="el" href="ThreadPool_2main_8cpp-example.html#a13">ThreadPool/main.cpp</a>.</dd>
 </dl>
 
 </div>

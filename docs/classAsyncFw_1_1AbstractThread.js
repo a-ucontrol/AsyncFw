@@ -26,9 +26,10 @@ var classAsyncFw_1_1AbstractThread =
     [ "quit", "classAsyncFw_1_1AbstractThread.html#afef57401f138e8de37eb8d817772d9ff", null ],
     [ "waitFinished", "classAsyncFw_1_1AbstractThread.html#a4d12fe08b7d84311eaa56a9704b7c2ba", null ],
     [ "workLoad", "classAsyncFw_1_1AbstractThread.html#a474577d15fa4b52abee863b44a0b7f89", null ],
-    [ "id", "classAsyncFw_1_1AbstractThread.html#a41d1cf92e033bcc11e2394cb949e031a", null ],
     [ "name", "classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd", null ],
     [ "lockGuard", "classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d", null ],
+    [ "makeCurrent", "classAsyncFw_1_1AbstractThread.html#a3ebe9d32e469108c64f6df947206481c", null ],
+    [ "doneCurrent", "classAsyncFw_1_1AbstractThread.html#ac9af6937610f1942d0aa12963b997b6b", null ],
     [ "exec", "classAsyncFw_1_1AbstractThread.html#a1abe0f5c637dcc6af5aff00c5291bd4f", null ],
     [ "stop", "classAsyncFw_1_1AbstractThread.html#add1eb884a7235f687a3cfa96176f2b72", null ]
 ];

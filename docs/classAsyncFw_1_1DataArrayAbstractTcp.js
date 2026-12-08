@@ -17,7 +17,6 @@ var classAsyncFw_1_1DataArrayAbstractTcp =
     [ "waitForEncryptionTimeout", "classAsyncFw_1_1DataArrayAbstractTcp.html#ab4e8f2fc581da74be9e9f2a0845749d3", null ],
     [ "maxThreads", "classAsyncFw_1_1DataArrayAbstractTcp.html#a7777e20d24f0dc8136bf916e1ae29440", null ],
     [ "maxSockets", "classAsyncFw_1_1DataArrayAbstractTcp.html#a61d8fea700e5b4eda7434b7b3e55aedb", null ],
-    [ "socketReadBufferSize", "classAsyncFw_1_1DataArrayAbstractTcp.html#ab52e14dcbac67ced6f4f009cb2d44396", null ],
     [ "maxReadBuffers", "classAsyncFw_1_1DataArrayAbstractTcp.html#a8bc546c3135e674fcf13e2ee8228fbab", null ],
     [ "maxReadSize", "classAsyncFw_1_1DataArrayAbstractTcp.html#ad1cfe0836b7e9e184d3be17942b0dc4e", null ],
     [ "maxWriteBuffers", "classAsyncFw_1_1DataArrayAbstractTcp.html#a43b6f6a4f67c9b2c718f48ea999d5727", null ],

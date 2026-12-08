@@ -1,9 +1,15 @@
 <map id="AsyncFw::DataArrayAbstractTcp::disconnectFromHost" name="AsyncFw::DataArrayAbstractTcp::disconnectFromHost">
-<area shape="rect" id="Node000001" title="Signals a specific managed socket to disconnect from its remote peer." alt="" coords="5,39,198,81"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="246,5,420,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,44,233,41,228,42,198,49"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#ac1b9b68ae7fe6c9312d9d713a7b444a9" title="Return Thread that manages the socket." alt="" coords="246,72,420,115"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="198,71,233,78,227,79,198,77"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="468,5,641,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="420,24,455,26,450,27,420,29"/>
+<area shape="rect" id="Node000001" title="Signals a specific managed socket to disconnect from its remote peer." alt="" coords="5,72,198,115"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="246,39,420,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,77,233,74,228,75,198,82"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#ac1b9b68ae7fe6c9312d9d713a7b444a9" title="Return Thread that manages the socket." alt="" coords="246,105,420,148"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="198,105,233,112,227,112,198,110"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="468,5,641,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="420,44,455,41,450,43,421,50"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="468,72,641,115"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="420,70,455,78,450,78,420,76"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="689,5,863,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="642,24,676,26,671,27,642,29"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="911,5,1084,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="863,24,898,26,892,27,863,29"/>
 </map>

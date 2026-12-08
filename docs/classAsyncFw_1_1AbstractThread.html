@@ -190,9 +190,6 @@ void&#160;</td><td class="memItemRight"><b>waitFinished</b> () const</td></tr>
 <tr class="memitem:a474577d15fa4b52abee863b44a0b7f89" id="r_a474577d15fa4b52abee863b44a0b7f89"><td class="memItemLeft"><a id="a474577d15fa4b52abee863b44a0b7f89" name="a474577d15fa4b52abee863b44a0b7f89"></a>
 int&#160;</td><td class="memItemRight"><b>workLoad</b> () const</td></tr>
 <tr class="memdesc:a474577d15fa4b52abee863b44a0b7f89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of tasks in the queue, plus one if there are running task. <br /></td></tr>
-<tr class="memitem:a41d1cf92e033bcc11e2394cb949e031a" id="r_a41d1cf92e033bcc11e2394cb949e031a"><td class="memItemLeft"><a id="a41d1cf92e033bcc11e2394cb949e031a" name="a41d1cf92e033bcc11e2394cb949e031a"></a>
-std::thread::id&#160;</td><td class="memItemRight"><b>id</b> () const</td></tr>
-<tr class="memdesc:a41d1cf92e033bcc11e2394cb949e031a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns unique identifier of managed thread. <br /></td></tr>
 <tr class="memitem:a0cd916251e061aaf3d456575ef052edd" id="r_a0cd916251e061aaf3d456575ef052edd"><td class="memItemLeft"><a id="a0cd916251e061aaf3d456575ef052edd" name="a0cd916251e061aaf3d456575ef052edd"></a>
 std::string&#160;</td><td class="memItemRight"><b>name</b> () const</td></tr>
 <tr class="memdesc:a0cd916251e061aaf3d456575ef052edd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns name of managed thread. <br /></td></tr>
@@ -212,10 +209,10 @@ static <a class="el" href="#a8c9202c90ac101522f26c4260cb01b59">AbstractThread</a
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a8c9202c90ac101522f26c4260cb01b59" id="r_a8c9202c90ac101522f26c4260cb01b59"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8c9202c90ac101522f26c4260cb01b59">AbstractThread</a> (const std::string &amp;)</td></tr>
 <tr class="memdesc:a8c9202c90ac101522f26c4260cb01b59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a thread.  <br /></td></tr>
-<tr class="memitem:ab61c0a69425ecd8a83d8825050c2f077" id="r_ab61c0a69425ecd8a83d8825050c2f077"><td class="memItemLeft"><a id="ab61c0a69425ecd8a83d8825050c2f077" name="ab61c0a69425ecd8a83d8825050c2f077"></a>
-void&#160;</td><td class="memItemRight"><b>setId</b> ()</td></tr>
-<tr class="memitem:a70d927fa19d4005ebaaef2584d9e1869" id="r_a70d927fa19d4005ebaaef2584d9e1869"><td class="memItemLeft"><a id="a70d927fa19d4005ebaaef2584d9e1869" name="a70d927fa19d4005ebaaef2584d9e1869"></a>
-void&#160;</td><td class="memItemRight"><b>clearId</b> ()</td></tr>
+<tr class="memitem:a3ebe9d32e469108c64f6df947206481c" id="r_a3ebe9d32e469108c64f6df947206481c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3ebe9d32e469108c64f6df947206481c">makeCurrent</a> ()</td></tr>
+<tr class="memdesc:a3ebe9d32e469108c64f6df947206481c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes this <a class="el" href="classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management.">AbstractThread</a> the current context of the calling thread.  <br /></td></tr>
+<tr class="memitem:ac9af6937610f1942d0aa12963b997b6b" id="r_ac9af6937610f1942d0aa12963b997b6b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac9af6937610f1942d0aa12963b997b6b">doneCurrent</a> ()</td></tr>
+<tr class="memdesc:ac9af6937610f1942d0aa12963b997b6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes this <a class="el" href="classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management.">AbstractThread</a> as the current context of the calling thread.  <br /></td></tr>
 <tr class="memitem:a1abe0f5c637dcc6af5aff00c5291bd4f" id="r_a1abe0f5c637dcc6af5aff00c5291bd4f"><td class="memItemLeft"><a id="a1abe0f5c637dcc6af5aff00c5291bd4f" name="a1abe0f5c637dcc6af5aff00c5291bd4f"></a>
 void&#160;</td><td class="memItemRight"><b>exec</b> ()</td></tr>
 <tr class="memdesc:a1abe0f5c637dcc6af5aff00c5291bd4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run manage loop. <br /></td></tr>
@@ -233,7 +230,7 @@ class&#160;</td><td class="memItemRight"><b>Thread</b></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The <a class="el" href="classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management.">AbstractThread</a> class provides the base functionality for thread management. </p>
 <p>Provides core primitives for thread lifecycle management, naming, and scheduling asynchronous tasks via a task queue. </p>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Coroutine_2main_8cpp-example.html#_a3">Coroutine/main.cpp</a>, <a class="el" href="ThreadInvoke_2main_8cpp-example.html#_a0">ThreadInvoke/main.cpp</a>, and <a class="el" href="ThreadPool_2main_8cpp-example.html#_a8">ThreadPool/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ThreadInvoke_2main_8cpp-example.html#_a0">ThreadInvoke/main.cpp</a>, and <a class="el" href="ThreadPool_2main_8cpp-example.html#_a19">ThreadPool/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8c9202c90ac101522f26c4260cb01b59" name="a8c9202c90ac101522f26c4260cb01b59"></a>
@@ -276,7 +273,7 @@ class&#160;</td><td class="memItemRight"><b>Thread</b></td></tr>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-2-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a8c9202c90ac101522f26c4260cb01b59_icgraph.svg" width="1350" height="623"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a8c9202c90ac101522f26c4260cb01b59_icgraph.svg" width="1354" height="1131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -320,13 +317,13 @@ template&lt;typename F&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the function is added to the queue. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Log_2main_8cpp-example.html#a2">Log/main.cpp</a>, <a class="el" href="LogTcp_2main_8cpp-example.html#a2">LogTcp/main.cpp</a>, <a class="el" href="ThreadInvoke_2main_8cpp-example.html#a5">ThreadInvoke/main.cpp</a>, and <a class="el" href="ThreadPool_2main_8cpp-example.html#a6">ThreadPool/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Log_2main_8cpp-example.html#a2">Log/main.cpp</a>, <a class="el" href="LogTcp_2main_8cpp-example.html#a2">LogTcp/main.cpp</a>, <a class="el" href="ThreadInvoke_2main_8cpp-example.html#a4">ThreadInvoke/main.cpp</a>, and <a class="el" href="ThreadPool_2main_8cpp-example.html#a6">ThreadPool/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_af1382b21117f049a9ab7063017d7fae6_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_af1382b21117f049a9ab7063017d7fae6_cgraph.svg" width="848" height="120"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
@@ -432,7 +429,7 @@ template&lt;typename F&gt; </div>
 <div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-6-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_aca9b6529df5d0faa3bd33174ba643aa1_cgraph.svg" width="646" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_aca9b6529df5d0faa3bd33174ba643aa1_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -462,7 +459,7 @@ template&lt;typename F&gt; </div>
 
 <p>Returns a synchronized view of all active threads. </p>
 <dl class="section return"><dt>Returns</dt><dd>An AbstractThread::Locked structure bundling the thread list reference with its lifetime guard. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ThreadPool_2main_8cpp-example.html#_a21">ThreadPool/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ThreadPool_2main_8cpp-example.html#_a20">ThreadPool/main.cpp</a>.</dd>
 </dl>
 
 </div>
@@ -613,16 +610,10 @@ template&lt;typename F&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>timer Id if timer added or value less than zero. </dd></dl>
-<div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-10-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a1fa8bc43151797cbcfb2013ee1fce2ce_cgraph.svg" width="424" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-11-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-11-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a1fa8bc43151797cbcfb2013ee1fce2ce_icgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -697,10 +688,10 @@ template&lt;typename F&gt; </div>
   </table>
   </dd>
 </dl>
-<div id="dynsection-12" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-12-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-11-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-12-content" class="dyncontent" style="display:none;">
+<div id="dynsection-11-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_ae8fc0b3f68faed69e7f0b4e940ef12c0_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -748,10 +739,10 @@ template&lt;typename F&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the poll descriptor added. </dd></dl>
-<div id="dynsection-13" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-13-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-12" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-12-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-13-content" class="dyncontent" style="display:none;">
+<div id="dynsection-12-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a9a4001da757d31945c4e6be4e20c31ed_icgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -826,12 +817,68 @@ template&lt;typename F&gt; </div>
   </table>
   </dd>
 </dl>
-<div id="dynsection-14" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-14-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-13" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-13-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-14-content" class="dyncontent" style="display:none;">
+<div id="dynsection-13-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a499a70b1d68a82fcded917a331f4cdef_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="a3ebe9d32e469108c64f6df947206481c" name="a3ebe9d32e469108c64f6df947206481c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ebe9d32e469108c64f6df947206481c">&#9670;&#160;</a></span>makeCurrent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AbstractThread::makeCurrent </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Makes this <a class="el" href="classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management.">AbstractThread</a> the current context of the calling thread. </p>
+<p>Sets the thread-local pointer returned by <a class="el" href="#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread.">current()</a> to this object and changes its state to Started. </p><dl class="section note"><dt>Note</dt><dd>Does not acquire the internal mutex. The caller is responsible for synchronizing access to the thread state. </dd></dl>
+
+</div>
+</div>
+<a id="ac9af6937610f1942d0aa12963b997b6b" name="ac9af6937610f1942d0aa12963b997b6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9af6937610f1942d0aa12963b997b6b">&#9670;&#160;</a></span>doneCurrent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AbstractThread::doneCurrent </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes this <a class="el" href="classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management.">AbstractThread</a> as the current context of the calling thread. </p>
+<p>Clears the thread-local pointer returned by <a class="el" href="#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread.">current()</a> and changes its state to Finished. </p><dl class="section note"><dt>Note</dt><dd>Does not acquire the internal mutex. The caller is responsible for synchronizing access to the thread state. </dd></dl>
 
 </div>
 </div>

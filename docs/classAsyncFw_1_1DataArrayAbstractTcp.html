@@ -129,8 +129,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3b407bdbb590f94c270406f564fb3e90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count-only overload, returns the number of live <a class="el" href="classAsyncFw_1_1DataArraySocket.html" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support....">DataArraySocket</a> instances across all workers of this pool.  <br /></td></tr>
 <tr class="memitem:adbdfede75d80d1c6c76800415d51b35c" id="r_adbdfede75d80d1c6c76800415d51b35c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adbdfede75d80d1c6c76800415d51b35c">DataArrayAbstractTcp</a> (const std::string &amp;)</td></tr>
 <tr class="memdesc:adbdfede75d80d1c6c76800415d51b35c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a new <a class="el" href="classAsyncFw_1_1DataArrayAbstractTcp.html" title="Abstract base class implementing a multi-threaded TCP pool for socket and packet management.">DataArrayAbstractTcp</a> instance.  <br /></td></tr>
-<tr class="memitem:a595774ff7097b769451acc835ea4597d" id="r_a595774ff7097b769451acc835ea4597d"><td class="memItemLeft"><a id="a595774ff7097b769451acc835ea4597d" name="a595774ff7097b769451acc835ea4597d"></a>
-void&#160;</td><td class="memItemRight"><b>init</b> (int <a class="el" href="#ae58df4b570a50455f5f295513d7bdb52">readTimeout</a>=30000, int <a class="el" href="#a922b46fe2c91ea4eb92f17da008422df">waitKeepAliveAnswerTimeout</a>=0, int <a class="el" href="#ab4e8f2fc581da74be9e9f2a0845749d3">waitForEncryptionTimeout</a>=10000, int <a class="el" href="#a7777e20d24f0dc8136bf916e1ae29440">maxThreads</a>=4, int <a class="el" href="#a61d8fea700e5b4eda7434b7b3e55aedb">maxSockets</a>=8, int <a class="el" href="#a8bc546c3135e674fcf13e2ee8228fbab">maxReadBuffers</a>=16, int <a class="el" href="#ad1cfe0836b7e9e184d3be17942b0dc4e">maxReadSize</a>=16 *1024 *1024, int <a class="el" href="#a43b6f6a4f67c9b2c718f48ea999d5727">maxWriteBuffers</a>=16, int <a class="el" href="#a47d8c0d1876602ace92aad264ad62695">maxWriteSize</a>=16 *1024 *1024, int <a class="el" href="#ab52e14dcbac67ced6f4f009cb2d44396">socketReadBufferSize</a>=1024 *512)</td></tr>
+<tr class="memitem:af68fdf5198f84e889322a2ff2ecb59c2" id="r_af68fdf5198f84e889322a2ff2ecb59c2"><td class="memItemLeft"><a id="af68fdf5198f84e889322a2ff2ecb59c2" name="af68fdf5198f84e889322a2ff2ecb59c2"></a>
+void&#160;</td><td class="memItemRight"><b>init</b> (int <a class="el" href="#ae58df4b570a50455f5f295513d7bdb52">readTimeout</a>=30000, int <a class="el" href="#a922b46fe2c91ea4eb92f17da008422df">waitKeepAliveAnswerTimeout</a>=0, int <a class="el" href="#ab4e8f2fc581da74be9e9f2a0845749d3">waitForEncryptionTimeout</a>=10000, int <a class="el" href="#a7777e20d24f0dc8136bf916e1ae29440">maxThreads</a>=4, int <a class="el" href="#a61d8fea700e5b4eda7434b7b3e55aedb">maxSockets</a>=8, int <a class="el" href="#a8bc546c3135e674fcf13e2ee8228fbab">maxReadBuffers</a>=16, int <a class="el" href="#ad1cfe0836b7e9e184d3be17942b0dc4e">maxReadSize</a>=16 *1024 *1024, int <a class="el" href="#a43b6f6a4f67c9b2c718f48ea999d5727">maxWriteBuffers</a>=16, int <a class="el" href="#a47d8c0d1876602ace92aad264ad62695">maxWriteSize</a>=16 *1024 *1024)</td></tr>
 <tr class="memitem:a081f4d502596fe7352d3b5e68344cab8" id="r_a081f4d502596fe7352d3b5e68344cab8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a081f4d502596fe7352d3b5e68344cab8">transmit</a> (const <a class="el" href="classAsyncFw_1_1DataArraySocket.html">DataArraySocket</a> *, const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, uint32_t)</td></tr>
 <tr class="memdesc:a081f4d502596fe7352d3b5e68344cab8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asynchronously transmits a <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> packet through a given socket context.  <br /></td></tr>
 <tr class="memitem:aa9d59be7845d746853397e1905880434" id="r_aa9d59be7845d746853397e1905880434"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9d59be7845d746853397e1905880434">disconnectFromHost</a> (const <a class="el" href="classAsyncFw_1_1DataArraySocket.html">DataArraySocket</a> *)</td></tr>
@@ -178,7 +178,6 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:ab4e8f2fc581da74be9e9f2a0845749d3" id="r_ab4e8f2fc581da74be9e9f2a0845749d3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab4e8f2fc581da74be9e9f2a0845749d3">waitForEncryptionTimeout</a></td></tr>
 <tr class="memitem:a7777e20d24f0dc8136bf916e1ae29440" id="r_a7777e20d24f0dc8136bf916e1ae29440"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a7777e20d24f0dc8136bf916e1ae29440">maxThreads</a></td></tr>
 <tr class="memitem:a61d8fea700e5b4eda7434b7b3e55aedb" id="r_a61d8fea700e5b4eda7434b7b3e55aedb"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a61d8fea700e5b4eda7434b7b3e55aedb">maxSockets</a></td></tr>
-<tr class="memitem:ab52e14dcbac67ced6f4f009cb2d44396" id="r_ab52e14dcbac67ced6f4f009cb2d44396"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab52e14dcbac67ced6f4f009cb2d44396">socketReadBufferSize</a></td></tr>
 <tr class="memitem:a8bc546c3135e674fcf13e2ee8228fbab" id="r_a8bc546c3135e674fcf13e2ee8228fbab"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8bc546c3135e674fcf13e2ee8228fbab">maxReadBuffers</a></td></tr>
 <tr class="memitem:ad1cfe0836b7e9e184d3be17942b0dc4e" id="r_ad1cfe0836b7e9e184d3be17942b0dc4e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad1cfe0836b7e9e184d3be17942b0dc4e">maxReadSize</a></td></tr>
 <tr class="memitem:a43b6f6a4f67c9b2c718f48ea999d5727" id="r_a43b6f6a4f67c9b2c718f48ea999d5727"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a43b6f6a4f67c9b2c718f48ea999d5727">maxWriteBuffers</a></td></tr>
@@ -411,7 +410,7 @@ template&lt;typename T, typename = std::enable_if_t&lt;!std::is_convertible_v&lt
 <div id="dynsection-9-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-9-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArrayAbstractTcp_aa9d59be7845d746853397e1905880434_cgraph.svg" width="647" height="120"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArrayAbstractTcp_aa9d59be7845d746853397e1905880434_cgraph.svg" width="1090" height="154"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -719,29 +718,6 @@ template&lt;typename T, typename = std::enable_if_t&lt;!std::is_convertible_v&lt
 </table>
 </div><div class="memdoc">
 <p>Absolute global count threshold for sockets. </p>
-
-</div>
-</div>
-<a id="ab52e14dcbac67ced6f4f009cb2d44396" name="ab52e14dcbac67ced6f4f009cb2d44396"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab52e14dcbac67ced6f4f009cb2d44396">&#9670;&#160;</a></span>socketReadBufferSize</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int AsyncFw::DataArrayAbstractTcp::socketReadBufferSize</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>System level network chunk buffer capability size. </p>
 
 </div>
 </div>

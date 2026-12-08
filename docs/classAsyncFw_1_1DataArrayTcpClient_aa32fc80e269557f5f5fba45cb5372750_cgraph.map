@@ -1,16 +1,22 @@
 <map id="AsyncFw::DataArrayTcpClient::connectToHost" name="AsyncFw::DataArrayTcpClient::connectToHost">
-<area shape="rect" id="Node000001" title="Explicitly connects a specific socket to a target host and port." alt="" coords="5,72,203,115"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="59,71,57,62,65,53,80,47,104,45,130,48,146,56,141,57,128,53,104,51,81,53,68,57,62,63,64,72"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="256,5,430,48"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="182,69,252,51,247,54,184,74"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1DataArraySocket.html#ace65cd7f4fb86d24ef6588508738404c" title="Configures the remote host address and port for subsequent connection attempts." alt="" coords="251,72,435,115"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="203,91,238,93,233,94,204,96"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#ac1b9b68ae7fe6c9312d9d713a7b444a9" title="Return Thread that manages the socket." alt="" coords="256,139,430,181"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="183,113,252,133,247,134,182,118"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="484,5,657,48"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="429,24,470,26,465,27,430,29"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractSocket.html#a3dd69e137ca3cf50f90607c17bbdc312" title="Return local address bound to this socket interface." alt="" coords="483,72,657,115"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="435,91,470,93,465,94,436,96"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractSocket.html#aa29d033332c09e341d159b2189c774e9" title="Return local network port bound to this socket interface." alt="" coords="483,139,657,181"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="418,113,483,134,478,134,417,118"/>
+<area shape="rect" id="Node000001" title="Explicitly connects a specific socket to a target host and port." alt="" coords="5,139,203,181"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="59,138,57,129,65,120,80,114,104,112,130,114,146,122,141,124,128,120,104,117,81,119,68,124,62,130,64,138"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="256,72,430,115"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="182,136,252,118,247,121,184,141"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1DataArraySocket.html#ace65cd7f4fb86d24ef6588508738404c" title="Configures the remote host address and port for subsequent connection attempts." alt="" coords="251,139,435,181"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="203,157,238,159,233,161,204,163"/>
+<area shape="rect" id="Node000010" href="$classAsyncFw_1_1AbstractSocket.html#ac1b9b68ae7fe6c9312d9d713a7b444a9" title="Return Thread that manages the socket." alt="" coords="256,205,430,248"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="183,179,252,200,247,201,182,184"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="484,5,657,48"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="417,69,483,52,478,54,419,74"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="484,72,657,115"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="429,91,470,93,465,94,430,96"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="705,5,879,48"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="657,24,692,26,687,27,658,29"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="927,5,1100,48"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="879,24,914,26,908,27,879,29"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1AbstractSocket.html#a3dd69e137ca3cf50f90607c17bbdc312" title="Return local address bound to this socket interface." alt="" coords="483,139,657,181"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="435,157,470,160,465,160,436,163"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractSocket.html#aa29d033332c09e341d159b2189c774e9" title="Return local network port bound to this socket interface." alt="" coords="483,205,657,248"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="418,179,483,201,478,200,417,184"/>
 </map>
