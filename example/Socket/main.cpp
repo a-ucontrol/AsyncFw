@@ -38,6 +38,13 @@ public:
     });
   }
 
+  AsyncFw::CoroutineAwait<void> coDisconnect() {
+    return AsyncFw::CoroutineAwait<void>([this](AsyncFw::CoroutineHandle _h) {
+      disconnect();
+      disconnectHandle_ = _h;
+    });
+  }
+
 protected:
   void stateEvent() override {
     logDebug() << (server_ ? "Server" : "Client") << "state:" << static_cast<int>(state_);
@@ -56,6 +63,9 @@ protected:
         readHandle_.promise().setData(AsyncFw::DataArray {});
         readHandle_.promise().resume_queued();
         readHandle_ = {};
+      } else if (disconnectHandle_) {
+        disconnectHandle_.promise().resume_queued();
+        disconnectHandle_ = {};
       }
       if (server_) destroy();
     }
@@ -82,6 +92,7 @@ private:
   bool server_ = false;
   AsyncFw::CoroutineHandle h_;
   AsyncFw::CoroutineHandle readHandle_;
+  AsyncFw::CoroutineHandle disconnectHandle_;
   AsyncFw::DataArray rxBuffer_;
 };
 
@@ -127,7 +138,7 @@ int main(int, char **) {
     AsyncFw::DataArray reply = co_await client.coRead();
     logNotice() << "Client received echo:" << reply;
 
-    client.disconnect();
+    co_await client.coDisconnect();
     AsyncFw::MainThread::exit(reply == AsyncFw::DataArray("Hello over TLS!") ? 0 : -1);
   };
   clientTask();

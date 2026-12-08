@@ -138,8 +138,15 @@ $(function(){initNavTree('Socket_2main_8cpp-example.html','',''); });
 <div class="line">    });</div>
 <div class="line">  }</div>
 <div class="line"> </div>
+<div class="line">  <a class="code hl_struct" href="structAsyncFw_1_1CoroutineAwait.html">AsyncFw::CoroutineAwait&lt;void&gt;</a> coDisconnect() {</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_struct" href="structAsyncFw_1_1CoroutineAwait.html">AsyncFw::CoroutineAwait&lt;void&gt;</a>([<span class="keyword">this</span>](AsyncFw::CoroutineHandle _h) {</div>
+<div class="line">      <a id="a3" name="a3"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d">disconnect</a>();</div>
+<div class="line">      disconnectHandle_ = _h;</div>
+<div class="line">    });</div>
+<div class="line">  }</div>
+<div class="line"> </div>
 <div class="line"><span class="keyword">protected</span>:</div>
-<div class="line">  <span class="keywordtype">void</span> <a id="a3" name="a3"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a5db12267a6d2241e81f570463f2d7ef5">stateEvent</a>()<span class="keyword"> override </span>{</div>
+<div class="line">  <span class="keywordtype">void</span> <a id="a4" name="a4"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a5db12267a6d2241e81f570463f2d7ef5">stateEvent</a>()<span class="keyword"> override </span>{</div>
 <div class="line">    logDebug() &lt;&lt; (server_ ? <span class="stringliteral">&quot;Server&quot;</span> : <span class="stringliteral">&quot;Client&quot;</span>) &lt;&lt; <span class="stringliteral">&quot;state:&quot;</span> &lt;&lt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(state_);</div>
 <div class="line">    <span class="keywordflow">if</span> (state_ == Active) {</div>
 <div class="line">      <span class="keywordflow">if</span> (h_) {</div>
@@ -147,26 +154,29 @@ $(function(){initNavTree('Socket_2main_8cpp-example.html','',''); });
 <div class="line">        h_ = {};</div>
 <div class="line">      }</div>
 <div class="line">    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (state_ == Unconnected) {</div>
-<div class="line">      <span class="keywordflow">if</span> (<a id="a4" name="a4"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != None &amp;&amp; <a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != Closed) logError() &lt;&lt; <a id="a5" name="a5"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a7dec1397dbd20b891e20aeb14a253779">errorString</a>();</div>
+<div class="line">      <span class="keywordflow">if</span> (<a id="a5" name="a5"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != None &amp;&amp; <a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != Closed) logError() &lt;&lt; <a id="a6" name="a6"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a7dec1397dbd20b891e20aeb14a253779">errorString</a>();</div>
 <div class="line">      <span class="keywordflow">if</span> (h_) {</div>
 <div class="line">        h_.promise().resume_queued();</div>
 <div class="line">        h_ = {};</div>
 <div class="line">      }</div>
 <div class="line">      <span class="keywordflow">if</span> (readHandle_) {</div>
-<div class="line">        readHandle_.promise().setData(<a id="_a6" name="_a6"></a><a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> {});</div>
+<div class="line">        readHandle_.promise().setData(<a id="_a7" name="_a7"></a><a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> {});</div>
 <div class="line">        readHandle_.promise().resume_queued();</div>
 <div class="line">        readHandle_ = {};</div>
+<div class="line">      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (disconnectHandle_) {</div>
+<div class="line">        disconnectHandle_.promise().resume_queued();</div>
+<div class="line">        disconnectHandle_ = {};</div>
 <div class="line">      }</div>
-<div class="line">      <span class="keywordflow">if</span> (server_) <a id="a7" name="a7"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a73a200f0008dbf9f820bdb2b8a0054cf">destroy</a>();</div>
+<div class="line">      <span class="keywordflow">if</span> (server_) <a id="a8" name="a8"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a73a200f0008dbf9f820bdb2b8a0054cf">destroy</a>();</div>
 <div class="line">    }</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> <a id="a8" name="a8"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a609ec54ec8aed39769d60319c4c15833">readEvent</a>()<span class="keyword"> override </span>{</div>
-<div class="line">    <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> _da = <a id="a9" name="a9"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a374dd4ce66bfcc8a6dcf40b4ba552828">read</a>();</div>
+<div class="line">  <span class="keywordtype">void</span> <a id="a9" name="a9"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a609ec54ec8aed39769d60319c4c15833">readEvent</a>()<span class="keyword"> override </span>{</div>
+<div class="line">    <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> _da = <a id="a10" name="a10"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a374dd4ce66bfcc8a6dcf40b4ba552828">read</a>();</div>
 <div class="line">    <span class="keywordflow">if</span> (_da.empty()) <span class="keywordflow">return</span>;</div>
 <div class="line">    <span class="keywordflow">if</span> (server_) {</div>
 <div class="line">      logInfo() &lt;&lt; <span class="stringliteral">&quot;Server received:&quot;</span> &lt;&lt; _da;</div>
-<div class="line">      <a id="a10" name="a10"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482">write</a>(_da);</div>
+<div class="line">      <a id="a11" name="a11"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482">write</a>(_da);</div>
 <div class="line">      <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">if</span> (readHandle_) {</div>
@@ -182,23 +192,24 @@ $(function(){initNavTree('Socket_2main_8cpp-example.html','',''); });
 <div class="line">  <span class="keywordtype">bool</span> server_ = <span class="keyword">false</span>;</div>
 <div class="line">  AsyncFw::CoroutineHandle h_;</div>
 <div class="line">  AsyncFw::CoroutineHandle readHandle_;</div>
+<div class="line">  AsyncFw::CoroutineHandle disconnectHandle_;</div>
 <div class="line">  <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> rxBuffer_;</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main(<span class="keywordtype">int</span>, <span class="keywordtype">char</span> **) {</div>
 <div class="line">  <span class="comment">// 1. Prepare self-signed TLS credentials for local server and client</span></div>
-<div class="line">  <a id="_a11" name="_a11"></a><a class="code hl_class" href="classAsyncFw_1_1TlsContext.html">AsyncFw::TlsContext</a> srvCtx;</div>
-<div class="line">  srvCtx.<a id="a12" name="a12"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a10b3110e2d30a54d84c276716fb7d10a">generateKey</a>(2048);</div>
-<div class="line">  srvCtx.<a id="a13" name="a13"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#abda15e8e7a7417b458bdade8a5196ec3">generateCertificate</a>({{<span class="stringliteral">&quot;CN&quot;</span>, <span class="stringliteral">&quot;localhost&quot;</span>}}, <span class="stringliteral">&quot;DNS:localhost,IP:127.0.0.1&quot;</span>);</div>
-<div class="line">  srvCtx.<a id="a14" name="a14"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#aa737deca3889536ad8de72d46694afd6">setVerifyPeer</a>(<span class="keyword">false</span>);</div>
+<div class="line">  <a id="_a12" name="_a12"></a><a class="code hl_class" href="classAsyncFw_1_1TlsContext.html">AsyncFw::TlsContext</a> srvCtx;</div>
+<div class="line">  srvCtx.<a id="a13" name="a13"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a10b3110e2d30a54d84c276716fb7d10a">generateKey</a>(2048);</div>
+<div class="line">  srvCtx.<a id="a14" name="a14"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#abda15e8e7a7417b458bdade8a5196ec3">generateCertificate</a>({{<span class="stringliteral">&quot;CN&quot;</span>, <span class="stringliteral">&quot;localhost&quot;</span>}}, <span class="stringliteral">&quot;DNS:localhost,IP:127.0.0.1&quot;</span>);</div>
+<div class="line">  srvCtx.<a id="a15" name="a15"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#aa737deca3889536ad8de72d46694afd6">setVerifyPeer</a>(<span class="keyword">false</span>);</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_class" href="classAsyncFw_1_1TlsContext.html">AsyncFw::TlsContext</a> cliCtx;</div>
-<div class="line">  cliCtx.<a id="a15" name="a15"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a98271f22f48785585546a63f4e3f22af">appendTrusted</a>(srvCtx.<a id="a16" name="a16"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a1f84d5908bb3af689637ef250ddb1467">certificate</a>());</div>
-<div class="line">  cliCtx.<a id="a17" name="a17"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a5106ea9b761649e16dc71187394a5994">setVerifyName</a>(<span class="stringliteral">&quot;localhost&quot;</span>);</div>
+<div class="line">  cliCtx.<a id="a16" name="a16"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a98271f22f48785585546a63f4e3f22af">appendTrusted</a>(srvCtx.<a id="a17" name="a17"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a1f84d5908bb3af689637ef250ddb1467">certificate</a>());</div>
+<div class="line">  cliCtx.<a id="a18" name="a18"></a><a class="code hl_function" href="classAsyncFw_1_1TlsContext.html#a5106ea9b761649e16dc71187394a5994">setVerifyName</a>(<span class="stringliteral">&quot;localhost&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// 2. Start local TLS echo server</span></div>
-<div class="line">  <a id="_a18" name="_a18"></a><a class="code hl_class" href="classAsyncFw_1_1ListenSocket.html">AsyncFw::ListenSocket</a> listener;</div>
-<div class="line">  listener.<a id="a19" name="a19"></a><a class="code hl_variable" href="classAsyncFw_1_1ListenSocket.html#ad0eef1c8a0e89ee08edc4b40d4cb87e4">incoming</a>.<a id="a20" name="a20"></a><a class="code hl_function" href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">connect</a>([&amp;srvCtx](<span class="keywordtype">int</span> fd, <span class="keyword">const</span> std::string &amp;address, <span class="keywordtype">bool</span> *accept) {</div>
+<div class="line">  <a id="_a19" name="_a19"></a><a class="code hl_class" href="classAsyncFw_1_1ListenSocket.html">AsyncFw::ListenSocket</a> listener;</div>
+<div class="line">  listener.<a id="a20" name="a20"></a><a class="code hl_variable" href="classAsyncFw_1_1ListenSocket.html#ad0eef1c8a0e89ee08edc4b40d4cb87e4">incoming</a>.<a id="a21" name="a21"></a><a class="code hl_function" href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">connect</a>([&amp;srvCtx](<span class="keywordtype">int</span> fd, <span class="keyword">const</span> std::string &amp;address, <span class="keywordtype">bool</span> *accept) {</div>
 <div class="line">    logInfo() &lt;&lt; <span class="stringliteral">&quot;Incoming connection from&quot;</span> &lt;&lt; address;</div>
 <div class="line">    <span class="keyword">auto</span> *peer = <span class="keyword">new</span> TlsEchoSocket();</div>
 <div class="line">    peer-&gt;setServerMode(<span class="keyword">true</span>);</div>
@@ -207,7 +218,7 @@ $(function(){initNavTree('Socket_2main_8cpp-example.html','',''); });
 <div class="line">    *accept = <span class="keyword">true</span>;</div>
 <div class="line">  });</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> (!listener.<a id="a21" name="a21"></a><a class="code hl_function" href="classAsyncFw_1_1ListenSocket.html#a426c3b10de20344079571d6708f096ca">listen</a>(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, 10443)) {</div>
+<div class="line">  <span class="keywordflow">if</span> (!listener.<a id="a22" name="a22"></a><a class="code hl_function" href="classAsyncFw_1_1ListenSocket.html#a426c3b10de20344079571d6708f096ca">listen</a>(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, 10443)) {</div>
 <div class="line">    logError(<span class="stringliteral">&quot;Listen failed&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">return</span> -1;</div>
 <div class="line">  }</div>
@@ -216,10 +227,10 @@ $(function(){initNavTree('Socket_2main_8cpp-example.html','',''); });
 <div class="line">  TlsEchoSocket client;</div>
 <div class="line">  client.setContext(cliCtx);</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> clientTask = [&amp;client]() -&gt; <a id="_a22" name="_a22"></a><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask</a> {</div>
+<div class="line">  <span class="keyword">auto</span> clientTask = [&amp;client]() -&gt; <a id="_a23" name="_a23"></a><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask</a> {</div>
 <div class="line">    <span class="keyword">co_await</span> client.coConnect(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, 10443);</div>
-<div class="line">    <span class="keywordflow">if</span> (client.error() != <a id="_a23" name="_a23"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">AsyncFw::AbstractSocket::None</a>) {</div>
-<div class="line">      <a id="a24" name="a24"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a>(-1);</div>
+<div class="line">    <span class="keywordflow">if</span> (client.error() != <a id="_a24" name="_a24"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">AsyncFw::AbstractSocket::None</a>) {</div>
+<div class="line">      <a id="a25" name="a25"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a>(-1);</div>
 <div class="line">      <span class="keyword">co_return</span>;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
@@ -227,13 +238,13 @@ $(function(){initNavTree('Socket_2main_8cpp-example.html','',''); });
 <div class="line">    <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> reply = <span class="keyword">co_await</span> client.coRead();</div>
 <div class="line">    logNotice() &lt;&lt; <span class="stringliteral">&quot;Client received echo:&quot;</span> &lt;&lt; reply;</div>
 <div class="line"> </div>
-<div class="line">    client.disconnect();</div>
+<div class="line">    <span class="keyword">co_await</span> client.coDisconnect();</div>
 <div class="line">    <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a>(reply == <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a>(<span class="stringliteral">&quot;Hello over TLS!&quot;</span>) ? 0 : -1);</div>
 <div class="line">  };</div>
 <div class="line">  clientTask();</div>
 <div class="line"> </div>
 <div class="line">  logNotice() &lt;&lt; <span class="stringliteral">&quot;Start Application&quot;</span>;</div>
-<div class="line">  <span class="keywordtype">int</span> ret = <a id="a25" name="a25"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">AsyncFw::MainThread::exec</a>();</div>
+<div class="line">  <span class="keywordtype">int</span> ret = <a id="a26" name="a26"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">AsyncFw::MainThread::exec</a>();</div>
 <div class="line">  logNotice() &lt;&lt; <span class="stringliteral">&quot;End Application&quot;</span> &lt;&lt; ret;</div>
 <div class="line">  <span class="keywordflow">return</span> ret;</div>
 <div class="line">}</div>
@@ -247,6 +258,7 @@ $(function(){initNavTree('Socket_2main_8cpp-example.html','',''); });
 <div class="ttc" id="aclassAsyncFw_1_1AbstractSocket_html_ab10c09c1cadc705e99866b527fc6cc52"><div class="ttname"><a href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">AsyncFw::AbstractSocket::error</a></div><div class="ttdeci">Error error() const</div><div class="ttdoc">Fetches the most recent runtime error category flag assigned to this socket.</div><div class="ttdef"><b>Definition</b> AbstractSocket.cpp:466</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractTlsSocket_html"><div class="ttname"><a href="classAsyncFw_1_1AbstractTlsSocket.html">AsyncFw::AbstractTlsSocket</a></div><div class="ttdoc">Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard...</div><div class="ttdef"><b>Definition</b> AbstractTlsSocket.h:21</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractTlsSocket_html_a2d9c3d5d540b82fb516f5c56def48a02"><div class="ttname"><a href="classAsyncFw_1_1AbstractTlsSocket.html#a2d9c3d5d540b82fb516f5c56def48a02">AsyncFw::AbstractTlsSocket::connect</a></div><div class="ttdeci">bool connect(const std::string &amp;, uint16_t) override</div><div class="ttdoc">Initiates an outbound client TCP connection, automatically determining the TLS role.</div><div class="ttdef"><b>Definition</b> AbstractTlsSocket.cpp:69</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1AbstractTlsSocket_html_af52f94f709ab74eace61da79cbd8af7d"><div class="ttname"><a href="classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d">AsyncFw::AbstractTlsSocket::disconnect</a></div><div class="ttdeci">void disconnect() override</div><div class="ttdoc">Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe.</div><div class="ttdef"><b>Definition</b> AbstractTlsSocket.cpp:75</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1DataArray_html"><div class="ttname"><a href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a></div><div class="ttdoc">The DataArray class, provides an array of bytes.</div><div class="ttdef"><b>Definition</b> DataArray.h:24</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1FunctionConnector_html_ae1f65144956b3b1247d58614e4080f63"><div class="ttname"><a href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">AsyncFw::FunctionConnector::connect</a></div><div class="ttdeci">AbstractFunctionConnector::Connection &amp; connect(F f) const</div><div class="ttdoc">Establishes a connection to a callable target.</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1ListenSocket_html"><div class="ttname"><a href="classAsyncFw_1_1ListenSocket.html">AsyncFw::ListenSocket</a></div><div class="ttdoc">Server-side socket wrapper specialized for listening and accepting incoming network connections.</div><div class="ttdef"><b>Definition</b> ListenSocket.h:20</div></div>
