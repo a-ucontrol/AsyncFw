@@ -74,7 +74,7 @@ DataArray DataArray::uncompress(const DataArrayView &v) {
   DataArray _u;
   try {
     _u.resize(_size);
-  } catch (std::exception &e) {
+  } catch (const std::exception &e) {
     console_msg("DataArray", "uncompress failed: " + e.what());
     return {};
   }
@@ -168,7 +168,7 @@ struct DataStream::Private {
     }
     try {
       _v.resize(_s);
-    } catch (std::exception &) { fail = true; };
+    } catch (const std::exception &) { fail = true; };
   }
   void w(int, const uint8_t *);
   void r(int, uint8_t *);
@@ -420,7 +420,7 @@ void DataStream::Private::w(int size, const uint8_t *p) {
   if (!size) return;
   try {
     data->insert(data->end(), p, p + size);
-  } catch (std::exception &) { fail = true; }
+  } catch (const std::exception &) { fail = true; }
 }
 
 void DataStream::Private::r(int size, uint8_t *p) {

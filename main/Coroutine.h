@@ -128,6 +128,11 @@ public:
   }
 
   CoroutineInvokeAwait &&operator co_await() && noexcept { return std::forward<CoroutineInvokeAwait>(*this); }
+  /*
+  Prevent storing the awaitable in an lvalue variable (e.g. auto _a = coInvoke(f, Temp{}); co_await _a;).
+  Because _a holds references (Args...), temporary arguments only survive until the end of the
+  full-expression containing coInvoke(...).
+  */
   CoroutineInvokeAwait &&operator co_await() & = delete;
 
 private:

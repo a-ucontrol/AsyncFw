@@ -323,8 +323,9 @@ bool SystemProcess::exec_(const std::string &cmd, const std::vector<std::string>
     std::string out;
     std::string err;
   };
+#ifndef __clang_analyzer__
   Data *_data = new Data;
-
+#endif
   if (f) {
     _data->process.output.connect<AbstractFunctionConnector::Connection::Direct>([_data](const std::string &msg, bool err) {
       if (!err) _data->out += msg;

@@ -900,7 +900,7 @@ bool AbstractThread::invokeTask(AbstractTask *task) const {
 void AbstractThread::start() {
   std::unique_lock<std::mutex> lock(private_.mutex);
   if (private_.state && private_.state != Private::Finished) {
-    console_msg("AbstractThread " + LOG_THREAD_NAME, "thread already running or starting, or thread id not null");
+    console_msg("AbstractThread " + LOG_THREAD_NAME, "thread already in active state");
     return;
   }
   private_.state = Private::WaitStarted;

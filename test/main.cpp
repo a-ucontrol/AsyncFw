@@ -1822,9 +1822,11 @@ void test_exit_signal_from_main() {
 void test_exit_signal_from_worker() {
   Thread worker("SignalSender");
 
-  // Subscribe BEFORE start(): start() only waits for setId(), and the
-  // worker reaches startedEvent() (which emits started()) potentially
-  // before start() returns. Subscribing after start() races with the
+  // Subscribe BEFORE start(): AbstractThread::start() waits until the
+  // new thread calls makeCurrent() (publishing its thread-local AsyncFw
+  // context and changing the state to Started). The worker then enters
+  // exec(), which calls startedEvent() and emits started(); that emission
+  // can happen before start() returns. Subscribing afterward can miss the
   // first (and only) emit — workerTid would stay 0 forever.
   std::atomic<std::uintptr_t> workerTid {0};
   FunctionConnectionGuard g = worker.started.connect([&workerTid]() { workerTid.store(reinterpret_cast<std::uintptr_t>(::pthread_self())); });

@@ -22,9 +22,9 @@
 //   - visitor runs on the worker thread (sockets_ is only stable there)
 //   - sockets() takes ownership of the internal Invocable wrapper
 //   - socket pointers passed to the visitor are valid only inside the call
-//   - sockets() is safe to call from any thread: it re-enters on the
-//     pool owner, which serializes with start()/setId() of newly created
-//     workers (fixes the data race on AbstractThread::id()).
+//   - sockets() is safe to call from any thread: it runs the pool-level
+//     enumeration on the owner, copies the worker list under the pool
+//     mutex, then synchronously visits each worker to read its sockets_.
 //
 // State-observation notes
 // -----------------------
@@ -998,25 +998,20 @@ void test_sockets_server_side(AbstractThread *poolOwner) {
     return;
   }
 
-  // IMPORTANT: every server->sockets() call goes through poolOwner.
+  // IMPORTANT: every server->sockets() call in this probe is made on
+  // poolOwner, the server's owner thread.
   //
-  // incomingConnection() runs on poolOwner and does, in this order:
-  //   1) new Thread(name, this)   -> appendThread() under pool->mutex
-  //      (the Thread is now visible in threads_)
-  //   2) thread->start()          -> blocks until setId() completes in
-  //      the new thread
+  // DataArrayTcpServer::incomingConnection() is delivered by the listener
+  // on that owner thread. Under the pool mutex it registers a new worker
+  // and increments sockets_count_; after releasing the mutex it starts
+  // the worker (when needed), then synchronously creates the accepted
+  // socket on that worker.
   //
-  // There is a window between (1) and the end of (2) where a Thread is
-  // visible in threads_ but its id() is still the default-constructed
-  // value, being concurrently written by setId() on the new thread. If
-  // sockets() runs on a foreign thread during this window, invoke() ->
-  // id() reads that field concurrently with setId()'s write.
-  //
-  // AbstractThread::id() is safe *by contract* only after start() has
-  // returned. Serializing sockets() on poolOwner closes the window:
-  // start() blocks poolOwner until setId() is done, so any sockets()
-  // task queued on poolOwner runs strictly after the new worker's id
-  // is stable.
+  // DataArrayAbstractTcp::sockets() dispatches its enumeration to the
+  // pool owner, copies the worker list under the pool mutex, then
+  // synchronously invokes each worker to inspect that worker's sockets_.
+  // Thus this query is ordered with listener callbacks on the owner,
+  // while each worker's sockets_ is read on its owning worker.
   std::atomic<bool> listenOk {false};
   poolOwner->invoke([&]() { listenOk = server->listen("127.0.0.1", port); }, true);
   EXPECT_MSG(listenOk.load(), "server.listen(" + std::to_string(port) + ") failed");
@@ -1130,12 +1125,12 @@ void test_sockets_move_only_functor(AbstractThread *poolOwner) {
 // can drain the stop-tasks. Using the global Main thread would make the
 // test order-sensitive.
 //
-// Why sockets() is invoked via poolOwner.invoke(..., true). The pool's
-// sockets() walks threads() and, for each worker, calls invoke() which
-// reads id(). AbstractThread::id() is only safe after start() has
-// returned (see Probe H comments). Serializing sockets() on the owner
-// closes the id()/setId() race window that the earlier version of this
-// reproducer was hitting.
+// Why sockets() is invoked via poolOwner.invoke(..., true). This places
+// the server's pool-level query on its owner event loop. DataArrayAbstractTcp
+// copies the worker list under the pool mutex there, then synchronously
+// invokes each worker to inspect its own sockets_. The explicit owner
+// invocation keeps the query ordered with listener callbacks and teardown
+// tasks; each worker's socket list is inspected on that worker.
 //
 // Why both server and client must live on `poolOwner` (NOT on `testMain`):
 // `testMain`'s event loop is blocked inside the outer `testMain.invoke(..., true)`

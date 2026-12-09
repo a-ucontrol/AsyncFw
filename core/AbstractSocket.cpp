@@ -647,7 +647,7 @@ void AbstractSocket::pollEvent(int _e) {
         private_.errorString = "Read error";
         private_.error = Read;
       }
-      lsDebug() << LogStream::Color::Red << private_.errorString << "(check available)" << fd_ << private_.rs;
+      lsDebug() << ((private_.error == Closed) ? LogStream::Color::DarkGreen : LogStream::Color::Red) << private_.errorString << "(check available)" << fd_ << private_.rs;
       close();
       return;
     }

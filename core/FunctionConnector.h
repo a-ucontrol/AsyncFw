@@ -50,7 +50,7 @@ public:
     /** @enum Type @brief Specifies how a particular receiver slot should be invoked relative to the sender's thread.
     @details Defines the precise execution context and thread synchronization semantics for a specific connection instance during event dispatching. */
     enum Type : uint8_t {
-      Auto = AbstractFunctionConnector::Auto,      ///< Evaluates the context at runtime. Uses Direct if the sender and receiver share the same thread ID, otherwise uses Queued.
+      Auto = AbstractFunctionConnector::Auto,      ///< Evaluates the context at runtime. Uses Direct if AbstractThread::current() matches the receiver's captured thread, otherwise uses Queued.
       Direct = AbstractFunctionConnector::Direct,  ///< Invokes the receiver slot immediately inside the sender's thread. No context switching occurs.
       Queued = AbstractFunctionConnector::Queued,  ///< Posts a task containing a copy of the arguments into the receiver thread's event loop. Execution is asynchronous.
       Sync = AbstractFunctionConnector::Sync,      ///< Dispatches the invocation to the receiver's thread loop, but blocks the sender's thread until execution completes.
@@ -120,7 +120,7 @@ public:
   void operator()(Args... args) const {
     std::lock_guard<mutex_t> lock(list->mutex);
     for (const AbstractFunctionConnector::Connection *c : *list) {
-      if (c->type_ == Connection::Direct || (c->type_ != Connection::Queued && c->thread_->id() == std::this_thread::get_id())) {
+      if (c->type_ == Connection::Direct || (c->type_ != Connection::Queued && AbstractThread::current() == c->thread_)) {
         (static_cast<const Connection *>(c)->f_)->invoke(args...);
         continue;
       }

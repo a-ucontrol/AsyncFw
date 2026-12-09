@@ -156,7 +156,7 @@ Protected Member Functions</h2></td></tr>
 <p>Specifies how a particular receiver slot should be invoked relative to the sender's thread. </p>
 <p>Defines the precise execution context and thread synchronization semantics for a specific connection instance during event dispatching. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a860b83046c90e62d768e0acde74626c6af3aceaa2c172acce94b8685ce05697b7" name="a860b83046c90e62d768e0acde74626c6af3aceaa2c172acce94b8685ce05697b7"></a>Auto&#160;</td><td class="fielddoc"><p>Evaluates the context at runtime. Uses Direct if the sender and receiver share the same thread ID, otherwise uses Queued. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a860b83046c90e62d768e0acde74626c6af3aceaa2c172acce94b8685ce05697b7" name="a860b83046c90e62d768e0acde74626c6af3aceaa2c172acce94b8685ce05697b7"></a>Auto&#160;</td><td class="fielddoc"><p>Evaluates the context at runtime. Uses Direct if <a class="el" href="classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread.">AbstractThread::current()</a> matches the receiver's captured thread, otherwise uses Queued. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a860b83046c90e62d768e0acde74626c6a64d3a4cb989751b7834f3fa0cb7a0021" name="a860b83046c90e62d768e0acde74626c6a64d3a4cb989751b7834f3fa0cb7a0021"></a>Direct&#160;</td><td class="fielddoc"><p>Invokes the receiver slot immediately inside the sender's thread. No context switching occurs. </p>
 </td></tr>
