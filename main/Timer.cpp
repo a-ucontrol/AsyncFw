@@ -66,11 +66,12 @@ Timer::Single::~Single() {
 
 void Timer::Single::cancel() {
   if (!t_) return;
-  if (t_->id_ >= 0) {
-    t_->thread_->removeTimer(t_->id_);
-    t_->id_ = -1;
-  }
   t_->st_ = nullptr;
+  if (t_->id_ >= 0) {
+    int _id = t_->id_;
+    t_->id_ = -1;
+    t_->thread_->removeTimer(_id);
+  }
   t_ = nullptr;
 }
 

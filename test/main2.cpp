@@ -1891,6 +1891,19 @@ void test_timer_single_and_guard() {
     done = true;
   }, true);
 
+  // 6. SingleGuard переживает завершение потока (removeTimer выполняется синхронно)
+  std::atomic<bool> firedAfterQuit {false};
+  {
+    Thread t2("timer-single-after-quit");
+    t2.start();
+    Timer::SingleGuard stAfterQuit;
+    t2.invoke([&]() { stAfterQuit = Timer::single(60000, [&]() { firedAfterQuit = true; }); }, true);
+    t2.quit();
+    t2.waitFinished();
+    // ~stAfterQuit сработает здесь, когда t2 уже в состоянии Finished
+  }
+
+  EXPECT_MSG(!firedAfterQuit.load(), "SingleGuard destroyed after thread finished must not fire or crash");
   EXPECT(done.load());
   EXPECT_MSG(firedFireAndForget.load() == 1, "fire-and-forget timer must fire once");
   EXPECT_MSG(firedCancelled.load() == 0, "explicitly cancelled Single must not fire");
