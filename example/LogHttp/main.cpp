@@ -241,37 +241,113 @@ constexpr std::string_view kFaviconSvg = R"SVG(<svg xmlns="http://www.w3.org/200
 
 const std::vector<uint8_t> kFaviconData(kFaviconSvg.begin(), kFaviconSvg.end());
 
+// Minimal RFC 6455 client used by --tst mode.
+// Server->client frames are never masked (RFC 6455 §5.1); a masked frame
+// is a protocol violation and terminates the connection.
+// Fragmentation (opcode 0x0) is not supported: HttpServer always sends
+// complete TEXT/BINARY frames.
 class WsClient : public AbstractSocket {
 public:
+  // NOTE: the string_view points into buf_ and is valid only for the
+  // duration of the synchronous slot invocation.
   FunctionConnector<std::string_view>::Protected<WsClient> received;
+
   void start(const std::string &addr, uint16_t port) { connect(addr, port); }
 
 protected:
   void stateEvent() override {
-    if (state_ == Active) write("GET /ws HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n");
+    if (state_ != Active) return;
+    write(
+        "GET /ws HTTP/1.1\r\n"
+        "Host: localhost\r\n"
+        "Upgrade: websocket\r\n"
+        "Connection: Upgrade\r\n"
+        "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n"
+        "Sec-WebSocket-Version: 13\r\n"
+        "\r\n");
   }
+
   void readEvent() override {
     buf_ += read();
-    std::string_view sv = buf_.view();
-    if (!upgraded_) {
-      std::size_t p = sv.find("\r\n\r\n");
-      if (p == std::string_view::npos) return;
-      if (sv.substr(0, p).find(" 101 ") == std::string_view::npos) {
+
+    // Drain everything accumulated in buf_: one read() may carry the
+    // handshake tail plus several frames, or a partial frame.
+    for (;;) {
+      std::string_view sv = buf_.view();
+
+      if (!upgraded_) {
+        std::size_t p = sv.find("\r\n\r\n");
+        if (p == std::string_view::npos) return;
+        if (sv.substr(0, p).find(" 101 ") == std::string_view::npos) {
+          logError() << "WsClient: handshake failed";
+          disconnect();
+          return;
+        }
+        upgraded_ = true;
+        buf_.erase(buf_.begin(), buf_.begin() + p + 4);
+        continue;  // a frame may already sit in the same read()
+      }
+
+      if (sv.size() < 2) return;
+
+      const uint8_t b0 = static_cast<uint8_t>(sv[0]);
+      const uint8_t b1 = static_cast<uint8_t>(sv[1]);
+      const uint8_t opcode = b0 & 0x0F;
+      const bool fin = (b0 & 0x80) != 0;
+
+      if (b1 & 0x80) {  // MASK: server->client frames must not be masked
+        logError() << "WsClient: masked frame from server";
         disconnect();
         return;
       }
-      upgraded_ = true;
-      buf_.erase(buf_.begin(), buf_.begin() + p + 4);
-      sv = buf_.view();
+
+      std::size_t off = 2;
+      std::size_t len = b1 & 0x7F;
+
+      if (len == 126) {
+        if (sv.size() < 4) return;
+        len = (static_cast<std::size_t>(static_cast<uint8_t>(sv[2])) << 8) | static_cast<std::size_t>(static_cast<uint8_t>(sv[3]));
+        off = 4;
+      } else if (len == 127) {
+        if (sv.size() < 10) return;
+        if (static_cast<uint8_t>(sv[2]) & 0x80) {  // MSB must be 0
+          logError() << "WsClient: invalid 64-bit payload length";
+          disconnect();
+          return;
+        }
+        len = 0;
+        for (int i = 0; i < 8; ++i) len = (len << 8) | static_cast<std::size_t>(static_cast<uint8_t>(sv[2 + i]));
+        off = 10;
+      }
+
+      // sv.size() >= off is guaranteed by the checks above, so this
+      // subtraction cannot underflow and off + len cannot overflow.
+      if (len > sv.size() - off) return;  // incomplete payload, wait for more
+
+      if (opcode == 0x8) {  // CLOSE
+        buf_.erase(buf_.begin(), buf_.begin() + off + len);
+        disconnect();
+        return;
+      }
+
+      if (opcode == 0x9 || opcode == 0xA) {  // PING / PONG: skip, no payload delivery
+        buf_.erase(buf_.begin(), buf_.begin() + off + len);
+        continue;
+      }
+
+      if (!fin || (opcode != 0x1 && opcode != 0x2)) {
+        logError() << "WsClient: unsupported frame, opcode:" << opcode << "fin:" << fin;
+        disconnect();
+        return;
+      }
+
+      // Emit before erase: the slot sees a valid view into buf_.
+      received(sv.substr(off, len));
+      buf_.erase(buf_.begin(), buf_.begin() + off + len);
+
+      // A slot may have called disconnect()/close().
+      if (state_ != Active) return;
     }
-    if (sv.size() < 2) return;
-    std::size_t off = 2, len = static_cast<uint8_t>(sv[1]) & 0x7F;
-    if (len == 126) {
-      if (sv.size() < 4) return;
-      len = (static_cast<uint8_t>(sv[2]) << 8) | static_cast<uint8_t>(sv[3]);
-      off = 4;
-    }
-    if (sv.size() >= off + len) received(sv.substr(off, len));
   }
 
 private:
