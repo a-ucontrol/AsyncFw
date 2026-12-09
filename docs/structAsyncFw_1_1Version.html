@@ -140,7 +140,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Returns a numerical version string based on the closest tag and commit distance. </p>
 <p>Extracts the version formatted as Major.Minor.Patch.CommitCount, where the final digit represents the exact number of commits made after the last baseline tag. </p><dl class="section return"><dt>Returns</dt><dd>A string containing the core version layout (e.g., "1.3.2.7"). </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Log_2main_8cpp-example.html#a6">Log/main.cpp</a>, and <a class="el" href="LogTcp_2main_8cpp-example.html#a24">LogTcp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Log_2main_8cpp-example.html#a6">Log/main.cpp</a>, <a class="el" href="LogHttp_2main_8cpp-example.html#_a35">LogHttp/main.cpp</a>, and <a class="el" href="LogTcp_2main_8cpp-example.html#a24">LogTcp/main.cpp</a>.</dd>
 </dl>
 
 </div>
@@ -172,7 +172,7 @@ Static Public Member Functions</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>If the resulting string ends with the "-m" suffix, it indicates that the binary was compiled from a "dirty" working directory containing uncommitted changes. </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>If the source code is built directly from a released source archive/tarball (e.g., downloaded from <a href="https://github.com/a-ucontrol/AsyncFw/archive/refs/tags/v1.3.2.tar.gz">https://github.com/a-ucontrol/AsyncFw/archive/refs/tags/v1.3.2.tar.gz</a>), the underlying Git repository metadata will be unavailable, and this method will return "unknown". </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>A string containing full Git deployment details (e.g., "main/v1.3.2-7-g5362f7fd-m"). </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Log_2main_8cpp-example.html#a7">Log/main.cpp</a>, and <a class="el" href="LogTcp_2main_8cpp-example.html#a25">LogTcp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Log_2main_8cpp-example.html#a7">Log/main.cpp</a>, <a class="el" href="LogHttp_2main_8cpp-example.html#_a36">LogHttp/main.cpp</a>, and <a class="el" href="LogTcp_2main_8cpp-example.html#a25">LogTcp/main.cpp</a>.</dd>
 </dl>
 
 </div>

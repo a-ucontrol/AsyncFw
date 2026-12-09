@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classAsyncFw_1_1Instance.html#a3c6c90c36f431613e8fcfd0c195fdbe0":[2,0,0,32,2],
 "classAsyncFw_1_1Instance.html#a6f25472f8b38f5cd6fa3d681919bf50a":[2,0,0,32,0],
 "classAsyncFw_1_1Instance.html#ad3082d43d5fbacbb414b6a983ea7702a":[2,0,0,32,1],
 "classAsyncFw_1_1ListenSocket.html":[2,0,0,33],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "invocable_8hpp_source.html":[3,0,0,10],
 "log-types_8hpp_source.html":[3,0,1,15],
 "mdns-types_8h_source.html":[3,0,1,18],
-"pages.html":[],
-"structAsyncFw_1_1AnyData.html":[2,0,0,3]
+"pages.html":[]
 };

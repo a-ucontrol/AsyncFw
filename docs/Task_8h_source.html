@@ -133,16 +133,16 @@ $(function(){initNavTree('Task_8h_source.html','',''); });
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368">   41</a></span>  <a class="code hl_function" href="classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368">Task</a>(F &amp;&amp;function, <a class="code hl_class" href="classAsyncFw_1_1AbstractThread.html">AbstractThread</a> *thread = <span class="keyword">nullptr</span>) : <a class="code hl_function" href="classAsyncFw_1_1AbstractTask.html#a0f1750e42ee13dd969f72fb99ef310b4">AbstractTask</a>(thread), function(std::move(function)) {}</div>
 <div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classAsyncFw_1_1Task.html#af8d5f8f89323935f98976293c1b16300">   43</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classAsyncFw_1_1Task.html#af8d5f8f89323935f98976293c1b16300">operator()</a>()<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    running_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    running_.store(<span class="keyword">true</span>, std::memory_order_relaxed);</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">if</span> (!thread_) {</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>      function(&amp;<a class="code hl_variable" href="structAsyncFw_1_1AnyData.html#adc2b97818be013fcf912ca9c8e086fa3">data_</a>);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>      running_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>      running_.store(<span class="keyword">false</span>, std::memory_order_relaxed);</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>      <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    thread_-&gt;invoke([_p = shared_from_this()]() {</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>      <a class="code hl_function" href="classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368">Task&lt;F&gt;</a> *_task = <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368">Task&lt;F&gt;</a> *<span class="keyword">&gt;</span>(_p.get());</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>      _task-&gt;function(&amp;_task-&gt;<a class="code hl_variable" href="structAsyncFw_1_1AnyData.html#adc2b97818be013fcf912ca9c8e086fa3">data_</a>);</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>      _task-&gt;running_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>      _task-&gt;running_.store(<span class="keyword">false</span>, std::memory_order_relaxed);</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    });</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  }</div>
 </div>

@@ -17,6 +17,7 @@ var examples =
     [ "ListenSocket/main.cpp", "ListenSocket_2main_8cpp-example.html", null ],
     [ "Log/main.cpp", "Log_2main_8cpp-example.html", null ],
     [ "LogTcp/main.cpp", "LogTcp_2main_8cpp-example.html", null ],
+    [ "LogHttp/main.cpp", "LogHttp_2main_8cpp-example.html", null ],
     [ "MulticastDns/main.cpp", "MulticastDns_2main_8cpp-example.html", null ],
     [ "Socket/main.cpp", "Socket_2main_8cpp-example.html", null ],
     [ "Stdin/main.cpp", "Stdin_2main_8cpp-example.html", null ],

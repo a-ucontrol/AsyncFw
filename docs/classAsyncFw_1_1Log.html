@@ -264,10 +264,10 @@ ItemList&#160;</td><td class="memItemRight"><b>dataBase</b></td></tr>
 <tr class="memitem:a45bdfd165ceb42f525a0b094d0aea6b3 inherit pro_attribs_classAsyncFw_1_1Rrd" id="r_a45bdfd165ceb42f525a0b094d0aea6b3"><td class="memItemLeft">
 bool&#160;</td><td class="memItemRight"><b>readOnly</b> = false</td></tr>
 <tr class="inherit_header pro_attribs_classAsyncFw_1_1AbstractLog"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classAsyncFw_1_1AbstractLog')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classAsyncFw_1_1AbstractLog.html">AsyncFw::AbstractLog</a></td></tr>
-<tr class="memitem:a36fc67bff7a22b209004cd818ff49895 inherit pro_attribs_classAsyncFw_1_1AbstractLog" id="r_a36fc67bff7a22b209004cd818ff49895"><td class="memItemLeft">
-uint8_t&#160;</td><td class="memItemRight"><b>level</b> = <a class="el" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37">LogStream::Trace</a></td></tr>
-<tr class="memitem:ac3ec4b0a1d9fe5d3b6c8d497b901c76c inherit pro_attribs_classAsyncFw_1_1AbstractLog" id="r_ac3ec4b0a1d9fe5d3b6c8d497b901c76c"><td class="memItemLeft">
-uint8_t&#160;</td><td class="memItemRight"><b>consoleLevel</b> = <a class="el" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37">LogStream::Trace</a></td></tr>
+<tr class="memitem:adaa08e9486301b016b6d9ce79b3c69cb inherit pro_attribs_classAsyncFw_1_1AbstractLog" id="r_adaa08e9486301b016b6d9ce79b3c69cb"><td class="memItemLeft">
+std::atomic&lt; uint8_t &gt;&#160;</td><td class="memItemRight"><b>level</b> {<a class="el" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37">LogStream::Trace</a>}</td></tr>
+<tr class="memitem:a91261ce2b833f972961963576e904843 inherit pro_attribs_classAsyncFw_1_1AbstractLog" id="r_a91261ce2b833f972961963576e904843"><td class="memItemLeft">
+std::atomic&lt; uint8_t &gt;&#160;</td><td class="memItemRight"><b>consoleLevel</b> {<a class="el" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37">LogStream::Trace</a>}</td></tr>
 <tr class="memitem:aa690a523110e823ad7dbcb9bb6194c52 inherit pro_attribs_classAsyncFw_1_1AbstractLog" id="r_aa690a523110e823ad7dbcb9bb6194c52"><td class="memItemLeft">
 int&#160;</td><td class="memItemRight"><b>queueLimit</b> = 128</td></tr>
 <tr class="memitem:a07957c52a66bc15571aa080571da9aa3 inherit pro_attribs_classAsyncFw_1_1AbstractLog" id="r_a07957c52a66bc15571aa080571da9aa3"><td class="memItemLeft">
@@ -353,7 +353,7 @@ void&#160;</td><td class="memItemRight"><b>stopTimer</b> (int *)</td></tr>
 <div class="line">  <span class="keywordflow">return</span> ret;</div>
 <div class="line">}</div>
 </div><!-- fragment --> </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogTcp_2main_8cpp-example.html#_a8">LogTcp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogHttp_2main_8cpp-example.html#_a6">LogHttp/main.cpp</a>, and <a class="el" href="LogTcp_2main_8cpp-example.html#_a8">LogTcp/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a6b0ce40bc2e34f4b435894701194dc26" name="a6b0ce40bc2e34f4b435894701194dc26"></a>

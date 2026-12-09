@@ -374,8 +374,8 @@ int main(int argc, char *argv[]) {
       http.close();
       MainThread::exit(payload.find("Version:") != std::string_view::npos ? 0 : -1);
     });
-    tstTimeout = Timer::single(3000, []() {
-      logError() << "MiscExample --tst timeout";
+    tstTimeout = Timer::single(1000, []() {
+      logError() << "timeout";
       MainThread::exit(-1);
     });
     tstClient.start("127.0.0.1", 18080);

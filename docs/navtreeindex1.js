@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"classAsyncFw_1_1AbstractTlsSocket.html#a7244e3b461e0012dab1d9c3b1c0db78e":[2,0,0,2,10],
 "classAsyncFw_1_1AbstractTlsSocket.html#a75c2ff2d05c2d228ee92a33d755ca42f":[2,0,0,2,1],
 "classAsyncFw_1_1AbstractTlsSocket.html#a7800254e24419820e105e863c0266ac4":[2,0,0,2,0],
 "classAsyncFw_1_1AbstractTlsSocket.html#a84a79c1f921e96efd6b4f47cd7cd91e0":[2,0,0,2,12],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b":[2,0,0,30,3],
 "classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786":[2,0,0,30,10],
 "classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d":[2,0,0,30,1],
-"classAsyncFw_1_1Instance.html":[2,0,0,32],
-"classAsyncFw_1_1Instance.html#a3c6c90c36f431613e8fcfd0c195fdbe0":[2,0,0,32,2]
+"classAsyncFw_1_1Instance.html":[2,0,0,32]
 };
