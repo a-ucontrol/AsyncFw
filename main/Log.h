@@ -56,8 +56,8 @@ protected:
 
   void startTimer(int *, int);
   void stopTimer(int *);
-  uint8_t level = LogStream::Trace;
-  uint8_t consoleLevel = LogStream::Trace;
+  std::atomic<uint8_t> level {LogStream::Trace};
+  std::atomic<uint8_t> consoleLevel {LogStream::Trace};
   int queueLimit = 128;
   Thread *thread_;
 

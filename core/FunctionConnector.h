@@ -175,7 +175,7 @@ protected:
     If operator() were called in a loop, the very first receiver would empty out (steal resources from) the arguments, leaving subsequent subscribers with moved-from, empty objects.
     */
     virtual void invoke(Args &...args) = 0;
-    std::atomic_int ref_ = 1;
+    std::atomic_int ref_ {1};
   };
   struct QueuedTask : public AbstractThread::AbstractTask {
   public:

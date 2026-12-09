@@ -72,7 +72,8 @@ bool File::exists() const { return std::filesystem::exists(private_.fn); }
 
 DataArray File::read(std::size_t s) {
   if (private_.f.fail() || !private_.f.is_open()) return {};
-  std::size_t v = (private_.fs > static_cast<std::size_t>(tellg())) ? (private_.fs - tellg()) : 0;
+  std::size_t v = tellg();
+  v = (private_.fs > v) ? (private_.fs - v) : 0;
   std::size_t _s = s > v ? v : s;
   DataArray _da;
   if (_s > 0) {

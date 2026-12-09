@@ -51,7 +51,7 @@ struct TlsContext::Private {
   std::string verifyName;
 
   int serial = 0;
-  std::atomic_int ref = 1;
+  std::atomic_int ref {1};
   uint8_t ignoreErrors = 0;
 };
 
@@ -99,7 +99,7 @@ TlsContext::TlsContext() { private_ = new Private; }
 
 TlsContext::TlsContext(const TlsContext &_d) {
   private_ = _d.private_;
-  private_->ref++;
+  private_->ref.fetch_add(1, std::memory_order_relaxed);
 }
 
 TlsContext::TlsContext(const DataArray &k, const DataArray &c, const DataArrayList &t, const std::string &n, IgnoreErrors ie) : TlsContext() {
@@ -111,12 +111,12 @@ TlsContext::TlsContext(const DataArray &k, const DataArray &c, const DataArrayLi
 }
 
 TlsContext::~TlsContext() {
-  if (!--private_->ref) delete private_;
+  if (private_->ref.fetch_sub(1, std::memory_order_acq_rel) == 1) delete private_;
 }
 
 TlsContext &TlsContext::operator=(const TlsContext &_d) {
-  _d.private_->ref++;
-  if (!--private_->ref) delete private_;
+  _d.private_->ref.fetch_add(1, std::memory_order_relaxed);
+  if (private_->ref.fetch_sub(1, std::memory_order_acq_rel) == 1) delete private_;
   private_ = _d.private_;
   return *this;
 }

@@ -65,15 +65,9 @@ void AbstractLog::setHideDuplicates(bool b) {
   thread_->invoke([this, b]() { hideDuplicates = b; }, true);
 }
 
-void AbstractLog::setLevel(int i) {
-  AbstractThread::LockGuard lock = thread_->lockGuard();
-  level = i;
-}
+void AbstractLog::setLevel(int i) { level.store(i, std::memory_order_relaxed); }
 
-void AbstractLog::setConsoleLevel(int i) {
-  AbstractThread::LockGuard lock = thread_->lockGuard();
-  consoleLevel = i;
-}
+void AbstractLog::setConsoleLevel(int i) { consoleLevel.store(i, std::memory_order_relaxed); }
 
 void AbstractLog::setFilter(const std::vector<std::string> &f) {
   AbstractThread::LockGuard lock = thread_->lockGuard();
@@ -82,10 +76,10 @@ void AbstractLog::setFilter(const std::vector<std::string> &f) {
 
 void AbstractLog::append(const Message &m) {
   int i = m.type & 0x07;
+  if (i > level.load(std::memory_order_relaxed) && i > consoleLevel.load(std::memory_order_relaxed)) return;
   int size;
   {  //lock scope
     AbstractThread::LockGuard lock = thread_->lockGuard();
-    if (i > level && i > consoleLevel) return;
     if (!filter.empty()) {
       bool b = false;
       for (const std::string &str : filter) {
@@ -151,7 +145,7 @@ void AbstractLog::process(const Message &m) {
 }
 
 void AbstractLog::output(const Message &m) {
-  if ((m.type & 0x0F) <= consoleLevel) { LogStream::console_output(m, flags); }
+  if ((m.type & 0x0F) <= consoleLevel.load(std::memory_order_relaxed)) LogStream::console_output(m, flags);
 }
 
 void AbstractLog::timerTask(int timerId) {
@@ -227,7 +221,7 @@ void Log::finality() {
 void Log::output(const Message &m) {
   int i = m.type & 0x07;
   AbstractLog::output(m);
-  if (i <= level) {
+  if (i <= level.load(std::memory_order_relaxed)) {
     Rrd::append(rrdItemFromMessage(m));
     if (!thread_->running()) return;
     if (AbstractThread::current() != thread_) { console_msg("Log", "output executed from different thread, log thread: " + thread_->name() + ", current thread: " + AbstractThread::current()->name()); }

@@ -11,7 +11,4 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 AsyncFw::AbstractTask::AbstractTask(AbstractThread *thread) : thread_(thread) { lsTrace(); }
 AsyncFw::AbstractTask::~AbstractTask() { lsTrace(); }
 
-bool AsyncFw::AbstractTask::running() {
-  lsDebug() << static_cast<bool>(running_);
-  return running_;
-}
+bool AsyncFw::AbstractTask::running() { return running_.load(std::memory_order_relaxed); }

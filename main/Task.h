@@ -41,16 +41,16 @@ public:
   Task(F &&function, AbstractThread *thread = nullptr) : AbstractTask(thread), function(std::move(function)) {}
   /** @brief Invokes the internal callable function, safely passing a pointer to the encapsulated AnyData. */
   void operator()() override {
-    running_ = true;
+    running_.store(true, std::memory_order_relaxed);
     if (!thread_) {
       function(&data_);
-      running_ = false;
+      running_.store(false, std::memory_order_relaxed);
       return;
     }
     thread_->invoke([_p = shared_from_this()]() {
       Task<F> *_task = static_cast<Task<F> *>(_p.get());
       _task->function(&_task->data_);
-      _task->running_ = false;
+      _task->running_.store(false, std::memory_order_relaxed);
     });
   }
 

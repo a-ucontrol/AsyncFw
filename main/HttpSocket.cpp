@@ -220,7 +220,7 @@ void HttpSocket::readEvent() {
 }
 
 void HttpSocket::writeEvent() {
-  lsTrace();
+  trace();
   if (private_.tid != -1) thread_->modifyTimer(private_.tid, private_.idleTimeout);
   if (private_.full) clearReceived();
   if (pendingWrite() >= SOCKET_WRITE_SIZE) return;
