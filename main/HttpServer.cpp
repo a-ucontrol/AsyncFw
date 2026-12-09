@@ -430,7 +430,7 @@ HttpServer::HttpServer(const std::string &httpPath) : private_(*new Private()) {
   }
   addRule("/<arg>", Request::Method::Get, [this](const Request &request) {
     if (private_.httpPath.empty()) {
-      lsError("application home not set");
+      lsDebug() << LogStream::DarkRed << "application home not set";
       request.response()->setStatusCode(Response::StatusCode::BadRequest);
       request.response()->send();
       return;
@@ -481,7 +481,7 @@ void HttpServer::disconnectFromHost(TcpSocket *socket) {
 }
 
 bool HttpServer::webSocketSend(const HttpSocket *socket, const DataArray &data, bool bin) {
-  if (!static_cast<const TcpSocket *>(socket)->ws_) return false;
+  if (!static_cast<const TcpSocket *>(socket)->ws_ || static_cast<const TcpSocket *>(socket)->state_ != HttpServer::TcpSocket::Active) return false;
   DataArray _out;
   if (makeWebSocketFrame(data, &_out, bin) <= 0) return false;
   return const_cast<HttpSocket *>(socket)->write(_out) > 0;
@@ -491,7 +491,7 @@ void HttpServer::sendToWebSockets(const std::string &data, bool bin) {
   std::string _f;
 
   for (HttpServer::TcpSocket *socket : sockets) {
-    if (!socket->ws_) continue;
+    if (!socket->ws_ || socket->state_ != HttpServer::TcpSocket::Active) continue;
     if (_f.empty()) {
       _f.resize(data.size() + 2 + 8);
       int size = socket->ws_->makeFrame(bin ? WebSocketFrameType::BINARY_FRAME : WebSocketFrameType::TEXT_FRAME, (unsigned char *)data.data(), data.size(), (unsigned char *)_f.data(), _f.size());

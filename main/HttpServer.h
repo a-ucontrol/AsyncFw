@@ -264,7 +264,7 @@ public:
     AsyncFw::DataArray _f;
     int _r = 0;
     for (TcpSocket *socket : sockets) {
-      if (!socket->ws_) continue;
+      if (!socket->ws_ || socket->state_ != HttpServer::TcpSocket::Active) continue;
       if (socket->data_.has_value() && data == std::any_cast<T>(socket->data_)) {
         if (_f.empty()) {
           int _s = makeWebSocketFrame(da, &_f, bin);
