@@ -130,6 +130,10 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app, {"--tst"});
   process.wait();
+  app = EXAMPLES_PATH "LogHttpExample";
+  logInfo() << "Start:" << app;
+  process.start(app, {"--tst"});
+  process.wait();
 
 #ifdef ENABLE_TESTS
   app = TESTS_PATH "tests-core";

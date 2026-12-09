@@ -14,7 +14,8 @@
 /** @example ThreadInvoke/main.cpp Thread invoke example */
 /** @example ListenSocket/main.cpp ListenSocket example */
 /** @example Log/main.cpp Log example */
-/** @example LogTcp/main.cpp Remote log example */
+/** @example LogTcp/main.cpp Remote log tcp (DataArray) example */
+/** @example LogHttp/main.cpp Remote log http example */
 /** @example MulticastDns/main.cpp MulticastDns example */
 /** @example Socket/main.cpp Socket example */
 /** @example Stdin/main.cpp Stdin example @warning Unix-like systems only */
