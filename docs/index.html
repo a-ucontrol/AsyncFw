@@ -151,7 +151,7 @@ Core Architecture &amp; Components</h1>
 <div class="line">  Sender() {</div>
 <div class="line">    timer.timeout.connect([<span class="keyword">this</span>]() {</div>
 <div class="line">      AsyncFw::AbstractThread *ct = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32">AsyncFw::AbstractThread::current</a>();</div>
-<div class="line">      logInfo() &lt;&lt; cnt &lt;&lt; <span class="stringliteral">&quot;send from thread:&quot;</span> &lt;&lt; ct-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd">name</a>() &lt;&lt; ct-&gt;id();</div>
+<div class="line">      logInfo() &lt;&lt; cnt &lt;&lt; <span class="stringliteral">&quot;send from thread:&quot;</span> &lt;&lt; ct-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd">name</a>() &lt;&lt; ct;</div>
 <div class="line">      connector(++cnt, <span class="stringliteral">&quot;&quot;</span>);</div>
 <div class="line">      <span class="keywordflow">if</span> (cnt == 10) {</div>
 <div class="line">        timer.stop();</div>
@@ -171,7 +171,7 @@ Core Architecture &amp; Components</h1>
 <div class="line">  Receiver(<span class="keyword">const</span> std::string &amp;name, <span class="keyword">const</span> Sender &amp;sender) {</div>
 <div class="line">    fcg = sender.connector.connect([name_ = name](<span class="keywordtype">int</span> val, <span class="keyword">const</span> std::string &amp;) {</div>
 <div class="line">      AsyncFw::AbstractThread *ct = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32">AsyncFw::AbstractThread::current</a>();</div>
-<div class="line">      logInfo() &lt;&lt; name_ &lt;&lt; <span class="stringliteral">&quot;received&quot;</span> &lt;&lt; val &lt;&lt; <span class="stringliteral">&quot;run in thread&quot;</span> &lt;&lt; ct-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd">name</a>() &lt;&lt; ct-&gt;id();</div>
+<div class="line">      logInfo() &lt;&lt; name_ &lt;&lt; <span class="stringliteral">&quot;received&quot;</span> &lt;&lt; val &lt;&lt; <span class="stringliteral">&quot;run in thread&quot;</span> &lt;&lt; ct-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd">name</a>() &lt;&lt; ct;</div>
 <div class="line">    });</div>
 <div class="line">  }</div>
 <div class="line">  AsyncFw::FunctionConnectionGuard fcg;</div>
@@ -216,7 +216,7 @@ Core Architecture &amp; Components</h1>
 3. Coroutines and RPC-Style Dispatch: <span class="tt">coInvoke</span></h2>
 <p>The coroutine layer (<span class="tt">CoroutineTask</span>, <span class="tt">CoroutineAwait</span>, <span class="tt">CoroutineInvokeAwait</span>) ties C++23 coroutines into the cross-thread infrastructure.</p>
 <ul>
-<li><b>Thread marshalling</b>: when a coroutine yields via <span class="tt">co_await</span>, work is dispatched to a target thread or thread pool. When it finishes, <span class="tt">promise_type::resume_queued()</span> schedules the continuation back onto the thread where the coroutine was created.</li>
+<li><b>Suspension and thread marshalling</b>: <span class="tt">CoroutineAwait</span> suspends a coroutine until an asynchronous callback resumes its handle (such as <span class="tt">Timer::coTimeout()</span>), while <span class="tt">CoroutineInvokeAwait</span> (via <span class="tt">coInvoke</span>) dispatches a callable to a target thread or thread pool. When the work completes, <span class="tt">promise_type::resume_queued()</span> schedules the continuation back onto the thread where the coroutine was created.</li>
 <li><b>State transport</b>: the <span class="tt">promise_type</span> inherits from <span class="tt">AnyData</span>, so a background task can store its result in the coroutine frame and <span class="tt">await_resume</span> can retrieve it.</li>
 <li><b><span class="tt">coInvoke</span></b>: awaitable helper for calling free functions, lambdas, or member methods and getting the return value back. Without an explicit target thread the call is scheduled onto the global <span class="tt">ThreadPool</span> instance, which must have been created during bootstrap.</li>
 </ul>
@@ -284,20 +284,20 @@ Core Architecture &amp; Components</h1>
 <div class="ttc" id="aclassAsyncFw_1_1Timer_html_acf307d575a38d2b3bb852202d0126fcd"><div class="ttname"><a href="classAsyncFw_1_1Timer.html#acf307d575a38d2b3bb852202d0126fcd">AsyncFw::Timer::timeout</a></div><div class="ttdeci">FunctionConnector ::Protected&lt; Timer &gt; timeout</div><div class="ttdoc">The Timer::timeout connector.</div><div class="ttdef"><b>Definition</b> Timer.h:90</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 4. Network Worker Thread: <span class="tt">Thread</span> and Sockets</h2>
-<p><span class="tt">Thread</span> derives from <span class="tt">AbstractThread</span> and specialises in managing network connections (<span class="tt">AbstractSocket</span>, <span class="tt">AbstractTlsSocket</span>, <span class="tt">DataArraySocket</span>).</p>
+<p><span class="tt">Thread</span> derives from <span class="tt">AbstractThread</span> and specializes in managing network connections (<span class="tt">AbstractSocket</span>, <span class="tt">AbstractTlsSocket</span>, <span class="tt">DataArraySocket</span>).</p>
 <ul>
 <li><b>Socket ownership</b>: <span class="tt">Thread</span> owns the sockets registered on it. On destruction it stops its loop, waits for it to finish, and closes/deletes every remaining socket.</li>
 <li><b><span class="tt">SIGPIPE</span> blocking</b>: on POSIX systems, <span class="tt">Thread::startedEvent()</span> blocks <span class="tt">SIGPIPE</span> via <span class="tt">pthread_sigmask</span> so a remote disconnect during a TLS handshake does not terminate the process.</li>
-<li><b>TLS layer</b>: <span class="tt">AbstractTlsSocket</span> overrides read/write paths to <span class="tt">SSL_read</span>/<span class="tt">SSL_write</span> and drives the non-blocking handshake state machine (<span class="tt">SSL_accept</span>/<span class="tt">SSL_connect</span>).</li>
+<li><b>TLS layer</b>: <span class="tt">AbstractTlsSocket</span> overrides read/write paths to <span class="tt">SSL_read</span>/<span class="tt">SSL_write</span> (supporting both direct socket descriptors and OpenSSL <span class="tt">BIO</span> pairs) and drives the non-blocking handshake state machine (<span class="tt">SSL_accept</span>/<span class="tt">SSL_connect</span>).</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 5. TLS Configuration: <span class="tt">TlsContext</span></h2>
 <p><span class="tt">TlsContext</span> wraps <span class="tt">SSL_CTX</span> and separates TLS configuration from network I/O.</p>
 <ul>
 <li><b>Reference-counted lifetime</b>: the underlying OpenSSL context is shared between <span class="tt">TlsContext</span> copies and released once the last copy is destroyed.</li>
-<li><b>PKI helpers</b>: <span class="tt">generateKey</span> (currently RSA via <span class="tt">EVP_RSA_gen</span>), <span class="tt">generateRequest</span> (CSR), and <span class="tt">signRequest</span> (x509 signing). <span class="tt">appendTrusted</span>/<span class="tt">setDefaultVerifyPaths</span> configure the trust store.</li>
-<li><b>Peer verification</b>: <span class="tt">setVerifyPeer</span>, <span class="tt">setVerifyName</span> (hostname / SAN check), and <span class="tt">setIgnoreErrors</span> (<span class="tt">IgnoreErrors::TimeValidity</span>) control validation during the handshake.</li>
-<li><b>Immutability</b>: the class is documented as not thread-safe for modification. Configure it fully before assigning it to a socket.</li>
+<li><b>PKI helpers</b>: <span class="tt">generateKey</span> supports RSA (<span class="tt">EVP_RSA_gen</span>), ECDSA curves (e.g., <span class="tt">prime256v1</span>, <span class="tt">secp384r1</span>), and EdDSA (<span class="tt">ED25519</span>, <span class="tt">ED448</span>); <span class="tt">generateCertificate</span>, <span class="tt">generateRequest</span> (CSR), and <span class="tt">signRequest</span> (X.509 signing) handle certificate issuance; <span class="tt">appendTrusted</span> and <span class="tt">setDefaultVerifyPaths</span> configure the trust store.</li>
+<li><b>Peer verification</b>: <span class="tt">setVerifyPeer</span>, <span class="tt">setVerifyName</span> (hostname / SAN / IP check), and <span class="tt">setIgnoreErrors</span> (<span class="tt">IgnoreErrors::TimeValidity</span>) control validation during the handshake.</li>
+<li><b>Immutability</b>: the class is not thread-safe for modification. Configure it fully before assigning it to a socket.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 6. Task Distribution: <span class="tt">ThreadPool</span></h2>
@@ -310,13 +310,13 @@ Core Architecture &amp; Components</h1>
 7. Logging: <span class="tt">LogStream</span></h2>
 <p><span class="tt">LogStream</span> is a thread-safe diagnostic stream with RAII lifetime.</p>
 <ul>
-<li><b>RAII flush</b>: a temporary <span class="tt">LogStream</span> instance accumulates output and flushes when the statement ends. Concurrent output is serialised via <span class="tt">std::osyncstream</span>.</li>
+<li><b>RAII flush</b>: a temporary <span class="tt">LogStream</span> instance accumulates output and flushes when the statement ends. Concurrent output is serialized via <span class="tt">std::osyncstream</span>.</li>
 <li><b>Two interfaces</b>: C++ stream insertion (<span class="tt">operator&lt;&lt;</span>) and <span class="tt">std::format</span>-style <span class="tt">output("value: {}", v)</span>.</li>
 <li><b>Level macros</b>: <span class="tt">lsTrace</span>/<span class="tt">lsDebug</span>/... macros can be compiled out via <span class="tt">LS_NO_*</span> defines; <span class="tt">logTrace</span>/<span class="tt">logDebug</span>/... are always compiled in.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 8. Application Master: <span class="tt">MainThread</span></h2>
-<p><span class="tt">MainThread</span> derives from <span class="tt">Thread</span> and drives the primary application thread.</p>
+<p><span class="tt">MainThread</span> privately inherits from <span class="tt">Thread</span> and exposes a static control interface for the primary application event loop.</p>
 <ul>
 <li><b><span class="tt">MainThread::exec()</span></b>: starts the event loop on the current thread. <span class="tt">MainThread::exit()</span> and <span class="tt">MainThread::exit(code)</span> request shutdown from any thread (and, when <span class="tt">EXIT_ON_UNIX_SIGNAL</span> is active, from a POSIX signal handler via a self-pipe / <span class="tt">eventfd</span>).</li>
 <li><b>Qt integration (<span class="tt">USE_QAPPLICATION</span>)</b>: <span class="tt">MainThread::exec()</span> delegates to <span class="tt">qApp-&gt;exec()</span>. Framework primitives are mapped to Qt equivalents — timers via <span class="tt">QObject::startTimer</span>, queued tasks via <span class="tt">QMetaObject::invokeMethod</span>, and descriptor readiness via <span class="tt">QSocketNotifier</span>.</li>

@@ -310,6 +310,13 @@ DataArray TlsContext::signRequest(DataArray &req, int days) {
     lsError() << "read req key";
     return {};
   }
+  if (X509_REQ_verify(_req, _rk) != 1) {
+    lsError() << "CSR signature verification failed" << allErrorStrings();
+    EVP_PKEY_free(_rk);
+    X509_REQ_free(_req);
+    X509_free(_rc);
+    return {};
+  }
   X509_set_version(_rc, 2);
   ASN1_INTEGER_set(X509_get_serialNumber(_rc), ++private_->serial);
   X509_gmtime_adj(X509_get_notBefore(_rc), 0);

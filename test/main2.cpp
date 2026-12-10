@@ -1088,42 +1088,68 @@ void test_sockets_move_only_functor(AbstractThread *poolOwner) {
 // ===============  UAF window: server destroyed with live sockets  ==========
 // ============================================================================
 //
-// Reproducer for the UAF that used to fire when a live server-side socket
-// received FIN after ~DataArrayTcpServer had already destroyed
-// DataArrayTcpServer::disconnected but before the worker was stopped.
+// Regression test for the UAF that could occur when a server-side socket
+// received FIN while DataArrayTcpServer was being destroyed.
 //
-// Background. Before ~DataArrayTcpServer::quit() existed, the destruction
-// order was:
+// The dangerous sequence was:
 //
-//   ~DataArrayTcpServer()
-//     (implicit) member destruction in reverse declaration order:
-//        ~listener
-//        ~disconnected            ← FunctionConnector dead here
-//        ~DataArrayAbstractTcp
-//        ~AbstractThreadPool      ← quit() finally stops the workers
+//   worker socket receives FIN
+//     -> stateChanged(Unconnected)
+//     -> enqueue server()->disconnected(tcpSocket) on the owner thread
+//     -> destroy the socket
+//     -> possibly schedule destruction of the worker
 //
-// Between ~disconnected and the workers actually stopping there was a
-// window in which a live server-side socket, still polled by its worker,
-// could receive FIN, call stateEvent(Unconnected) -> stateChanged ->
-// server()->disconnected(tcpSocket), and hit a destroyed mutex. TSan
-// reported "use of an invalid mutex" or "heap-use-after-free".
+// If the server's members were destroyed before the queued owner-thread
+// callback was processed, it could access the already-destroyed
+// DataArrayTcpServer::disconnected connector or other server state.
+// TSan reported "use of an invalid mutex" or "heap-use-after-free".
 //
-// The fix in the current tree:
-//   - ~DataArrayTcpServer() calls quit() in the body (before members go away);
-//   - AbstractThreadPool::quit() now ends with `thread_->invoke([], true)`,
-//     so stop-tasks actually run before quit() returns, and the workers
-//     are dead before ~disconnected / ~AbstractTcp run.
+// The current teardown ordering prevents this:
 //
-// This test forces the window with a tight loop: create server + client,
-// wait for accept, delete server, immediately send FIN, repeat. If any
-// iteration reaches ~disconnected while the worker is still alive, TSan
-// reports the UAF and the test will be flagged by the sanitizer build.
+//   - ~DataArrayTcpServer() calls DataArrayTcpServer::quit() in its body,
+//     before any DataArrayTcpServer members are destroyed.
 //
-// Why it must run on a dedicated owner. `poolOwner` must have its own
-// exec() running so that (a) incomingConnection()'s synchronous start()
-// completes, and (b) the trailing barrier in ~AbstractThreadPool::quit()
-// can drain the stop-tasks. Using the global Main thread would make the
-// test order-sensitive.
+//   - DataArrayTcpServer::quit() closes the listener, closes all active
+//     sockets on their owning worker threads via sockets(), then calls
+//     DataArrayAbstractTcp::quit().
+//
+//   - AbstractThreadPool::quit() synchronously invokes its teardown
+//     function on the pool owner thread. Since this test calls quit()
+//     from that same thread, AbstractThread::invoke(..., true) executes
+//     processTasks() before the teardown function itself. This processes
+//     pending owner-thread callbacks, including disconnected() and
+//     worker-destruction tasks posted while closing the sockets.
+//
+//   - The teardown function then stops and deletes any workers still
+//     registered in the pool and executes fallback tasks stored in
+//     quit_tasks when posting worker destruction to the owner thread
+//     was no longer possible.
+//
+// The important detail is that processTasks() is executed by the
+// same-thread synchronous invoke path BEFORE pool teardown, not by an
+// additional trailing barrier at the end of AbstractThreadPool::quit().
+//
+// This test repeatedly creates a server and client, waits until the
+// server accepts the connection, destroys the server while the client
+// socket is still alive, and immediately closes the client socket.
+// It exercises the teardown ordering under repeated FIN/disconnect
+// events. Any callback accessing destroyed server state would expose
+// the original UAF.
+//
+// Why it must run on a dedicated owner. Both server and client are
+// created on poolOwner, which has its own running exec() loop.
+// Server destruction is also explicitly executed on poolOwner,
+// exercising the same-thread synchronous invoke path described above.
+//
+// testMain's event loop is occupied by the outer
+// testMain.invoke(..., true) for the entire duration of the test suite.
+// Any pool created on testMain binds its thread_ to testMain, so deferred
+// connectionStateChanged / received notifications would remain queued
+// until the test callback returns. This could leave notifications
+// unprocessed until teardown, after the test's FunctionConnectionGuard
+// had already been reset. Creating the client on poolOwner ensures that
+// its notifications are serviced by a live event loop while the test
+// is active.
 //
 // Why sockets() is invoked via poolOwner.invoke(..., true). This places
 // the server's pool-level query on its owner event loop. DataArrayAbstractTcp
@@ -1132,13 +1158,11 @@ void test_sockets_move_only_functor(AbstractThread *poolOwner) {
 // invocation keeps the query ordered with listener callbacks and teardown
 // tasks; each worker's socket list is inspected on that worker.
 //
-// Why both server and client must live on `poolOwner` (NOT on `testMain`):
-// `testMain`'s event loop is blocked inside the outer `testMain.invoke(..., true)`
-// for the entire duration of the test suite. Any pool created on `testMain` binds
-// its `thread_` to `testMain`, so deferred `connectionStateChanged` / `received`
-// tasks queue up unserviced until `~DataArrayTcpClient()` drains them during teardown
-// (after the test's `FunctionConnectionGuard` has already been reset). Creating
-// `client` on `poolOwner` gives it a live `exec()` loop, matching the other probes.
+// Why both server and client must live on poolOwner (NOT on testMain):
+// both pools bind their thread_ to the thread on which they are created.
+// Using poolOwner ensures that deferred notifications are processed by
+// its running exec() loop instead of accumulating on testMain while the
+// test suite is executing.
 void test_da_server_destroy_uaf_window(AbstractThread *poolOwner) {
   lsNotice() << "=== server destroyed with live socket (UAF window) ===";
   constexpr uint16_t kPort = 18997;
