@@ -55,7 +55,7 @@ public:
   Sender() {
     timer.timeout.connect([this]() {
       AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-      logInfo() << cnt << "send from thread:" << ct->name() << ct->id();
+      logInfo() << cnt << "send from thread:" << ct->name() << ct;
       connector(++cnt, "");
       if (cnt == 10) {
         timer.stop();
@@ -75,7 +75,7 @@ public:
   Receiver(const std::string &name, const Sender &sender) {
     fcg = sender.connector.connect([name_ = name](int val, const std::string &) {
       AsyncFw::AbstractThread *ct = AsyncFw::AbstractThread::current();
-      logInfo() << name_ << "received" << val << "run in thread" << ct->name() << ct->id();
+      logInfo() << name_ << "received" << val << "run in thread" << ct->name() << ct;
     });
   }
   AsyncFw::FunctionConnectionGuard fcg;
@@ -116,7 +116,7 @@ int main(int, char **) {
 
 The coroutine layer (`CoroutineTask`, `CoroutineAwait`, `CoroutineInvokeAwait`) ties C++23 coroutines into the cross-thread infrastructure.
 
-* **Thread marshalling**: when a coroutine yields via `co_await`, work is dispatched to a target thread or thread pool. When it finishes, `promise_type::resume_queued()` schedules the continuation back onto the thread where the coroutine was created.
+* **Suspension and thread marshalling**: `CoroutineAwait` suspends a coroutine until an asynchronous callback resumes its handle (such as `Timer::coTimeout()`), while `CoroutineInvokeAwait` (via `coInvoke`) dispatches a callable to a target thread or thread pool. When the work completes, `promise_type::resume_queued()` schedules the continuation back onto the thread where the coroutine was created.
 * **State transport**: the `promise_type` inherits from `AnyData`, so a background task can store its result in the coroutine frame and `await_resume` can retrieve it.
 * **`coInvoke`**: awaitable helper for calling free functions, lambdas, or member methods and getting the return value back. Without an explicit target thread the call is scheduled onto the global `ThreadPool` instance, which must have been created during bootstrap.
 
@@ -183,20 +183,20 @@ int main(int, char **) {
 
 ### 4. Network Worker Thread: `Thread` and Sockets
 
-`Thread` derives from `AbstractThread` and specialises in managing network connections (`AbstractSocket`, `AbstractTlsSocket`, `DataArraySocket`).
+`Thread` derives from `AbstractThread` and specializes in managing network connections (`AbstractSocket`, `AbstractTlsSocket`, `DataArraySocket`).
 
 * **Socket ownership**: `Thread` owns the sockets registered on it. On destruction it stops its loop, waits for it to finish, and closes/deletes every remaining socket.
 * **`SIGPIPE` blocking**: on POSIX systems, `Thread::startedEvent()` blocks `SIGPIPE` via `pthread_sigmask` so a remote disconnect during a TLS handshake does not terminate the process.
-* **TLS layer**: `AbstractTlsSocket` overrides read/write paths to `SSL_read`/`SSL_write` and drives the non-blocking handshake state machine (`SSL_accept`/`SSL_connect`).
+* **TLS layer**: `AbstractTlsSocket` overrides read/write paths to `SSL_read`/`SSL_write` (supporting both direct socket descriptors and OpenSSL `BIO` pairs) and drives the non-blocking handshake state machine (`SSL_accept`/`SSL_connect`).
 
 ### 5. TLS Configuration: `TlsContext`
 
 `TlsContext` wraps `SSL_CTX` and separates TLS configuration from network I/O.
 
 * **Reference-counted lifetime**: the underlying OpenSSL context is shared between `TlsContext` copies and released once the last copy is destroyed.
-* **PKI helpers**: `generateKey` (currently RSA via `EVP_RSA_gen`), `generateRequest` (CSR), and `signRequest` (x509 signing). `appendTrusted`/`setDefaultVerifyPaths` configure the trust store.
-* **Peer verification**: `setVerifyPeer`, `setVerifyName` (hostname / SAN check), and `setIgnoreErrors` (`IgnoreErrors::TimeValidity`) control validation during the handshake.
-* **Immutability**: the class is documented as not thread-safe for modification. Configure it fully before assigning it to a socket.
+* **PKI helpers**: `generateKey` supports RSA (`EVP_RSA_gen`), ECDSA curves (e.g., `prime256v1`, `secp384r1`), and EdDSA (`ED25519`, `ED448`); `generateCertificate`, `generateRequest` (CSR), and `signRequest` (X.509 signing) handle certificate issuance; `appendTrusted` and `setDefaultVerifyPaths` configure the trust store.
+* **Peer verification**: `setVerifyPeer`, `setVerifyName` (hostname / SAN / IP check), and `setIgnoreErrors` (`IgnoreErrors::TimeValidity`) control validation during the handshake.
+* **Immutability**: the class is not thread-safe for modification. Configure it fully before assigning it to a socket.
 
 ### 6. Task Distribution: `ThreadPool`
 
@@ -209,13 +209,13 @@ int main(int, char **) {
 
 `LogStream` is a thread-safe diagnostic stream with RAII lifetime.
 
-* **RAII flush**: a temporary `LogStream` instance accumulates output and flushes when the statement ends. Concurrent output is serialised via `std::osyncstream`.
+* **RAII flush**: a temporary `LogStream` instance accumulates output and flushes when the statement ends. Concurrent output is serialized via `std::osyncstream`.
 * **Two interfaces**: C++ stream insertion (`operator<<`) and `std::format`-style `output("value: {}", v)`.
 * **Level macros**: `lsTrace`/`lsDebug`/... macros can be compiled out via `LS_NO_*` defines; `logTrace`/`logDebug`/... are always compiled in.
 
 ### 8. Application Master: `MainThread`
 
-`MainThread` derives from `Thread` and drives the primary application thread.
+`MainThread` privately inherits from `Thread` and exposes a static control interface for the primary application event loop.
 
 * **`MainThread::exec()`**: starts the event loop on the current thread. `MainThread::exit()` and `MainThread::exit(code)` request shutdown from any thread (and, when `EXIT_ON_UNIX_SIGNAL` is active, from a POSIX signal handler via a self-pipe / `eventfd`).
 * **Qt integration (`USE_QAPPLICATION`)**: `MainThread::exec()` delegates to `qApp->exec()`. Framework primitives are mapped to Qt equivalents — timers via `QObject::startTimer`, queued tasks via `QMetaObject::invokeMethod`, and descriptor readiness via `QSocketNotifier`.
