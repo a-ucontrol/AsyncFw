@@ -1,5 +1,8 @@
 var NAVTREEINDEX2 =
 {
+"classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786":[2,0,0,30,10],
+"classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d":[2,0,0,30,1],
+"classAsyncFw_1_1Instance.html":[2,0,0,32],
 "classAsyncFw_1_1Instance.html#a3c6c90c36f431613e8fcfd0c195fdbe0":[2,0,0,32,2],
 "classAsyncFw_1_1Instance.html#a6f25472f8b38f5cd6fa3d681919bf50a":[2,0,0,32,0],
 "classAsyncFw_1_1Instance.html#ad3082d43d5fbacbb414b6a983ea7702a":[2,0,0,32,1],
@@ -246,8 +249,5 @@ var NAVTREEINDEX2 =
 "index.html#autotoc_md8":[0,5],
 "index.html#autotoc_md9":[0,6],
 "init__priority_8hpp_source.html":[3,0,0,9],
-"invocable_8hpp_source.html":[3,0,0,10],
-"log-types_8hpp_source.html":[3,0,1,15],
-"mdns-types_8h_source.html":[3,0,1,18],
-"pages.html":[]
+"invocable_8hpp_source.html":[3,0,0,10]
 };

@@ -1,35 +1,37 @@
 <map id="AsyncFw::FunctionConnector&lt; Args &gt;" name="AsyncFw::FunctionConnector&lt; Args &gt;">
-<area shape="rect" id="Node000001" title="Provides a thread&#45;safe, publisher&#45;subscriber mechanism to establish sender&#45;to&#45;receivers connections." alt="" coords="5,663,200,706"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,47,673,106"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,647,113,524,134,360,150,278,169,204,193,144,207,121,222,104,250,84,280,69,313,58,347,52,415,48,481,55,476,58,415,53,348,57,314,63,282,73,252,88,225,108,211,124,198,146,174,206,155,279,139,361,119,524,109,648"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="457,130,694,188"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="105,647,117,540,140,401,156,332,175,270,197,220,222,187,239,176,261,168,320,158,388,153,459,153,455,156,388,158,320,163,263,173,241,181,225,190,201,223,180,272,161,334,146,402,123,541,110,648"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="460,212,692,287"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="107,647,123,559,148,450,182,348,201,310,222,284,254,273,312,264,461,254,458,257,313,270,255,278,225,288,205,313,186,351,154,451,128,560,112,648"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,311,673,354"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="103,647,110,583,130,504,145,464,165,425,190,390,222,360,251,341,282,328,349,312,416,308,481,313,476,316,416,313,350,317,284,333,253,346,225,364,194,393,170,428,150,466,135,506,116,584,108,648"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,378,673,436"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="107,647,120,597,142,538,175,481,197,456,222,434,258,424,322,417,480,409,476,412,323,422,259,430,225,439,200,459,179,484,146,541,125,599,113,648"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="450,462,702,504"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="115,648,132,614,155,576,185,539,222,510,262,496,318,487,451,481,447,484,319,493,263,502,225,515,189,543,159,579,136,616,120,650"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,531,673,574"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="133,651,173,617,223,589,269,576,334,567,480,556,476,559,335,572,270,582,225,594,177,621,137,654"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,598,673,656"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="213,664,223,662,480,634,477,638,224,667,217,668"/>
-<area shape="rect" id="Node000010" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="477,680,674,755"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="161,710,224,729,289,737,355,739,479,732,475,735,355,744,289,742,223,734,163,715"/>
-<area shape="rect" id="Node000011" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,779,673,838"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="129,715,172,757,197,776,225,790,288,809,354,819,419,821,480,820,476,822,419,826,354,824,287,814,223,795,195,780,169,761,130,721"/>
-<area shape="rect" id="Node000012" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="468,862,684,904"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="118,717,137,752,160,788,190,823,225,850,283,875,346,889,409,894,470,895,465,897,409,900,346,894,282,880,222,855,186,827,156,792,133,755,118,723"/>
-<area shape="rect" id="Node000013" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,928,673,971"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="110,719,125,769,147,826,180,881,201,905,225,925,254,941,285,953,351,967,417,970,481,967,476,969,417,975,350,972,283,958,252,946,222,929,197,909,175,884,142,828,120,771,110,724"/>
-<area shape="rect" id="Node000014" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="472,995,680,1054"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="104,719,113,789,130,873,146,915,166,955,192,991,225,1021,253,1037,282,1049,346,1060,411,1059,474,1053,469,1054,411,1065,346,1065,281,1054,250,1042,222,1025,188,995,161,958,141,917,125,874,107,790,104,724"/>
-<area shape="rect" id="Node000015" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="474,1078,678,1120"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="109,718,127,810,152,923,167,978,185,1027,204,1066,225,1090,243,1099,266,1106,329,1112,401,1112,476,1109,470,1111,402,1117,329,1118,265,1111,241,1104,222,1095,200,1069,180,1029,162,980,146,924,122,812,109,724"/>
-<area shape="rect" id="Node000016" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,1144,673,1187"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="108,719,124,821,148,949,164,1012,182,1068,202,1113,225,1142,243,1152,267,1160,331,1169,406,1171,481,1172,475,1173,406,1177,331,1174,266,1165,241,1157,222,1147,198,1116,177,1070,158,1014,143,950,119,822,108,724"/>
-<area shape="rect" id="Node000017" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,1215,673,1258"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="107,719,120,837,141,990,157,1065,176,1133,199,1188,212,1208,225,1222,255,1242,288,1256,324,1265,360,1269,432,1267,495,1259,500,1258,433,1272,360,1274,323,1270,287,1261,253,1247,222,1227,207,1211,194,1190,171,1135,152,1067,136,991,115,838,106,724"/>
+<area shape="rect" id="Node000001" title="Provides a thread&#45;safe, publisher&#45;subscriber mechanism to establish sender&#45;to&#45;receivers connections." alt="" coords="5,712,200,754"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,48,673,106"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,696,111,563,131,385,146,295,166,214,191,148,206,123,222,104,250,84,280,69,313,58,347,52,415,48,480,55,476,58,415,53,347,57,314,63,282,74,252,88,225,108,210,126,196,151,171,216,151,296,136,386,116,564,108,696"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="457,130,694,189"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="104,696,115,579,137,426,152,349,172,280,194,224,208,203,222,187,239,176,261,168,319,158,388,153,459,153,455,157,388,158,320,163,263,174,241,181,225,191,212,206,199,227,177,282,158,350,142,426,120,580,109,696"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="460,213,692,288"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="106,696,120,598,144,474,160,413,178,358,199,314,222,284,254,273,312,265,462,254,458,257,313,270,255,278,225,288,203,317,183,360,165,415,150,475,125,599,111,696"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,312,673,354"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="101,696,106,624,122,532,138,484,159,438,187,397,222,361,251,343,282,328,348,312,416,308,480,313,476,316,416,313,349,317,283,333,253,347,225,366,191,400,164,441,143,486,128,533,111,624,106,697"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,378,673,437"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="104,695,114,637,134,566,150,530,169,495,193,464,222,437,258,427,322,419,480,409,476,413,322,424,259,432,225,442,197,467,173,498,154,532,139,568,119,638,110,696"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="450,462,702,505"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="110,696,124,652,146,600,179,551,199,529,222,510,253,502,308,495,451,486,447,490,309,500,254,507,225,515,203,533,183,554,151,603,129,653,115,697"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,532,673,574"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="120,697,161,638,189,609,223,586,259,578,323,569,480,557,476,561,324,575,260,583,225,591,193,614,165,642,124,699"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,598,673,657"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="145,701,182,679,223,662,270,652,335,643,480,632,476,635,336,649,271,657,224,667,185,684,149,704"/>
+<area shape="rect" id="Node000010" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="477,681,674,756"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="214,732,426,729,479,727,474,730,426,734,216,737"/>
+<area shape="rect" id="Node000011" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,780,673,838"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="156,759,190,773,224,784,289,796,356,804,480,810,476,813,356,809,289,802,223,789,189,778,158,764"/>
+<area shape="rect" id="Node000012" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="468,862,684,905"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="130,763,174,804,198,822,225,837,285,859,348,873,410,881,470,885,465,888,410,886,347,878,283,864,223,842,195,827,170,808,132,769"/>
+<area shape="rect" id="Node000013" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,929,673,972"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="117,766,135,803,158,843,188,880,225,911,255,926,286,938,352,953,418,959,481,960,476,962,418,964,351,958,284,943,252,931,222,915,184,884,154,846,131,806,117,772"/>
+<area shape="rect" id="Node000014" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,996,673,1054"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="107,767,120,825,140,893,155,926,174,958,197,987,225,1011,254,1027,285,1039,350,1051,417,1052,481,1047,476,1049,417,1057,350,1057,283,1044,252,1032,222,1015,194,991,170,961,151,929,135,894,115,827,107,772"/>
+<area shape="rect" id="Node000015" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="472,1078,680,1137"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="103,767,109,843,115,889,125,936,140,984,161,1030,189,1070,225,1104,253,1121,282,1132,313,1140,346,1144,410,1143,474,1136,469,1138,411,1148,345,1149,312,1145,281,1137,250,1125,222,1108,185,1074,157,1032,135,986,120,938,110,890,104,844,103,772"/>
+<area shape="rect" id="Node000016" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="474,1161,678,1204"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="108,767,125,867,149,990,164,1051,182,1105,203,1147,225,1175,242,1184,266,1190,329,1197,402,1196,476,1193,471,1194,402,1201,329,1202,265,1196,241,1189,222,1179,198,1150,177,1107,159,1052,143,991,120,868,108,772"/>
+<area shape="rect" id="Node000017" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,1228,673,1270"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="107,767,122,877,145,1016,161,1084,179,1146,201,1195,225,1227,243,1237,267,1244,331,1253,405,1255,481,1255,475,1256,405,1260,331,1258,266,1249,241,1242,222,1231,196,1198,174,1148,156,1086,140,1017,117,878,107,772"/>
+<area shape="rect" id="Node000018" href="$classAsyncFw_1_1FunctionConnector.html" title=" " alt="" coords="479,1298,673,1341"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="106,767,118,893,139,1056,154,1138,174,1211,197,1269,211,1291,225,1307,255,1327,289,1341,324,1349,361,1353,434,1350,497,1342,502,1341,435,1356,361,1359,323,1355,287,1346,253,1332,222,1311,207,1294,193,1272,168,1212,149,1139,133,1057,113,893,105,772"/>
 </map>

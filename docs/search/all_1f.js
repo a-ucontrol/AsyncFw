@@ -8,8 +8,8 @@ var searchData=
   ['waitinterrupted_5',['waitInterrupted',['../classAsyncFw_1_1AbstractThread.html#a5d7785eb8b21e956a6b7ff880d3ae4c3',1,'AsyncFw::AbstractThread']]],
   ['waitkeepaliveanswertimeout_6',['waitKeepAliveAnswerTimeout',['../classAsyncFw_1_1DataArrayAbstractTcp.html#a922b46fe2c91ea4eb92f17da008422df',1,'AsyncFw::DataArrayAbstractTcp']]],
   ['warning_7',['Warning',['../classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731a96aad685f21a4a927c6c3a74274efd5a',1,'AsyncFw::LogStream']]],
-  ['websocketreceived_8',['webSocketReceived',['../classAsyncFw_1_1HttpServer.html#a69e68d6cc98b72d331fcbdf068a37761',1,'AsyncFw::HttpServer']]],
-  ['websocketsend_9',['webSocketSend',['../classAsyncFw_1_1HttpServer.html#accdc701b67370e6db7ad7308bb061e99',1,'AsyncFw::HttpServer']]],
+  ['websocketreceived_8',['webSocketReceived',['../classAsyncFw_1_1HttpServer.html#a69e68d6cc98b72d331fcbdf068a37761',1,'AsyncFw::HttpServer::webSocketReceived'],['../classAsyncFw_1_1HttpSocket.html#a521f5dbf541820f0bc1bd436825207ca',1,'AsyncFw::HttpSocket::webSocketReceived']]],
+  ['websocketsend_9',['webSocketSend',['../classAsyncFw_1_1HttpServer.html#accdc701b67370e6db7ad7308bb061e99',1,'AsyncFw::HttpServer::webSocketSend()'],['../classAsyncFw_1_1HttpSocket.html#a1dd9fd612d1461baa852e6ef8fb45090',1,'AsyncFw::HttpSocket::webSocketSend()']]],
   ['worker_20thread_3a_20thread_20and_20sockets_10',['4. Network Worker Thread: &lt;span class=&quot;tt&quot;&gt;Thread&lt;/span&gt; and Sockets',['../index.html#autotoc_md6',1,'']]],
   ['workload_11',['workLoad',['../classAsyncFw_1_1AbstractThread.html#a474577d15fa4b52abee863b44a0b7f89',1,'AsyncFw::AbstractThread']]],
   ['write_12',['Write',['../classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a6084632d3ad9ef3f0bce55a0751c817b',1,'AsyncFw::AbstractSocket']]],
@@ -18,5 +18,6 @@ var searchData=
   ['writecontent_15',['writeContent',['../classAsyncFw_1_1HttpSocket.html#a5d8fad76594203d424e1c65dbcdd3785',1,'AsyncFw::HttpSocket']]],
   ['writeevent_16',['writeEvent',['../classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90',1,'AsyncFw::AbstractSocket::writeEvent()'],['../classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b',1,'AsyncFw::HttpSocket::writeEvent()']]],
   ['writemessage_17',['writeMessage',['../classAsyncFw_1_1Log.html#ab990350e0de8b9a9c6153f7c67b7a527',1,'AsyncFw::Log']]],
-  ['writetoarray_18',['writeToArray',['../classAsyncFw_1_1Rrd.html#a4aa5bc0099565061c0fc1c72cf99d8c6',1,'AsyncFw::Rrd']]]
+  ['writetoarray_18',['writeToArray',['../classAsyncFw_1_1Rrd.html#a4aa5bc0099565061c0fc1c72cf99d8c6',1,'AsyncFw::Rrd']]],
+  ['ws_19',['ws',['../classAsyncFw_1_1HttpSocket.html#a9bd820db87ef06049f3cb54fe11ab3af',1,'AsyncFw::HttpSocket']]]
 ];

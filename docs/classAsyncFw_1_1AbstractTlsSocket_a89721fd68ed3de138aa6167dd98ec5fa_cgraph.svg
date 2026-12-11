@@ -78,7 +78,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" target="_top" xlink:title="Return local network port bound to this socket interface.">
+<g id="a_Node000005"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" target="_top" xlink:title="Return remote peer network port.">
 <polygon fill="white" stroke="#666666" points="477.75,-132 347,-132 347,-100 477.75,-100 477.75,-132"/>
 <text xml:space="preserve" text-anchor="start" x="355" y="-118.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="412.38" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">::peerPort</text>

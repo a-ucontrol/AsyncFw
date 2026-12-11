@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Parses incoming HTTP headers, Content&#45;Length bodies, and chunked frames.">
+<g id="a_Node000001"><a xlink:title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,...">
 <polygon fill="#999999" stroke="#666666" points="112.75,-207 0,-207 0,-175 112.75,-175 112.75,-207"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-193.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="56.38" y="-181.5" font-family="Helvetica,sans-Serif" font-size="10.00">::readEvent</text>
@@ -97,7 +97,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" target="_top" xlink:title="Return local network port bound to this socket interface.">
+<g id="a_Node000012"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" target="_top" xlink:title="Return remote peer network port.">
 <polygon fill="white" stroke="#666666" points="279.5,-182 148.75,-182 148.75,-150 279.5,-150 279.5,-182"/>
 <text xml:space="preserve" text-anchor="start" x="156.75" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="214.12" y="-156.5" font-family="Helvetica,sans-Serif" font-size="10.00">::peerPort</text>

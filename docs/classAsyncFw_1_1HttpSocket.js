@@ -13,11 +13,15 @@ var classAsyncFw_1_1HttpSocket =
     [ "sendFile", "classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786", null ],
     [ "setIdleTimeout", "classAsyncFw_1_1HttpSocket.html#a41a82cef954e7090088d9c9062f2e27c", null ],
     [ "setMaxReadSize", "classAsyncFw_1_1HttpSocket.html#aa7cefa4c08ca5772ef0f149825a9beec", null ],
+    [ "switchingProtocols", "classAsyncFw_1_1HttpSocket.html#ab8c131a526669bdc6510821bfe66cae3", null ],
+    [ "ws", "classAsyncFw_1_1HttpSocket.html#a9bd820db87ef06049f3cb54fe11ab3af", null ],
+    [ "webSocketSend", "classAsyncFw_1_1HttpSocket.html#a1dd9fd612d1461baa852e6ef8fb45090", null ],
     [ "sendReceived", "classAsyncFw_1_1HttpSocket.html#a1b01e99ecc2d7fbfa8c0019493ffb6ef", null ],
     [ "clearReceived", "classAsyncFw_1_1HttpSocket.html#a850500f019ae1a39cee8b52cf50ea548", null ],
     [ "stateChanged", "classAsyncFw_1_1HttpSocket.html#a09d35e89ccc80c6bf61e6a26a8b13677", null ],
     [ "received", "classAsyncFw_1_1HttpSocket.html#a5a90fcaf372708a13a0f3152fc32bf2d", null ],
     [ "writeContent", "classAsyncFw_1_1HttpSocket.html#a5d8fad76594203d424e1c65dbcdd3785", null ],
     [ "progress", "classAsyncFw_1_1HttpSocket.html#a8a61ab170c809435fa82c37a68619650", null ],
+    [ "webSocketReceived", "classAsyncFw_1_1HttpSocket.html#a521f5dbf541820f0bc1bd436825207ca", null ],
     [ "connectionClose", "classAsyncFw_1_1HttpSocket.html#a4cb41d05f476a5d75856c01036d6183b", null ]
 ];

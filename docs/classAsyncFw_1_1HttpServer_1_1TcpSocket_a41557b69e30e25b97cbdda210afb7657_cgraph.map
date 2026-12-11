@@ -8,7 +8,7 @@
 <area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="164,179,211,173,207,176,166,183"/>
 <area shape="rect" id="Node000015" href="$classAsyncFw_1_1AbstractSocket.html#ab05320fcb1c111e06a56587b4abbb639" title="Return remote peer destination IP address string." alt="" coords="213,205,387,248"/>
 <area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="164,203,200,210,195,212,165,208"/>
-<area shape="rect" id="Node000016" href="$classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" title="Return local network port bound to this socket interface." alt="" coords="213,272,387,315"/>
+<area shape="rect" id="Node000016" href="$classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" title="Return remote peer network port." alt="" coords="213,272,387,315"/>
 <area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="125,213,214,258,228,265,223,266,212,262,125,218"/>
 <area shape="rect" id="Node000017" href="$classAsyncFw_1_1DataArray.html#a5406261e5730adfa64e4d0bbd0083e31" title="Creates a lightweight, non&#45;allocating view slicing a sub&#45;region of this byte array." alt="" coords="228,339,372,381"/>
 <area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="103,213,150,268,181,298,214,324,222,331,217,330,211,329,177,302,146,272,101,218"/>

@@ -61,8 +61,8 @@ var NAVTREEINDEX =
 [
 "AbstractSocket_8h.html",
 "classAsyncFw_1_1AbstractTlsSocket.html#a7244e3b461e0012dab1d9c3b1c0db78e",
-"classAsyncFw_1_1Instance.html#a3c6c90c36f431613e8fcfd0c195fdbe0",
-"structAsyncFw_1_1AnyData.html"
+"classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786",
+"log-types_8hpp_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

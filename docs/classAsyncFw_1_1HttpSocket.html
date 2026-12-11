@@ -113,7 +113,7 @@ $(function(){initNavTree('classAsyncFw_1_1HttpSocket.html','','classAsyncFw_1_1H
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket__coll__graph.svg" width="1672" height="363"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket__coll__graph.svg" width="1692" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -123,7 +123,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad51bb1bf5880c3037c7ad70231c0767d" id="r_ad51bb1bf5880c3037c7ad70231c0767d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad51bb1bf5880c3037c7ad70231c0767d">activateEvent</a> () override</td></tr>
 <tr class="memdesc:ad51bb1bf5880c3037c7ad70231c0767d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes TLS handshake if configured and arms the read timeout timer.  <br /></td></tr>
 <tr class="memitem:a7163448458d68f433dbdb214a6175be3" id="r_a7163448458d68f433dbdb214a6175be3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7163448458d68f433dbdb214a6175be3">readEvent</a> () override</td></tr>
-<tr class="memdesc:a7163448458d68f433dbdb214a6175be3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses incoming HTTP headers, Content-Length bodies, and chunked frames.  <br /></td></tr>
+<tr class="memdesc:a7163448458d68f433dbdb214a6175be3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content-Length payloads, and chunked encoding.  <br /></td></tr>
 <tr class="memitem:ac276bcd3a5e86289eb37ea7fd062559b" id="r_ac276bcd3a5e86289eb37ea7fd062559b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac276bcd3a5e86289eb37ea7fd062559b">writeEvent</a> () override</td></tr>
 <tr class="memdesc:ac276bcd3a5e86289eb37ea7fd062559b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drives chunked file streaming or emits <a class="el" href="#a5d8fad76594203d424e1c65dbcdd3785" title="Emitted when the socket is ready to accept more outgoing payload data.">writeContent()</a> when the write buffer has space.  <br /></td></tr>
 <tr class="memitem:a974b10998baf028573c6dde3bd899b33" id="r_a974b10998baf028573c6dde3bd899b33"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a974b10998baf028573c6dde3bd899b33">connect</a> (const std::string &amp;, uint16_t) override</td></tr>
@@ -144,6 +144,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a41a82cef954e7090088d9c9062f2e27c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the inactivity timeout in milliseconds.  <br /></td></tr>
 <tr class="memitem:aa7cefa4c08ca5772ef0f149825a9beec" id="r_aa7cefa4c08ca5772ef0f149825a9beec"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa7cefa4c08ca5772ef0f149825a9beec">setMaxReadSize</a> (std::size_t)</td></tr>
 <tr class="memdesc:aa7cefa4c08ca5772ef0f149825a9beec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the maximum allowed size for a single incoming HTTP message (headers + body).  <br /></td></tr>
+<tr class="memitem:ab8c131a526669bdc6510821bfe66cae3" id="r_ab8c131a526669bdc6510821bfe66cae3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab8c131a526669bdc6510821bfe66cae3">switchingProtocols</a> (const std::string_view &amp;)</td></tr>
+<tr class="memdesc:ab8c131a526669bdc6510821bfe66cae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs the WebSocket upgrade handshake on this socket.  <br /></td></tr>
+<tr class="memitem:a9bd820db87ef06049f3cb54fe11ab3af" id="r_a9bd820db87ef06049f3cb54fe11ab3af"><td class="memItemLeft"><a id="a9bd820db87ef06049f3cb54fe11ab3af" name="a9bd820db87ef06049f3cb54fe11ab3af"></a>
+bool&#160;</td><td class="memItemRight"><b>ws</b> () const</td></tr>
+<tr class="memdesc:a9bd820db87ef06049f3cb54fe11ab3af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if a WebSocket protocol upgrade has been completed on this socket. <br /></td></tr>
+<tr class="memitem:a1dd9fd612d1461baa852e6ef8fb45090" id="r_a1dd9fd612d1461baa852e6ef8fb45090"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1dd9fd612d1461baa852e6ef8fb45090">webSocketSend</a> (const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, bool=false)</td></tr>
+<tr class="memdesc:a1dd9fd612d1461baa852e6ef8fb45090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats and sends a WebSocket frame to this socket.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classAsyncFw_1_1AbstractTlsSocket"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classAsyncFw_1_1AbstractTlsSocket')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html">AsyncFw::AbstractTlsSocket</a></td></tr>
 <tr class="memitem:a89721fd68ed3de138aa6167dd98ec5fa inherit pub_methods_classAsyncFw_1_1AbstractTlsSocket" id="r_a89721fd68ed3de138aa6167dd98ec5fa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a89721fd68ed3de138aa6167dd98ec5fa">setDescriptor</a> (int) override</td></tr>
 <tr class="memdesc:a89721fd68ed3de138aa6167dd98ec5fa inherit pub_methods_classAsyncFw_1_1AbstractTlsSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a raw native operating system socket descriptor to this managed context.  <br /></td></tr>
@@ -184,7 +191,7 @@ std::string&#160;</td><td class="memItemRight"><b>peerAddress</b> () const</td><
 <tr class="memdesc:ab05320fcb1c111e06a56587b4abbb639 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return remote peer destination IP address string. <br /></td></tr>
 <tr class="memitem:aa91adbe0ea3297083d63e26531daa266 inherit pub_methods_classAsyncFw_1_1AbstractSocket" id="r_aa91adbe0ea3297083d63e26531daa266"><td class="memItemLeft">
 uint16_t&#160;</td><td class="memItemRight"><b>peerPort</b> () const</td></tr>
-<tr class="memdesc:aa91adbe0ea3297083d63e26531daa266 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return local network port bound to this socket interface. <br /></td></tr>
+<tr class="memdesc:aa91adbe0ea3297083d63e26531daa266 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return remote peer network port. <br /></td></tr>
 <tr class="inherit_header pub_methods_structAsyncFw_1_1AnyData"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structAsyncFw_1_1AnyData')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="structAsyncFw_1_1AnyData.html">AsyncFw::AnyData</a></td></tr>
 <tr class="memitem:aa6d2c3488a44e34e25a0971b01a27b3c inherit pub_methods_structAsyncFw_1_1AnyData" id="r_aa6d2c3488a44e34e25a0971b01a27b3c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:aa6d2c3488a44e34e25a0971b01a27b3c inherit pub_methods_structAsyncFw_1_1AnyData template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c">data</a> () const</td></tr>
@@ -206,6 +213,8 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const</td></tr>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a5f752a12c8f8ec2dc417f9ef793164c2" id="r_a5f752a12c8f8ec2dc417f9ef793164c2"><td class="memItemLeft">static HttpSocket *&#160;</td><td class="memItemRight"><a class="el" href="#a5f752a12c8f8ec2dc417f9ef793164c2">create</a> (<a class="el" href="classAsyncFw_1_1Thread.html">AsyncFw::Thread</a> *_t=nullptr)</td></tr>
 <tr class="memdesc:a5f752a12c8f8ec2dc417f9ef793164c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new <a class="el" href="classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption.">HttpSocket</a> instance bound to the specified thread.  <br /></td></tr>
+<tr class="memitem:aeba17dc89c1fbe98d46903127a68b6d8" id="r_aeba17dc89c1fbe98d46903127a68b6d8"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#aeba17dc89c1fbe98d46903127a68b6d8">makeWebSocketFrame</a> (const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *, bool)</td></tr>
+<tr class="memdesc:aeba17dc89c1fbe98d46903127a68b6d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a WebSocket frame from a payload.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -220,6 +229,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a8a61ab170c809435fa82c37a68619650" id="r_a8a61ab170c809435fa82c37a68619650"><td class="memItemLeft"><a id="a8a61ab170c809435fa82c37a68619650" name="a8a61ab170c809435fa82c37a68619650"></a>
 <a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt; int &gt;::Protected&lt; HttpSocket &gt;&#160;</td><td class="memItemRight"><b>progress</b></td></tr>
 <tr class="memdesc:a8a61ab170c809435fa82c37a68619650"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted during <a class="el" href="#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket.">sendFile()</a> to report upload completion percentage (0..100). <br /></td></tr>
+<tr class="memitem:a521f5dbf541820f0bc1bd436825207ca" id="r_a521f5dbf541820f0bc1bd436825207ca"><td class="memItemLeft"><a id="a521f5dbf541820f0bc1bd436825207ca" name="a521f5dbf541820f0bc1bd436825207ca"></a>
+<a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, bool &gt;::Protected&lt; HttpSocket &gt;&#160;</td><td class="memItemRight"><b>webSocketReceived</b></td></tr>
+<tr class="memdesc:a521f5dbf541820f0bc1bd436825207ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal connector emitted when incoming validated WebSocket framed blocks are assembled for read operations. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -438,6 +450,57 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="aeba17dc89c1fbe98d46903127a68b6d8" name="aeba17dc89c1fbe98d46903127a68b6d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba17dc89c1fbe98d46903127a68b6d8">&#9670;&#160;</a></span>makeWebSocketFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int HttpSocket::makeWebSocketFrame </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>_da</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *</td>          <td class="paramname"><span class="paramname"><em>_f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a WebSocket frame from a payload. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Source payload to wrap.</td></tr>
+    <tr><td class="paramname">out</td><td>Destination buffer for the framed output.</td></tr>
+    <tr><td class="paramname">bin</td><td>If true, creates a BINARY_FRAME, otherwise a TEXT_FRAME. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The size of the constructed frame in bytes, or &lt;= 0 on error. </dd></dl>
+<div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-3-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_aeba17dc89c1fbe98d46903127a68b6d8_icgraph.svg" width="375" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="ab3ee95c329a5f5c7ea659fe7809cc37e" name="ab3ee95c329a5f5c7ea659fe7809cc37e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab3ee95c329a5f5c7ea659fe7809cc37e">&#9670;&#160;</a></span>stateEvent()</h2>
 
@@ -493,10 +556,10 @@ Additional Inherited Members</h2></td></tr>
 <p>Completes TLS handshake if configured and arms the read timeout timer. </p>
 
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8">AsyncFw::AbstractTlsSocket</a>.</p>
-<div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-3-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-3-content" class="dyncontent" style="display:none;">
+<div id="dynsection-4-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ad51bb1bf5880c3037c7ad70231c0767d_cgraph.svg" width="1087" height="567"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -525,22 +588,14 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Parses incoming HTTP headers, Content-Length bodies, and chunked frames. </p>
+<p>Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content-Length payloads, and chunked encoding. </p>
 
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a609ec54ec8aed39769d60319c4c15833">AsyncFw::AbstractSocket</a>.</p>
-
-<p>Reimplemented in <a class="el" href="classAsyncFw_1_1HttpServer_1_1TcpSocket.html#abb44001861ba7b24633b54ae90c2896c">AsyncFw::HttpServer::TcpSocket</a>.</p>
-<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-4-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a7163448458d68f433dbdb214a6175be3_cgraph.svg" width="1291" height="520"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-5-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a7163448458d68f433dbdb214a6175be3_icgraph.svg" width="367" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a7163448458d68f433dbdb214a6175be3_cgraph.svg" width="1291" height="520"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -673,7 +728,7 @@ Additional Inherited Members</h2></td></tr>
 <div id="dynsection-10-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-10-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a33dadd18584b3b2b76a02dffa0a831fb_icgraph.svg" width="760" height="291"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a33dadd18584b3b2b76a02dffa0a831fb_icgraph.svg" width="754" height="220"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -899,6 +954,75 @@ Additional Inherited Members</h2></td></tr>
 </div>
 <div id="dynsection-18-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_aa7cefa4c08ca5772ef0f149825a9beec_icgraph.svg" width="356" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab8c131a526669bdc6510821bfe66cae3" name="ab8c131a526669bdc6510821bfe66cae3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8c131a526669bdc6510821bfe66cae3">&#9670;&#160;</a></span>switchingProtocols()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HttpSocket::switchingProtocols </td>
+          <td>(</td>
+          <td class="paramtype">const std::string_view &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Performs the WebSocket upgrade handshake on this socket. </p>
+<p>Parses the HTTP Upgrade request, validates it, and sends the 101 Switching Protocols response. After a successful upgrade, the socket transitions to WebSocket frame I/O mode and begins emitting <a class="el" href="#a521f5dbf541820f0bc1bd436825207ca" title="Signal connector emitted when incoming validated WebSocket framed blocks are assembled for read opera...">webSocketReceived()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>The raw HTTP request header bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the handshake succeeded and the socket is now in WebSocket mode. </dd></dl>
+<div id="dynsection-19" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-19-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ab8c131a526669bdc6510821bfe66cae3_cgraph.svg" width="823" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a1dd9fd612d1461baa852e6ef8fb45090" name="a1dd9fd612d1461baa852e6ef8fb45090"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dd9fd612d1461baa852e6ef8fb45090">&#9670;&#160;</a></span>webSocketSend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HttpSocket::webSocketSend </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Formats and sends a WebSocket frame to this socket. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>The payload to wrap in a WebSocket frame.</td></tr>
+    <tr><td class="paramname">bin</td><td>If true, sends a binary frame; otherwise sends a text frame (default). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the frame was successfully queued for writing. </dd></dl>
+<div id="dynsection-20" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-20-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-20-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a1dd9fd612d1461baa852e6ef8fb45090_cgraph.svg" width="823" height="207"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

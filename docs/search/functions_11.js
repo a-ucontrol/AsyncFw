@@ -75,7 +75,7 @@ var searchData=
   ['stopservice_72',['stopService',['../classAsyncFw_1_1MulticastDns.html#a9740e59f3a6a0f48dba3381c0324eee1',1,'AsyncFw::MulticastDns']]],
   ['store_73',['store',['../classAsyncFw_1_1Cache.html#a1508969e5cbd6a7b8e7a6a8fc04aa901',1,'AsyncFw::Cache']]],
   ['str_74',['str',['../structAsyncFw_1_1Version.html#a51085d376b8a991727c7c1d2921be595',1,'AsyncFw::Version']]],
-  ['switchingprotocols_75',['switchingProtocols',['../classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96',1,'AsyncFw::HttpServer::Request']]],
+  ['switchingprotocols_75',['switchingProtocols',['../classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96',1,'AsyncFw::HttpServer::Request::switchingProtocols()'],['../classAsyncFw_1_1HttpSocket.html#ab8c131a526669bdc6510821bfe66cae3',1,'AsyncFw::HttpSocket::switchingProtocols()']]],
   ['sync_76',['sync',['../classAsyncFw_1_1ThreadPool.html#add8ee85dd7581acb117a805ff5a8c18a',1,'AsyncFw::ThreadPool']]],
   ['systemprocess_77',['SystemProcess',['../classAsyncFw_1_1SystemProcess.html#a1bde4a1c283de9102f6ae581cfc011e5',1,'AsyncFw::SystemProcess']]]
 ];
