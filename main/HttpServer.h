@@ -37,13 +37,8 @@ protected:
     TcpSocket(HttpServer *);
     ~TcpSocket();
 
-  protected:
-    /**  @brief Triggered when new raw data is available in the socket for reading. @n Overrides the base behavior to handle either incomin WebSocket frames or standard HTTP requests. */
-    void readEvent() override;
-
   private:
     Response *response = nullptr;  ///< The current HTTP response being built for this socket.
-    WebSocket *ws_ = nullptr;      ///< Pointer to the WebSocket instance if a protocol upgrade occurred.
     HttpServer *server_;           ///< Reference back to the parent HTTP server.
   };
 
@@ -264,10 +259,10 @@ public:
     AsyncFw::DataArray _f;
     int _r = 0;
     for (TcpSocket *socket : sockets) {
-      if (!socket->ws_ || socket->state_ != HttpServer::TcpSocket::Active) continue;
+      if (!socket->ws() || socket->state_ != HttpServer::TcpSocket::Active) continue;
       if (socket->data_.has_value() && data == std::any_cast<T>(socket->data_)) {
         if (_f.empty()) {
-          int _s = makeWebSocketFrame(da, &_f, bin);
+          int _s = HttpSocket::makeWebSocketFrame(da, &_f, bin);
           if (_s <= 0) return -1;
         }
         socket->write(_f);
@@ -292,7 +287,7 @@ public:
   }
   /** @brief Forcefully terminates all active socket connections currently retained by the server. */
   void clearConnections();
-  /** @brief Dispatches a pre-formatted frame envelope to an explicit WebSocket connection. */
+  /** @brief Sends a WebSocket frame through the specified socket. @param socket Target HttpSocket with an active WebSocket connection. @param data Payload to send. @param bin If true, sends as binary; otherwise as text. @return True if the frame was queued successfully. */
   bool webSocketSend(const HttpSocket *, const DataArray &, bool = false);
   /** @brief Broadcasts a raw string text frame across all active WebSocket communication channels. */
   void sendToWebSockets(const std::string &, bool = false);
@@ -327,7 +322,6 @@ public:
 protected:
   virtual void fileUploadProgress(TcpSocket *, int);
   bool execRule(const Request &);
-  int makeWebSocketFrame(const AsyncFw::DataArray &, AsyncFw::DataArray *, bool = false);
   RulesMap rules;
 
 private:

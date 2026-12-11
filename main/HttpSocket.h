@@ -25,12 +25,14 @@ class HttpSocket : public AsyncFw::AbstractTlsSocket {
 public:
   /** @brief Creates a new HttpSocket instance bound to the specified thread. @param _t Target execution thread. If nullptr, binds to the current thread. @return Pointer to the newly allocated HttpSocket instance. */
   static HttpSocket *create(AsyncFw::Thread *_t = nullptr);
+  /** @brief Constructs a WebSocket frame from a payload. @param data Source payload to wrap. @param out Destination buffer for the framed output. @param bin If true, creates a BINARY_FRAME, otherwise a TEXT_FRAME. @return The size of the constructed frame in bytes, or <= 0 on error. */
+  static int makeWebSocketFrame(const DataArray &, DataArray *, bool);
 
   /** @brief Handles socket state transitions and manages read timeout lifecycle. */
   void stateEvent() override;
   /** @brief Completes TLS handshake if configured and arms the read timeout timer. */
   void activateEvent() override;
-  /** @brief Parses incoming HTTP headers, Content-Length bodies, and chunked frames. */
+  /** @brief Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content-Length payloads, and chunked encoding. */
   void readEvent() override;
   /** @brief Drives chunked file streaming or emits writeContent() when the write buffer has space. */
   void writeEvent() override;
@@ -59,6 +61,15 @@ public:
   @param size Maximum message size in bytes (default is 16 MiB). */
   void setMaxReadSize(std::size_t);
 
+  /** @brief Performs the WebSocket upgrade handshake on this socket.
+  @details Parses the HTTP Upgrade request, validates it, and sends the 101 Switching Protocols response. After a successful upgrade, the socket transitions to WebSocket frame I/O mode and begins emitting webSocketReceived().
+  @param request The raw HTTP request header bytes. @return True if the handshake succeeded and the socket is now in WebSocket mode. */
+  bool switchingProtocols(const std::string_view &);
+  /** @brief Returns true if a WebSocket protocol upgrade has been completed on this socket. */
+  bool ws() const;
+  /** @brief Formats and sends a WebSocket frame to this socket. @param data The payload to wrap in a WebSocket frame. @param bin If true, sends a binary frame; otherwise sends a text frame (default). @return True if the frame was successfully queued for writing. */
+  bool webSocketSend(const DataArray &, bool = false);
+
   /** @brief Emitted whenever the underlying socket connection state changes. */
   FunctionConnector<const AbstractSocket::State>::Protected<HttpSocket> stateChanged;
   /** @brief Emitted when a complete HTTP message (headers and body) has been received.
@@ -68,6 +79,8 @@ public:
   FunctionConnector<>::Protected<HttpSocket> writeContent;
   /** @brief Emitted during sendFile() to report upload completion percentage (0..100). */
   FunctionConnector<int>::Protected<HttpSocket> progress;
+  /** @brief Signal connector emitted when incoming validated WebSocket framed blocks are assembled for read operations. */
+  AsyncFw::FunctionConnector<const DataArray &, bool>::Protected<HttpSocket> webSocketReceived;
 
 protected:
   HttpSocket();
