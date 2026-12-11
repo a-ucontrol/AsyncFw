@@ -93,7 +93,7 @@ public:
   uint16_t port() const;
   /** @brief Return remote peer destination IP address string. */
   std::string peerAddress() const;
-  /** @brief Return local network port bound to this socket interface. */
+  /** @brief Return remote peer network port. */
   uint16_t peerPort() const;
 
 protected:
