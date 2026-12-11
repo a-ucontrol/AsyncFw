@@ -178,6 +178,8 @@ set(AsyncFw_MAIN_SOURCES
   "main/ApplicationNotifier.cpp"
   "main/Version.cpp"
   "main/log-types.cpp"
+
+  "llm/websocket.cpp"
 )
 
 if(NOT USE_QAPPLICATION)
