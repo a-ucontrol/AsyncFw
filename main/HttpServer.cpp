@@ -545,7 +545,7 @@ void HttpServer::received(TcpSocket *socket, const std::string_view &ba) {
 
     if (req.private_.request.versionMajor == 1 && req.private_.request.versionMinor == 0) {
       socket->connectionClose = true;
-      req.response_->version = "1.0";
+      req.response_->version_ = "1.0";
     } else req.response_->cors_headers_enabled = cors_request_enabled;
 
     if (!execRule(req)) {
@@ -582,13 +582,13 @@ bool HttpServer::hasTls() { return !private_.tlsContext.empty(); }
 void HttpServer::setTlsContext(const TlsContext &ctx) { private_.tlsContext = ctx; }
 
 std::string HttpServer::Response::header() const {
-  std::string ba = "HTTP/" + version + ' ' + std::to_string(static_cast<int>(statusCode_)) + "\r\n";
+  std::string ba = "HTTP/" + version_ + ' ' + std::to_string(static_cast<int>(statusCode_)) + "\r\n";
   if (!mimeType_.empty()) ba += "Content-Type: " + mimeType_ + "\r\n";
   else {
-    if (!contentLength) ba += "Content-Type: application/octet-stream\r\n";
+    if (!contentLength_) ba += "Content-Type: application/octet-stream\r\n";
     else { ba += "Content-Type: text/plain\r\n"; }
   }
-  ba += "Content-Length: " + std::to_string(contentLength) + "\r\n";
+  ba += "Content-Length: " + std::to_string(contentLength_) + "\r\n";
 
   for (auto &item : additionalHeaders) { ba += item + "\r\n"; }
 
@@ -629,7 +629,7 @@ bool HttpServer::Response::send(const std::string &fn) {
       }
       uint64_t size = std::filesystem::file_size(fn, ec);
       if (!ec) {
-        contentLength = size;
+        contentLength_ = size;
         trace() << LogStream::Color::Green << header();
         socket_->write(header());
         socket_->sendFile(fn);
@@ -653,12 +653,12 @@ bool HttpServer::Response::send(const std::string &fn) {
 
 void HttpServer::Response::setContent(const DataArray &ba) {
   content_ = ba;
-  contentLength = ba.size();
+  contentLength_ = ba.size();
 }
 
 void HttpServer::Response::setContent(const std::vector<uint8_t> &v) {
   content_ = DataArray(v.begin(), v.end());
-  contentLength = content_.size();
+  contentLength_ = content_.size();
 }
 
 HttpServer::Request::Request(const std::string_view &str) : private_(*new Private(str)) {

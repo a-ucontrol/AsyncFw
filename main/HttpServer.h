@@ -37,86 +37,20 @@ protected:
     ~TcpSocket();
 
   private:
-    Response *response = nullptr;  ///< The current HTTP response being built for this socket.
-    HttpServer *server_;           ///< Reference back to the parent HTTP server.
+    HttpServer::Response *response = nullptr;  ///< The current HTTP response being built for this socket.
+    HttpServer *server_;                       ///< Reference back to the parent HTTP server.
   };
 
 public:
   /** @class Response @brief Class used to construct and transmit HTTP responses to clients. @n This class holds status codes, response headers, content types, and body data, allowing the application to safely serialize and send responses asynchronously. */
-  class Response {
+  class Response : public HttpSocket::Response {
     friend class HttpServer;
 
   public:
-    /** @brief Standard HTTP status codes (as per RFC 7231). */
-    enum class StatusCode {
-      Continue = 100,
-      SwitchingProtocols = 101,
-      Processing = 102,
-      Ok = 200,
-      Created = 201,
-      Accepted = 202,
-      NonAuthoritativeInformation = 203,
-      NoContent = 204,
-      ResetContent = 205,
-      PartialContent = 206,
-      MultiStatus = 207,
-      AlreadyReported = 208,
-      IMUsed = 226,
-      MultipleChoices = 300,
-      MovedPermanently = 301,
-      Found = 302,
-      SeeOther = 303,
-      NotModified = 304,
-      UseProxy = 305,
-      TemporaryRedirect = 307,
-      PermanentRedirect = 308,
-      BadRequest = 400,
-      Unauthorized = 401,
-      PaymentRequired = 402,
-      Forbidden = 403,
-      NotFound = 404,
-      MethodNotAllowed = 405,
-      NotAcceptable = 406,
-      ProxyAuthenticationRequired = 407,
-      RequestTimeout = 408,
-      Conflict = 409,
-      Gone = 410,
-      LengthRequired = 411,
-      PreconditionFailed = 412,
-      PayloadTooLarge = 413,
-      UriTooLong = 414,
-      UnsupportedMediaType = 415,
-      RequestRangeNotSatisfiable = 416,
-      ExpectationFailed = 417,
-      ImATeapot = 418,
-      MisdirectedRequest = 421,
-      UnprocessableEntity = 422,
-      Locked = 423,
-      FailedDependency = 424,
-      UpgradeRequired = 426,
-      PreconditionRequired = 428,
-      TooManyRequests = 429,
-      RequestHeaderFieldsTooLarge = 431,
-      LoginTimeOut = 440,
-      UnavailableForLegalReasons = 451,
-      InternalServerError = 500,
-      NotImplemented = 501,
-      BadGateway = 502,
-      ServiceUnavailable = 503,
-      GatewayTimeout = 504,
-      HttpVersionNotSupported = 505,
-      VariantAlsoNegotiates = 506,
-      InsufficientStorage = 507,
-      LoopDetected = 508,
-      NotExtended = 510,
-      NetworkAuthenticationRequired = 511,
-      NetworkConnectTimeoutError = 599
-    };
-
+    /** @brief Assigns the HTTP status code for this response. */
+    void setStatusCode(const StatusCode &_statusCode) { statusCode_ = _statusCode; }
     /** @brief Sets the MIME content type of the response. @param mime The MIME type string (e.g., "text/html", "application/json"). */
     void setMimeType(const std::string &mime) { mimeType_ = mime; }
-    /** @brief Retrieves the current MIME type of the response. */
-    std::string mimeType() const { return mimeType_; }
     /** @brief Appends a custom HTTP header line to the response. @param ba The fully formatted header string (e.g., "X-Custom-Header: value"). */
     void addHeader(const std::string &ba) { additionalHeaders.push_back(ba); }
     /** @brief Generates and returns the complete serialized HTTP header section. */
@@ -127,58 +61,29 @@ public:
     void setContent(const AsyncFw::DataArray &);
     /** @brief Sets the payload content from a byte vector. */
     void setContent(const std::vector<uint8_t> &);
-    /** @brief Assigns the HTTP status code for this response. */
-    void setStatusCode(const StatusCode &_statusCode) { statusCode_ = _statusCode; }
     /** @brief Checks if the response delivery is bound to fail due to a disconnected socket. */
     bool fail() { return socket_ == nullptr; }
     /** @brief Destroys the response object and cleans up its allocated resources. */
     void destroy();
 
-    /** @brief Retrieves the currently assigned HTTP status code. */
-    Response::StatusCode statusCode() { return statusCode_; }
-    /** @brief Retrieves the current response payload body. */
-    AsyncFw::DataArray content() { return content_; }
     /** @brief Returns the underlying socket through which this response is transmitted. */
     TcpSocket *socket() { return socket_; }
 
   private:
     std::vector<std::string> additionalHeaders;
-    mutable StatusCode statusCode_ = Response::StatusCode::Ok;
-    mutable uint64_t contentLength = 0;
-    mutable std::string mimeType_;
-    AsyncFw::DataArray content_;
-
-    std::string version = "1.1";
     bool cors_headers_enabled = false;
     mutable TcpSocket *socket_ = nullptr;
   };
 
   /** @class Request @brief Representation of an incoming client HTTP request. @n Parses raw incoming request buffers and provides programmatic access to methods, query strings, headers, parameters, and client network addresses. */
-  class Request {
+  class Request : public HttpSocket::Request {
     friend class HttpServer;
 
   public:
-    /** @brief Enumeration of supported HTTP request methods. */
-    enum class Method {
-      Unknown = 0x0000,
-      Get = 0x0001,
-      Put = 0x0002,
-      Delete = 0x0004,
-      Post = 0x0008,
-      Head = 0x0010,
-      Options = 0x0020,
-      Patch = 0x0040,
-      Connect = 0x0080,
-      Trace = 0x0100,
-      //AnyKnown = Get | Put | Delete | Post | Head | Options | Patch | Connect | Trace,
-    };
-
     /** @brief Parses and initializes a Request instance from a raw stream string view. @param str Raw incoming HTTP header/body buffer. */
     Request(const std::string_view &);
     virtual ~Request();
 
-    /** @brief Returns the HTTP method of the request. */
-    Method method() const { return method_; }
     /** @brief Returns the string representation of the HTTP method (e.g., "GET", "POST"). */
     std::string methodName() const;
     /** @brief Returns the absolute path requested by the client (e.g., "/index.html"). */
@@ -206,7 +111,6 @@ public:
     bool fail() const;
 
   private:
-    Method method_;
     Response *response_ = nullptr;
     struct Private;
     Private &private_;
