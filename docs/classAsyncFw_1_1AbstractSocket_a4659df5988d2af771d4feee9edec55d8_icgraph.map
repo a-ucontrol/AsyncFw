@@ -1,22 +1,27 @@
 <map id="AsyncFw::AbstractSocket::write_fd" name="AsyncFw::AbstractSocket::write_fd">
-<area shape="rect" id="Node000001" title="Low&#45;level native operating system write operation proxying requests directly up to the fd handle." alt="" coords="666,139,841,181"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8" title="Core internal event handler reacting to raw descriptor readiness signals." alt="" coords="426,39,618,81"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="685,132,573,85,574,79,691,132"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482" title="Writes raw binary bytes out to the network socket layer." alt="" coords="435,139,609,181"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="648,169,610,171,609,166,653,169"/>
-<area shape="rect" id="Node000010" href="$classAsyncFw_1_1AbstractTlsSocket.html#a84a79c1f921e96efd6b4f47cd7cd91e0" title="Low&#45;level encryption routing path proxying outgoing payload directly up to SSL_write()." alt="" coords="426,205,618,248"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="665,185,600,207,598,202,660,187"/>
+<area shape="rect" id="Node000001" title="Low&#45;level native operating system write operation proxying requests directly up to the fd handle." alt="" coords="666,229,841,272"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8" title="Core internal event handler reacting to raw descriptor readiness signals." alt="" coords="426,84,618,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="702,221,557,130,558,125,708,220"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482" title="Writes raw binary bytes out to the network socket layer." alt="" coords="435,229,609,272"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="648,260,610,262,609,257,653,259"/>
+<area shape="rect" id="Node000012" href="$classAsyncFw_1_1AbstractTlsSocket.html#a84a79c1f921e96efd6b4f47cd7cd91e0" title="Low&#45;level encryption routing path proxying outgoing payload directly up to SSL_write()." alt="" coords="426,296,618,339"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="660,277,600,298,598,293,665,276"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" title="Completes TLS handshake if configured and arms the read timeout timer." alt="" coords="216,5,366,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="408,45,367,40,366,35,413,43"/>
-<area shape="poly" id="edge7_Node000004_Node000001" title=" " alt="" coords="625,148,668,151,663,152,625,154"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1HttpSocket.html#ab8c131a526669bdc6510821bfe66cae3" title="Performs the WebSocket upgrade handshake on this socket." alt="" coords="216,72,366,115"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="429,134,366,118,366,112,434,133"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpSocket.html#a1dd9fd612d1461baa852e6ef8fb45090" title="Formats and sends a WebSocket frame to this socket." alt="" coords="216,139,366,181"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="417,161,367,163,366,157,422,159"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#a4ad7bcd91ec7a91270d83bf583d62be1" title="Transmits a structural DataArray package out to the network layer." alt="" coords="204,205,378,248"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="429,187,368,207,367,202,434,185"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b" title="Drives chunked file streaming or emits writeContent() when the write buffer has space." alt="" coords="216,272,366,315"/>
-<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="434,188,428,195,412,211,404,228,396,245,380,262,361,274,359,269,376,258,391,242,399,225,408,208,424,191,429,191"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="5,272,156,315"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="197,294,156,296,156,291,203,293"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="440,79,356,51,356,46,445,78"/>
+<area shape="poly" id="edge10_Node000004_Node000001" title=" " alt="" coords="625,239,668,241,663,242,625,244"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3" title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,..." alt="" coords="216,96,366,139"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="480,220,432,187,377,153,354,142,354,137,379,148,435,182,485,220"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpSocket.html#ab8c131a526669bdc6510821bfe66cae3" title="Performs the WebSocket upgrade handshake on this socket." alt="" coords="216,163,366,205"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="429,225,367,208,366,203,434,224"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1HttpSocket.html#a1dd9fd612d1461baa852e6ef8fb45090" title="Formats and sends a WebSocket frame to this socket." alt="" coords="216,229,366,272"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="417,251,367,253,366,248,422,250"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1HttpSocket.html#ae245b3f1caa760a52b19c87f8d90ad41" title="Initiates a WebSocket client upgrade handshake over an active HTTP connection." alt="" coords="216,296,366,339"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="429,278,367,298,366,293,434,276"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractSocket.html#a4ad7bcd91ec7a91270d83bf583d62be1" title="Transmits a structural DataArray package out to the network layer." alt="" coords="204,363,378,405"/>
+<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="434,279,428,286,412,302,404,318,396,335,380,353,361,365,359,360,376,349,391,332,399,316,408,299,424,282,429,281"/>
+<area shape="rect" id="Node000010" href="$classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b" title="Drives chunked file streaming or emits writeContent() when the write buffer has space." alt="" coords="216,429,366,472"/>
+<area shape="poly" id="edge11_Node000004_Node000010" title=" " alt="" coords="431,280,428,286,415,302,408,318,404,351,400,384,393,402,380,419,365,431,363,426,376,415,389,399,395,383,399,350,403,317,411,299,424,282,427,283"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="323,81,312,77,291,75,271,77,259,81,254,87,256,96,251,95,249,86,256,77,270,71,291,69,313,72,328,80"/>
+<area shape="rect" id="Node000011" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="5,429,156,472"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="197,451,156,453,156,448,203,450"/>
 </map>

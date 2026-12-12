@@ -146,6 +146,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa7cefa4c08ca5772ef0f149825a9beec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the maximum allowed size for a single incoming HTTP message (headers + body).  <br /></td></tr>
 <tr class="memitem:ab8c131a526669bdc6510821bfe66cae3" id="r_ab8c131a526669bdc6510821bfe66cae3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab8c131a526669bdc6510821bfe66cae3">switchingProtocols</a> (const std::string_view &amp;)</td></tr>
 <tr class="memdesc:ab8c131a526669bdc6510821bfe66cae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs the WebSocket upgrade handshake on this socket.  <br /></td></tr>
+<tr class="memitem:ae245b3f1caa760a52b19c87f8d90ad41" id="r_ae245b3f1caa760a52b19c87f8d90ad41"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae245b3f1caa760a52b19c87f8d90ad41">webSocketUpgrade</a> (const std::string &amp;path, const std::string &amp;host, const std::vector&lt; std::string &gt; &amp;headers={})</td></tr>
+<tr class="memdesc:ae245b3f1caa760a52b19c87f8d90ad41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initiates a WebSocket client upgrade handshake over an active HTTP connection.  <br /></td></tr>
 <tr class="memitem:a9bd820db87ef06049f3cb54fe11ab3af" id="r_a9bd820db87ef06049f3cb54fe11ab3af"><td class="memItemLeft"><a id="a9bd820db87ef06049f3cb54fe11ab3af" name="a9bd820db87ef06049f3cb54fe11ab3af"></a>
 bool&#160;</td><td class="memItemRight"><b>ws</b> () const</td></tr>
 <tr class="memdesc:a9bd820db87ef06049f3cb54fe11ab3af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if a WebSocket protocol upgrade has been completed on this socket. <br /></td></tr>
@@ -213,8 +215,8 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const</td></tr>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a5f752a12c8f8ec2dc417f9ef793164c2" id="r_a5f752a12c8f8ec2dc417f9ef793164c2"><td class="memItemLeft">static HttpSocket *&#160;</td><td class="memItemRight"><a class="el" href="#a5f752a12c8f8ec2dc417f9ef793164c2">create</a> (<a class="el" href="classAsyncFw_1_1Thread.html">AsyncFw::Thread</a> *_t=nullptr)</td></tr>
 <tr class="memdesc:a5f752a12c8f8ec2dc417f9ef793164c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new <a class="el" href="classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption.">HttpSocket</a> instance bound to the specified thread.  <br /></td></tr>
-<tr class="memitem:aeba17dc89c1fbe98d46903127a68b6d8" id="r_aeba17dc89c1fbe98d46903127a68b6d8"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#aeba17dc89c1fbe98d46903127a68b6d8">makeWebSocketFrame</a> (const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *, bool)</td></tr>
-<tr class="memdesc:aeba17dc89c1fbe98d46903127a68b6d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a WebSocket frame from a payload.  <br /></td></tr>
+<tr class="memitem:a033c3739dd36d349877a8628809882c6" id="r_a033c3739dd36d349877a8628809882c6"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a033c3739dd36d349877a8628809882c6">makeWebSocketFrame</a> (const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *, bool, bool=false)</td></tr>
+<tr class="memdesc:a033c3739dd36d349877a8628809882c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a WebSocket frame from a payload.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -229,6 +231,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a8a61ab170c809435fa82c37a68619650" id="r_a8a61ab170c809435fa82c37a68619650"><td class="memItemLeft"><a id="a8a61ab170c809435fa82c37a68619650" name="a8a61ab170c809435fa82c37a68619650"></a>
 <a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt; int &gt;::Protected&lt; HttpSocket &gt;&#160;</td><td class="memItemRight"><b>progress</b></td></tr>
 <tr class="memdesc:a8a61ab170c809435fa82c37a68619650"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted during <a class="el" href="#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket.">sendFile()</a> to report upload completion percentage (0..100). <br /></td></tr>
+<tr class="memitem:af9e61ce4a4c99e4bcf335d50e3b4267d" id="r_af9e61ce4a4c99e4bcf335d50e3b4267d"><td class="memItemLeft"><a id="af9e61ce4a4c99e4bcf335d50e3b4267d" name="af9e61ce4a4c99e4bcf335d50e3b4267d"></a>
+<a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a> ::Protected&lt; HttpSocket &gt;&#160;</td><td class="memItemRight"><b>webSocketConnected</b></td></tr>
+<tr class="memdesc:af9e61ce4a4c99e4bcf335d50e3b4267d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted when the client WebSocket upgrade handshake (HTTP 101) succeeds. <br /></td></tr>
 <tr class="memitem:a521f5dbf541820f0bc1bd436825207ca" id="r_a521f5dbf541820f0bc1bd436825207ca"><td class="memItemLeft"><a id="a521f5dbf541820f0bc1bd436825207ca" name="a521f5dbf541820f0bc1bd436825207ca"></a>
 <a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, bool &gt;::Protected&lt; HttpSocket &gt;&#160;</td><td class="memItemRight"><b>webSocketReceived</b></td></tr>
 <tr class="memdesc:a521f5dbf541820f0bc1bd436825207ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal connector emitted when incoming validated WebSocket framed blocks are assembled for read operations. <br /></td></tr>
@@ -405,7 +410,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line">  <span class="keywordflow">return</span> ret;</div>
 <div class="line">}</div>
 </div><!-- fragment --> </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a26">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#_a5">HttpSocket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a26">HttpServer/main.cpp</a>, <a class="el" href="HttpSocket_2main_8cpp-example.html#_a5">HttpSocket/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#_a36">LogHttp/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a5f752a12c8f8ec2dc417f9ef793164c2" name="a5f752a12c8f8ec2dc417f9ef793164c2"></a>
@@ -439,7 +444,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the newly allocated <a class="el" href="classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption.">HttpSocket</a> instance. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a27">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#a6">HttpSocket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a27">HttpServer/main.cpp</a>, <a class="el" href="HttpSocket_2main_8cpp-example.html#a6">HttpSocket/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#_a38">LogHttp/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
@@ -450,8 +455,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="aeba17dc89c1fbe98d46903127a68b6d8" name="aeba17dc89c1fbe98d46903127a68b6d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeba17dc89c1fbe98d46903127a68b6d8">&#9670;&#160;</a></span>makeWebSocketFrame()</h2>
+<a id="a033c3739dd36d349877a8628809882c6" name="a033c3739dd36d349877a8628809882c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a033c3739dd36d349877a8628809882c6">&#9670;&#160;</a></span>makeWebSocketFrame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -472,7 +477,12 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>mask</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -482,12 +492,13 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Constructs a WebSocket frame from a payload. </p>
+<p>Creates a WebSocket frame from a payload. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>Source payload to wrap.</td></tr>
     <tr><td class="paramname">out</td><td>Destination buffer for the framed output.</td></tr>
-    <tr><td class="paramname">bin</td><td>If true, creates a BINARY_FRAME, otherwise a TEXT_FRAME. </td></tr>
+    <tr><td class="paramname">bin</td><td>If true, creates a BINARY_FRAME, otherwise a TEXT_FRAME.</td></tr>
+    <tr><td class="paramname">mask</td><td>If true, applies a random 4-byte mask to the payload (required for client-to-server frames per RFC 6455). </td></tr>
   </table>
   </dd>
 </dl>
@@ -496,7 +507,7 @@ Additional Inherited Members</h2></td></tr>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_aeba17dc89c1fbe98d46903127a68b6d8_icgraph.svg" width="375" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a033c3739dd36d349877a8628809882c6_icgraph.svg" width="375" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -595,7 +606,13 @@ Additional Inherited Members</h2></td></tr>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-5-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a7163448458d68f433dbdb214a6175be3_cgraph.svg" width="1291" height="520"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a7163448458d68f433dbdb214a6175be3_cgraph.svg" width="1292" height="728"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-6-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a7163448458d68f433dbdb214a6175be3_icgraph.svg" width="162" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -626,16 +643,16 @@ Additional Inherited Members</h2></td></tr>
 <p>Drives chunked file streaming or emits <a class="el" href="#a5d8fad76594203d424e1c65dbcdd3785" title="Emitted when the socket is ready to accept more outgoing payload data.">writeContent()</a> when the write buffer has space. </p>
 
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90">AsyncFw::AbstractSocket</a>.</p>
-<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-6-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ac276bcd3a5e86289eb37ea7fd062559b_cgraph.svg" width="1291" height="320"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-7-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ac276bcd3a5e86289eb37ea7fd062559b_cgraph.svg" width="1291" height="320"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-8-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ac276bcd3a5e86289eb37ea7fd062559b_icgraph.svg" width="360" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -681,10 +698,10 @@ Additional Inherited Members</h2></td></tr>
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a2d9c3d5d540b82fb516f5c56def48a02">AsyncFw::AbstractTlsSocket</a>.</p>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a38">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#a12">HttpSocket/main.cpp</a>.</dd>
 </dl>
-<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-8-content" class="dyncontent" style="display:none;">
+<div id="dynsection-9-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a974b10998baf028573c6dde3bd899b33_cgraph.svg" width="847" height="320"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -718,17 +735,17 @@ Additional Inherited Members</h2></td></tr>
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d">AsyncFw::AbstractTlsSocket</a>.</p>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a37">HttpServer/main.cpp</a>, and <a class="el" href="HttpSocket_2main_8cpp-example.html#a30">HttpSocket/main.cpp</a>.</dd>
 </dl>
-<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-9-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a33dadd18584b3b2b76a02dffa0a831fb_cgraph.svg" width="1068" height="83"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-10-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a33dadd18584b3b2b76a02dffa0a831fb_icgraph.svg" width="754" height="220"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a33dadd18584b3b2b76a02dffa0a831fb_cgraph.svg" width="1068" height="83"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-11-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-11-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a33dadd18584b3b2b76a02dffa0a831fb_icgraph.svg" width="754" height="244"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -759,10 +776,10 @@ Additional Inherited Members</h2></td></tr>
 <p>Immediately closes the socket and cancels any active read timeout timer. </p>
 
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a46dbd8e4895445214a4f46ee46433d6c">AsyncFw::AbstractTlsSocket</a>.</p>
-<div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-11-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-12" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-12-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-11-content" class="dyncontent" style="display:none;">
+<div id="dynsection-12-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a96932e5f6b5f84c4f204b0e6e4ef8472_cgraph.svg" width="847" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -794,16 +811,18 @@ Additional Inherited Members</h2></td></tr>
 <p>Schedules deferred asynchronous destruction of the socket on its owning thread. </p>
 
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a73a200f0008dbf9f820bdb2b8a0054cf">AsyncFw::AbstractSocket</a>.</p>
-<div id="dynsection-12" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-12-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-12-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a8268467d3581a4d393e9ccd288de32ff_cgraph.svg" width="1271" height="238"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-13" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogHttp_2main_8cpp-example.html#a46">LogHttp/main.cpp</a>.</dd>
+</dl>
+<div id="dynsection-13" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-13-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a8268467d3581a4d393e9ccd288de32ff_cgraph.svg" width="1271" height="238"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-14" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-14-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-14-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a8268467d3581a4d393e9ccd288de32ff_icgraph.svg" width="368" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -828,10 +847,10 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> pointing to the raw HTTP headers. </dd></dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a27">HttpSocket/main.cpp</a>.</dd>
 </dl>
-<div id="dynsection-14" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-14-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-15" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-15-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-14-content" class="dyncontent" style="display:none;">
+<div id="dynsection-15-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a9cd5b1825fdfbc215da56e8d782c6e63_icgraph.svg" width="368" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -856,10 +875,10 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> pointing to the payload bytes. </dd></dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a28">HttpSocket/main.cpp</a>.</dd>
 </dl>
-<div id="dynsection-15" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-15-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-16" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-16-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-15-content" class="dyncontent" style="display:none;">
+<div id="dynsection-16-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a5d51a6a942eefc74872e5315bebb86f8_icgraph.svg" width="368" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -887,10 +906,10 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-16" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-16-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-17" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-17-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-16-content" class="dyncontent" style="display:none;">
+<div id="dynsection-17-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ac49e78ee422aef25202cc4a05f610786_cgraph.svg" width="1490" height="320"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -918,10 +937,10 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-17" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-17-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-18" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-18-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-17-content" class="dyncontent" style="display:none;">
+<div id="dynsection-18-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a41a82cef954e7090088d9c9062f2e27c_icgraph.svg" width="356" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -949,10 +968,10 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-18" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-18-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-19" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-18-content" class="dyncontent" style="display:none;">
+<div id="dynsection-19-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_aa7cefa4c08ca5772ef0f149825a9beec_icgraph.svg" width="356" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -981,11 +1000,56 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the handshake succeeded and the socket is now in WebSocket mode. </dd></dl>
-<div id="dynsection-19" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-19-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-20" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-20-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-19-content" class="dyncontent" style="display:none;">
+<div id="dynsection-20-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ab8c131a526669bdc6510821bfe66cae3_cgraph.svg" width="823" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae245b3f1caa760a52b19c87f8d90ad41" name="ae245b3f1caa760a52b19c87f8d90ad41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae245b3f1caa760a52b19c87f8d90ad41">&#9670;&#160;</a></span>webSocketUpgrade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HttpSocket::webSocketUpgrade </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>headers</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initiates a WebSocket client upgrade handshake over an active HTTP connection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Request URI path (e.g., "/ws").</td></tr>
+    <tr><td class="paramname">host</td><td>Host header value (e.g., "localhost" or "example.com").</td></tr>
+    <tr><td class="paramname">headers</td><td>Optional extra HTTP headers (each formatted as "Key: Value", without trailing CRLF). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the handshake request was successfully generated and queued for writing. </dd></dl>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogHttp_2main_8cpp-example.html#a44">LogHttp/main.cpp</a>.</dd>
+</dl>
+<div id="dynsection-21" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-21-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-21-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_ae245b3f1caa760a52b19c87f8d90ad41_cgraph.svg" width="823" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1018,11 +1082,11 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the frame was successfully queued for writing. </dd></dl>
-<div id="dynsection-20" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-20-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-22" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-22-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-20-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a1dd9fd612d1461baa852e6ef8fb45090_cgraph.svg" width="823" height="207"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-22-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpSocket_a1dd9fd612d1461baa852e6ef8fb45090_cgraph.svg" width="823" height="218"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

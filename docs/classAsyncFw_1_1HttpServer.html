@@ -126,11 +126,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a522928fa8bf3b13b706ac997d4f100dd" id="r_a522928fa8bf3b13b706ac997d4f100dd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a522928fa8bf3b13b706ac997d4f100dd">HttpServer</a> (const std::string &amp;={})</td></tr>
 <tr class="memdesc:a522928fa8bf3b13b706ac997d4f100dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the HTTP server instance.  <br /></td></tr>
 <tr class="memitem:a5c32aee1be945562ee7c5601ecdc187b" id="r_a5c32aee1be945562ee7c5601ecdc187b"><td class="memTemplParams" colspan="2">template&lt;typename A&gt; </td></tr>
-<tr class="memitem:a5c32aee1be945562ee7c5601ecdc187b template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5c32aee1be945562ee7c5601ecdc187b">addRoute</a> (const std::string &amp;url, <a class="el" href="classAsyncFw_1_1HttpServer_1_1Request.html#a41d6c54e0fbca4f6d6bc65abb6a97827">Request::Method</a> method, A action, const std::any &amp;data={})</td></tr>
+<tr class="memitem:a5c32aee1be945562ee7c5601ecdc187b template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5c32aee1be945562ee7c5601ecdc187b">addRoute</a> (const std::string &amp;url, Request::Method method, A action, const std::any &amp;data={})</td></tr>
 <tr class="memdesc:a5c32aee1be945562ee7c5601ecdc187b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a free-standing function or a lambda expression as a route handler. <br  />
  Automatically generates a fallback handler for OPTIONS requests (CORS handling) unless it has already been explicitly declared for the target path.  <br /></td></tr>
 <tr class="memitem:a64e42967cdef1254142bcba26f246f07" id="r_a64e42967cdef1254142bcba26f246f07"><td class="memTemplParams" colspan="2">template&lt;typename O, typename A&gt; </td></tr>
-<tr class="memitem:a64e42967cdef1254142bcba26f246f07 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a64e42967cdef1254142bcba26f246f07">addRoute</a> (const O object, const std::string &amp;url, <a class="el" href="classAsyncFw_1_1HttpServer_1_1Request.html#a41d6c54e0fbca4f6d6bc65abb6a97827">Request::Method</a> method, A action, const std::any &amp;data={})</td></tr>
+<tr class="memitem:a64e42967cdef1254142bcba26f246f07 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a64e42967cdef1254142bcba26f246f07">addRoute</a> (const O object, const std::string &amp;url, Request::Method method, A action, const std::any &amp;data={})</td></tr>
 <tr class="memdesc:a64e42967cdef1254142bcba26f246f07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a specific class instance method as a route handler.  <br /></td></tr>
 <tr class="memitem:a83a871b19a72e15a5e29b568d3edf7e3" id="r_a83a871b19a72e15a5e29b568d3edf7e3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a83a871b19a72e15a5e29b568d3edf7e3 template"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a83a871b19a72e15a5e29b568d3edf7e3">sendToWebSockets</a> (const T &amp;data, const <a class="el" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> &amp;da, bool bin=false)</td></tr>
@@ -148,9 +148,9 @@ void&#160;</td><td class="memItemRight"><b>clearConnections</b> ()</td></tr>
 <tr class="memdesc:ad3761260dfd18899afc22c6f4bc0c556"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forcefully terminates all active socket connections currently retained by the server. <br /></td></tr>
 <tr class="memitem:accdc701b67370e6db7ad7308bb061e99" id="r_accdc701b67370e6db7ad7308bb061e99"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#accdc701b67370e6db7ad7308bb061e99">webSocketSend</a> (const <a class="el" href="classAsyncFw_1_1HttpSocket.html">HttpSocket</a> *, const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, bool=false)</td></tr>
 <tr class="memdesc:accdc701b67370e6db7ad7308bb061e99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a WebSocket frame through the specified socket.  <br /></td></tr>
-<tr class="memitem:a8f23e73ead167ed5c279c055b7529984" id="r_a8f23e73ead167ed5c279c055b7529984"><td class="memItemLeft"><a id="a8f23e73ead167ed5c279c055b7529984" name="a8f23e73ead167ed5c279c055b7529984"></a>
-void&#160;</td><td class="memItemRight"><b>sendToWebSockets</b> (const std::string &amp;, bool=false)</td></tr>
-<tr class="memdesc:a8f23e73ead167ed5c279c055b7529984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcasts a raw string text frame across all active WebSocket communication channels. <br /></td></tr>
+<tr class="memitem:a9c27cb283ee4306f0fa7563c93d50178" id="r_a9c27cb283ee4306f0fa7563c93d50178"><td class="memItemLeft"><a id="a9c27cb283ee4306f0fa7563c93d50178" name="a9c27cb283ee4306f0fa7563c93d50178"></a>
+int&#160;</td><td class="memItemRight"><b>sendToWebSockets</b> (const std::string &amp;, bool=false)</td></tr>
+<tr class="memdesc:a9c27cb283ee4306f0fa7563c93d50178"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcasts a raw string text frame across all active WebSocket communication channels. <br /></td></tr>
 <tr class="memitem:ad7dae50cc3787112980fa7075a60f811" id="r_ad7dae50cc3787112980fa7075a60f811"><td class="memItemLeft"><a id="ad7dae50cc3787112980fa7075a60f811" name="ad7dae50cc3787112980fa7075a60f811"></a>
 void&#160;</td><td class="memItemRight"><b>disconnectFromHost</b> (<a class="el" href="classAsyncFw_1_1HttpServer_1_1TcpSocket.html">TcpSocket</a> *socket)</td></tr>
 <tr class="memdesc:ad7dae50cc3787112980fa7075a60f811"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disconnects a specific client socket and clears it from the internally managed pool. <br /></td></tr>
@@ -295,7 +295,7 @@ Friends</h2></td></tr>
 <div class="line">  <span class="keywordflow">return</span> ret;</div>
 <div class="line">}</div>
 </div><!-- fragment --> </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a0">HttpServer/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#_a20">LogHttp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a0">HttpServer/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#_a17">LogHttp/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a522928fa8bf3b13b706ac997d4f100dd" name="a522928fa8bf3b13b706ac997d4f100dd"></a>
@@ -355,7 +355,7 @@ template&lt;typename A&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classAsyncFw_1_1HttpServer_1_1Request.html#a41d6c54e0fbca4f6d6bc65abb6a97827">Request::Method</a></td>          <td class="paramname"><span class="paramname"><em>method</em></span>, </td>
+          <td class="paramtype">Request::Method</td>          <td class="paramname"><span class="paramname"><em>method</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -392,7 +392,7 @@ template&lt;typename A&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a8">HttpServer/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#a21">LogHttp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a8">HttpServer/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#a18">LogHttp/main.cpp</a>.</dd>
 </dl>
 
 </div>
@@ -421,7 +421,7 @@ template&lt;typename O, typename A&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classAsyncFw_1_1HttpServer_1_1Request.html#a41d6c54e0fbca4f6d6bc65abb6a97827">Request::Method</a></td>          <td class="paramname"><span class="paramname"><em>method</em></span>, </td>
+          <td class="paramtype">Request::Method</td>          <td class="paramname"><span class="paramname"><em>method</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -646,7 +646,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the frame was queued successfully. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogHttp_2main_8cpp-example.html#a30">LogHttp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogHttp_2main_8cpp-example.html#a28">LogHttp/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">

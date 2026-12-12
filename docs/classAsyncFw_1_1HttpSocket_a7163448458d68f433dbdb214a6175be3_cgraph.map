@@ -1,36 +1,51 @@
 <map id="AsyncFw::HttpSocket::readEvent" name="AsyncFw::HttpSocket::readEvent">
-<area shape="rect" id="Node000001" title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,..." alt="" coords="5,239,156,281"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html#a850500f019ae1a39cee8b52cf50ea548" title="Resets the internal receive buffer and parser state for the next keep&#45;alive message." alt="" coords="216,5,366,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,237,103,199,128,151,161,102,202,58,210,54,207,59,205,62,165,105,132,154,108,201,92,239"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb" title="Gracefully shuts down the TLS/TCP connection on the socket&#39;s thread." alt="" coords="216,72,366,115"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,237,139,181,169,151,202,125,212,120,208,124,205,129,172,155,143,185,99,240"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1AbstractSocket.html#a3f4a74f0ab83d096bd37118bb28d8654" title="Non&#45;destructively inspects the internal unread data buffer without consuming it." alt="" coords="204,139,378,181"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="117,236,202,191,218,186,214,189,205,196,120,240"/>
-<area shape="rect" id="Node000011" href="$classAsyncFw_1_1AbstractSocket.html#ab05320fcb1c111e06a56587b4abbb639" title="Return remote peer destination IP address string." alt="" coords="204,205,378,248"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="155,246,190,241,186,245,158,250"/>
-<area shape="rect" id="Node000012" href="$classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" title="Return remote peer network port." alt="" coords="204,272,378,315"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="155,269,190,276,186,278,157,274"/>
-<area shape="rect" id="Node000013" href="$classAsyncFw_1_1AbstractSocket.html#a374dd4ce66bfcc8a6dcf40b4ba552828" title="Reads incoming data into a raw byte buffer up to a specified maximum size." alt="" coords="204,339,378,381"/>
-<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="119,279,205,324,219,332,214,333,202,329,118,284"/>
-<area shape="rect" id="Node000015" href="$classAsyncFw_1_1AbstractSocket.html#aee9d948ab5f79cb9c0c45da1709c1159" title="Updates the human&#45;readable error description buffer string." alt="" coords="204,405,378,448"/>
-<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="97,279,143,335,172,365,205,391,213,398,208,398,202,395,169,369,139,339,96,284"/>
-<area shape="rect" id="Node000016" href="$classAsyncFw_1_1DataArray.html#a5406261e5730adfa64e4d0bbd0083e31" title="Creates a lightweight, non&#45;allocating view slicing a sub&#45;region of this byte array." alt="" coords="219,472,362,515"/>
-<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="90,279,108,319,132,366,165,415,205,458,211,464,206,463,202,462,161,418,128,369,103,321,89,285"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d" title="Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe." alt="" coords="426,72,618,115"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="365,91,413,92,408,95,367,96"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractSocket.html#a96c331ff22db7a34923c34f575075e6a" title="Disconnects the socket from the remote host gracefully." alt="" coords="666,72,841,115"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="618,91,653,93,648,94,619,96"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractSocket.html#a77c0a9ea7c5061c406673bbe8b18d60d" title="Closes the network connection and unsubscribes from thread polling events." alt="" coords="889,43,1063,85"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="840,79,876,77,871,78,842,84"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#a5db12267a6d2241e81f570463f2d7ef5" title="Called when the connection state changes." alt="" coords="1111,72,1285,115"/>
-<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="841,94,889,95,1063,95,1098,96,1093,97,1063,100,889,100,842,99"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1063,73,1098,79,1093,80,1064,78"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractSocket.html#acb6850773f2a617d9beb1bac6f0bf2f0" title="Low&#45;level native operating system read operation proxying requests directly down to the fd handle." alt="" coords="435,251,609,293"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="351,179,379,191,474,242,469,243,377,196,352,185"/>
-<area shape="rect" id="Node000010" href="$structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="669,288,838,315"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="610,280,657,288,651,289,610,286"/>
-<area shape="poly" id="edge16_Node000013_Node000009" title=" " alt="" coords="348,336,452,298,448,300,350,340"/>
-<area shape="poly" id="edge14_Node000013_Node000010" title=" " alt="" coords="378,346,656,313,652,315,379,352"/>
-<area shape="rect" id="Node000014" href="$classAsyncFw_1_1AbstractSocket.html#a64ec81f99806967d9244337b88ae03ba" title="Low&#45;level system call that checks whether a file descriptor contains data." alt="" coords="435,368,609,411"/>
-<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="378,368,422,376,417,377,379,374"/>
+<area shape="rect" id="Node000001" title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,..." alt="" coords="5,363,156,405"/>
+<area shape="poly" id="edge19_Node000001_Node000001" title=" " alt="" coords="40,362,39,353,45,344,59,338,81,336,103,338,118,346,113,348,102,344,80,341,61,343,49,348,44,354,46,362"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html#a850500f019ae1a39cee8b52cf50ea548" title="Resets the internal receive buffer and parser state for the next keep&#45;alive message." alt="" coords="216,19,366,61"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,362,92,305,113,228,128,186,148,145,172,106,202,71,208,69,205,73,206,75,177,109,153,147,133,188,118,229,97,306,87,363"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb" title="Gracefully shuts down the TLS/TCP connection on the socket&#39;s thread." alt="" coords="216,85,366,128"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="84,361,98,316,121,256,156,193,177,164,202,138,208,135,205,139,206,142,181,167,160,196,126,258,103,317,90,363"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1AbstractSocket.html#a3f4a74f0ab83d096bd37118bb28d8654" title="Non&#45;destructively inspects the internal unread data buffer without consuming it." alt="" coords="204,363,378,405"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="155,382,191,382,187,386,157,386"/>
+<area shape="rect" id="Node000011" href="$classAsyncFw_1_1AbstractSocket.html#ab05320fcb1c111e06a56587b4abbb639" title="Return remote peer destination IP address string." alt="" coords="204,429,378,472"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="149,403,209,423,205,425,151,408"/>
+<area shape="rect" id="Node000012" href="$classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" title="Return remote peer network port." alt="" coords="204,496,378,539"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="104,403,150,443,205,482,215,488,210,489,202,486,147,447,104,409"/>
+<area shape="rect" id="Node000013" href="$classAsyncFw_1_1AbstractSocket.html#a75415b9f0ecc82b703e49ad8abf1f3a8" title="Returns the number of bytes of data pending to be read." alt="" coords="204,229,378,272"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="102,361,147,321,202,282,214,277,211,281,205,286,150,325,106,364"/>
+<area shape="rect" id="Node000015" href="$classAsyncFw_1_1AbstractSocket.html#a374dd4ce66bfcc8a6dcf40b4ba552828" title="Reads incoming data into a raw byte buffer up to a specified maximum size." alt="" coords="204,296,378,339"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="148,360,209,342,205,346,152,364"/>
+<area shape="rect" id="Node000016" href="$classAsyncFw_1_1AbstractSocket.html#aee9d948ab5f79cb9c0c45da1709c1159" title="Updates the human&#45;readable error description buffer string." alt="" coords="204,563,378,605"/>
+<area shape="poly" id="edge20_Node000001_Node000016" title=" " alt="" coords="93,403,137,474,168,514,205,549,212,554,206,555,202,553,165,518,133,478,92,408"/>
+<area shape="rect" id="Node000017" href="$classAsyncFw_1_1DataArray.html#a5406261e5730adfa64e4d0bbd0083e31" title="Creates a lightweight, non&#45;allocating view slicing a sub&#45;region of this byte array." alt="" coords="220,629,363,672"/>
+<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="88,403,104,449,128,505,161,564,182,591,205,615,210,621,205,620,202,619,178,595,157,567,123,507,99,451,87,409"/>
+<area shape="rect" id="Node000018" href="$classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482" title="Writes raw binary bytes out to the network socket layer." alt="" coords="204,152,378,195"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="91,361,135,291,166,251,202,215,226,201,223,205,205,219,170,255,139,294,96,363"/>
+<area shape="rect" id="Node000021" href="$classAsyncFw_1_1HttpSocket.html#a9bd820db87ef06049f3cb54fe11ab3af" title="Returns true if a WebSocket protocol upgrade has been completed on this socket." alt="" coords="204,696,379,723"/>
+<area shape="poly" id="edge28_Node000001_Node000021" title=" " alt="" coords="85,403,97,461,117,536,133,575,152,614,176,650,205,682,211,688,206,687,202,686,172,654,148,617,128,578,112,537,91,462,84,408"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractTlsSocket.html#af52f94f709ab74eace61da79cbd8af7d" title="Shuts down the active TLS session gracefully via SSL_shutdown() before terminating the network pipe." alt="" coords="427,5,619,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="354,83,446,52,443,55,357,87"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractSocket.html#a96c331ff22db7a34923c34f575075e6a" title="Disconnects the socket from the remote host gracefully." alt="" coords="667,5,842,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="618,24,654,26,649,28,621,29"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractSocket.html#a77c0a9ea7c5061c406673bbe8b18d60d" title="Closes the network connection and unsubscribes from thread polling events." alt="" coords="890,35,1064,77"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="841,36,877,42,872,43,843,41"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#a5db12267a6d2241e81f570463f2d7ef5" title="Called when the connection state changes." alt="" coords="1112,5,1286,48"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="841,21,890,20,1064,20,1099,23,1094,24,1064,25,890,25,843,26"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1063,42,1099,39,1094,41,1065,47"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractSocket.html#acb6850773f2a617d9beb1bac6f0bf2f0" title="Low&#45;level native operating system read operation proxying requests directly down to the fd handle." alt="" coords="436,373,610,416"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="378,385,423,389,418,391,379,391"/>
+<area shape="rect" id="Node000010" href="$structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="670,231,839,257"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="583,370,618,352,678,309,726,270,731,267,681,313,621,357,585,375"/>
+<area shape="rect" id="Node000014" href="$classAsyncFw_1_1AbstractSocket.html#a64ec81f99806967d9244337b88ae03ba" title="Low&#45;level system call that checks whether a file descriptor contains data." alt="" coords="436,256,610,299"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="378,258,423,264,418,267,380,263"/>
+<area shape="poly" id="edge18_Node000015_Node000009" title=" " alt="" coords="357,337,445,367,440,369,358,342"/>
+<area shape="poly" id="edge16_Node000015_Node000010" title=" " alt="" coords="378,323,494,324,557,319,619,308,672,288,722,265,717,267,674,293,620,313,558,325,494,330,380,328"/>
+<area shape="poly" id="edge17_Node000015_Node000014" title=" " alt="" coords="377,300,423,294,418,296,380,305"/>
+<area shape="poly" id="edge23_Node000018_Node000010" title=" " alt="" coords="378,162,494,159,558,164,620,175,675,195,723,222,717,223,673,200,619,180,557,169,494,164,380,166"/>
+<area shape="rect" id="Node000019" href="$classAsyncFw_1_1AbstractSocket.html#a4659df5988d2af771d4feee9edec55d8" title="Low&#45;level native operating system write operation proxying requests directly up to the fd handle." alt="" coords="436,72,610,115"/>
+<area shape="poly" id="edge24_Node000018_Node000019" title=" " alt="" coords="377,150,468,119,464,123,380,154"/>
+<area shape="rect" id="Node000020" href="$classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90" title="Called when writing to the socket is possible." alt="" coords="436,189,610,232"/>
+<area shape="poly" id="edge27_Node000018_Node000020" title=" " alt="" coords="378,185,423,193,418,195,380,190"/>
+<area shape="poly" id="edge25_Node000019_Node000010" title=" " alt="" coords="584,113,621,131,681,175,731,220,726,220,678,179,618,136,584,118"/>
+<area shape="poly" id="edge26_Node000019_Node000018" title=" " alt="" coords="433,117,350,148,347,144,437,113"/>
 </map>

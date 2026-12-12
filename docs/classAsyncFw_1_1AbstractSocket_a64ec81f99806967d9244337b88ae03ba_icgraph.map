@@ -1,20 +1,22 @@
 <map id="AsyncFw::AbstractSocket::read_available_fd" name="AsyncFw::AbstractSocket::read_available_fd">
-<area shape="rect" id="Node000001" title="Low&#45;level system call that checks whether a file descriptor contains data." alt="" coords="478,105,652,148"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8" title="Core internal event handler reacting to raw descriptor readiness signals." alt="" coords="238,5,430,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="507,98,429,62,401,51,401,46,431,58,513,98"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#a75415b9f0ecc82b703e49ad8abf1f3a8" title="Returns the number of bytes of data pending to be read." alt="" coords="247,72,421,115"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="460,112,422,109,421,103,465,112"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractSocket.html#a374dd4ce66bfcc8a6dcf40b4ba552828" title="Reads incoming data into a raw byte buffer up to a specified maximum size." alt="" coords="247,139,421,181"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="460,142,422,150,421,145,465,141"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractTlsSocket.html#a7244e3b461e0012dab1d9c3b1c0db78e" title="Calculates how many unread bytes are currently waiting within the active OpenSSL decrypted layer buff..." alt="" coords="238,205,430,248"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="512,155,431,196,402,207,400,202,429,191,507,156"/>
+<area shape="rect" id="Node000001" title="Low&#45;level system call that checks whether a file descriptor contains data." alt="" coords="478,117,652,160"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8" title="Core internal event handler reacting to raw descriptor readiness signals." alt="" coords="238,12,430,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,110,429,74,391,58,391,52,431,70,511,110"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#a75415b9f0ecc82b703e49ad8abf1f3a8" title="Returns the number of bytes of data pending to be read." alt="" coords="247,84,421,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="460,124,422,121,421,115,465,124"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#a374dd4ce66bfcc8a6dcf40b4ba552828" title="Reads incoming data into a raw byte buffer up to a specified maximum size." alt="" coords="247,151,421,193"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="460,154,422,162,421,157,465,153"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1AbstractTlsSocket.html#a7244e3b461e0012dab1d9c3b1c0db78e" title="Calculates how many unread bytes are currently waiting within the active OpenSSL decrypted layer buff..." alt="" coords="238,217,430,260"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="512,167,431,208,402,219,400,214,429,203,507,168"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" title="Completes TLS handshake if configured and arms the read timeout timer." alt="" coords="22,5,173,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,28,174,29,172,24,224,25"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,32,174,31,172,26,224,29"/>
 <area shape="rect" id="Node000005" href="$classAsyncFw_1_1DataArraySocket.html#a1a1f3404abcb93af27de1d7bc0a958b1" title="Called when there is data to read." alt="" coords="5,72,190,115"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="229,94,191,96,190,91,233,92"/>
-<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="239,135,176,118,176,113,244,133"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#a1896d02632e8ad50648e81b19f06743c" title="Reads a chunk of incoming data and extracts it into a returned DataArray object." alt="" coords="10,139,185,181"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="228,161,186,163,185,157,234,159"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3" title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,..." alt="" coords="22,205,173,248"/>
-<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="244,185,174,208,172,203,239,187"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="229,101,191,101,190,95,233,99"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3" title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,..." alt="" coords="22,163,173,205"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="251,134,165,165,163,160,255,131"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="134,148,121,144,97,141,75,143,61,148,56,154,58,162,53,162,51,153,58,144,74,138,98,136,123,138,139,146"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="251,146,164,118,164,113,255,144"/>
+<area shape="poly" id="edge10_Node000007_Node000006" title=" " alt="" coords="229,178,174,183,173,178,234,176"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1AbstractSocket.html#a1896d02632e8ad50648e81b19f06743c" title="Reads a chunk of incoming data and extracts it into a returned DataArray object." alt="" coords="10,229,185,272"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="256,198,165,231,163,226,250,199"/>
 </map>

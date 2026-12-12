@@ -1,0 +1,13 @@
+<map id="AsyncFw::HttpSocket::webSocketUpgrade" name="AsyncFw::HttpSocket::webSocketUpgrade">
+<area shape="rect" id="Node000001" title="Initiates a WebSocket client upgrade handshake over an active HTTP connection." alt="" coords="5,27,156,69"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482" title="Writes raw binary bytes out to the network socket layer." alt="" coords="204,27,378,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,45,191,47,186,49,157,51"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="648,5,817,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="366,23,426,12,533,6,635,10,630,11,533,11,426,17,367,29"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#a4659df5988d2af771d4feee9edec55d8" title="Low&#45;level native operating system write operation proxying requests directly up to the fd handle." alt="" coords="426,27,600,69"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="378,54,413,57,408,57,379,59"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90" title="Called when writing to the socket is possible." alt="" coords="426,93,600,136"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="364,67,428,88,422,88,364,72"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="423,40,394,42,393,36,428,39"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="600,34,635,32,630,32,601,39"/>
+</map>

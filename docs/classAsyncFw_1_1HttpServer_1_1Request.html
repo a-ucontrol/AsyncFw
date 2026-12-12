@@ -99,32 +99,10 @@ $(function(){initNavTree('classAsyncFw_1_1HttpServer_1_1Request.html','','classA
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public Types</h2></td></tr>
-<tr class="memitem:a41d6c54e0fbca4f6d6bc65abb6a97827" id="r_a41d6c54e0fbca4f6d6bc65abb6a97827"><td class="memItemLeft"><a id="a41d6c54e0fbca4f6d6bc65abb6a97827" name="a41d6c54e0fbca4f6d6bc65abb6a97827"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="#a41d6c54e0fbca4f6d6bc65abb6a97827">Method</a> { <br />
-&#160;&#160;<b>Unknown</b> = 0x0000
-, <b>Get</b> = 0x0001
-, <b>Put</b> = 0x0002
-, <b>Delete</b> = 0x0004
-, <br />
-&#160;&#160;<b>Post</b> = 0x0008
-, <b>Head</b> = 0x0010
-, <b>Options</b> = 0x0020
-, <b>Patch</b> = 0x0040
-, <br />
-&#160;&#160;<b>Connect</b> = 0x0080
-, <b>Trace</b> = 0x0100
-<br />
- }</td></tr>
-<tr class="memdesc:a41d6c54e0fbca4f6d6bc65abb6a97827"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration of supported HTTP request methods. <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:adb47352909f6cc86597a33950b5f19a6" id="r_adb47352909f6cc86597a33950b5f19a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adb47352909f6cc86597a33950b5f19a6">Request</a> (const std::string_view &amp;)</td></tr>
 <tr class="memdesc:adb47352909f6cc86597a33950b5f19a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses and initializes a <a class="el" href="classAsyncFw_1_1HttpServer_1_1Request.html">Request</a> instance from a raw stream string view.  <br /></td></tr>
-<tr class="memitem:a4f2b12b853417562150d8af0a5622ef0" id="r_a4f2b12b853417562150d8af0a5622ef0"><td class="memItemLeft"><a id="a4f2b12b853417562150d8af0a5622ef0" name="a4f2b12b853417562150d8af0a5622ef0"></a>
-<a class="el" href="#a41d6c54e0fbca4f6d6bc65abb6a97827">Method</a>&#160;</td><td class="memItemRight"><b>method</b> () const</td></tr>
-<tr class="memdesc:a4f2b12b853417562150d8af0a5622ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the HTTP method of the request. <br /></td></tr>
 <tr class="memitem:a86b3acbb445c3fde881a1fe31441a9c8" id="r_a86b3acbb445c3fde881a1fe31441a9c8"><td class="memItemLeft"><a id="a86b3acbb445c3fde881a1fe31441a9c8" name="a86b3acbb445c3fde881a1fe31441a9c8"></a>
 std::string&#160;</td><td class="memItemRight"><b>methodName</b> () const</td></tr>
 <tr class="memdesc:a86b3acbb445c3fde881a1fe31441a9c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the string representation of the HTTP method (e.g., "GET", "POST"). <br /></td></tr>
@@ -164,7 +142,7 @@ class&#160;</td><td class="memItemRight"><b>HttpServer</b></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>of an incoming client HTTP request. <br  />
  Parses raw incoming request buffers and provides programmatic access to methods, query strings, headers, parameters, and client network addresses. </p>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a2">HttpServer/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#_a22">LogHttp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a2">HttpServer/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#_a19">LogHttp/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adb47352909f6cc86597a33950b5f19a6" name="adb47352909f6cc86597a33950b5f19a6"></a>
@@ -244,7 +222,7 @@ class&#160;</td><td class="memItemRight"><b>HttpServer</b></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Parameter value or an empty string. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogHttp_2main_8cpp-example.html#a25">LogHttp/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="LogHttp_2main_8cpp-example.html#a23">LogHttp/main.cpp</a>.</dd>
 </dl>
 
 </div>

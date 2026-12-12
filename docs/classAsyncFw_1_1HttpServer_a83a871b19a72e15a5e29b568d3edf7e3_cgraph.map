@@ -1,5 +1,5 @@
 <map id="AsyncFw::HttpServer::sendToWebSockets" name="AsyncFw::HttpServer::sendToWebSockets">
 <area shape="rect" id="Node000001" title="Broadcasts a binary array payload to active WebSocket connections matching a specific filter criteria..." alt="" coords="5,5,153,48"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html#aeba17dc89c1fbe98d46903127a68b6d8" title="Constructs a WebSocket frame from a payload." alt="" coords="201,5,366,48"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html#a033c3739dd36d349877a8628809882c6" title="Creates a WebSocket frame from a payload." alt="" coords="201,5,366,48"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,24,188,26,182,27,153,29"/>
 </map>

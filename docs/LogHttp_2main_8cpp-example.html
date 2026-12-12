@@ -341,142 +341,28 @@ $(function(){initNavTree('LogHttp_2main_8cpp-example.html','',''); });
 <div class="line"><span class="stringliteral"></span> </div>
 <div class="line"><span class="stringliteral"></span><span class="keyword">const</span> std::vector&lt;uint8_t&gt; kFaviconData(kFaviconSvg.begin(), kFaviconSvg.end());</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// Minimal RFC 6455 client used by --tst mode.</span></div>
-<div class="line"><span class="comment">// Server-&gt;client frames are never masked (RFC 6455 §5.1); a masked frame</span></div>
-<div class="line"><span class="comment">// is a protocol violation and terminates the connection.</span></div>
-<div class="line"><span class="comment">// Fragmentation (opcode 0x0) is not supported: HttpServer always sends</span></div>
-<div class="line"><span class="comment">// complete TEXT/BINARY frames.</span></div>
-<div class="line"><span class="keyword">class </span>WsClient : <span class="keyword">public</span> <a id="_a8" name="_a8"></a><a class="code hl_class" href="classAsyncFw_1_1AbstractSocket.html">AbstractSocket</a> {</div>
-<div class="line"><span class="keyword">public</span>:</div>
-<div class="line">  <span class="comment">// NOTE: the string_view points into buf_ and is valid only for the</span></div>
-<div class="line">  <span class="comment">// duration of the synchronous slot invocation.</span></div>
-<div class="line">  <a id="_a9" name="_a9"></a><a class="code hl_typedef" href="classAsyncFw_1_1FunctionConnector.html#a9fb8f282c88da90aeaab52a3c174d82b">FunctionConnector&lt;std::string_view&gt;::Protected</a>&lt;WsClient&gt; received;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> start(<span class="keyword">const</span> std::string &amp;addr, uint16_t port) { connect(addr, port); }</div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">protected</span>:</div>
-<div class="line">  <span class="keywordtype">void</span> stateEvent()<span class="keyword"> override </span>{</div>
-<div class="line">    <span class="keywordflow">if</span> (state_ != Active) <span class="keywordflow">return</span>;</div>
-<div class="line">    write(</div>
-<div class="line">        <span class="stringliteral">&quot;GET /ws HTTP/1.1\r\n&quot;</span></div>
-<div class="line">        <span class="stringliteral">&quot;Host: localhost\r\n&quot;</span></div>
-<div class="line">        <span class="stringliteral">&quot;Upgrade: websocket\r\n&quot;</span></div>
-<div class="line">        <span class="stringliteral">&quot;Connection: Upgrade\r\n&quot;</span></div>
-<div class="line">        <span class="stringliteral">&quot;Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n&quot;</span></div>
-<div class="line">        <span class="stringliteral">&quot;Sec-WebSocket-Version: 13\r\n&quot;</span></div>
-<div class="line">        <span class="stringliteral">&quot;\r\n&quot;</span>);</div>
-<div class="line">  }</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> readEvent()<span class="keyword"> override </span>{</div>
-<div class="line">    buf_ += read();</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">// Drain everything accumulated in buf_: one read() may carry the</span></div>
-<div class="line">    <span class="comment">// handshake tail plus several frames, or a partial frame.</span></div>
-<div class="line">    <span class="keywordflow">for</span> (;;) {</div>
-<div class="line">      std::string_view sv = buf_.view();</div>
-<div class="line"> </div>
-<div class="line">      <span class="keywordflow">if</span> (!upgraded_) {</div>
-<div class="line">        std::size_t p = sv.find(<span class="stringliteral">&quot;\r\n\r\n&quot;</span>);</div>
-<div class="line">        <span class="keywordflow">if</span> (p == std::string_view::npos) <span class="keywordflow">return</span>;</div>
-<div class="line">        <span class="keywordflow">if</span> (sv.substr(0, p).find(<span class="stringliteral">&quot; 101 &quot;</span>) == std::string_view::npos) {</div>
-<div class="line">          logError() &lt;&lt; <span class="stringliteral">&quot;WsClient: handshake failed&quot;</span>;</div>
-<div class="line">          disconnect();</div>
-<div class="line">          <span class="keywordflow">return</span>;</div>
-<div class="line">        }</div>
-<div class="line">        upgraded_ = <span class="keyword">true</span>;</div>
-<div class="line">        buf_.erase(buf_.begin(), buf_.begin() + p + 4);</div>
-<div class="line">        <span class="keywordflow">continue</span>;  <span class="comment">// a frame may already sit in the same read()</span></div>
-<div class="line">      }</div>
-<div class="line"> </div>
-<div class="line">      <span class="keywordflow">if</span> (sv.size() &lt; 2) <span class="keywordflow">return</span>;</div>
-<div class="line"> </div>
-<div class="line">      <span class="keyword">const</span> uint8_t b0 = <span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(sv[0]);</div>
-<div class="line">      <span class="keyword">const</span> uint8_t b1 = <span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(sv[1]);</div>
-<div class="line">      <span class="keyword">const</span> uint8_t opcode = b0 &amp; 0x0F;</div>
-<div class="line">      <span class="keyword">const</span> <span class="keywordtype">bool</span> fin = (b0 &amp; 0x80) != 0;</div>
-<div class="line"> </div>
-<div class="line">      <span class="keywordflow">if</span> (b1 &amp; 0x80) {  <span class="comment">// MASK: server-&gt;client frames must not be masked</span></div>
-<div class="line">        logError() &lt;&lt; <span class="stringliteral">&quot;WsClient: masked frame from server&quot;</span>;</div>
-<div class="line">        disconnect();</div>
-<div class="line">        <span class="keywordflow">return</span>;</div>
-<div class="line">      }</div>
-<div class="line"> </div>
-<div class="line">      std::size_t off = 2;</div>
-<div class="line">      std::size_t len = b1 &amp; 0x7F;</div>
-<div class="line"> </div>
-<div class="line">      <span class="keywordflow">if</span> (len == 126) {</div>
-<div class="line">        <span class="keywordflow">if</span> (sv.size() &lt; 4) <span class="keywordflow">return</span>;</div>
-<div class="line">        len = (<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(sv[2])) &lt;&lt; 8) | <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(sv[3]));</div>
-<div class="line">        off = 4;</div>
-<div class="line">      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (len == 127) {</div>
-<div class="line">        <span class="keywordflow">if</span> (sv.size() &lt; 10) <span class="keywordflow">return</span>;</div>
-<div class="line">        <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(sv[2]) &amp; 0x80) {  <span class="comment">// MSB must be 0</span></div>
-<div class="line">          logError() &lt;&lt; <span class="stringliteral">&quot;WsClient: invalid 64-bit payload length&quot;</span>;</div>
-<div class="line">          disconnect();</div>
-<div class="line">          <span class="keywordflow">return</span>;</div>
-<div class="line">        }</div>
-<div class="line">        len = 0;</div>
-<div class="line">        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 8; ++i) len = (len &lt;&lt; 8) | static_cast&lt;std::size_t&gt;(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(sv[2 + i]));</div>
-<div class="line">        off = 10;</div>
-<div class="line">      }</div>
-<div class="line"> </div>
-<div class="line">      <span class="comment">// sv.size() &gt;= off is guaranteed by the checks above, so this</span></div>
-<div class="line">      <span class="comment">// subtraction cannot underflow and off + len cannot overflow.</span></div>
-<div class="line">      <span class="keywordflow">if</span> (len &gt; sv.size() - off) <span class="keywordflow">return</span>;  <span class="comment">// incomplete payload, wait for more</span></div>
-<div class="line"> </div>
-<div class="line">      if (opcode == 0x8) {  <span class="comment">// CLOSE</span></div>
-<div class="line">        buf_.erase(buf_.begin(), buf_.begin() + off + len);</div>
-<div class="line">        disconnect();</div>
-<div class="line">        <span class="keywordflow">return</span>;</div>
-<div class="line">      }</div>
-<div class="line"> </div>
-<div class="line">      <span class="keywordflow">if</span> (opcode == 0x9 || opcode == 0xA) {  <span class="comment">// PING / PONG: skip, no payload delivery</span></div>
-<div class="line">        buf_.erase(buf_.begin(), buf_.begin() + off + len);</div>
-<div class="line">        <span class="keywordflow">continue</span>;</div>
-<div class="line">      }</div>
-<div class="line"> </div>
-<div class="line">      <span class="keywordflow">if</span> (!fin || (opcode != 0x1 &amp;&amp; opcode != 0x2)) {</div>
-<div class="line">        logError() &lt;&lt; <span class="stringliteral">&quot;WsClient: unsupported frame, opcode:&quot;</span> &lt;&lt; opcode &lt;&lt; <span class="stringliteral">&quot;fin:&quot;</span> &lt;&lt; fin;</div>
-<div class="line">        disconnect();</div>
-<div class="line">        <span class="keywordflow">return</span>;</div>
-<div class="line">      }</div>
-<div class="line"> </div>
-<div class="line">      <span class="comment">// Emit before erase: the slot sees a valid view into buf_.</span></div>
-<div class="line">      received(sv.substr(off, len));</div>
-<div class="line">      buf_.erase(buf_.begin(), buf_.begin() + off + len);</div>
-<div class="line"> </div>
-<div class="line">      <span class="comment">// A slot may have called disconnect()/close().</span></div>
-<div class="line">      <span class="keywordflow">if</span> (state_ != Active) <span class="keywordflow">return</span>;</div>
-<div class="line">    }</div>
-<div class="line">  }</div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">private</span>:</div>
-<div class="line">  <a id="_a10" name="_a10"></a><a class="code hl_class" href="classAsyncFw_1_1DataArray.html">DataArray</a> buf_;</div>
-<div class="line">  <span class="keywordtype">bool</span> upgraded_ = <span class="keyword">false</span>;</div>
-<div class="line">};</div>
-<div class="line"> </div>
 <div class="line">}  <span class="comment">// namespace</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> *argv[]) {</div>
 <div class="line">  <span class="keywordtype">bool</span> tst = argc == 2 &amp;&amp; std::string_view(argv[1]) == <span class="stringliteral">&quot;--tst&quot;</span>;</div>
 <div class="line"> </div>
-<div class="line">  <a id="_a11" name="_a11"></a><a class="code hl_class" href="classAsyncFw_1_1Thread.html">Thread</a> logThread {<span class="stringliteral">&quot;LogThread&quot;</span>};</div>
-<div class="line">  logThread.<a id="a12" name="a12"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#afdaccb5da7d4bee5e9ff687f761bd21f">start</a>();</div>
-<div class="line">  logThread.<a id="a13" name="a13"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6">invoke</a>([]() {</div>
-<div class="line">    <a class="code hl_class" href="classAsyncFw_1_1Log.html">Log</a> *log = <a id="_a14" name="_a14"></a><a class="code hl_function" href="classAsyncFw_1_1Instance.html#a8000597f0e7ee4bd6669491a5b502beb">Instance&lt;Log&gt;::create</a>(1000);</div>
-<div class="line">    log-&gt;<a id="a15" name="a15"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractLog.html#a9356538116eb8df414110f0dfa29777a">setLevel</a>(<a id="_a16" name="_a16"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37">LogStream::Trace</a>);</div>
-<div class="line">    log-&gt;<a id="a17" name="a17"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractLog.html#aca18be3a6c0f1c681fffc475f2eba5ac">setConsoleLevel</a>(<a id="_a18" name="_a18"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731a55700379cc50408c01860c3a700d20a0">LogStream::Info</a>);</div>
+<div class="line">  <a id="_a8" name="_a8"></a><a class="code hl_class" href="classAsyncFw_1_1Thread.html">Thread</a> logThread {<span class="stringliteral">&quot;LogThread&quot;</span>};</div>
+<div class="line">  logThread.<a id="a9" name="a9"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#afdaccb5da7d4bee5e9ff687f761bd21f">start</a>();</div>
+<div class="line">  logThread.<a id="a10" name="a10"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6">invoke</a>([]() {</div>
+<div class="line">    <a class="code hl_class" href="classAsyncFw_1_1Log.html">Log</a> *log = <a id="_a11" name="_a11"></a><a class="code hl_function" href="classAsyncFw_1_1Instance.html#a8000597f0e7ee4bd6669491a5b502beb">Instance&lt;Log&gt;::create</a>(1000);</div>
+<div class="line">    log-&gt;<a id="a12" name="a12"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractLog.html#a9356538116eb8df414110f0dfa29777a">setLevel</a>(<a id="_a13" name="_a13"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37">LogStream::Trace</a>);</div>
+<div class="line">    log-&gt;<a id="a14" name="a14"></a><a class="code hl_function" href="classAsyncFw_1_1AbstractLog.html#aca18be3a6c0f1c681fffc475f2eba5ac">setConsoleLevel</a>(<a id="_a15" name="_a15"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731a55700379cc50408c01860c3a700d20a0">LogStream::Info</a>);</div>
 <div class="line">  }, <span class="keyword">true</span>);</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_class" href="classAsyncFw_1_1Log.html">Log</a> *log = <a id="_a19" name="_a19"></a><a class="code hl_function" href="classAsyncFw_1_1Log.html#a00e9a20e7303e9a24403046af176b6b2">Log::instance</a>();</div>
+<div class="line">  <a class="code hl_class" href="classAsyncFw_1_1Log.html">Log</a> *log = <a id="_a16" name="_a16"></a><a class="code hl_function" href="classAsyncFw_1_1Log.html#a00e9a20e7303e9a24403046af176b6b2">Log::instance</a>();</div>
 <div class="line"> </div>
-<div class="line">  <a id="_a20" name="_a20"></a><a class="code hl_class" href="classAsyncFw_1_1HttpServer.html">HttpServer</a> http;</div>
+<div class="line">  <a id="_a17" name="_a17"></a><a class="code hl_class" href="classAsyncFw_1_1HttpServer.html">HttpServer</a> http;</div>
 <div class="line">  uint64_t sentIndex = 1;</div>
 <div class="line"> </div>
-<div class="line">  http.<a id="a21" name="a21"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer.html#a5c32aee1be945562ee7c5601ecdc187b">addRoute</a>(<span class="stringliteral">&quot;/&quot;</span>, HttpServer::Request::Method::Get, [](<span class="keyword">const</span> <a id="_a22" name="_a22"></a><a class="code hl_class" href="classAsyncFw_1_1HttpServer_1_1Request.html">HttpServer::Request</a> &amp;req) {</div>
-<div class="line">    <span class="keyword">auto</span> *resp = req.<a id="a23" name="a23"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>();</div>
-<div class="line">    resp-&gt;<a id="a24" name="a24"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#a6a20c4899ac30402f9135573b44975f8">setMimeType</a>(<span class="stringliteral">&quot;text/html; charset=utf-8&quot;</span>);</div>
-<div class="line">    resp-&gt;setContent(<a class="code hl_class" href="classAsyncFw_1_1DataArray.html">DataArray</a>(kIndexHtml.begin(), kIndexHtml.end()));</div>
+<div class="line">  http.<a id="a18" name="a18"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer.html#a5c32aee1be945562ee7c5601ecdc187b">addRoute</a>(<span class="stringliteral">&quot;/&quot;</span>, HttpServer::Request::Method::Get, [](<span class="keyword">const</span> <a id="_a19" name="_a19"></a><a class="code hl_class" href="classAsyncFw_1_1HttpServer_1_1Request.html">HttpServer::Request</a> &amp;req) {</div>
+<div class="line">    <span class="keyword">auto</span> *resp = req.<a id="a20" name="a20"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>();</div>
+<div class="line">    resp-&gt;<a id="a21" name="a21"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#a6a20c4899ac30402f9135573b44975f8">setMimeType</a>(<span class="stringliteral">&quot;text/html; charset=utf-8&quot;</span>);</div>
+<div class="line">    resp-&gt;setContent(<a id="_a22" name="_a22"></a><a class="code hl_class" href="classAsyncFw_1_1DataArray.html">DataArray</a>(kIndexHtml.begin(), kIndexHtml.end()));</div>
 <div class="line">    resp-&gt;send();</div>
 <div class="line">  });</div>
 <div class="line"> </div>
@@ -490,17 +376,17 @@ $(function(){initNavTree('LogHttp_2main_8cpp-example.html','',''); });
 <div class="line"> </div>
 <div class="line">  http.<a class="code hl_function" href="classAsyncFw_1_1HttpServer.html#a5c32aee1be945562ee7c5601ecdc187b">addRoute</a>(<span class="stringliteral">&quot;/ws&quot;</span>, HttpServer::Request::Method::Get, [&amp;http, log](<span class="keyword">const</span> <a class="code hl_class" href="classAsyncFw_1_1HttpServer_1_1Request.html">HttpServer::Request</a> &amp;req) {</div>
 <div class="line">    uint64_t from = 1;</div>
-<div class="line">    std::string fromParam = req.<a id="a25" name="a25"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a425bab4718cc7b8958b3db159335f471">queryItemValue</a>(<span class="stringliteral">&quot;from&quot;</span>);</div>
+<div class="line">    std::string fromParam = req.<a id="a23" name="a23"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a425bab4718cc7b8958b3db159335f471">queryItemValue</a>(<span class="stringliteral">&quot;from&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">if</span> (!fromParam.empty()) {</div>
 <div class="line">      uint64_t parsed = 0;</div>
 <div class="line">      <span class="keyword">auto</span> [ptr, ec] = std::from_chars(fromParam.data(), fromParam.data() + fromParam.size(), parsed);</div>
 <div class="line">      <span class="keywordflow">if</span> (ec == std::errc() &amp;&amp; ptr == fromParam.data() + fromParam.size() &amp;&amp; parsed &gt; 0) from = parsed;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    <span class="keyword">auto</span> *socket = req.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>()-&gt;<a id="a26" name="a26"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#ad33ca9292a0e375b907458eed9e70a67">socket</a>();</div>
-<div class="line">    <span class="keywordflow">if</span> (!req.<a id="a27" name="a27"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96">switchingProtocols</a>()) <span class="keywordflow">return</span>;</div>
+<div class="line">    <span class="keyword">auto</span> *socket = req.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>()-&gt;<a id="a24" name="a24"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#ad33ca9292a0e375b907458eed9e70a67">socket</a>();</div>
+<div class="line">    <span class="keywordflow">if</span> (!req.<a id="a25" name="a25"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96">switchingProtocols</a>()) <span class="keywordflow">return</span>;</div>
 <div class="line"> </div>
-<div class="line">    uint64_t last = log-&gt;<a id="a28" name="a28"></a><a class="code hl_function" href="classAsyncFw_1_1Rrd.html#a113f3548987e7b830295e91bc74e2b89">lastIndex</a>();</div>
+<div class="line">    uint64_t last = log-&gt;<a id="a26" name="a26"></a><a class="code hl_function" href="classAsyncFw_1_1Rrd.html#a113f3548987e7b830295e91bc74e2b89">lastIndex</a>();</div>
 <div class="line">    <span class="keywordflow">if</span> (last == 0) <span class="keywordflow">return</span>;</div>
 <div class="line"> </div>
 <div class="line">    <span class="keywordtype">bool</span> reset = <span class="keyword">false</span>;</div>
@@ -512,14 +398,14 @@ $(function(){initNavTree('LogHttp_2main_8cpp-example.html','',''); });
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    Rrd::ItemList history;</div>
-<div class="line">    uint64_t readLast = log-&gt;<a id="a29" name="a29"></a><a class="code hl_function" href="classAsyncFw_1_1Rrd.html#a95bfb5ab301e74e2a0b3d59e4d815b8d">read</a>(&amp;history, from, 0, <span class="keyword">nullptr</span>);</div>
+<div class="line">    uint64_t readLast = log-&gt;<a id="a27" name="a27"></a><a class="code hl_function" href="classAsyncFw_1_1Rrd.html#a95bfb5ab301e74e2a0b3d59e4d815b8d">read</a>(&amp;history, from, 0, <span class="keyword">nullptr</span>);</div>
 <div class="line">    <span class="keywordflow">if</span> (history.empty()) <span class="keywordflow">return</span>;</div>
 <div class="line"> </div>
 <div class="line">    uint64_t first = readLast - history.size() + 1;</div>
-<div class="line">    http.<a id="a30" name="a30"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer.html#accdc701b67370e6db7ad7308bb061e99">webSocketSend</a>(socket, <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">DataArray</a>(batchToJson(log, history, first, reset)), <span class="keyword">false</span>);</div>
+<div class="line">    http.<a id="a28" name="a28"></a><a class="code hl_function" href="classAsyncFw_1_1HttpServer.html#accdc701b67370e6db7ad7308bb061e99">webSocketSend</a>(socket, <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">DataArray</a>(batchToJson(log, history, first, reset)), <span class="keyword">false</span>);</div>
 <div class="line">  });</div>
 <div class="line"> </div>
-<div class="line">  <a id="_a31" name="_a31"></a><a class="code hl_class" href="classAsyncFw_1_1FunctionConnectionGuard.html">FunctionConnectionGuard</a> logGuard = log-&gt;<a id="a32" name="a32"></a><a class="code hl_variable" href="classAsyncFw_1_1Rrd.html#a7ff19310fbae9fbf6b6a2b26bceb7cec">updated</a>.<a id="a33" name="a33"></a><a class="code hl_function" href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">connect</a>&lt;<a id="_a34" name="_a34"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f">AbstractFunctionConnector::Connection::Queued</a>&gt;([&amp;http, log, &amp;sentIndex]() {</div>
+<div class="line">  <a id="_a29" name="_a29"></a><a class="code hl_class" href="classAsyncFw_1_1FunctionConnectionGuard.html">FunctionConnectionGuard</a> logGuard = log-&gt;<a id="a30" name="a30"></a><a class="code hl_variable" href="classAsyncFw_1_1Rrd.html#a7ff19310fbae9fbf6b6a2b26bceb7cec">updated</a>.<a id="a31" name="a31"></a><a class="code hl_function" href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">connect</a>&lt;<a id="_a32" name="_a32"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f">AbstractFunctionConnector::Connection::Queued</a>&gt;([&amp;http, log, &amp;sentIndex]() {</div>
 <div class="line">    uint64_t last = log-&gt;lastIndex();</div>
 <div class="line">    <span class="keywordflow">if</span> (sentIndex &gt; last) <span class="keywordflow">return</span>;</div>
 <div class="line"> </div>
@@ -537,27 +423,38 @@ $(function(){initNavTree('LogHttp_2main_8cpp-example.html','',''); });
 <div class="line">    <span class="keywordflow">return</span> -1;</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  logNotice() &lt;&lt; <span class="stringliteral">&quot;Version:&quot;</span> &lt;&lt; <a id="_a35" name="_a35"></a><a class="code hl_function" href="structAsyncFw_1_1Version.html#a51085d376b8a991727c7c1d2921be595">Version::str</a>() &lt;&lt; <span class="stringliteral">&quot;Git:&quot;</span> &lt;&lt; <a id="_a36" name="_a36"></a><a class="code hl_function" href="structAsyncFw_1_1Version.html#a3b87fb162827d918b13a634ceb17dae4">Version::git</a>();</div>
+<div class="line">  logNotice() &lt;&lt; <span class="stringliteral">&quot;Version:&quot;</span> &lt;&lt; <a id="_a33" name="_a33"></a><a class="code hl_function" href="structAsyncFw_1_1Version.html#a51085d376b8a991727c7c1d2921be595">Version::str</a>() &lt;&lt; <span class="stringliteral">&quot;Git:&quot;</span> &lt;&lt; <a id="_a34" name="_a34"></a><a class="code hl_function" href="structAsyncFw_1_1Version.html#a3b87fb162827d918b13a634ceb17dae4">Version::git</a>();</div>
 <div class="line"> </div>
-<div class="line">  <a id="_a37" name="_a37"></a><a class="code hl_class" href="classAsyncFw_1_1Timer.html">Timer</a> demoTimer;</div>
-<div class="line">  WsClient tstClient;</div>
-<div class="line">  <a id="_a38" name="_a38"></a><a class="code hl_class" href="classAsyncFw_1_1Timer_1_1SingleGuard.html">Timer::SingleGuard</a> tstTimeout;</div>
+<div class="line">  <a id="_a35" name="_a35"></a><a class="code hl_class" href="classAsyncFw_1_1Timer.html">Timer</a> demoTimer;</div>
+<div class="line">  <a id="_a36" name="_a36"></a><a class="code hl_class" href="classAsyncFw_1_1HttpSocket.html">HttpSocket</a> *tstClient = <span class="keyword">nullptr</span>;</div>
+<div class="line">  <a id="_a37" name="_a37"></a><a class="code hl_class" href="classAsyncFw_1_1Timer_1_1SingleGuard.html">Timer::SingleGuard</a> tstTimeout;</div>
+<div class="line">  <a class="code hl_class" href="classAsyncFw_1_1FunctionConnectionGuard.html">FunctionConnectionGuard</a> _g;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> (tst) {</div>
-<div class="line">    tstClient.received.connect([&amp;tstClient, &amp;http](std::string_view payload) {</div>
-<div class="line">      logInfo() &lt;&lt; <span class="stringliteral">&quot;Test client received:&quot;</span> &lt;&lt; payload;</div>
-<div class="line">      tstClient.disconnect();</div>
-<div class="line">      http.close();</div>
-<div class="line">      <a id="_a39" name="_a39"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">MainThread::exit</a>(payload.find(<span class="stringliteral">&quot;Version:&quot;</span>) != std::string_view::npos ? 0 : -1);</div>
+<div class="line">    tstClient = <a id="_a38" name="_a38"></a><a class="code hl_function" href="classAsyncFw_1_1HttpSocket.html#a5f752a12c8f8ec2dc417f9ef793164c2">HttpSocket::create</a>();</div>
+<div class="line">    tstClient-&gt;<a id="a39" name="a39"></a><a class="code hl_variable" href="classAsyncFw_1_1HttpSocket.html#a09d35e89ccc80c6bf61e6a26a8b13677">stateChanged</a>.<a id="a40" name="a40"></a><a class="code hl_function" href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">connect</a>&lt;<a id="_a41" name="_a41"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a64d3a4cb989751b7834f3fa0cb7a0021">AbstractFunctionConnector::Connection::Direct</a>&gt;([tstClient](<a id="_a42" name="_a42"></a><a class="code hl_enumeration" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">AbstractSocket::State</a> state) {</div>
+<div class="line">      <span class="keywordflow">if</span> (state == <a id="_a43" name="_a43"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdabc8b14ad3e5c48f1e2be50e1f70fc237">AbstractSocket::State::Active</a>) {</div>
+<div class="line">        tstClient-&gt;<a id="a44" name="a44"></a><a class="code hl_function" href="classAsyncFw_1_1HttpSocket.html#ae245b3f1caa760a52b19c87f8d90ad41">webSocketUpgrade</a>(<span class="stringliteral">&quot;/ws&quot;</span>, <span class="stringliteral">&quot;localhost&quot;</span>);</div>
+<div class="line">      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (state == <a id="_a45" name="_a45"></a><a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">AbstractSocket::State::Unconnected</a>) {</div>
+<div class="line">        tstClient-&gt;<a id="a46" name="a46"></a><a class="code hl_function" href="classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff">destroy</a>();</div>
+<div class="line">      }</div>
 <div class="line">    });</div>
-<div class="line">    tstTimeout = <a id="_a40" name="_a40"></a><a class="code hl_function" href="classAsyncFw_1_1Timer.html#aa879e090fd8f8936416964cdd5301bbc">Timer::single</a>(1000, []() {</div>
+<div class="line">    _g = tstClient-&gt;<a id="a47" name="a47"></a><a class="code hl_variable" href="classAsyncFw_1_1HttpSocket.html#a521f5dbf541820f0bc1bd436825207ca">webSocketReceived</a>.connect&lt;<a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a64d3a4cb989751b7834f3fa0cb7a0021">AbstractFunctionConnector::Connection::Direct</a>&gt;([tstClient, &amp;http, &amp;_g](<span class="keyword">const</span> <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;data, bool) {</div>
+<div class="line">      _g = {};</div>
+<div class="line">      std::string_view payload = data.view();</div>
+<div class="line">      logInfo() &lt;&lt; <span class="stringliteral">&quot;Test client received:&quot;</span> &lt;&lt; payload;</div>
+<div class="line">      tstClient-&gt;disconnect();</div>
+<div class="line">      http.close();</div>
+<div class="line">      <a id="_a48" name="_a48"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">MainThread::exit</a>(payload.find(<span class="stringliteral">&quot;Version:&quot;</span>) != std::string_view::npos ? 0 : -1);</div>
+<div class="line">    });</div>
+<div class="line">    tstTimeout = <a id="_a49" name="_a49"></a><a class="code hl_function" href="classAsyncFw_1_1Timer.html#aa879e090fd8f8936416964cdd5301bbc">Timer::single</a>(1000, []() {</div>
 <div class="line">      logError() &lt;&lt; <span class="stringliteral">&quot;timeout&quot;</span>;</div>
 <div class="line">      <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">MainThread::exit</a>(-1);</div>
 <div class="line">    });</div>
-<div class="line">    tstClient.start(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, 18080);</div>
+<div class="line">    tstClient-&gt;connect(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, 18080);</div>
 <div class="line">  } <span class="keywordflow">else</span> {</div>
 <div class="line">    <span class="keywordtype">int</span> counter = 0;</div>
-<div class="line">    demoTimer.<a id="a41" name="a41"></a><a class="code hl_variable" href="classAsyncFw_1_1Timer.html#acf307d575a38d2b3bb852202d0126fcd">timeout</a>.<a class="code hl_function" href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">connect</a>([&amp;counter]() {</div>
+<div class="line">    demoTimer.<a id="a50" name="a50"></a><a class="code hl_variable" href="classAsyncFw_1_1Timer.html#acf307d575a38d2b3bb852202d0126fcd">timeout</a>.<a class="code hl_function" href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">connect</a>([&amp;counter]() {</div>
 <div class="line">      ++counter;</div>
 <div class="line">      logTrace() &lt;&lt; <span class="stringliteral">&quot;Heartbeat tick&quot;</span> &lt;&lt; counter;</div>
 <div class="line">      lsDebug() &lt;&lt; LogStream::Color::Cyan &lt;&lt; <span class="stringliteral">&quot;Inline cyan&quot;</span> &lt;&lt; LogStream::Color::Default &lt;&lt; <span class="stringliteral">&quot;debug payload step&quot;</span> &lt;&lt; counter;</div>
@@ -565,31 +462,39 @@ $(function(){initNavTree('LogHttp_2main_8cpp-example.html','',''); });
 <div class="line">      <span class="keywordflow">if</span> (counter % 3 == 0) lsWarning() &lt;&lt; LogStream::Color::Yellow &lt;&lt; <span class="stringliteral">&quot;High latency detected on step&quot;</span> &lt;&lt; counter;</div>
 <div class="line">      <span class="keywordflow">if</span> (counter % 5 == 0) logError() &lt;&lt; <span class="stringliteral">&quot;Simulated transient error #&quot;</span> &lt;&lt; counter;</div>
 <div class="line">    });</div>
-<div class="line">    demoTimer.<a id="a42" name="a42"></a><a class="code hl_function" href="classAsyncFw_1_1Timer.html#a14d02d88bd3682afd7c8fd72cc670e46">start</a>(1000);</div>
+<div class="line">    demoTimer.<a id="a51" name="a51"></a><a class="code hl_function" href="classAsyncFw_1_1Timer.html#a14d02d88bd3682afd7c8fd72cc670e46">start</a>(1000);</div>
 <div class="line">    logNotice() &lt;&lt; <span class="stringliteral">&quot;Open in browser: http://127.0.0.1:18080&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">return</span> <a id="_a43" name="_a43"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">MainThread::exec</a>();</div>
+<div class="line">  <span class="keywordflow">return</span> <a id="_a52" name="_a52"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">MainThread::exec</a>();</div>
 <div class="line">}</div>
+<div class="ttc" id="aclassAsyncFw_1_1AbstractFunctionConnector_1_1Connection_html_a860b83046c90e62d768e0acde74626c6a64d3a4cb989751b7834f3fa0cb7a0021"><div class="ttname"><a href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a64d3a4cb989751b7834f3fa0cb7a0021">AsyncFw::AbstractFunctionConnector::Connection::Direct</a></div><div class="ttdeci">@ Direct</div><div class="ttdoc">Invokes the receiver slot immediately inside the sender&#39;s thread. No context switching occurs.</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:54</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractFunctionConnector_1_1Connection_html_a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f"><div class="ttname"><a href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f">AsyncFw::AbstractFunctionConnector::Connection::Queued</a></div><div class="ttdeci">@ Queued</div><div class="ttdoc">Posts a task containing a copy of the arguments into the receiver thread&#39;s event loop....</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:55</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractLog_html_a9356538116eb8df414110f0dfa29777a"><div class="ttname"><a href="classAsyncFw_1_1AbstractLog.html#a9356538116eb8df414110f0dfa29777a">AsyncFw::AbstractLog::setLevel</a></div><div class="ttdeci">void setLevel(int i)</div><div class="ttdoc">Sets the global log severity threshold for database recording destinations.</div><div class="ttdef"><b>Definition</b> Log.cpp:68</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractLog_html_aca18be3a6c0f1c681fffc475f2eba5ac"><div class="ttname"><a href="classAsyncFw_1_1AbstractLog.html#aca18be3a6c0f1c681fffc475f2eba5ac">AsyncFw::AbstractLog::setConsoleLevel</a></div><div class="ttdeci">void setConsoleLevel(int i)</div><div class="ttdoc">Sets the visibility threshold level exclusively for live stdout/stderr console streaming.</div><div class="ttdef"><b>Definition</b> Log.cpp:70</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1AbstractSocket_html"><div class="ttname"><a href="classAsyncFw_1_1AbstractSocket.html">AsyncFw::AbstractSocket</a></div><div class="ttdoc">Abstract base class providing core network socket functionality and OS descriptor abstraction.</div><div class="ttdef"><b>Definition</b> AbstractSocket.h:26</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1AbstractSocket_html_a6fc3dae51b6b38d67f1c3861dcbb23bd"><div class="ttname"><a href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">AsyncFw::AbstractSocket::State</a></div><div class="ttdeci">State</div><div class="ttdoc">Execution and lifecycle states of the socket.</div><div class="ttdef"><b>Definition</b> AbstractSocket.h:32</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1AbstractSocket_html_a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49"><div class="ttname"><a href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">AsyncFw::AbstractSocket::Unconnected</a></div><div class="ttdeci">@ Unconnected</div><div class="ttdoc">Initial state, no connection active.</div><div class="ttdef"><b>Definition</b> AbstractSocket.h:33</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1AbstractSocket_html_a6fc3dae51b6b38d67f1c3861dcbb23bdabc8b14ad3e5c48f1e2be50e1f70fc237"><div class="ttname"><a href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdabc8b14ad3e5c48f1e2be50e1f70fc237">AsyncFw::AbstractSocket::Active</a></div><div class="ttdeci">@ Active</div><div class="ttdoc">Fully functional data transfer state.</div><div class="ttdef"><b>Definition</b> AbstractSocket.h:37</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractThread_html_af1382b21117f049a9ab7063017d7fae6"><div class="ttname"><a href="classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6">AsyncFw::AbstractThread::invoke</a></div><div class="ttdeci">bool invoke(F function, bool sync=false) const</div><div class="ttdoc">Runs a function in a managed thread.</div><div class="ttdef"><b>Definition</b> AbstractThread.h:72</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractThread_html_afdaccb5da7d4bee5e9ff687f761bd21f"><div class="ttname"><a href="classAsyncFw_1_1AbstractThread.html#afdaccb5da7d4bee5e9ff687f761bd21f">AsyncFw::AbstractThread::start</a></div><div class="ttdeci">void start()</div><div class="ttdoc">Create a managed thread and run exec().</div><div class="ttdef"><b>Definition</b> AbstractThread.cpp:900</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1DataArray_html"><div class="ttname"><a href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a></div><div class="ttdoc">The DataArray class, provides an array of bytes.</div><div class="ttdef"><b>Definition</b> DataArray.h:24</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1FunctionConnectionGuard_html"><div class="ttname"><a href="classAsyncFw_1_1FunctionConnectionGuard.html">AsyncFw::FunctionConnectionGuard</a></div><div class="ttdoc">An RAII guard that automatically manages the lifecycle of a FunctionConnector connection.</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:299</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1FunctionConnector_html_a9fb8f282c88da90aeaab52a3c174d82b"><div class="ttname"><a href="classAsyncFw_1_1FunctionConnector.html#a9fb8f282c88da90aeaab52a3c174d82b">AsyncFw::FunctionConnector::Protected</a></div><div class="ttdeci">internal::FunctionConnectorProtected&lt; AbstractFunctionConnector::Auto, T, Args... &gt; Protected</div><div class="ttdoc">A protected connector variant where only a single designated owner class can emit messages.</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:283</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1FunctionConnector_html_ae1f65144956b3b1247d58614e4080f63"><div class="ttname"><a href="classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63">AsyncFw::FunctionConnector::connect</a></div><div class="ttdeci">AbstractFunctionConnector::Connection &amp; connect(F f) const</div><div class="ttdoc">Establishes a connection to a callable target.</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html">AsyncFw::HttpServer::Request</a></div><div class="ttdef"><b>Definition</b> HttpServer.h:158</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html_a2af52a5e15a5072bc2ae2561eb631a96"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96">AsyncFw::HttpServer::Request::switchingProtocols</a></div><div class="ttdeci">bool switchingProtocols() const</div><div class="ttdoc">Checks if the client headers request a protocol switch (e.g., WebSocket upgrade).</div><div class="ttdef"><b>Definition</b> HttpServer.cpp:710</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html_a425bab4718cc7b8958b3db159335f471"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html#a425bab4718cc7b8958b3db159335f471">AsyncFw::HttpServer::Request::queryItemValue</a></div><div class="ttdeci">std::string queryItemValue(const std::string &amp;) const</div><div class="ttdoc">Extracts a specific key&#39;s value from the URL query string.</div><div class="ttdef"><b>Definition</b> HttpServer.cpp:702</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html_a6183c383629786f1f45cc58a7cdba48c"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">AsyncFw::HttpServer::Request::response</a></div><div class="ttdeci">Response * response() const</div><div class="ttdoc">Links back to the responsive companion structure paired with this request.</div><div class="ttdef"><b>Definition</b> HttpServer.h:202</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Response_html_a6a20c4899ac30402f9135573b44975f8"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Response.html#a6a20c4899ac30402f9135573b44975f8">AsyncFw::HttpServer::Response::setMimeType</a></div><div class="ttdeci">void setMimeType(const std::string &amp;mime)</div><div class="ttdoc">Sets the MIME content type of the response.</div><div class="ttdef"><b>Definition</b> HttpServer.h:118</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Response_html_ad33ca9292a0e375b907458eed9e70a67"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Response.html#ad33ca9292a0e375b907458eed9e70a67">AsyncFw::HttpServer::Response::socket</a></div><div class="ttdeci">TcpSocket * socket()</div><div class="ttdoc">Returns the underlying socket through which this response is transmitted.</div><div class="ttdef"><b>Definition</b> HttpServer.h:143</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_html"><div class="ttname"><a href="classAsyncFw_1_1HttpServer.html">AsyncFw::HttpServer</a></div><div class="ttdoc">Asynchronous HTTP and WebSocket server.</div><div class="ttdef"><b>Definition</b> HttpServer.h:24</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1HttpServer_html_a5c32aee1be945562ee7c5601ecdc187b"><div class="ttname"><a href="classAsyncFw_1_1HttpServer.html#a5c32aee1be945562ee7c5601ecdc187b">AsyncFw::HttpServer::addRoute</a></div><div class="ttdeci">void addRoute(const std::string &amp;url, Request::Method method, A action, const std::any &amp;data={})</div><div class="ttdoc">Binds a free-standing function or a lambda expression as a route handler.   Automatically generates a...</div><div class="ttdef"><b>Definition</b> HttpServer.h:240</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html">AsyncFw::HttpServer::Request</a></div><div class="ttdef"><b>Definition</b> HttpServer.h:79</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html_a2af52a5e15a5072bc2ae2561eb631a96"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96">AsyncFw::HttpServer::Request::switchingProtocols</a></div><div class="ttdeci">bool switchingProtocols() const</div><div class="ttdoc">Checks if the client headers request a protocol switch (e.g., WebSocket upgrade).</div><div class="ttdef"><b>Definition</b> HttpServer.cpp:711</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html_a425bab4718cc7b8958b3db159335f471"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html#a425bab4718cc7b8958b3db159335f471">AsyncFw::HttpServer::Request::queryItemValue</a></div><div class="ttdeci">std::string queryItemValue(const std::string &amp;) const</div><div class="ttdoc">Extracts a specific key&#39;s value from the URL query string.</div><div class="ttdef"><b>Definition</b> HttpServer.cpp:703</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Request_html_a6183c383629786f1f45cc58a7cdba48c"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">AsyncFw::HttpServer::Request::response</a></div><div class="ttdeci">Response * response() const</div><div class="ttdoc">Links back to the responsive companion structure paired with this request.</div><div class="ttdef"><b>Definition</b> HttpServer.h:106</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Response_html_a6a20c4899ac30402f9135573b44975f8"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Response.html#a6a20c4899ac30402f9135573b44975f8">AsyncFw::HttpServer::Response::setMimeType</a></div><div class="ttdeci">void setMimeType(const std::string &amp;mime)</div><div class="ttdoc">Sets the MIME content type of the response.</div><div class="ttdef"><b>Definition</b> HttpServer.h:53</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_1_1Response_html_ad33ca9292a0e375b907458eed9e70a67"><div class="ttname"><a href="classAsyncFw_1_1HttpServer_1_1Response.html#ad33ca9292a0e375b907458eed9e70a67">AsyncFw::HttpServer::Response::socket</a></div><div class="ttdeci">TcpSocket * socket()</div><div class="ttdoc">Returns the underlying socket through which this response is transmitted.</div><div class="ttdef"><b>Definition</b> HttpServer.h:70</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_html"><div class="ttname"><a href="classAsyncFw_1_1HttpServer.html">AsyncFw::HttpServer</a></div><div class="ttdoc">Asynchronous HTTP and WebSocket server.</div><div class="ttdef"><b>Definition</b> HttpServer.h:23</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpServer_html_a5c32aee1be945562ee7c5601ecdc187b"><div class="ttname"><a href="classAsyncFw_1_1HttpServer.html#a5c32aee1be945562ee7c5601ecdc187b">AsyncFw::HttpServer::addRoute</a></div><div class="ttdeci">void addRoute(const std::string &amp;url, Request::Method method, A action, const std::any &amp;data={})</div><div class="ttdoc">Binds a free-standing function or a lambda expression as a route handler.   Automatically generates a...</div><div class="ttdef"><b>Definition</b> HttpServer.h:143</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1HttpServer_html_accdc701b67370e6db7ad7308bb061e99"><div class="ttname"><a href="classAsyncFw_1_1HttpServer.html#accdc701b67370e6db7ad7308bb061e99">AsyncFw::HttpServer::webSocketSend</a></div><div class="ttdeci">bool webSocketSend(const HttpSocket *, const DataArray &amp;, bool=false)</div><div class="ttdoc">Sends a WebSocket frame through the specified socket.</div><div class="ttdef"><b>Definition</b> HttpServer.cpp:461</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpSocket_html"><div class="ttname"><a href="classAsyncFw_1_1HttpSocket.html">AsyncFw::HttpSocket</a></div><div class="ttdoc">Asynchronous HTTP/1.1 client and server socket with optional TLS encryption.</div><div class="ttdef"><b>Definition</b> HttpSocket.h:22</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpSocket_html_a09d35e89ccc80c6bf61e6a26a8b13677"><div class="ttname"><a href="classAsyncFw_1_1HttpSocket.html#a09d35e89ccc80c6bf61e6a26a8b13677">AsyncFw::HttpSocket::stateChanged</a></div><div class="ttdeci">FunctionConnector&lt; const AbstractSocket::State &gt;::Protected&lt; HttpSocket &gt; stateChanged</div><div class="ttdoc">Emitted whenever the underlying socket connection state changes.</div><div class="ttdef"><b>Definition</b> HttpSocket.h:184</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpSocket_html_a521f5dbf541820f0bc1bd436825207ca"><div class="ttname"><a href="classAsyncFw_1_1HttpSocket.html#a521f5dbf541820f0bc1bd436825207ca">AsyncFw::HttpSocket::webSocketReceived</a></div><div class="ttdeci">AsyncFw::FunctionConnector&lt; const DataArray &amp;, bool &gt;::Protected&lt; HttpSocket &gt; webSocketReceived</div><div class="ttdoc">Signal connector emitted when incoming validated WebSocket framed blocks are assembled for read opera...</div><div class="ttdef"><b>Definition</b> HttpSocket.h:195</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpSocket_html_a5f752a12c8f8ec2dc417f9ef793164c2"><div class="ttname"><a href="classAsyncFw_1_1HttpSocket.html#a5f752a12c8f8ec2dc417f9ef793164c2">AsyncFw::HttpSocket::create</a></div><div class="ttdeci">static HttpSocket * create(AsyncFw::Thread *_t=nullptr)</div><div class="ttdoc">Creates a new HttpSocket instance bound to the specified thread.</div><div class="ttdef"><b>Definition</b> HttpSocket.cpp:41</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpSocket_html_a8268467d3581a4d393e9ccd288de32ff"><div class="ttname"><a href="classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff">AsyncFw::HttpSocket::destroy</a></div><div class="ttdeci">void destroy() override</div><div class="ttdoc">Schedules deferred asynchronous destruction of the socket on its owning thread.</div><div class="ttdef"><b>Definition</b> HttpSocket.cpp:316</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1HttpSocket_html_ae245b3f1caa760a52b19c87f8d90ad41"><div class="ttname"><a href="classAsyncFw_1_1HttpSocket.html#ae245b3f1caa760a52b19c87f8d90ad41">AsyncFw::HttpSocket::webSocketUpgrade</a></div><div class="ttdeci">bool webSocketUpgrade(const std::string &amp;path, const std::string &amp;host, const std::vector&lt; std::string &gt; &amp;headers={})</div><div class="ttdoc">Initiates a WebSocket client upgrade handshake over an active HTTP connection.</div><div class="ttdef"><b>Definition</b> HttpSocket.cpp:357</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1Instance_html_a8000597f0e7ee4bd6669491a5b502beb"><div class="ttname"><a href="classAsyncFw_1_1Instance.html#a8000597f0e7ee4bd6669491a5b502beb">AsyncFw::Instance::create</a></div><div class="ttdeci">static CT * create(Args... args)</div><div class="ttdoc">Registers a custom derived class instance as the engine-wide global default.</div><div class="ttdef"><b>Definition</b> Instance.h:60</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1LogStream_html_afa2f6c5311ced6b973d39d6e5ced5731a55700379cc50408c01860c3a700d20a0"><div class="ttname"><a href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731a55700379cc50408c01860c3a700d20a0">AsyncFw::LogStream::Info</a></div><div class="ttdeci">@ Info</div><div class="ttdoc">Informational messages.</div><div class="ttdef"><b>Definition</b> LogStream.h:58</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1LogStream_html_afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37"><div class="ttname"><a href="classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37">AsyncFw::LogStream::Trace</a></div><div class="ttdeci">@ Trace</div><div class="ttdoc">Deep trace-level messages.</div><div class="ttdef"><b>Definition</b> LogStream.h:60</div></div>

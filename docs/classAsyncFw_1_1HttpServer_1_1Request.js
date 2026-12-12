@@ -1,8 +1,6 @@
 var classAsyncFw_1_1HttpServer_1_1Request =
 [
-    [ "Method", "classAsyncFw_1_1HttpServer_1_1Request.html#a41d6c54e0fbca4f6d6bc65abb6a97827", null ],
     [ "Request", "classAsyncFw_1_1HttpServer_1_1Request.html#adb47352909f6cc86597a33950b5f19a6", null ],
-    [ "method", "classAsyncFw_1_1HttpServer_1_1Request.html#a4f2b12b853417562150d8af0a5622ef0", null ],
     [ "methodName", "classAsyncFw_1_1HttpServer_1_1Request.html#a86b3acbb445c3fde881a1fe31441a9c8", null ],
     [ "path", "classAsyncFw_1_1HttpServer_1_1Request.html#afa488a05d879b6cbdca0853401352d19", null ],
     [ "headerItemValue", "classAsyncFw_1_1HttpServer_1_1Request.html#aa7be1f1b63b631ba9cbf133b4f2ddc9c", null ],

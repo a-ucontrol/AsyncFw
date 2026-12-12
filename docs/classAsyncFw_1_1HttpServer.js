@@ -11,7 +11,7 @@ var classAsyncFw_1_1HttpServer =
     [ "clearConnections", "classAsyncFw_1_1HttpServer.html#ab3eeb1643d4482345afcd9f971c020ac", null ],
     [ "clearConnections", "classAsyncFw_1_1HttpServer.html#ad3761260dfd18899afc22c6f4bc0c556", null ],
     [ "webSocketSend", "classAsyncFw_1_1HttpServer.html#accdc701b67370e6db7ad7308bb061e99", null ],
-    [ "sendToWebSockets", "classAsyncFw_1_1HttpServer.html#a8f23e73ead167ed5c279c055b7529984", null ],
+    [ "sendToWebSockets", "classAsyncFw_1_1HttpServer.html#a9c27cb283ee4306f0fa7563c93d50178", null ],
     [ "disconnectFromHost", "classAsyncFw_1_1HttpServer.html#ad7dae50cc3787112980fa7075a60f811", null ],
     [ "listen", "classAsyncFw_1_1HttpServer.html#aa1ce738d4f20186506c1c4f4290a8a3d", null ],
     [ "close", "classAsyncFw_1_1HttpServer.html#a8f4f0809de66b8631a9134fd823772f3", null ],

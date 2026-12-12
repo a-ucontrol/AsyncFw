@@ -1,16 +1,18 @@
 <map id="AsyncFw::HttpSocket::webSocketSend" name="AsyncFw::HttpSocket::webSocketSend">
-<area shape="rect" id="Node000001" title="Formats and sends a WebSocket frame to this socket." alt="" coords="5,25,156,68"/>
-<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="648,41,817,68"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,22,203,11,264,5,326,3,448,8,560,20,654,38,649,38,559,26,448,13,326,8,264,10,204,16,151,27"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#aeba17dc89c1fbe98d46903127a68b6d8" title="Constructs a WebSocket frame from a payload." alt="" coords="208,25,374,68"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,44,195,45,190,48,157,49"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482" title="Writes raw binary bytes out to the network socket layer." alt="" coords="204,92,378,135"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,66,209,86,204,88,150,71"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="371,89,426,77,532,64,635,58,630,59,533,69,426,83,372,94"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractSocket.html#a4659df5988d2af771d4feee9edec55d8" title="Low&#45;level native operating system write operation proxying requests directly up to the fd handle." alt="" coords="426,92,600,135"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="378,120,413,122,408,123,379,125"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90" title="Called when writing to the socket is possible." alt="" coords="426,159,600,201"/>
-<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="364,133,428,154,422,154,364,138"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="595,89,663,73,668,72,596,94"/>
-<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="423,105,394,107,393,102,428,104"/>
+<area shape="rect" id="Node000001" title="Formats and sends a WebSocket frame to this socket." alt="" coords="5,69,156,112"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="649,52,818,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,67,153,41,203,21,266,9,332,4,397,3,461,8,578,24,672,47,667,48,577,30,460,13,397,9,332,9,267,14,204,26,155,46,113,71"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a033c3739dd36d349877a8628809882c6" title="Creates a WebSocket frame from a payload." alt="" coords="209,36,374,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,76,195,71,191,74,157,81"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482" title="Writes raw binary bytes out to the network socket layer." alt="" coords="204,103,378,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="155,100,191,107,186,108,156,105"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1HttpSocket.html#a9bd820db87ef06049f3cb54fe11ab3af" title="Returns true if a WebSocket protocol upgrade has been completed on this socket." alt="" coords="204,169,379,196"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="117,110,159,133,205,155,224,164,219,164,203,160,157,138,117,115"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="372,99,427,88,533,74,636,69,631,70,534,80,427,93,373,105"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractSocket.html#a4659df5988d2af771d4feee9edec55d8" title="Low&#45;level native operating system write operation proxying requests directly up to the fd handle." alt="" coords="427,103,601,145"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="379,130,414,133,409,133,379,135"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractSocket.html#af8141e7714603e6c83c0640a2d74ec90" title="Called when writing to the socket is possible." alt="" coords="427,169,601,212"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="365,143,428,164,423,164,364,148"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="596,99,664,84,669,82,597,105"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="424,115,394,118,394,112,429,115"/>
 </map>

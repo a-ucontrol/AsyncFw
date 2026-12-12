@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1HttpSocket.html#aeba17dc89c1fbe98d46903127a68b6d8" target="_top" xlink:title="Constructs a WebSocket frame from a payload.">
+<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a033c3739dd36d349877a8628809882c6" target="_top" xlink:title="Creates a WebSocket frame from a payload.">
 <polygon fill="white" stroke="#666666" points="270.5,-32 146.5,-32 146.5,0 270.5,0 270.5,-32"/>
 <text xml:space="preserve" text-anchor="start" x="154.5" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="208.5" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::makeWebSocketFrame</text>

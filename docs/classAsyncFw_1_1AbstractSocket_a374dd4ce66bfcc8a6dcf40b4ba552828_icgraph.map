@@ -3,7 +3,8 @@
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html#a1896d02632e8ad50648e81b19f06743c" title="Reads a chunk of incoming data and extracts it into a returned DataArray object." alt="" coords="10,5,185,48"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,68,173,51,173,46,238,66"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1DataArraySocket.html#a1a1f3404abcb93af27de1d7bc0a958b1" title="Called when there is data to read." alt="" coords="5,72,190,115"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,94,190,96,190,91,225,93"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3" title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,..." alt="" coords="22,139,173,181"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="238,119,174,141,172,135,233,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,94,191,96,189,91,225,93"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3" title="Parses incoming data: WebSocket frames if upgraded, otherwise HTTP headers, Content&#45;Length payloads,..." alt="" coords="22,163,173,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="258,120,154,165,152,160,252,122"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="133,147,121,144,97,141,76,143,63,148,58,154,60,163,54,161,53,153,60,144,75,138,98,136,122,138,138,147"/>
 </map>
