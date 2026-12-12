@@ -79,7 +79,7 @@ DataArraySocket::DataArraySocket() : AbstractTlsSocket(), private_(*new Private(
 
 DataArraySocket::~DataArraySocket() {
   if (thread_) removeTimer();
-  while (!private_.receiveList.empty()) private_.releaseBuffer(private_.receiveList.back());
+  //  while (!private_.receiveList.empty()) private_.releaseBuffer(private_.receiveList.back()); //!!!
   delete &private_;
   trace();
 }
@@ -238,7 +238,9 @@ void DataArraySocket::readEvent() {
     }
     if (static_cast<uint32_t>(private_.receiveByteArray->size()) == private_.readSize) {
       private_.readSize = 0;
-      received(private_.receiveByteArray, private_.readId);
+      auto _d = [this](DataArray *da) { thread_->invoke([this, da]() { private_.releaseBuffer(da); }); };
+      std::shared_ptr<DataArray> ptr(private_.receiveByteArray, _d);
+      received(ptr, private_.readId);
       private_.receiveByteArray = nullptr;
     }
   }
@@ -341,10 +343,6 @@ void DataArraySocket::setReadBuffers(int buffers, int size) {
 void DataArraySocket::setWriteBuffers(int buffers, int size) {
   private_.maxWriteBuffers = buffers;
   private_.maxWriteSize = size;
-}
-
-void DataArraySocket::releaseBuffer(const DataArray *da) const {
-  if (thread_) thread_->invoke([this, da]() { private_.releaseBuffer(da); });
 }
 
 void DataArraySocket::initServerConnection() {

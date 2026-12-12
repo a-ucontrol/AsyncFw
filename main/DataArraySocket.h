@@ -9,6 +9,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 /** @file DataArraySocket.h @brief The DataArraySocket class. */
 
+#include <memory>
 #include "../core/AbstractTlsSocket.h"
 #include "../core/FunctionConnector.h"
 
@@ -23,6 +24,7 @@ class DataArraySocket : public AbstractTlsSocket {
   friend LogStream &operator<<(LogStream &, const DataArraySocket &);
 
 public:
+  using Received = std::shared_ptr<DataArray>;
   /** @brief Asynchronously transmits a data array through the socket. @param da Reference to the DataArray being sent. @param id The packet identifier. @param wait If true and called from outside the socket thread, blocks the thread until completion. @return True if the data was successfully queued for transmission. */
   bool transmit(const DataArray &, uint32_t) const;
   /** @brief Sets the timeout interval for connection establishment. @param timeout Timeout interval in milliseconds. */
@@ -55,15 +57,13 @@ public:
   bool connect(const std::string &, uint16_t) override;
   /** @brief Disconnects the socket from the remote peer. */
   void disconnect() override;
-  /** @brief Frees the memory allocated for the read buffer associated with the given pointer. @param da Pointer to the data array that is no longer needed. */
-  void releaseBuffer(const DataArray *) const;
 
 protected:
   /** @brief Signal / Connector triggered when the socket state changes. */
   FunctionConnector<AbstractSocket::State>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArraySocket> stateChanged;
   /** @brief Signal / Connector triggered when a complete data array is successfully received and parsed.
-  @note Passes a pointer to the DataArray and its ID. The receiver is responsible for freeing the buffer by calling releaseBuffer(). */
-  FunctionConnector<const DataArray *, uint32_t>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArraySocket> received;
+  @note Passes a pointer to the DataArray and its ID. */
+  FunctionConnector<const Received, uint32_t>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArraySocket> received;
 
   DataArraySocket();
   ~DataArraySocket() override;

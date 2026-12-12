@@ -12,9 +12,9 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include "../core/FunctionConnector.h"
 #include "../core/TlsContext.h"
 #include "ThreadPool.h"
+#include "DataArraySocket.h"
 
 namespace AsyncFw {
-class DataArraySocket;
 class DataArray;
 class TlsContext;
 
@@ -62,7 +62,7 @@ public:
   /** @brief Signal / Connector emitted when a complete DataArray packet is received by any pool socket.
   @note Emits the specific socket pointer, the received DataArray pointer, and its packet ID.
   @warning Buffer cleanup is fully automated internally after this signal processing completes. */
-  FunctionConnector<const DataArraySocket *, const DataArray *, uint32_t>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArrayAbstractTcp> received;
+  FunctionConnector<const DataArraySocket *, const DataArraySocket::Received, uint32_t>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArrayAbstractTcp> received;
 
 protected:
   /** @class Thread @brief Worker thread context customized for handling specific groups of DataArraySockets. */

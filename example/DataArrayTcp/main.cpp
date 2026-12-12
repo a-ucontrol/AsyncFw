@@ -63,11 +63,11 @@ int main(int, char **) {
   _server.setTlsContext(srvTls);
   _client.setTlsContext(cliTls);
 
-  _server.received.connect([](const AsyncFw::DataArraySocket *socket, const AsyncFw::DataArray *data, uint32_t id) {
+  _server.received.connect([](const AsyncFw::DataArraySocket *socket, const AsyncFw::DataArraySocket::Received data, uint32_t id) {
     lsDebug() << "Server received" << *socket << *data << id;
     socket->transmit("Ok", id);
   });
-  _client.received.connect([](const AsyncFw::DataArraySocket *socket, const AsyncFw::DataArray *data, uint32_t id) {
+  _client.received.connect([](const AsyncFw::DataArraySocket *socket, const AsyncFw::DataArraySocket::Received data, uint32_t id) {
     lsDebug() << "Client received" << *socket << *data << id;
     if (id == 9) AsyncFw::MainThread::exit();
   });
