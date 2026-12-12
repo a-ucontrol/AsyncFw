@@ -10,7 +10,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include "core/LogStream.h"
 #include "HttpSocket.h"
 
-#include "3rdparty/WebSocket/WebSocket/WebSocket.h"
+#include "llm/websocket.hpp"
 
 #ifdef EXTEND_SOCKET_TRACE
   #define ENABLE_EXTEND_TRACE
@@ -22,10 +22,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 using namespace AsyncFw;
 
 struct HttpSocket::Private {
-  ~Private() {
-    if (ws_) delete ws_;
-  }
-
+  enum class WsMode : uint8_t { None, Server, ClientHandshaking, Client };
   DataArray received;
   File file;
   int progress;
@@ -36,7 +33,9 @@ struct HttpSocket::Private {
   int tid = -1;
   bool full = false;
 
-  WebSocket *ws_ = nullptr;  ///< Pointer to the WebSocket instance if a protocol upgrade occurred.
+  DataArray wsBuffer_;
+  std::string wsExpectedAccept_;
+  WsMode wsMode_ = WsMode::None;
 };
 
 HttpSocket *HttpSocket::create(AsyncFw::Thread *_t) {
@@ -56,6 +55,11 @@ HttpSocket::~HttpSocket() {
 void HttpSocket::stateEvent() {
   lsTrace() << *this << LogStream::Color::DarkMagenta << "state:" << static_cast<int>(state_);
   if (state_ == Unconnected) {
+    if (private_.wsMode_ != Private::WsMode::None) {
+      private_.wsBuffer_.clear();
+      private_.wsExpectedAccept_.clear();
+      private_.wsMode_ = Private::WsMode::None;
+    }
     if (private_.tid != -1) {
       thread_->removeTimer(private_.tid);
       private_.tid = -1;
@@ -82,23 +86,34 @@ void HttpSocket::activateEvent() {
 }
 
 void HttpSocket::readEvent() {
-  if (private_.ws_) {
+  trace();
+  if (private_.full) clearReceived();
+
+  if (ws()) {
+    if (private_.tid != -1) thread_->modifyTimer(private_.tid, private_.idleTimeout);
     DataArray _da = read();
     if (_da.empty()) return;
-    DataArray _out;
-    _out.resize(_da.size());
-    int out_length = 0;
-    WebSocketFrameType ft = private_.ws_->getFrame(_da.data(), _da.size(), _out.data(), _out.size(), &out_length);
-    if (ft == TEXT_FRAME || ft == BINARY_FRAME) {
-      _out.resize(out_length);
-      if (ft == TEXT_FRAME && !_out.empty() && _out.back() == 0) _out.pop_back();
-      webSocketReceived(_out, ft == BINARY_FRAME);
-    } else if (ft == CLOSING_FRAME || ft == ERROR_FRAME) disconnect();
+    private_.wsBuffer_ += _da;
+    const bool isServer = (private_.wsMode_ == Private::WsMode::Server);
+    while (!private_.wsBuffer_.empty()) {
+      auto res = llm::websocket::parseFrame(private_.wsBuffer_.view(), isServer, private_.maxReadSize);
+      if (res.status == llm::websocket::FrameStatus::Incomplete) break;
+      if (res.status == llm::websocket::FrameStatus::Error || res.status == llm::websocket::FrameStatus::Close) {
+        disconnect();
+        return;
+      }
+      private_.wsBuffer_.erase(private_.wsBuffer_.begin(), private_.wsBuffer_.begin() + res.consumed);
+      if (res.status == llm::websocket::FrameStatus::Ping) {
+        DataArray pong;
+        llm::websocket::makeFrame(llm::websocket::Opcode::Pong, res.payload.data(), res.payload.size(), &pong, !isServer);
+        write(pong);
+      } else if (res.status == llm::websocket::FrameStatus::Text || res.status == llm::websocket::FrameStatus::Binary) {
+        webSocketReceived(res.payload, res.status == llm::websocket::FrameStatus::Binary);
+        if (state_ != Active) return;
+      }
+    }
     return;
   }
-
-  if (private_.full) clearReceived();
-  trace();
 
   AsyncFw::DataArray &_da = peek();
   if (private_.received.size() + _da.size() > private_.maxReadSize) {
@@ -117,6 +132,23 @@ void HttpSocket::readEvent() {
     private_.headerSize = i;
 
     private_.received += read(private_.headerSize + 4);  // received_ contains only the header section here
+
+    if (private_.wsMode_ == Private::WsMode::ClientHandshaking) {
+      if (!llm::websocket::verifyServerHandshake(private_.received.view(), private_.wsExpectedAccept_)) {
+        lsWarning("WebSocket server handshake failed");
+        private_.wsMode_ = Private::WsMode::None;
+        private_.wsExpectedAccept_.clear();
+        disconnect();
+        return;
+      }
+      private_.wsMode_ = Private::WsMode::Client;
+      private_.wsExpectedAccept_.clear();
+      clearReceived();
+      webSocketConnected();
+      // If the server sent the first frame in the same TCP packet as the 101 response:
+      if (state_ == Active && pendingRead() > 0) readEvent();
+      return;
+    }
 
     std::size_t j;
     std::string _lc;
@@ -315,33 +347,36 @@ void HttpSocket::setIdleTimeout(int timeout) { private_.idleTimeout = timeout; }
 
 void HttpSocket::setMaxReadSize(std::size_t size) { private_.maxReadSize = size; }
 
-bool HttpSocket::ws() const { return private_.ws_; }
-
-int HttpSocket::makeWebSocketFrame(const DataArray &_da, DataArray *_f, bool bin) {
-  _f->resize(_da.size() + 2 + 8);
-  int size = WebSocket::makeFrame((bin) ? WebSocketFrameType::BINARY_FRAME : WebSocketFrameType::TEXT_FRAME, _da.data(), _da.size(), _f->data(), _f->size());
-  _f->resize(size);
-  return size;
+int HttpSocket::makeWebSocketFrame(const DataArray &_da, DataArray *_f, bool bin, bool mask) {
+  auto op = bin ? llm::websocket::Opcode::Binary : llm::websocket::Opcode::Text;
+  return llm::websocket::makeFrame(op, _da.data(), _da.size(), _f, mask);
 }
 
-bool HttpSocket::webSocketSend(const DataArray &data, bool bin) {
-  if (!private_.ws_ || state_ != Active) return false;
-  DataArray _out;
-  if (HttpSocket::makeWebSocketFrame(data, &_out, bin) <= 0) return false;
-  return write(_out) > 0;
+bool HttpSocket::ws() const { return private_.wsMode_ == Private::WsMode::Server || private_.wsMode_ == Private::WsMode::Client; }
+
+bool HttpSocket::webSocketUpgrade(const std::string &path, const std::string &host, const std::vector<std::string> &headers) {
+  if (state_ != Active || private_.wsMode_ != Private::WsMode::None) return false;
+  llm::websocket::ClientHandshake hs;
+  if (!llm::websocket::makeClientHandshake(path, host, headers, &hs)) return false;
+  private_.wsExpectedAccept_ = std::move(hs.expectedAccept);
+  private_.wsMode_ = Private::WsMode::ClientHandshaking;
+  return write(hs.request) > 0;
 }
 
 bool HttpSocket::switchingProtocols(const std::string_view &request) {
-  private_.ws_ = new WebSocket;
-  WebSocketFrameType ft = private_.ws_->parseHandshake(reinterpret_cast<unsigned char *>(const_cast<char *>(request.data())), request.size());
-  bool b = ft == WebSocketFrameType::OPENING_FRAME;
-  if (b) write(private_.ws_->answerHandshake());
-  else {
-    delete private_.ws_;
-    private_.ws_ = nullptr;
-    return false;
-  }
-  return b;
+  if (private_.wsMode_ != Private::WsMode::None) return false;
+  std::string answer;
+  if (!llm::websocket::parseClientHandshake(request, &answer)) return false;
+  private_.wsMode_ = Private::WsMode::Server;
+  write(answer);
+  return true;
+}
+
+bool HttpSocket::webSocketSend(const DataArray &data, bool bin) {
+  if (!ws() || state_ != Active) return false;
+  DataArray _out;
+  if (HttpSocket::makeWebSocketFrame(data, &_out, bin, private_.wsMode_ == Private::WsMode::Client) <= 0) return false;
+  return write(_out) > 0;
 }
 
 namespace AsyncFw {

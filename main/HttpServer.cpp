@@ -460,18 +460,19 @@ void HttpServer::disconnectFromHost(TcpSocket *socket) {
 
 bool HttpServer::webSocketSend(const HttpSocket *socket, const DataArray &data, bool bin) { return const_cast<HttpSocket *>(socket)->webSocketSend(data, bin); }
 
-void HttpServer::sendToWebSockets(const std::string &data, bool bin) {
+int HttpServer::sendToWebSockets(const std::string &data, bool bin) {
   AsyncFw::DataArray _f;
-
+  int _r = 0;
   for (HttpServer::TcpSocket *socket : sockets) {
     if (!socket->ws() || socket->state_ != HttpServer::TcpSocket::Active) continue;
     if (_f.empty()) {
-      _f.resize(data.size() + 2 + 8);
-      int size = HttpSocket::makeWebSocketFrame(data, &_f, bin);
-      _f.resize(size);
+      int _s = HttpSocket::makeWebSocketFrame(data, &_f, bin);
+      if (_s <= 0) return -1;
     }
     socket->write(_f);
+    _r++;
   }
+  return _r;
 }
 
 bool HttpServer::listen(uint16_t port) {

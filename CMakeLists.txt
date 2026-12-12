@@ -207,7 +207,6 @@ if(NOT WIN32 OR WIN32_USE_CARES)
 endif()
 
 set(AsyncFw_3rdparty_SOURCES
-  "3rdparty/WebSocket/WebSocket/WebSocket.cpp"
   "3rdparty/mdns/mdns.c"
 )
 

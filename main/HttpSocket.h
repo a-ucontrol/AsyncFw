@@ -25,8 +25,8 @@ class HttpSocket : public AsyncFw::AbstractTlsSocket {
 public:
   /** @brief Creates a new HttpSocket instance bound to the specified thread. @param _t Target execution thread. If nullptr, binds to the current thread. @return Pointer to the newly allocated HttpSocket instance. */
   static HttpSocket *create(AsyncFw::Thread *_t = nullptr);
-  /** @brief Constructs a WebSocket frame from a payload. @param data Source payload to wrap. @param out Destination buffer for the framed output. @param bin If true, creates a BINARY_FRAME, otherwise a TEXT_FRAME. @return The size of the constructed frame in bytes, or <= 0 on error. */
-  static int makeWebSocketFrame(const DataArray &, DataArray *, bool);
+  /** @brief Creates a WebSocket frame from a payload. @param data Source payload to wrap. @param out Destination buffer for the framed output. @param bin If true, creates a BINARY_FRAME, otherwise a TEXT_FRAME. @param mask If true, applies a random 4-byte mask to the payload (required for client-to-server frames per RFC 6455). @return The size of the constructed frame in bytes, or <= 0 on error. */
+  static int makeWebSocketFrame(const DataArray &, DataArray *, bool, bool = false);
 
   /** @brief Handles socket state transitions and manages read timeout lifecycle. */
   void stateEvent() override;
@@ -65,6 +65,8 @@ public:
   @details Parses the HTTP Upgrade request, validates it, and sends the 101 Switching Protocols response. After a successful upgrade, the socket transitions to WebSocket frame I/O mode and begins emitting webSocketReceived().
   @param request The raw HTTP request header bytes. @return True if the handshake succeeded and the socket is now in WebSocket mode. */
   bool switchingProtocols(const std::string_view &);
+  /** @brief Initiates a WebSocket client upgrade handshake over an active HTTP connection. @param path Request URI path (e.g., "/ws"). @param host Host header value (e.g., "localhost" or "example.com"). @param headers Optional extra HTTP headers (each formatted as "Key: Value", without trailing CRLF). @return True if the handshake request was successfully generated and queued for writing. */
+  bool webSocketUpgrade(const std::string &path, const std::string &host, const std::vector<std::string> &headers = {});
   /** @brief Returns true if a WebSocket protocol upgrade has been completed on this socket. */
   bool ws() const;
   /** @brief Formats and sends a WebSocket frame to this socket. @param data The payload to wrap in a WebSocket frame. @param bin If true, sends a binary frame; otherwise sends a text frame (default). @return True if the frame was successfully queued for writing. */
@@ -79,6 +81,8 @@ public:
   FunctionConnector<>::Protected<HttpSocket> writeContent;
   /** @brief Emitted during sendFile() to report upload completion percentage (0..100). */
   FunctionConnector<int>::Protected<HttpSocket> progress;
+  /** @brief Emitted when the client WebSocket upgrade handshake (HTTP 101) succeeds. */
+  FunctionConnector<>::Protected<HttpSocket> webSocketConnected;
   /** @brief Signal connector emitted when incoming validated WebSocket framed blocks are assembled for read operations. */
   AsyncFw::FunctionConnector<const DataArray &, bool>::Protected<HttpSocket> webSocketReceived;
 

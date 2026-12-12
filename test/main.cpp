@@ -46,8 +46,6 @@
 #include <AsyncFw/DataArrayTcpClient>
 #include <AsyncFw/MulticastDns>
 
-#include "3rdparty/WebSocket/WebSocket/WebSocket.h"
-
 static_assert(!std::is_copy_constructible_v<AsyncFw::CoroutineAwait<void>>);
 static_assert(!std::is_move_constructible_v<AsyncFw::CoroutineAwait<void>>);
 static_assert(!std::is_copy_assignable_v<AsyncFw::CoroutineAwait<void>>);
@@ -1899,120 +1897,13 @@ void test_exit_signal_spam() {
 // ============================================================================
 //
 // Exercises HttpServer's switchingProtocols() / webSocketReceived /
-// webSocketSend path plus a minimal RFC 6455 client on top of AbstractSocket.
+// webSocketSend path together with HttpSocket's client-side
+// webSocketUpgrade() / webSocketConnected / webSocketSend / webSocketReceived.
 //
-// Why not HttpSocket: it is a strict HTTP/1.1 parser and cannot switch to
-// raw frame I/O on demand. A tiny AbstractSocket subclass keeps the
-// handshake explicit and free of HTTP-parser side effects.
-//
-// Why a fixed Sec-WebSocket-Key: deterministic Accept response lets the
-// client validate the server's handshake byte-for-byte.
-//
-// Placement: uses MainThread::exec() (HttpServer + WsTestClient both run
+// Placement: uses MainThread::exec() (HttpServer + HttpSocket both run
 // on Main). MUST run before test_exit_signal_spam (Group F): spam leaves
 // mt_.eventfd_ with pending writes, and a later exec() would exit on the
 // first poll without processing anything.
-
-constexpr const char *kWsClientKey = "dGhlIHNhbXBsZSBub25jZQ==";
-constexpr const char *kWsServerAccept = "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=";
-
-class WsTestClient : public AbstractSocket {
-public:
-  FunctionConnector<>::Protected<WsTestClient> handshakeDone;
-  FunctionConnector<const std::string &>::Protected<WsTestClient> textReceived;
-
-  void start(const std::string &address, uint16_t port, const std::string &host, const std::string &path) {
-    request_ = "GET " + path +
-               " HTTP/1.1\r\n"
-               "Host: " +
-               host +
-               "\r\n"
-               "Upgrade: websocket\r\n"
-               "Connection: Upgrade\r\n"
-               "Sec-WebSocket-Key: " +
-               std::string(kWsClientKey) +
-               "\r\n"
-               "Sec-WebSocket-Version: 13\r\n\r\n";
-    connect(address, port);
-  }
-
-  bool sendText(const std::string &msg) {
-    if (!ws_) return false;
-    std::vector<uint8_t> in(msg.begin(), msg.end());
-    DataArray out;
-    out.resize(in.size() + 16);
-    int n = WebSocket::makeFrame(WebSocketFrameType::TEXT_FRAME, in.data(), in.size(), out.data(), out.size());
-    if (n <= 0) return false;
-    out.resize(n);
-    return write(out) == n;
-  }
-
-  ~WsTestClient() override { delete ws_; }
-
-protected:
-  void stateEvent() override {
-    if (state_ == Active) {
-      write(request_);
-      request_.clear();
-    } else if (state_ == Unconnected && error() != None) lsError() << "WsTestClient:" << errorString();
-  }
-
-  void readEvent() override {
-    DataArray chunk = read();
-    if (chunk.empty()) return;
-    if (!ws_) {
-      buf_ += chunk;
-      const std::string s(buf_.begin(), buf_.end());
-      std::size_t end = s.find("\r\n\r\n");
-      if (end == std::string::npos) return;
-      const std::string head = s.substr(0, end + 4);
-      if (head.find(" 101 ") == std::string::npos) {
-        lsError() << "Handshake failed:\n" << head;
-        disconnect();
-        return;
-      }
-      if (head.find("Sec-WebSocket-Accept: " + std::string(kWsServerAccept)) == std::string::npos) {
-        lsError() << "Accept mismatch:\n" << head;
-        disconnect();
-        return;
-      }
-      ws_ = new WebSocket;
-      buf_.clear();
-      handshakeDone();
-      if (end + 4 < s.size()) processFrame(reinterpret_cast<const uint8_t *>(s.data() + end + 4), s.size() - end - 4);
-      return;
-    }
-    processFrame(chunk.data(), chunk.size());
-  }
-
-  void close() override {
-    delete ws_;
-    ws_ = nullptr;
-    AbstractSocket::close();
-  }
-
-private:
-  void processFrame(const uint8_t *data, std::size_t size) {
-    DataArray out;
-    out.resize(size + 64);
-    int outLen = 0;
-    WebSocketFrameType ft = ws_->getFrame((unsigned char *)data, size, out.data(), out.size(), &outLen);
-    if (ft == WebSocketFrameType::TEXT_FRAME) {
-      out.resize(outLen);
-      while (!out.empty() && out.back() == 0) out.pop_back();
-      textReceived(std::string(out.begin(), out.end()));
-    } else if (ft == WebSocketFrameType::BINARY_FRAME) {
-      out.resize(outLen);
-      textReceived(std::string(out.begin(), out.end()));
-    } else if (ft == WebSocketFrameType::CLOSING_FRAME || ft == WebSocketFrameType::ERROR_FRAME) {
-      disconnect();
-    }
-  }
-
-  std::string request_;
-  DataArray buf_;
-  WebSocket *ws_ = nullptr;
-};
 
 void test_websocket_roundtrip() {
   HttpServer http;
@@ -2036,27 +1927,39 @@ void test_websocket_roundtrip() {
     return;
   }
 
-  WsTestClient client;
+  HttpSocket *client = HttpSocket::create();
   FunctionConnectionGuardList guards;
-  guards += client.handshakeDone.connect([&client, &clientHandshake]() {
-    ++clientHandshake;
-    if (!client.sendText("ping")) lsError() << "sendText failed";
+
+  guards += client->stateChanged.connect<AbstractFunctionConnector::Connection::Direct>([client](AbstractSocket::State state) {
+    if (state == AbstractSocket::State::Active) {
+      if (!client->webSocketUpgrade("/ws", "localhost")) lsError() << "webSocketUpgrade failed";
+    } else if (state == AbstractSocket::State::Unconnected) {
+      if (client->error() != AbstractSocket::None && client->error() != AbstractSocket::Closed) { lsError() << "HttpSocket:" << client->errorString(); }
+      client->destroy();
+    }
   });
-  guards += client.textReceived.connect([&clientEcho, &echoBody](const std::string &msg) {
-    echoBody = msg;
+  guards += client->webSocketConnected.connect<AbstractFunctionConnector::Connection::Direct>([client, &clientHandshake]() {
+    ++clientHandshake;
+    if (!client->webSocketSend(DataArray("ping"))) lsError() << "webSocketSend failed";
+  });
+  guards += client->webSocketReceived.connect<AbstractFunctionConnector::Connection::Direct>([client, &clientEcho, &echoBody](const DataArray &msg, bool) {
+    echoBody.assign(msg.begin(), msg.end());
     ++clientEcho;
-    MainThread::exit(0);  // eventfd write → next poll iteration exits
+    client->disconnect();
+    MainThread::exit(0);
   });
 
   // Cancel-able timeout (no timer leak after exec returns).
-  int timeoutId = AbstractThread::current()->appendTimerTask(3000, []() {
+  int timeoutId = AbstractThread::current()->appendTimerTask(3000, [client]() {
     lsError() << "WebSocket test timeout";
+    client->close();
     MainThread::exit(1);
   });
 
-  client.start("127.0.0.1", 18080, "localhost", "/ws");
+  client->connect("127.0.0.1", 18080);
   int ret = MainThread::exec();
   AbstractThread::current()->removeTimer(timeoutId);
+  guards.clear();
 
   EXPECT_MSG(ret == 0, "exec() returned " + std::to_string(ret));
   EXPECT_MSG(serverHandshake.load() == 1, "serverHandshake=" + std::to_string(serverHandshake.load()));

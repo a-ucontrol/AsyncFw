@@ -15,7 +15,6 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include "HttpSocket.h"
 #include "Instance.h"
 
-class WebSocket;
 namespace AsyncFw {
 /** @class HttpServer HttpServer.h <AsyncFw/HttpServer> @brief Asynchronous HTTP and WebSocket server.
 @details The HttpServer class provides routing mechanisms, support for secure TLS connections, integration with WebSockets via frames, and a custom request filtering hook (peek).
@@ -290,7 +289,7 @@ public:
   /** @brief Sends a WebSocket frame through the specified socket. @param socket Target HttpSocket with an active WebSocket connection. @param data Payload to send. @param bin If true, sends as binary; otherwise as text. @return True if the frame was queued successfully. */
   bool webSocketSend(const HttpSocket *, const DataArray &, bool = false);
   /** @brief Broadcasts a raw string text frame across all active WebSocket communication channels. */
-  void sendToWebSockets(const std::string &, bool = false);
+  int sendToWebSockets(const std::string &, bool = false);
   /** @brief Disconnects a specific client socket and clears it from the internally managed pool. */
   void disconnectFromHost(TcpSocket *socket);
   /** @brief Binds to all available interfaces (0.0.0.0) and starts listening for incoming traffic on a specific TCP port. */
