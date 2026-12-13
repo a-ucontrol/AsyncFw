@@ -113,9 +113,42 @@ $(function(){initNavTree('classAsyncFw_1_1DataArraySocket.html','','classAsyncFw
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArraySocket__coll__graph.svg" width="1675" height="267"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArraySocket__coll__graph.svg" width="1667" height="248"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a2f64baa5230925915a1a9d6fcad2d3a2" id="r_a2f64baa5230925915a1a9d6fcad2d3a2"><td class="memItemLeft"><a id="a2f64baa5230925915a1a9d6fcad2d3a2" name="a2f64baa5230925915a1a9d6fcad2d3a2"></a>
+using&#160;</td><td class="memItemRight"><b>ReceivedData</b> = std::shared_ptr&lt;const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a>&gt;</td></tr>
+<tr class="inherit_header pub_types_classAsyncFw_1_1AbstractSocket"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classAsyncFw_1_1AbstractSocket')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Types inherited from <a class="el" href="classAsyncFw_1_1AbstractSocket.html">AsyncFw::AbstractSocket</a></td></tr>
+<tr class="memitem:a6fc3dae51b6b38d67f1c3861dcbb23bd inherit pub_types_classAsyncFw_1_1AbstractSocket" id="r_a6fc3dae51b6b38d67f1c3861dcbb23bd"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">State</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">Unconnected</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda5b13d3f73cf426c72bbd8598ede9442d">Listening</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdabba7ae24638871f8e94de4b4af31c37f">Connecting</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdaccd0feb91061e2ddcac7f6b90bf9efa5">Connected</a>
+, <br />
+&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdabc8b14ad3e5c48f1e2be50e1f70fc237">Active</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda516ec5c0c571fe5c0d60881eddc2c22e">Closing</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda1bc468bc996ac9ce17018c3320ac5516">Destroy</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a6fc3dae51b6b38d67f1c3861dcbb23bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execution and lifecycle states of the socket.  <a href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">More...</a><br /></td></tr>
+<tr class="memitem:a940a10b5f063e970cb7e46a61cab2415 inherit pub_types_classAsyncFw_1_1AbstractSocket" id="r_a940a10b5f063e970cb7e46a61cab2415"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">Error</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">None</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a18bbf4b02f65dbe6f74715ae7b4682a6">Closed</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a39ae7fa79f41ed464e63aee7b5918080">Refused</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415ac89172e9f1ba9d2ab4230e50bc844739">Read</a>
+, <br />
+&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a6084632d3ad9ef3f0bce55a0751c817b">Write</a>
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a650fdfa57cdb708fed90e3a8c3401d8f">Activate</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a940a10b5f063e970cb7e46a61cab2415"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runtime error categories for network and I/O operations.  <a href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">More...</a><br /></td></tr>
+<tr class="memitem:a8720ba9755d46ce21efa6056e7cf5034 inherit pub_types_classAsyncFw_1_1AbstractSocket" id="r_a8720ba9755d46ce21efa6056e7cf5034"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034">OutputBufferMode</a> : uint8_t { <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034ae5cae7a164a407735575fa1f4760c7de">Application</a> = 0x01
+, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034a279f21d56f24884fee5325f2ecd8326e">Network</a> = 0x02
+ }</td></tr>
+<tr class="memdesc:a8720ba9755d46ce21efa6056e7cf5034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mode for interpreting data within the output buffer.  <a href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a0e2b04ec565fdc9bdac3f1c12967c326" id="r_a0e2b04ec565fdc9bdac3f1c12967c326"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0e2b04ec565fdc9bdac3f1c12967c326">transmit</a> (const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, uint32_t) const</td></tr>
@@ -152,8 +185,6 @@ void&#160;</td><td class="memItemRight"><b>sendKeepAlive</b> ()</td></tr>
 <tr class="memdesc:aed242e797aea527f8b86c4bc866ab454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initiates a connection to the specified remote host and port.  <br /></td></tr>
 <tr class="memitem:a9942cbf100e7898ba95c8fb92e059ae8" id="r_a9942cbf100e7898ba95c8fb92e059ae8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9942cbf100e7898ba95c8fb92e059ae8">disconnect</a> () override</td></tr>
 <tr class="memdesc:a9942cbf100e7898ba95c8fb92e059ae8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disconnects the socket from the remote peer.  <br /></td></tr>
-<tr class="memitem:af6faaf80328db0a1644cd6b89ffae7eb" id="r_af6faaf80328db0a1644cd6b89ffae7eb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af6faaf80328db0a1644cd6b89ffae7eb">releaseBuffer</a> (const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *) const</td></tr>
-<tr class="memdesc:af6faaf80328db0a1644cd6b89ffae7eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees the memory allocated for the read buffer associated with the given pointer.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classAsyncFw_1_1AbstractTlsSocket"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classAsyncFw_1_1AbstractTlsSocket')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html">AsyncFw::AbstractTlsSocket</a></td></tr>
 <tr class="memitem:a89721fd68ed3de138aa6167dd98ec5fa inherit pub_methods_classAsyncFw_1_1AbstractTlsSocket" id="r_a89721fd68ed3de138aa6167dd98ec5fa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a89721fd68ed3de138aa6167dd98ec5fa">setDescriptor</a> (int) override</td></tr>
 <tr class="memdesc:a89721fd68ed3de138aa6167dd98ec5fa inherit pub_methods_classAsyncFw_1_1AbstractTlsSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a raw native operating system socket descriptor to this managed context.  <br /></td></tr>
@@ -264,11 +295,11 @@ int&#160;</td><td class="memItemRight"><b>pendingWrite</b> () const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="memitem:a02dbcce97207d018e0ab0ab3ce78b7be" id="r_a02dbcce97207d018e0ab0ab3ce78b7be"><td class="memItemLeft"><a id="a02dbcce97207d018e0ab0ab3ce78b7be" name="a02dbcce97207d018e0ab0ab3ce78b7be"></a>
-<a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt; <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">AbstractSocket::State</a> &gt;::Policy&lt; <a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368a3b1695a20470728ef441d8ccdd549b78">AbstractFunctionConnector::DirectOnly</a> &gt;::Protected&lt; DataArraySocket &gt;&#160;</td><td class="memItemRight"><b>stateChanged</b></td></tr>
-<tr class="memdesc:a02dbcce97207d018e0ab0ab3ce78b7be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal / Connector triggered when the socket state changes. <br /></td></tr>
-<tr class="memitem:ab0c23db25054ae85a92b6fb57f7da125" id="r_ab0c23db25054ae85a92b6fb57f7da125"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt; const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *, uint32_t &gt;::Policy&lt; <a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368a3b1695a20470728ef441d8ccdd549b78">AbstractFunctionConnector::DirectOnly</a> &gt;::Protected&lt; DataArraySocket &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab0c23db25054ae85a92b6fb57f7da125">received</a></td></tr>
-<tr class="memdesc:ab0c23db25054ae85a92b6fb57f7da125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal / Connector triggered when a complete data array is successfully received and parsed.  <br /></td></tr>
+<tr class="memitem:aec6ed8b3b2d4cbaf8c9bec15d01f8b56" id="r_aec6ed8b3b2d4cbaf8c9bec15d01f8b56"><td class="memItemLeft"><a id="aec6ed8b3b2d4cbaf8c9bec15d01f8b56" name="aec6ed8b3b2d4cbaf8c9bec15d01f8b56"></a>
+<a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt; <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">AbstractSocket::State</a> &gt;::Policy&lt; <a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368aff480e11cf0224228dd92a034987e47a">AbstractFunctionConnector::Direct</a> &gt;::Protected&lt; DataArraySocket &gt;&#160;</td><td class="memItemRight"><b>stateChanged</b></td></tr>
+<tr class="memdesc:aec6ed8b3b2d4cbaf8c9bec15d01f8b56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal / Connector triggered when the socket state changes. <br /></td></tr>
+<tr class="memitem:a3e4161a6f254c4b0b74abf91b503bbe4" id="r_a3e4161a6f254c4b0b74abf91b503bbe4"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt; ReceivedData, uint32_t &gt;::Policy&lt; <a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368aff480e11cf0224228dd92a034987e47a">AbstractFunctionConnector::Direct</a> &gt;::Protected&lt; DataArraySocket &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3e4161a6f254c4b0b74abf91b503bbe4">received</a></td></tr>
+<tr class="memdesc:a3e4161a6f254c4b0b74abf91b503bbe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal / Connector triggered when a complete data array is successfully received and parsed.  <br /></td></tr>
 <tr class="inherit_header pro_attribs_classAsyncFw_1_1AbstractSocket"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classAsyncFw_1_1AbstractSocket')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classAsyncFw_1_1AbstractSocket.html">AsyncFw::AbstractSocket</a></td></tr>
 <tr class="memitem:a49a607ef9c268469124164ab86971787 inherit pro_attribs_classAsyncFw_1_1AbstractSocket" id="r_a49a607ef9c268469124164ab86971787"><td class="memItemLeft">
 Thread *&#160;</td><td class="memItemRight"><b>thread_</b></td></tr>
@@ -296,37 +327,6 @@ class&#160;</td><td class="memItemRight"><b>DataArrayTcpClient</b></td></tr>
 class&#160;</td><td class="memItemRight"><b>RrdClient</b></td></tr>
 <tr class="memitem:a66a9a0c6dd189ac98eed7c3174bfd876" id="r_a66a9a0c6dd189ac98eed7c3174bfd876"><td class="memItemLeft"><a id="a66a9a0c6dd189ac98eed7c3174bfd876" name="a66a9a0c6dd189ac98eed7c3174bfd876"></a>
 <a class="el" href="classAsyncFw_1_1LogStream.html">LogStream</a> &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (<a class="el" href="classAsyncFw_1_1LogStream.html">LogStream</a> &amp;log, const DataArraySocket &amp;s)</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
-Additional Inherited Members</h2></td></tr>
-<tr class="inherit_header pub_types_classAsyncFw_1_1AbstractSocket"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classAsyncFw_1_1AbstractSocket')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Types inherited from <a class="el" href="classAsyncFw_1_1AbstractSocket.html">AsyncFw::AbstractSocket</a></td></tr>
-<tr class="memitem:a6fc3dae51b6b38d67f1c3861dcbb23bd inherit pub_types_classAsyncFw_1_1AbstractSocket" id="r_a6fc3dae51b6b38d67f1c3861dcbb23bd"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">State</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">Unconnected</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda5b13d3f73cf426c72bbd8598ede9442d">Listening</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdabba7ae24638871f8e94de4b4af31c37f">Connecting</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdaccd0feb91061e2ddcac7f6b90bf9efa5">Connected</a>
-, <br />
-&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bdabc8b14ad3e5c48f1e2be50e1f70fc237">Active</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda516ec5c0c571fe5c0d60881eddc2c22e">Closing</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda1bc468bc996ac9ce17018c3320ac5516">Destroy</a>
-<br />
- }</td></tr>
-<tr class="memdesc:a6fc3dae51b6b38d67f1c3861dcbb23bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execution and lifecycle states of the socket.  <a href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">More...</a><br /></td></tr>
-<tr class="memitem:a940a10b5f063e970cb7e46a61cab2415 inherit pub_types_classAsyncFw_1_1AbstractSocket" id="r_a940a10b5f063e970cb7e46a61cab2415"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">Error</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">None</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a18bbf4b02f65dbe6f74715ae7b4682a6">Closed</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a39ae7fa79f41ed464e63aee7b5918080">Refused</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415ac89172e9f1ba9d2ab4230e50bc844739">Read</a>
-, <br />
-&#160;&#160;<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a6084632d3ad9ef3f0bce55a0751c817b">Write</a>
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a650fdfa57cdb708fed90e3a8c3401d8f">Activate</a>
-<br />
- }</td></tr>
-<tr class="memdesc:a940a10b5f063e970cb7e46a61cab2415"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runtime error categories for network and I/O operations.  <a href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">More...</a><br /></td></tr>
-<tr class="memitem:a8720ba9755d46ce21efa6056e7cf5034 inherit pub_types_classAsyncFw_1_1AbstractSocket" id="r_a8720ba9755d46ce21efa6056e7cf5034"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034">OutputBufferMode</a> : uint8_t { <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034ae5cae7a164a407735575fa1f4760c7de">Application</a> = 0x01
-, <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034a279f21d56f24884fee5325f2ecd8326e">Network</a> = 0x02
- }</td></tr>
-<tr class="memdesc:a8720ba9755d46ce21efa6056e7cf5034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mode for interpreting data within the output buffer.  <a href="classAsyncFw_1_1AbstractSocket.html#a8720ba9755d46ce21efa6056e7cf5034">More...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>An asynchronous socket class for transmitting data arrays (<a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a>) with TLS support. Manages high-level data packet processing, read/write buffer boundaries, timeout intervals, keep-alive monitoring, and integration with TLS layers. </p>
@@ -786,37 +786,6 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="af6faaf80328db0a1644cd6b89ffae7eb" name="af6faaf80328db0a1644cd6b89ffae7eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6faaf80328db0a1644cd6b89ffae7eb">&#9670;&#160;</a></span>releaseBuffer()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void DataArraySocket::releaseBuffer </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *</td>          <td class="paramname"><span class="paramname"><em>da</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Frees the memory allocated for the read buffer associated with the given pointer. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">da</td><td>Pointer to the data array that is no longer needed. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div id="dynsection-14" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-14-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-14-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArraySocket_af6faaf80328db0a1644cd6b89ffae7eb_icgraph.svg" width="436" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
 <a id="afae26d6d937eddd4b7c64f48933c0984" name="afae26d6d937eddd4b7c64f48933c0984"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afae26d6d937eddd4b7c64f48933c0984">&#9670;&#160;</a></span>stateEvent()</h2>
 
@@ -873,18 +842,18 @@ Additional Inherited Members</h2></td></tr>
 <p>Called when there is data to read. </p>
 
 <p>Reimplemented from <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a609ec54ec8aed39769d60319c4c15833">AsyncFw::AbstractSocket</a>.</p>
-<div id="dynsection-15" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-15-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-14" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-14-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-15-content" class="dyncontent" style="display:none;">
+<div id="dynsection-14-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArraySocket_a1a1f3404abcb93af27de1d7bc0a958b1_cgraph.svg" width="1335" height="374"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="ab0c23db25054ae85a92b6fb57f7da125" name="ab0c23db25054ae85a92b6fb57f7da125"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab0c23db25054ae85a92b6fb57f7da125">&#9670;&#160;</a></span>received</h2>
+<a id="a3e4161a6f254c4b0b74abf91b503bbe4" name="a3e4161a6f254c4b0b74abf91b503bbe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e4161a6f254c4b0b74abf91b503bbe4">&#9670;&#160;</a></span>received</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -893,7 +862,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt;const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> *, uint32_t&gt;::Policy&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368a3b1695a20470728ef441d8ccdd549b78">AbstractFunctionConnector::DirectOnly</a>&gt;::Protected&lt;DataArraySocket&gt; AsyncFw::DataArraySocket::received</td>
+          <td class="memname"><a class="el" href="classAsyncFw_1_1FunctionConnector.html">FunctionConnector</a>&lt;ReceivedData, uint32_t&gt;::Policy&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368aff480e11cf0224228dd92a034987e47a">AbstractFunctionConnector::Direct</a>&gt;::Protected&lt;DataArraySocket&gt; AsyncFw::DataArraySocket::received</td>
         </tr>
       </table>
   </td>
@@ -904,7 +873,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Signal / Connector triggered when a complete data array is successfully received and parsed. </p>
-<dl class="section note"><dt>Note</dt><dd>Passes a pointer to the <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> and its ID. The receiver is responsible for freeing the buffer by calling <a class="el" href="#af6faaf80328db0a1644cd6b89ffae7eb" title="Frees the memory allocated for the read buffer associated with the given pointer.">releaseBuffer()</a>. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Passes a pointer to the <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> and its ID. </dd></dl>
 
 </div>
 </div>

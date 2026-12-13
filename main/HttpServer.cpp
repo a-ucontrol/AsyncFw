@@ -590,7 +590,7 @@ std::string HttpServer::Response::header() const {
   }
   ba += "Content-Length: " + std::to_string(contentLength_) + "\r\n";
 
-  for (auto &item : additionalHeaders) { ba += item + "\r\n"; }
+  for (auto &item : header_items_) { ba += item + "\r\n"; }
 
   if (cors_headers_enabled == true) {
     ba += "Access-Control-Allow-Origin: *\r\n";
@@ -651,22 +651,14 @@ bool HttpServer::Response::send(const std::string &fn) {
   return true;
 }
 
-void HttpServer::Response::setContent(const DataArray &ba) {
-  content_ = ba;
-  contentLength_ = ba.size();
-}
-
-void HttpServer::Response::setContent(const std::vector<uint8_t> &v) {
-  content_ = DataArray(v.begin(), v.end());
-  contentLength_ = content_.size();
-}
-
 HttpServer::Request::Request(const std::string_view &str) : private_(*new Private(str)) {
   if (private_.res != httpparser::HttpRequestParser::ParsingCompleted) {
     method_ = Method::Unknown;
     lsWarning() << "Parsing failed\n" << str;
     return;
   }
+
+  setContent(std::move(private_.request.content));
 
   if (private_.request.method == "GET") method_ = Method::Get;
   else if (private_.request.method == "PUT") method_ = Method::Put;
@@ -705,8 +697,6 @@ std::string HttpServer::Request::queryItemValue(const std::string &name) const {
   if (it != private_.uri->query.end()) return it->second;
   return {};
 }
-
-DataArray HttpServer::Request::content() const { return private_.request.content; }
 
 bool HttpServer::Request::switchingProtocols() const {
   if (!response_->socket_->switchingProtocols(private_.req_)) {

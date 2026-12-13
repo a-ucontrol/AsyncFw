@@ -1,11 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"classAsyncFw_1_1Instance.html#a6f25472f8b38f5cd6fa3d681919bf50a":[2,0,0,32,0],
-"classAsyncFw_1_1Instance.html#ad3082d43d5fbacbb414b6a983ea7702a":[2,0,0,32,1],
-"classAsyncFw_1_1ListenSocket.html":[2,0,0,33],
-"classAsyncFw_1_1ListenSocket.html#a3dd69e137ca3cf50f90607c17bbdc312":[2,0,0,33,1],
-"classAsyncFw_1_1ListenSocket.html#a426c3b10de20344079571d6708f096ca":[2,0,0,33,4],
-"classAsyncFw_1_1ListenSocket.html#a73a200f0008dbf9f820bdb2b8a0054cf":[2,0,0,33,3],
 "classAsyncFw_1_1ListenSocket.html#a77c0a9ea7c5061c406673bbe8b18d60d":[2,0,0,33,2],
 "classAsyncFw_1_1ListenSocket.html#aa29d033332c09e341d159b2189c774e9":[2,0,0,33,5],
 "classAsyncFw_1_1ListenSocket.html#ac1bc405f0f80094fd63f200f81977c57":[2,0,0,33,0],
@@ -249,5 +243,11 @@ var NAVTREEINDEX2 =
 "log-types_8hpp_source.html":[3,0,1,15],
 "mdns-types_8h_source.html":[3,0,1,18],
 "pages.html":[],
-"structAsyncFw_1_1AnyData.html":[2,0,0,3]
+"structAsyncFw_1_1AnyData.html":[2,0,0,3],
+"structAsyncFw_1_1AnyData.html#a1240003af641a3439f9e25bd11135be2":[2,0,0,3,0],
+"structAsyncFw_1_1AnyData.html#a9d604c8e053676ded700990eae9ff67f":[2,0,0,3,2],
+"structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c":[2,0,0,3,1],
+"structAsyncFw_1_1AnyData.html#adc2b97818be013fcf912ca9c8e086fa3":[2,0,0,3,5],
+"structAsyncFw_1_1AnyData.html#aebf00018fdebd3ad5e628f349f09f0e2":[2,0,0,3,4],
+"structAsyncFw_1_1AnyData.html#af4204174192d3b8c2f83dda18366a953":[2,0,0,3,3]
 };

@@ -1,26 +1,26 @@
 <map id="AsyncFw::DataArrayAbstractTcp::Thread::initSocket" name="AsyncFw::DataArrayAbstractTcp::Thread::initSocket">
-<area shape="rect" id="Node000001" title="Configures timeouts, buffer sizes, and signal bounds for a new socket context." alt="" coords="5,289,198,332"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="278,72,452,115"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,287,163,211,201,168,244,131,268,120,264,123,247,136,204,172,168,215,117,290"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="975,101,1148,144"/>
-<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="116,287,168,229,204,198,245,175,286,165,355,156,550,141,962,124,957,127,550,146,356,161,287,170,247,180,207,203,172,232,120,290"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1DataArraySocket.html#af6faaf80328db0a1644cd6b89ffae7eb" title="Frees the memory allocated for the read buffer associated with the given pointer." alt="" coords="273,189,457,232"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="144,287,245,242,268,235,264,239,247,246,147,291"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1DataArraySocket.html#a3778eda861efa9039c358a72c28b12d6" title="Configures limits for incoming (read) data buffers." alt="" coords="273,256,457,299"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="197,296,259,289,255,292,199,301"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1DataArraySocket.html#a72836b04feb74cca75bee3369d1970d7" title="Sets the data read operation timeout interval." alt="" coords="273,323,457,365"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="197,320,260,329,255,332,199,325"/>
-<area shape="rect" id="Node000010" href="$classAsyncFw_1_1DataArraySocket.html#acd4f5a119c8c2919bb1d3471f79c19bd" title="Sets the timeout interval for establishing a TLS handshake." alt="" coords="264,389,466,432"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="145,330,247,375,268,384,263,385,245,380,145,335"/>
-<area shape="rect" id="Node000011" href="$classAsyncFw_1_1DataArraySocket.html#a69849ab5c5e5070d4352656897733618" title="Sets the timeout interval for receiving a keep&#45;alive response." alt="" coords="246,456,484,499"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="121,330,175,386,209,416,247,442,259,449,253,449,244,446,206,420,171,390,120,335"/>
-<area shape="rect" id="Node000012" href="$classAsyncFw_1_1DataArraySocket.html#a6536b3ffa53f1461b8db3c0de6c4c5ba" title="Configures limits for outgoing (write) data buffers." alt="" coords="273,523,457,565"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="113,330,134,370,163,418,201,467,247,509,262,519,256,518,244,513,197,470,159,421,129,372,112,335"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="532,5,705,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="447,69,522,51,518,54,450,74"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="532,72,705,115"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="451,91,519,92,514,94,453,96"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="753,39,927,81"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="705,37,740,44,735,45,706,42"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="918,79,971,96,966,97,918,85"/>
+<area shape="rect" id="Node000001" title="Configures timeouts, buffer sizes, and signal bounds for a new socket context." alt="" coords="5,223,198,265"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63" title="Establishes a connection to a callable target." alt="" coords="268,5,462,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,221,132,185,161,141,199,96,244,58,256,53,252,57,247,62,203,100,166,144,136,188,116,223"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="278,72,452,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="124,220,177,176,244,131,275,119,271,122,247,136,180,180,128,224"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="975,101,1148,144"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="138,220,188,195,245,175,306,163,386,153,581,137,787,128,961,124,956,126,787,133,582,143,387,158,307,168,246,180,190,200,141,224"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1DataArraySocket.html#a3778eda861efa9039c358a72c28b12d6" title="Configures limits for incoming (read) data buffers." alt="" coords="273,189,457,232"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="197,229,259,223,255,226,199,234"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1DataArraySocket.html#a72836b04feb74cca75bee3369d1970d7" title="Sets the data read operation timeout interval." alt="" coords="273,256,457,299"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="197,254,260,263,255,265,199,259"/>
+<area shape="rect" id="Node000010" href="$classAsyncFw_1_1DataArraySocket.html#acd4f5a119c8c2919bb1d3471f79c19bd" title="Sets the timeout interval for establishing a TLS handshake." alt="" coords="264,323,466,365"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="145,263,247,308,268,317,263,318,245,313,145,269"/>
+<area shape="rect" id="Node000011" href="$classAsyncFw_1_1DataArraySocket.html#a69849ab5c5e5070d4352656897733618" title="Sets the timeout interval for receiving a keep&#45;alive response." alt="" coords="246,389,484,432"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="121,263,175,320,209,350,247,375,259,383,253,383,244,380,206,354,171,324,120,268"/>
+<area shape="rect" id="Node000012" href="$classAsyncFw_1_1DataArraySocket.html#a6536b3ffa53f1461b8db3c0de6c4c5ba" title="Configures limits for outgoing (write) data buffers." alt="" coords="273,456,457,499"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="113,263,134,303,163,351,201,400,247,442,262,452,256,452,244,446,197,404,159,354,129,306,112,268"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="532,5,705,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="448,69,522,51,518,54,450,74"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a" title="Runs a task in a managed thread." alt="" coords="532,72,705,115"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="451,91,519,92,514,94,453,96"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="753,39,927,81"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="705,37,740,44,735,45,706,42"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="918,79,971,96,966,97,918,85"/>
 </map>

@@ -1,53 +1,54 @@
 <map id="core/FunctionConnector.h" name="core/FunctionConnector.h">
-<area shape="rect" id="Node000001" title="The AbstractFunctionConnector, FunctionConnector, FunctionConnectorProtected, FunctionConnectionGuard..." alt="" coords="922,5,1092,32"/>
-<area shape="rect" id="Node000002" href="$Thread_8h.html" title="The Thread class." alt="" coords="215,80,316,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="903,28,653,52,350,83,318,87,316,82,349,77,653,46,909,27"/>
+<area shape="rect" id="Node000001" title="The AbstractFunctionConnector, FunctionConnector, FunctionConnectorProtected, FunctionConnectionGuard..." alt="" coords="1018,5,1188,32"/>
+<area shape="rect" id="Node000002" href="$Thread_8h.html" title="The Thread class." alt="" coords="346,80,447,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1001,33,448,89,447,84,1004,28"/>
 <area shape="rect" id="Node000006" href="$AddressResolver_8h.html" title="The AddressResolver class." alt="" coords="5,304,169,331"/>
-<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="904,25,534,45,342,61,264,71,203,83,104,101,85,108,67,119,50,134,33,156,25,175,23,195,27,215,34,236,56,274,78,303,73,304,51,277,29,238,22,217,18,195,20,173,29,153,46,130,64,114,83,103,103,96,203,77,263,66,342,56,534,39,908,22"/>
-<area shape="rect" id="Node000007" href="$Timer_8h.html" title="The Timer class." alt="" coords="246,304,342,331"/>
-<area shape="poly" id="edge27_Node000001_Node000007" title=" " alt="" coords="904,22,789,28,658,38,540,55,493,67,459,82,433,100,414,119,390,159,370,204,340,257,304,306,301,302,335,255,366,202,385,156,410,116,430,96,456,78,491,62,539,50,658,33,788,23,909,20"/>
-<area shape="rect" id="Node000008" href="$DataArrayAbstractTcp_8h.html" title="The DataArrayAbstractTcp class." alt="" coords="403,229,595,256"/>
-<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="904,25,782,34,647,46,535,62,498,71,478,82,468,99,463,118,463,138,466,159,479,198,494,230,489,228,474,200,461,160,457,138,458,117,463,96,475,78,496,66,534,56,647,40,781,29,909,24"/>
-<area shape="rect" id="Node000011" href="$ApplicationNotifier_8h.html" title="The ApplicationNotifier class." alt="" coords="508,80,677,107"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="917,36,666,82,664,77,922,34"/>
-<area shape="rect" id="Node000012" href="$Cache_8h.html" title="The Cache class." alt="" coords="701,80,804,107"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="946,37,798,82,796,77,951,36"/>
-<area shape="rect" id="Node000013" href="$DataArraySocket_8h.html" title="The DataArraySocket class." alt="" coords="828,80,992,107"/>
-<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="980,40,928,82,925,77,976,43"/>
-<area shape="rect" id="Node000014" href="$FileSystemWatcher_8h.html" title="The FileSystemWatcher class." alt="" coords="1016,80,1193,107"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="1037,39,1090,80,1085,79,1035,44"/>
-<area shape="rect" id="Node000015" href="$HttpSocket_8h.html" title="The HttpSocket class." alt="" coords="1216,80,1347,107"/>
-<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="1070,34,1236,79,1231,79,1069,39"/>
-<area shape="rect" id="Node000017" href="$ListenSocket_8h.html" title="The ListenSocket class." alt="" coords="620,229,760,256"/>
-<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="904,25,787,35,658,47,551,62,516,72,497,82,485,104,488,126,503,147,526,167,590,201,654,229,648,229,587,206,523,171,499,150,483,127,480,103,493,78,514,67,550,57,657,41,786,30,909,24"/>
-<area shape="rect" id="Node000018" href="$MulticastDns_8h.html" title="The MulticastDns class." alt="" coords="1371,80,1512,107"/>
-<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="1098,32,1373,80,1368,81,1098,38"/>
-<area shape="rect" id="Node000019" href="$PollNotifier_8h.html" title="The PollNotifier class." alt="" coords="1537,80,1664,107"/>
-<area shape="poly" id="edge21_Node000001_Node000019" title=" " alt="" coords="1108,28,1525,77,1539,82,1533,82,1524,83,1108,33"/>
-<area shape="rect" id="Node000020" href="$Rrd_8h.html" title="The Rrd class." alt="" coords="1688,80,1774,107"/>
-<area shape="poly" id="edge22_Node000001_Node000020" title=" " alt="" coords="1107,22,1366,41,1522,57,1677,77,1691,82,1685,82,1676,83,1521,62,1366,46,1108,28"/>
-<area shape="rect" id="Node000022" href="$RrdClient_8h.html" title="The RrdClient class." alt="" coords="1798,80,1917,107"/>
-<area shape="poly" id="edge24_Node000001_Node000022" title=" " alt="" coords="1108,22,1412,42,1599,57,1786,77,1800,82,1795,82,1785,83,1598,63,1411,47,1108,28"/>
-<area shape="rect" id="Node000023" href="$RrdServer_8h.html" title="The RrdServer class." alt="" coords="1942,80,2064,107"/>
-<area shape="poly" id="edge25_Node000001_Node000023" title=" " alt="" coords="1107,21,1471,39,1700,55,1930,77,1944,81,1939,81,1929,83,1699,60,1470,44,1107,26"/>
-<area shape="rect" id="Node000024" href="$SystemProcess_8h.html" title="The SystemProcess class." alt="" coords="2088,80,2246,107"/>
-<area shape="poly" id="edge26_Node000001_Node000024" title=" " alt="" coords="1108,20,1530,39,1802,55,2077,77,2091,81,2085,81,2076,83,1802,61,1530,44,1108,26"/>
-<area shape="rect" id="Node000003" href="$MainThread_8h.html" title="The MainThread class." alt="" coords="44,155,176,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="223,115,138,156,136,152,227,112"/>
-<area shape="rect" id="Node000004" href="$ThreadPool_8h.html" title="The AbstractThreadPool and ThreadPool classes." alt="" coords="200,155,331,181"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="267,120,268,155,263,153,264,125"/>
-<area shape="rect" id="Node000005" href="$Coroutine_8h.html" title="The CoroutineTask, CoroutineAwait, CoroutineInvokeAwait structs." alt="" coords="206,229,326,256"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="267,195,268,230,263,228,264,199"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="321,184,461,228,455,229,320,189"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="223,263,119,306,117,301,218,261"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="278,268,291,305,286,302,275,273"/>
-<area shape="rect" id="Node000009" href="$DataArrayTcpClient_8h.html" title="The DataArrayTcpClient class." alt="" coords="398,304,576,331"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="496,270,491,305,487,302,492,273"/>
-<area shape="rect" id="Node000010" href="$DataArrayTcpServer_8h.html" title="The DataArrayTcpServer class." alt="" coords="600,304,780,331"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="547,259,659,304,654,303,546,265"/>
-<area shape="rect" id="Node000016" href="$HttpServer_8h.html" title="The HttpServer class." alt="" coords="1218,155,1345,181"/>
-<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="1283,120,1284,156,1280,153,1280,124"/>
-<area shape="poly" id="edge19_Node000017_Node000010" title=" " alt="" coords="692,270,692,305,688,302,688,274"/>
-<area shape="rect" id="Node000021" href="$Log_8h.html" title="The AbstractLog and Log classes." alt="" coords="1688,155,1774,181"/>
-<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="1733,121,1733,156,1729,153,1729,124"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="999,23,796,31,550,42,332,59,255,70,211,82,181,103,156,130,136,161,121,195,100,259,91,305,86,303,95,257,116,193,132,159,152,127,178,99,209,78,254,65,331,54,549,37,795,26,1005,22"/>
+<area shape="rect" id="Node000007" href="$Timer_8h.html" title="The Timer class." alt="" coords="192,304,288,331"/>
+<area shape="poly" id="edge28_Node000001_Node000007" title=" " alt="" coords="1000,25,648,46,466,62,391,72,334,83,236,101,217,108,199,119,182,134,165,156,159,172,157,196,160,225,171,255,192,282,219,304,214,303,188,285,166,257,155,226,152,196,154,171,161,153,178,131,196,114,215,103,235,96,333,77,390,66,465,56,647,40,1005,23"/>
+<area shape="rect" id="Node000008" href="$DataArrayAbstractTcp_8h.html" title="The DataArrayAbstractTcp class." alt="" coords="462,229,654,256"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="1000,29,855,51,790,65,744,82,718,105,703,129,689,155,665,183,626,211,587,231,585,226,623,206,661,179,685,152,698,126,714,101,742,78,788,60,854,46,1005,28"/>
+<area shape="rect" id="Node000011" href="$ApplicationNotifier_8h.html" title="The ApplicationNotifier class." alt="" coords="777,80,946,107"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="1049,36,905,82,903,77,1044,38"/>
+<area shape="rect" id="Node000012" href="$Cache_8h.html" title="The Cache class." alt="" coords="970,80,1073,107"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="1080,41,1037,82,1034,77,1075,44"/>
+<area shape="rect" id="Node000013" href="$DataArraySocket_8h.html" title="The DataArraySocket class." alt="" coords="486,155,650,181"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="1000,28,817,50,731,65,671,82,643,98,618,118,580,156,577,152,614,114,640,94,669,78,730,60,817,45,1005,27"/>
+<area shape="rect" id="Node000014" href="$FileSystemWatcher_8h.html" title="The FileSystemWatcher class." alt="" coords="1097,80,1274,107"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="1130,40,1174,80,1169,79,1128,45"/>
+<area shape="rect" id="Node000015" href="$HttpSocket_8h.html" title="The HttpSocket class." alt="" coords="1298,80,1428,107"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="1163,34,1320,79,1315,79,1163,39"/>
+<area shape="rect" id="Node000017" href="$ListenSocket_8h.html" title="The ListenSocket class." alt="" coords="678,229,818,256"/>
+<area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="1000,25,933,34,863,45,803,60,781,70,766,82,754,98,747,117,740,159,742,198,747,230,743,227,737,199,735,159,741,116,750,96,762,78,779,66,802,55,862,39,932,29,1005,24"/>
+<area shape="rect" id="Node000018" href="$MulticastDns_8h.html" title="The MulticastDns class." alt="" coords="1452,80,1594,107"/>
+<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="1192,33,1455,80,1449,80,1192,38"/>
+<area shape="rect" id="Node000019" href="$PollNotifier_8h.html" title="The PollNotifier class." alt="" coords="1618,80,1745,107"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="1204,28,1606,77,1620,82,1615,82,1605,83,1204,34"/>
+<area shape="rect" id="Node000020" href="$Rrd_8h.html" title="The Rrd class." alt="" coords="1770,80,1855,107"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="1204,23,1456,42,1607,57,1758,77,1772,82,1767,82,1757,83,1607,62,1456,47,1204,28"/>
+<area shape="rect" id="Node000022" href="$RrdClient_8h.html" title="The RrdClient class." alt="" coords="1879,80,1999,107"/>
+<area shape="poly" id="edge25_Node000001_Node000022" title=" " alt="" coords="1204,22,1502,42,1684,58,1867,77,1882,82,1876,82,1867,83,1684,63,1501,47,1204,28"/>
+<area shape="rect" id="Node000023" href="$RrdServer_8h.html" title="The RrdServer class." alt="" coords="2023,80,2146,107"/>
+<area shape="poly" id="edge26_Node000001_Node000023" title=" " alt="" coords="1203,21,1561,39,1785,55,2011,77,2025,81,2020,81,2011,83,1785,61,1560,44,1204,26"/>
+<area shape="rect" id="Node000024" href="$SystemProcess_8h.html" title="The SystemProcess class." alt="" coords="2170,80,2327,107"/>
+<area shape="poly" id="edge27_Node000001_Node000024" title=" " alt="" coords="1204,21,1620,39,1888,55,2158,77,2172,81,2167,81,2157,83,1887,61,1620,44,1204,26"/>
+<area shape="rect" id="Node000003" href="$MainThread_8h.html" title="The MainThread class." alt="" coords="330,155,462,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="398,120,399,156,394,153,395,125"/>
+<area shape="rect" id="Node000004" href="$ThreadPool_8h.html" title="The AbstractThreadPool and ThreadPool classes." alt="" coords="175,155,306,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="353,115,269,156,266,152,358,112"/>
+<area shape="rect" id="Node000005" href="$Coroutine_8h.html" title="The CoroutineTask, CoroutineAwait, CoroutineInvokeAwait structs." alt="" coords="180,229,300,256"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="242,195,243,230,238,228,239,199"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="311,183,505,228,500,230,311,188"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="203,263,115,306,113,301,197,263"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="242,270,243,305,238,302,238,274"/>
+<area shape="rect" id="Node000009" href="$DataArrayTcpClient_8h.html" title="The DataArrayTcpClient class." alt="" coords="457,304,634,331"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="555,270,550,305,546,302,551,273"/>
+<area shape="rect" id="Node000010" href="$DataArrayTcpServer_8h.html" title="The DataArrayTcpServer class." alt="" coords="658,304,838,331"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="606,259,718,304,712,303,605,265"/>
+<area shape="poly" id="edge15_Node000013_Node000008" title=" " alt="" coords="566,195,562,231,557,227,562,199"/>
+<area shape="rect" id="Node000016" href="$HttpServer_8h.html" title="The HttpServer class." alt="" coords="1300,155,1426,181"/>
+<area shape="poly" id="edge18_Node000015_Node000016" title=" " alt="" coords="1365,121,1365,156,1361,153,1361,124"/>
+<area shape="poly" id="edge20_Node000017_Node000010" title=" " alt="" coords="750,270,750,305,746,302,746,274"/>
+<area shape="rect" id="Node000021" href="$Log_8h.html" title="The AbstractLog and Log classes." alt="" coords="1770,155,1855,181"/>
+<area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="1814,121,1814,156,1810,153,1811,124"/>
 </map>

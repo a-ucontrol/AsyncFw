@@ -104,21 +104,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3bd5303884754553c8dcf33c3b98da3c" id="r_a3bd5303884754553c8dcf33c3b98da3c"><td class="memItemLeft"><a id="a3bd5303884754553c8dcf33c3b98da3c" name="a3bd5303884754553c8dcf33c3b98da3c"></a>
 void&#160;</td><td class="memItemRight"><b>setStatusCode</b> (const StatusCode &amp;_statusCode)</td></tr>
 <tr class="memdesc:a3bd5303884754553c8dcf33c3b98da3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns the HTTP status code for this response. <br /></td></tr>
-<tr class="memitem:a6a20c4899ac30402f9135573b44975f8" id="r_a6a20c4899ac30402f9135573b44975f8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6a20c4899ac30402f9135573b44975f8">setMimeType</a> (const std::string &amp;mime)</td></tr>
-<tr class="memdesc:a6a20c4899ac30402f9135573b44975f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the MIME content type of the response.  <br /></td></tr>
-<tr class="memitem:a49cefe2de7569c227d2282f9a832beab" id="r_a49cefe2de7569c227d2282f9a832beab"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a49cefe2de7569c227d2282f9a832beab">addHeader</a> (const std::string &amp;ba)</td></tr>
-<tr class="memdesc:a49cefe2de7569c227d2282f9a832beab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a custom HTTP header line to the response.  <br /></td></tr>
 <tr class="memitem:a5dd46db3eac7d1a07948d072e71c11f2" id="r_a5dd46db3eac7d1a07948d072e71c11f2"><td class="memItemLeft"><a id="a5dd46db3eac7d1a07948d072e71c11f2" name="a5dd46db3eac7d1a07948d072e71c11f2"></a>
 std::string&#160;</td><td class="memItemRight"><b>header</b> () const</td></tr>
 <tr class="memdesc:a5dd46db3eac7d1a07948d072e71c11f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates and returns the complete serialized HTTP header section. <br /></td></tr>
 <tr class="memitem:a65a034a79ecd24e9e40a364575f03fd8" id="r_a65a034a79ecd24e9e40a364575f03fd8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a65a034a79ecd24e9e40a364575f03fd8">send</a> (const std::string &amp;fn={})</td></tr>
 <tr class="memdesc:a65a034a79ecd24e9e40a364575f03fd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finalizes and sends the response over the network via the associated socket.  <br /></td></tr>
-<tr class="memitem:a1e25071dfc003a6530edf35e0249e4b9" id="r_a1e25071dfc003a6530edf35e0249e4b9"><td class="memItemLeft"><a id="a1e25071dfc003a6530edf35e0249e4b9" name="a1e25071dfc003a6530edf35e0249e4b9"></a>
-void&#160;</td><td class="memItemRight"><b>setContent</b> (const <a class="el" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> &amp;)</td></tr>
-<tr class="memdesc:a1e25071dfc003a6530edf35e0249e4b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the payload content from a raw <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a>. <br /></td></tr>
-<tr class="memitem:ab9c9286252d93d6034b23f391c8fe8fb" id="r_ab9c9286252d93d6034b23f391c8fe8fb"><td class="memItemLeft"><a id="ab9c9286252d93d6034b23f391c8fe8fb" name="ab9c9286252d93d6034b23f391c8fe8fb"></a>
-void&#160;</td><td class="memItemRight"><b>setContent</b> (const std::vector&lt; uint8_t &gt; &amp;)</td></tr>
-<tr class="memdesc:ab9c9286252d93d6034b23f391c8fe8fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the payload content from a byte vector. <br /></td></tr>
 <tr class="memitem:a23e3482fe2491dfa068dfda528087700" id="r_a23e3482fe2491dfa068dfda528087700"><td class="memItemLeft"><a id="a23e3482fe2491dfa068dfda528087700" name="a23e3482fe2491dfa068dfda528087700"></a>
 bool&#160;</td><td class="memItemRight"><b>fail</b> ()</td></tr>
 <tr class="memdesc:a23e3482fe2491dfa068dfda528087700"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the response delivery is bound to fail due to a disconnected socket. <br /></td></tr>
@@ -140,74 +130,6 @@ class&#160;</td><td class="memItemRight"><b>HttpServer</b></td></tr>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#_a9">HttpServer/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a6a20c4899ac30402f9135573b44975f8" name="a6a20c4899ac30402f9135573b44975f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a20c4899ac30402f9135573b44975f8">&#9670;&#160;</a></span>setMimeType()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void AsyncFw::HttpServer::Response::setMimeType </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>mime</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Sets the MIME content type of the response. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mime</td><td>The MIME type string (e.g., "text/html", "application/json"). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a10">HttpServer/main.cpp</a>, and <a class="el" href="LogHttp_2main_8cpp-example.html#a21">LogHttp/main.cpp</a>.</dd>
-</dl>
-
-</div>
-</div>
-<a id="a49cefe2de7569c227d2282f9a832beab" name="a49cefe2de7569c227d2282f9a832beab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a49cefe2de7569c227d2282f9a832beab">&#9670;&#160;</a></span>addHeader()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void AsyncFw::HttpServer::Response::addHeader </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>ba</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Appends a custom HTTP header line to the response. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">ba</td><td>The fully formatted header string (e.g., "X-Custom-Header: value"). </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="a65a034a79ecd24e9e40a364575f03fd8" name="a65a034a79ecd24e9e40a364575f03fd8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a65a034a79ecd24e9e40a364575f03fd8">&#9670;&#160;</a></span>send()</h2>
 
@@ -226,7 +148,7 @@ class&#160;</td><td class="memItemRight"><b>HttpServer</b></td></tr>
 <p>Finalizes and sends the response over the network via the associated socket. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fn</td><td>Optional path to a local regular file to stream as the response body. When non-empty, overrides any data set via <a class="el" href="#a1e25071dfc003a6530edf35e0249e4b9" title="Sets the payload content from a raw DataArray.">setContent()</a>. The caller is responsible for validating the path against path traversal. </td></tr>
+    <tr><td class="paramname">fn</td><td>Optional path to a local regular file to stream as the response body. When non-empty, overrides any data set via setContent(). The caller is responsible for validating the path against path traversal. </td></tr>
   </table>
   </dd>
 </dl>

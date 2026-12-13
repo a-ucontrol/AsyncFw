@@ -239,7 +239,7 @@ constexpr std::string_view kFaviconSvg = R"SVG(<svg xmlns="http://www.w3.org/200
                                          R"SVG(<path d="M10 8v16h12" stroke="#98c379" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>)SVG"
                                          R"SVG(</svg>)SVG";
 
-const std::vector<uint8_t> kFaviconData(kFaviconSvg.begin(), kFaviconSvg.end());
+const DataArray kFaviconData(kFaviconSvg.begin(), kFaviconSvg.end());
 
 }  // namespace
 
@@ -269,7 +269,7 @@ int main(int argc, char *argv[]) {
   http.addRoute("/favicon.ico", HttpServer::Request::Method::Get, [](const HttpServer::Request &req) {
     auto *resp = req.response();
     resp->setMimeType("image/svg+xml");
-    resp->addHeader("Cache-Control: public, max-age=86400");
+    resp->addHeaderItem("Cache-Control: public, max-age=86400");
     resp->setContent(kFaviconData);
     resp->send();
   });

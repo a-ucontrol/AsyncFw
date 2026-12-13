@@ -61,7 +61,9 @@ int main(int argc, char *argv[]) {
     _socket->stateChanged.connect([_socket](const AsyncFw::AbstractSocket::State state) {
       if (state == AsyncFw::AbstractSocket::State::Active) {
         logDebug() << "Send request";
-        _socket->write("GET / HTTP/1.1\r\n\r\n");
+        HttpSocket::Request request(HttpSocket::Request::Method::Get, "/");
+        request.addHeaderItem("Host: localhost");
+        request.send(_socket);
         return;
       }
       if (state == AsyncFw::AbstractSocket::State::Unconnected) MainThread::exit();
@@ -70,7 +72,9 @@ int main(int argc, char *argv[]) {
       lsDebug() << _da.view(0, _da.size() > 1024 ? 1024 : _da.size());
       if (_da.view(9, 3) == "403") {
         logDebug() << "Send quit";
-        _socket->write("GET /quit HTTP/1.1\r\n\r\n");
+        HttpSocket::Request request(HttpSocket::Request::Method::Get, "/quit");
+        request.addHeaderItem("Host: localhost");
+        request.send(_socket);
         return;
       }
       if (_da.view(9, 3) == "200" && _da.view().find("Content-Length: 0") != std::string_view::npos) {
@@ -78,7 +82,10 @@ int main(int argc, char *argv[]) {
         return;
       }
       lsDebug() << "Send quit A1";
-      _socket->write("GET /quit HTTP/1.1\r\nID: A1\r\n\r\n");
+      HttpSocket::Request request(HttpSocket::Request::Method::Get, "/quit");
+      request.addHeaderItem("Host: localhost");
+      request.addHeaderItem("ID: A1");
+      request.send(_socket);
     });
     _socket->connect("127.0.0.1", 18080);
   } else _http.listen(18080);

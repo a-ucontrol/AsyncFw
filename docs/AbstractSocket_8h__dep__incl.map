@@ -1,15 +1,20 @@
 <map id="core/AbstractSocket.h" name="core/AbstractSocket.h">
-<area shape="rect" id="Node000001" title="The AbstractSocket class." alt="" coords="273,5,424,32"/>
-<area shape="rect" id="Node000002" href="$AbstractTlsSocket_8h.html" title="The AbstractTlsSocket class." alt="" coords="175,80,344,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="324,41,276,82,273,77,319,44"/>
-<area shape="rect" id="Node000006" href="$ListenSocket_8h.html" title="The ListenSocket class." alt="" coords="368,80,508,107"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="377,40,425,80,420,80,376,45"/>
-<area shape="rect" id="Node000003" href="$DataArraySocket_8h.html" title="The DataArraySocket class." alt="" coords="5,155,170,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,115,119,156,116,152,217,111"/>
-<area shape="rect" id="Node000004" href="$HttpSocket_8h.html" title="The HttpSocket class." alt="" coords="194,155,325,181"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="261,120,262,156,257,153,258,125"/>
-<area shape="rect" id="Node000005" href="$HttpServer_8h.html" title="The HttpServer class." alt="" coords="196,229,323,256"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="261,195,262,230,257,227,258,199"/>
-<area shape="rect" id="Node000007" href="$DataArrayTcpServer_8h.html" title="The DataArrayTcpServer class." alt="" coords="349,155,530,181"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="440,120,441,156,437,153,437,125"/>
+<area shape="rect" id="Node000001" title="The AbstractSocket class." alt="" coords="220,5,372,32"/>
+<area shape="rect" id="Node000002" href="$AbstractTlsSocket_8h.html" title="The AbstractTlsSocket class." alt="" coords="122,80,292,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,44,224,82,220,78,271,40"/>
+<area shape="rect" id="Node000009" href="$ListenSocket_8h.html" title="The ListenSocket class." alt="" coords="315,80,456,107"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="324,39,373,79,367,80,323,45"/>
+<area shape="rect" id="Node000003" href="$DataArraySocket_8h.html" title="The DataArraySocket class." alt="" coords="22,155,186,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="175,118,124,156,120,152,178,114"/>
+<area shape="rect" id="Node000007" href="$HttpSocket_8h.html" title="The HttpSocket class." alt="" coords="215,155,345,181"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="231,115,270,154,265,154,230,121"/>
+<area shape="rect" id="Node000004" href="$DataArrayAbstractTcp_8h.html" title="The DataArrayAbstractTcp class." alt="" coords="5,229,198,256"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="104,195,105,230,99,228,102,200"/>
+<area shape="rect" id="Node000005" href="$DataArrayTcpClient_8h.html" title="The DataArrayTcpClient class." alt="" coords="13,304,190,331"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="103,270,104,305,99,303,100,274"/>
+<area shape="rect" id="Node000006" href="$DataArrayTcpServer_8h.html" title="The DataArrayTcpServer class." alt="" coords="254,304,434,331"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="158,258,304,302,299,305,158,263"/>
+<area shape="rect" id="Node000008" href="$HttpServer_8h.html" title="The HttpServer class." alt="" coords="222,229,349,256"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="284,195,287,230,282,228,281,199"/>
+<area shape="poly" id="edge9_Node000009_Node000006" title=" " alt="" coords="384,121,363,257,350,306,346,302,358,255,380,124"/>
 </map>

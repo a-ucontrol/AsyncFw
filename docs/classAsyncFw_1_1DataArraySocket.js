@@ -16,9 +16,8 @@ var classAsyncFw_1_1DataArraySocket =
     [ "state", "classAsyncFw_1_1DataArraySocket.html#aa12b81fc27cbfa26b35ee7dedbabdbd0", null ],
     [ "connect", "classAsyncFw_1_1DataArraySocket.html#aed242e797aea527f8b86c4bc866ab454", null ],
     [ "disconnect", "classAsyncFw_1_1DataArraySocket.html#a9942cbf100e7898ba95c8fb92e059ae8", null ],
-    [ "releaseBuffer", "classAsyncFw_1_1DataArraySocket.html#af6faaf80328db0a1644cd6b89ffae7eb", null ],
     [ "stateEvent", "classAsyncFw_1_1DataArraySocket.html#afae26d6d937eddd4b7c64f48933c0984", null ],
     [ "readEvent", "classAsyncFw_1_1DataArraySocket.html#a1a1f3404abcb93af27de1d7bc0a958b1", null ],
-    [ "stateChanged", "classAsyncFw_1_1DataArraySocket.html#a02dbcce97207d018e0ab0ab3ce78b7be", null ],
-    [ "received", "classAsyncFw_1_1DataArraySocket.html#ab0c23db25054ae85a92b6fb57f7da125", null ]
+    [ "stateChanged", "classAsyncFw_1_1DataArraySocket.html#aec6ed8b3b2d4cbaf8c9bec15d01f8b56", null ],
+    [ "received", "classAsyncFw_1_1DataArraySocket.html#a3e4161a6f254c4b0b74abf91b503bbe4", null ]
 ];

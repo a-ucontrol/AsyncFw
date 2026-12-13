@@ -982,9 +982,9 @@ void AbstractThread::removeTimer(int index) {
       console_msg("AbstractThread " + LOG_THREAD_NAME, "timer: " + std::to_string(index) + " not found");
       return;
     }
-    trace() << LogStream::DarkYellow << LOG_THREAD_NAME << "append delete task" << index << it->task;
+    trace() << LogStream::Color::DarkYellow << LOG_THREAD_NAME << "append delete task" << index << it->task;
     _t = new Invocable<void()>::Function([p = it->task] {
-      trace() << LogStream::DarkYellow << "delete" << p;
+      trace() << LogStream::Color::DarkYellow << "delete" << p;
       delete p;
     });
     private_.timers.erase(it);

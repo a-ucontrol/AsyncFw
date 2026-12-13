@@ -23,9 +23,31 @@ class HttpSocket : public AsyncFw::AbstractTlsSocket {
   friend LogStream &operator<<(LogStream &, const HttpSocket &);
 
 public:
-  class Request {
+  class HttpData {
   public:
-    virtual ~Request() = default;
+    virtual ~HttpData() = default;
+
+    /** @brief Appends a custom HTTP header line to the response. @param ba The fully formatted header string (e.g., "X-Custom-Header: value"). */
+    void addHeaderItem(const std::string &ba) { header_items_.push_back(ba); }
+    /** @brief Retrieves the current MIME type of the response. */
+    std::string mimeType() const { return mimeType_; }
+    /** @brief Sets the MIME content type of the response. @param mime The MIME type string (e.g., "text/html", "application/json"). */
+    void setMimeType(const std::string &mime) { mimeType_ = mime; }
+    /** @brief Retrieves the current response payload body. */
+    const DataArray &content() const { return content_; }
+    /** @brief Sets the payload content from a raw DataArray. */
+    void setContent(const AsyncFw::DataArray &);
+
+  protected:
+    std::string version_ = "1.1";
+    std::string mimeType_;
+    DataArray content_;
+    uint64_t contentLength_ = 0;
+    std::vector<std::string> header_items_;
+  };
+
+  class Request : public HttpData {
+  public:
     /** @brief Enumeration of supported HTTP request methods. */
     enum class Method {
       Unknown = 0x0000,
@@ -40,14 +62,22 @@ public:
       Trace = 0x0100,
       //AnyKnown = Get | Put | Delete | Post | Head | Options | Patch | Connect | Trace,
     };
+
+    Request(Method method = Method::Get, const std::string &path = "/");
+    virtual ~Request() override;
     /** @brief Returns the HTTP method of the request. */
     Method method() const { return method_; }
 
+    void send(HttpSocket *);
   protected:
     Method method_;
+
+  private:
+    struct Private;
+    Private &private_;
   };
 
-  class Response {
+  class Response : public HttpData {
   public:
     virtual ~Response() = default;
     /** @brief Standard HTTP status codes (as per RFC 7231). */
@@ -118,17 +148,9 @@ public:
 
     /** @brief Retrieves the currently assigned HTTP status code. */
     StatusCode statusCode() { return statusCode_; }
-    /** @brief Retrieves the current MIME type of the response. */
-    std::string mimeType() const { return mimeType_; }
-    /** @brief Retrieves the current response payload body. */
-    DataArray content() { return content_; }
 
   protected:
-    std::string version_ = "1.1";
     StatusCode statusCode_ = Response::StatusCode::Ok;
-    std::string mimeType_;
-    AsyncFw::DataArray content_;
-    uint64_t contentLength_ = 0;
   };
 
   /** @brief Creates a new HttpSocket instance bound to the specified thread. @param _t Target execution thread. If nullptr, binds to the current thread. @return Pointer to the newly allocated HttpSocket instance. */

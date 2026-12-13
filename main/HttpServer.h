@@ -49,18 +49,10 @@ public:
   public:
     /** @brief Assigns the HTTP status code for this response. */
     void setStatusCode(const StatusCode &_statusCode) { statusCode_ = _statusCode; }
-    /** @brief Sets the MIME content type of the response. @param mime The MIME type string (e.g., "text/html", "application/json"). */
-    void setMimeType(const std::string &mime) { mimeType_ = mime; }
-    /** @brief Appends a custom HTTP header line to the response. @param ba The fully formatted header string (e.g., "X-Custom-Header: value"). */
-    void addHeader(const std::string &ba) { additionalHeaders.push_back(ba); }
     /** @brief Generates and returns the complete serialized HTTP header section. */
     std::string header() const;
     /** @brief Finalizes and sends the response over the network via the associated socket. @param fn Optional path to a local regular file to stream as the response body. When non-empty, overrides any data set via setContent(). The caller is responsible for validating the path against path traversal. @return True if the response was successfully dispatched. */
     bool send(const std::string &fn = {});
-    /** @brief Sets the payload content from a raw DataArray. */
-    void setContent(const AsyncFw::DataArray &);
-    /** @brief Sets the payload content from a byte vector. */
-    void setContent(const std::vector<uint8_t> &);
     /** @brief Checks if the response delivery is bound to fail due to a disconnected socket. */
     bool fail() { return socket_ == nullptr; }
     /** @brief Destroys the response object and cleans up its allocated resources. */
@@ -70,7 +62,6 @@ public:
     TcpSocket *socket() { return socket_; }
 
   private:
-    std::vector<std::string> additionalHeaders;
     bool cors_headers_enabled = false;
     mutable TcpSocket *socket_ = nullptr;
   };
@@ -92,12 +83,8 @@ public:
     std::string headerItemValue(const std::string &) const;
     /** @brief Extracts a specific key's value from the URL query string. @param name Query parameter name. @return Parameter value or an empty string. */
     std::string queryItemValue(const std::string &) const;
-
-    /** @brief Extracts the body content payload from the incoming request. */
-    AsyncFw::DataArray content() const;
     /** @brief Returns the client remote IP address. */
     std::string peerAddress() const { return response_->socket_->peerAddress(); }
-
     /** @brief Stores an arbitrary context/state object inside the current socket instance. @param data Any valid std::any state container. */
     void setSocketData(const std::any &data) const { response_->socket_->data_ = data; }
     /** @brief Retrieves the context state attached to the client socket. */
@@ -106,7 +93,6 @@ public:
     Response *response() const { return response_; }
     /** @brief Checks if the client headers request a protocol switch (e.g., WebSocket upgrade). */
     bool switchingProtocols() const;
-
     /** @brief Evaluates whether the request parser flagged any structural formatting errors. */
     bool fail() const;
 

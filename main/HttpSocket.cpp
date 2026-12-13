@@ -38,6 +38,43 @@ struct HttpSocket::Private {
   WsMode wsMode_ = WsMode::None;
 };
 
+struct HttpSocket::Request::Private {
+  std::string path = "/";
+};
+
+void HttpSocket::HttpData::setContent(const DataArray &ba) {
+  content_ = ba;
+  contentLength_ = ba.size();
+}
+
+HttpSocket::Request::Request(Method method, const std::string &path) : private_(*new Private()) {
+  method_ = method;
+  private_.path = path.empty() ? "/" : path;
+}
+
+HttpSocket::Request::~Request() { delete &private_; }
+
+void HttpSocket::Request::send(HttpSocket *socket) {
+  DataArray _da;
+  switch (method_) {
+    case Method::Get: _da += "GET"; break;
+    case Method::Put: _da += "PUT"; break;
+    case Method::Delete: _da += "DELETE"; break;
+    case Method::Post: _da += "POST"; break;
+    case Method::Head: _da += "HEAD"; break;
+    case Method::Options: _da += "OPTIONS"; break;
+    case Method::Patch: _da += "PATCH"; break;
+    case Method::Connect: _da += "CONNECT"; break;
+    case Method::Trace: _da += "TRACE"; break;
+    default: lsError() << "unknown method" << (int)method_; return;
+  }
+  _da += ' ' + private_.path + " HTTP/" + version_ + "\r\n";
+  for (auto &item : header_items_) { _da += item + "\r\n"; }
+  _da += "\r\n";
+  socket->write(_da);
+  if (!content().empty()) _da += content_;
+}
+
 HttpSocket *HttpSocket::create(AsyncFw::Thread *_t) {
   HttpSocket *_s;
   if (_t) _t->invoke([&_s]() { _s = new HttpSocket(); }, true);

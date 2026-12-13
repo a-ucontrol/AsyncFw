@@ -1,5 +1,7 @@
 <map id="AsyncFw::FunctionConnector::connect" name="AsyncFw::FunctionConnector::connect">
-<area shape="rect" id="Node000001" title="Establishes a connection to a callable target." alt="" coords="193,5,387,48"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1RrdClient.html#a99c8606f7788c0ab1d468b61b4de9adf" title="Constructs an RrdClient instance." alt="" coords="5,5,145,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,27,145,29,145,24,180,26"/>
+<area shape="rect" id="Node000001" title="Establishes a connection to a callable target." alt="" coords="246,39,440,81"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1DataArrayAbstractTcp_1_1Thread.html#aca7c5fcf08cc257de061af63342cd466" title="Configures timeouts, buffer sizes, and signal bounds for a new socket context." alt="" coords="5,5,198,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,45,198,43,198,37,233,44"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1RrdClient.html#a99c8606f7788c0ab1d468b61b4de9adf" title="Constructs an RrdClient instance." alt="" coords="32,72,171,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,76,172,86,171,81,233,75"/>
 </map>
