@@ -84,11 +84,7 @@ void DataArrayAbstractTcp::Thread::initSocket(DataArraySocket *socket) {
   socket->setWaitForEncryptionTimeout(tcp->waitForEncryptionTimeout);
   socket->setReadBuffers(tcp->maxReadBuffers, tcp->maxReadSize);
   socket->setWriteBuffers(tcp->maxWriteBuffers, tcp->maxWriteSize);
-  socket->received.connect([tcp, socket](const DataArraySocket::Received da, uint32_t pi) {
-    tcp->thread_->invoke([tcp, socket, da, pi]() {
-      tcp->received(socket, da, pi);
-    });
-  });
+  socket->received.connect([tcp, socket](DataArraySocket::ReceivedData da, uint32_t pi) { tcp->thread_->invoke([tcp, socket, da, pi]() { tcp->received(socket, da, pi); }); });
   lsTrace() << LogStream::Color::Green << '(' + name() + ')' << LogStream::Color::Magenta << sockets_.size();
 }
 

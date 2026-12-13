@@ -22,7 +22,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 using namespace AsyncFw;
 RrdServer::RrdServer(DataArrayTcpServer *tcpServer, const std::vector<Rrd *> &rrd) : tcpServer(tcpServer), rrd_(rrd) {
-  g_ = tcpServer->received.connect([this](const DataArraySocket *socket, const DataArraySocket::Received da, uint32_t pi) {
+  g_ = tcpServer->received.connect([this](const DataArraySocket *socket, DataArraySocket::ReceivedData da, uint32_t pi) {
     if (pi >= rrd_.size()) {
       trace() << "failed rrd index" << LogStream::Color::Red << pi;
       return;

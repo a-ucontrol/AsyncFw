@@ -24,7 +24,7 @@ class DataArraySocket : public AbstractTlsSocket {
   friend LogStream &operator<<(LogStream &, const DataArraySocket &);
 
 public:
-  using Received = std::shared_ptr<DataArray>;
+  using ReceivedData = std::shared_ptr<const DataArray>;
   /** @brief Asynchronously transmits a data array through the socket. @param da Reference to the DataArray being sent. @param id The packet identifier. @param wait If true and called from outside the socket thread, blocks the thread until completion. @return True if the data was successfully queued for transmission. */
   bool transmit(const DataArray &, uint32_t) const;
   /** @brief Sets the timeout interval for connection establishment. @param timeout Timeout interval in milliseconds. */
@@ -60,10 +60,10 @@ public:
 
 protected:
   /** @brief Signal / Connector triggered when the socket state changes. */
-  FunctionConnector<AbstractSocket::State>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArraySocket> stateChanged;
+  FunctionConnector<AbstractSocket::State>::Policy<AbstractFunctionConnector::Direct>::Protected<DataArraySocket> stateChanged;
   /** @brief Signal / Connector triggered when a complete data array is successfully received and parsed.
   @note Passes a pointer to the DataArray and its ID. */
-  FunctionConnector<const Received, uint32_t>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArraySocket> received;
+  FunctionConnector<ReceivedData, uint32_t>::Policy<AbstractFunctionConnector::Direct>::Protected<DataArraySocket> received;
 
   DataArraySocket();
   ~DataArraySocket() override;

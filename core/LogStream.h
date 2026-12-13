@@ -124,7 +124,7 @@ public:
   static void setTimeFormat(const std::string &, bool = false);
   /** @brief Adjusts the timestamp output offset (in seconds) to account for target time zones.
   @details **By default, it automatically uses the current local time zone** of the host operating system (via C++20 standard zoned_time and current_zone). This method should only be used if you need to manually override the system time zone detection.
-  @param secondsOffset The explicit timezone offset in seconds. */
+  @param seconds The explicit timezone offset in seconds. */
   static void setTimeOffset(int);
   /** @brief Intercepts completed log messages to route them to a custom sink (e.g. file, database, syslog). */
   static void setCompleted(void (*completed)(const Message &, uint8_t));

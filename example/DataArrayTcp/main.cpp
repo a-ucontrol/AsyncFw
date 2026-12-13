@@ -54,27 +54,27 @@ int main(int, char **) {
   cliTls.appendTrusted(ca.certificate());
   cliTls.setVerifyName("localhost");
 
-  AsyncFw::DataArrayTcpServer _server;
-  AsyncFw::DataArrayTcpClient _client;
-  AsyncFw::DataArraySocket *_socket;
+  DataArrayTcpServer _server;
+  DataArrayTcpClient _client;
+  DataArraySocket *_socket;
 
   _server.setEncryptionDisabled("127.0.0.1", false);
   _client.setEncryptionDisabled("127.0.0.1", false);
   _server.setTlsContext(srvTls);
   _client.setTlsContext(cliTls);
 
-  _server.received.connect([](const AsyncFw::DataArraySocket *socket, const AsyncFw::DataArraySocket::Received data, uint32_t id) {
+  _server.received.connect([](const DataArraySocket *socket, DataArraySocket::ReceivedData data, uint32_t id) {
     lsDebug() << "Server received" << *socket << *data << id;
     socket->transmit("Ok", id);
   });
-  _client.received.connect([](const AsyncFw::DataArraySocket *socket, const AsyncFw::DataArraySocket::Received data, uint32_t id) {
+  _client.received.connect([](const DataArraySocket *socket, DataArraySocket::ReceivedData data, uint32_t id) {
     lsDebug() << "Client received" << *socket << *data << id;
-    if (id == 9) AsyncFw::MainThread::exit();
+    if (id == 9) MainThread::exit();
   });
 
-  _client.connectionStateChanged.connect([](const AsyncFw::DataArraySocket *socket) {
+  _client.connectionStateChanged.connect([](const DataArraySocket *socket) {
     lsDebug() << *socket;
-    if (socket->state() == AsyncFw::AbstractSocket::Active) {
+    if (socket->state() == AbstractSocket::Active) {
       for (int i = 0; i != 10; ++i) socket->transmit("Client transmit", i);
     }
   });
@@ -84,7 +84,7 @@ int main(int, char **) {
   _client.connectToHost(_socket, "127.0.0.1", 18080);
 
   lsNotice() << "Start Application";
-  int ret = AsyncFw::MainThread::exec();
+  int ret = MainThread::exec();
   lsNotice() << "End Application" << ret;
 
   _client.disconnectFromHost(_socket);

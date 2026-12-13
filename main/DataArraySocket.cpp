@@ -55,31 +55,22 @@ struct DataArraySocket::Private {
   uint16_t port = 0;
   std::string address;
 
-  mutable std::vector<DataArray *> receiveList;
   std::deque<DataArray> transmitList;
   int tid = -1;
 
+  struct ReceiveStats {
+    std::atomic<int> count;
+    std::atomic<int> size;
+  };
+  std::shared_ptr<ReceiveStats> receiveStats = std::make_shared<ReceiveStats>();
+
   std::atomic<AbstractSocket::State> state {AbstractSocket::State::Unconnected};
-
-  void releaseBuffer(const DataArray *) const;
 };
-
-void DataArraySocket::Private::releaseBuffer(const DataArray *da) const {
-  for (std::size_t i = 0; i != receiveList.size(); ++i) {
-    if (receiveList[i] == da) {
-      receiveList.erase(receiveList.begin() + i);
-      delete da;
-      return;
-    }
-  }
-  lsWarning("tried clear missing buffer");
-}
 
 DataArraySocket::DataArraySocket() : AbstractTlsSocket(), private_(*new Private()) { trace(); }
 
 DataArraySocket::~DataArraySocket() {
   if (thread_) removeTimer();
-  //  while (!private_.receiveList.empty()) private_.releaseBuffer(private_.receiveList.back()); //!!!
   delete &private_;
   trace();
 }
@@ -120,15 +111,15 @@ void DataArraySocket::stateEvent() {
     }
     private_.readSize = 0;
     if (private_.receiveByteArray) {
-      private_.releaseBuffer(private_.receiveByteArray);
+      private_.receiveStats->count.fetch_sub(1, std::memory_order_relaxed);
+      private_.receiveStats->size.fetch_sub(private_.readSize, std::memory_order_relaxed);
+      delete private_.receiveByteArray;
       private_.receiveByteArray = nullptr;
       lsWarning("disconnected while receive");
     }
     lsTrace() << LogStream::Blue << "socket unconnected (" + peerString() + ')';
-  } else if (state_ == AbstractSocket::State::Connecting) {
-    if (!private_.receiveList.empty()) lsWarning("receive buffer not empty during connect");
-    return;
-  }
+  } else if (state_ == AbstractSocket::State::Connecting) return;
+
   stateChanged(state_);
 }
 
@@ -209,19 +200,12 @@ void DataArraySocket::readEvent() {
       if (private_.readSize > static_cast<uint32_t>(private_.maxReadSize)) {
         setErrorString("Big received size: " + std::to_string(private_.readSize) + "  (" + peerString() + ')');
         e = true;
-      } else if (static_cast<int>(private_.receiveList.size()) >= private_.maxReadBuffers) {
+      } else if (private_.receiveStats->count.load(std::memory_order_relaxed) >= private_.maxReadBuffers) {
         setErrorString("Many receive buffers (" + peerString() + ')');
         e = true;
-      } else {
-        uint32_t size = private_.readSize;
-        for (const DataArray *ba : private_.receiveList) {
-          size += static_cast<uint32_t>(ba->size());
-          if (size > static_cast<uint32_t>(private_.maxReadSize)) {
-            setErrorString("Receive overflow (" + peerString() + ')');
-            e = true;
-            break;
-          }
-        }
+      } else if (private_.receiveStats->size.load(std::memory_order_relaxed) >= private_.maxReadSize) {
+        setErrorString("Receive overflow (" + peerString() + ')');
+        e = true;
       }
       if (e) {
         private_.readSize = 0;
@@ -229,7 +213,6 @@ void DataArraySocket::readEvent() {
         return;
       }
       private_.receiveByteArray = new DataArray;
-      private_.receiveList.emplace_back(private_.receiveByteArray);
     }
     if (private_.readSize > 0) {
       if (!pendingRead()) break;
@@ -237,11 +220,16 @@ void DataArraySocket::readEvent() {
       private_.receiveByteArray->insert(private_.receiveByteArray->end(), ba.begin(), ba.end());
     }
     if (static_cast<uint32_t>(private_.receiveByteArray->size()) == private_.readSize) {
+      private_.receiveStats->count.fetch_add(1, std::memory_order_relaxed);
+      private_.receiveStats->size.fetch_add(private_.readSize, std::memory_order_relaxed);
       private_.readSize = 0;
-      auto _d = [this](DataArray *da) { thread_->invoke([this, da]() { private_.releaseBuffer(da); }); };
-      std::shared_ptr<DataArray> ptr(private_.receiveByteArray, _d);
-      received(ptr, private_.readId);
+      std::shared_ptr<DataArray> ptr(private_.receiveByteArray, [stats = private_.receiveStats](DataArray *da) {
+        stats->count.fetch_sub(1, std::memory_order_relaxed);
+        stats->size.fetch_sub(da->size(), std::memory_order_relaxed);
+        delete da;
+      });
       private_.receiveByteArray = nullptr;
+      received(ptr, private_.readId);
     }
   }
   if (private_.readTimeout > 0) startTimer(private_.readTimeout);

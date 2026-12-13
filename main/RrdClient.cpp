@@ -20,7 +20,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 using namespace AsyncFw;
 RrdClient::RrdClient(DataArraySocket *socket, const std::vector<Rrd *> &rrd) : rrd_(rrd), tcpSocket(socket), lastTime(rrd.size(), 0) {
-  gl_ += socket->received.connect([this](const DataArraySocket::Received da, uint32_t pi) {
+  gl_ += socket->received.connect([this](DataArraySocket::ReceivedData da, uint32_t pi) {
     if (pi >= rrd_.size()) {
       lsError() << "received out-of-range pi:" << pi << "rrd_.size():" << rrd_.size();
       return;

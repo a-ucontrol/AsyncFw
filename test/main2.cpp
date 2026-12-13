@@ -392,7 +392,7 @@ void test_da_partial_frame_close(DataArrayTcpClient &client) {
     }
     if (s->state() == AbstractSocket::State::Unconnected) unconnCount.fetch_add(1);
   });
-  guards += client.received.connect([&, socket](const DataArraySocket *s, const DataArraySocket::Received, uint32_t) {
+  guards += client.received.connect([&, socket](const DataArraySocket *s, DataArraySocket::ReceivedData, uint32_t) {
     if (s != socket) return;
     gotCompleteFrame.store(true);
   });
@@ -634,12 +634,12 @@ void test_tcp_server_roundtrip(AbstractThread *serverOwner, DataArrayTcpClient &
     }
     if (cs->state() == AbstractSocket::State::Active) active.store(true);
   });
-  guards += client.received.connect([&, cs](const DataArraySocket *s, const DataArraySocket::Received, uint32_t id) {
+  guards += client.received.connect([&, cs](const DataArraySocket *s, DataArraySocket::ReceivedData, uint32_t id) {
     if (s != cs) return;
     clientRecvId = id;
     ++clientRecv;
   });
-  guards += server->received.connect([&](const DataArraySocket *s, const DataArraySocket::Received d, uint32_t id) {
+  guards += server->received.connect([&](const DataArraySocket *s, DataArraySocket::ReceivedData d, uint32_t id) {
     {
       std::lock_guard<std::mutex> l(serverMutex);
       serverPayload.assign(d->begin(), d->end());
