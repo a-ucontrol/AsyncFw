@@ -319,8 +319,8 @@ void HttpSocket::Request::send(HttpSocket *socket) {
   _da += ' ' + private_.path + " HTTP/" + version_ + "\r\n";
   for (auto &item : header_items_) { _da += item + "\r\n"; }
   _da += "\r\n";
-  socket->write(_da);
   if (!content().empty()) _da += content_;
+  socket->write(_da);
 }
 
 HttpSocket *HttpSocket::create(AsyncFw::Thread *_t) {

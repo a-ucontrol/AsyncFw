@@ -111,8 +111,6 @@ void DataArraySocket::stateEvent() {
     }
     private_.readSize = 0;
     if (private_.receiveByteArray) {
-      private_.receiveStats->count.fetch_sub(1, std::memory_order_relaxed);
-      private_.receiveStats->size.fetch_sub(private_.readSize, std::memory_order_relaxed);
       delete private_.receiveByteArray;
       private_.receiveByteArray = nullptr;
       lsWarning("disconnected while receive");
