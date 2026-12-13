@@ -7,8 +7,6 @@
 #include <vector>
 #include "../core/DataArray.h"
 
-using namespace AsyncFw;
-
 namespace llm::websocket {
 
 enum class FrameStatus : uint8_t { Incomplete, Text, Binary, Close, Ping, Pong, Error };
@@ -18,7 +16,7 @@ enum class Opcode : uint8_t { Text = 0x1, Binary = 0x2, Close = 0x8, Ping = 0x9,
 struct ParseResult {
   FrameStatus status = FrameStatus::Incomplete;
   std::size_t consumed = 0;
-  DataArray payload;
+  AsyncFw::DataArray payload;
 };
 
 struct ClientHandshake {
@@ -30,7 +28,7 @@ bool makeClientHandshake(std::string_view path, std::string_view host, const std
 bool verifyServerHandshake(std::string_view responseHeaders, std::string_view expectedAccept);
 bool parseClientHandshake(std::string_view requestHeaders, std::string *answerResponse);
 
-int makeFrame(Opcode opcode, const uint8_t *payload, std::size_t size, DataArray *out, bool mask = false);
-ParseResult parseFrame(DataArrayView input, bool expectMasked, std::size_t maxPayloadSize);
+int makeFrame(Opcode opcode, const uint8_t *payload, std::size_t size, AsyncFw::DataArray *out, bool mask = false);
+ParseResult parseFrame(AsyncFw::DataArrayView input, bool expectMasked, std::size_t maxPayloadSize);
 
-}  // namespace LLM::websocket
+}  // namespace llm::websocket

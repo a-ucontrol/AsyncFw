@@ -148,7 +148,7 @@ bool parseClientHandshake(std::string_view requestHeaders, std::string *answerRe
   return true;
 }
 
-int makeFrame(Opcode opcode, const uint8_t *payload, std::size_t size, DataArray *out, bool mask) {
+int makeFrame(Opcode opcode, const uint8_t *payload, std::size_t size, AsyncFw::DataArray *out, bool mask) {
   if (!out) return -1;
   uint8_t maskKey[4] {};
   if (mask && RAND_bytes(maskKey, sizeof(maskKey)) != 1) return -1;
@@ -189,7 +189,7 @@ int makeFrame(Opcode opcode, const uint8_t *payload, std::size_t size, DataArray
   return static_cast<int>(hdrSize + size);
 }
 
-ParseResult parseFrame(DataArrayView input, bool expectMasked, std::size_t maxPayloadSize) {
+ParseResult parseFrame(AsyncFw::DataArrayView input, bool expectMasked, std::size_t maxPayloadSize) {
   if (input.size() < 2) return {};
 
   const uint8_t b0 = static_cast<uint8_t>(input[0]);
@@ -228,7 +228,7 @@ ParseResult parseFrame(DataArrayView input, bool expectMasked, std::size_t maxPa
   else if (fin && opcode == 0x2) status = FrameStatus::Binary;
   else return {FrameStatus::Error, 0, {}};
 
-  DataArray payload;
+  AsyncFw::DataArray payload;
   payload.resize(len);
   const auto *src = reinterpret_cast<const uint8_t *>(input.data()) + off + maskLen;
   if (masked) {
@@ -241,4 +241,4 @@ ParseResult parseFrame(DataArrayView input, bool expectMasked, std::size_t maxPa
   return {status, off + maskLen + len, std::move(payload)};
 }
 
-}  // namespace LLM::websocket
+}  // namespace llm::websocket
