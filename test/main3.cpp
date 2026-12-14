@@ -11,6 +11,7 @@
 #include <AsyncFw/LogStream>
 #include <AsyncFw/Thread>
 #include <AsyncFw/Timer>
+#include <AsyncFw/Cryptor>
 
 using namespace AsyncFw;
 
@@ -226,7 +227,87 @@ void test_http_client_post_roundtrip() {
   EXPECT_MSG(clientContentLength == std::to_string(responsePayload.size()), "unexpected Content-Length='" + clientContentLength + "'");
   EXPECT_MSG(clientBody == responsePayload, "response body mismatch");
 }
+
+void test_cryptor() {
+  lsNotice() << "=== Cryptor (AES-256-GCM) ===";
+
+  const std::string key = "012345678901234567890123456789++";
+  const std::string wrongKey = "012345678901234567890123456789--";
+  const DataArray plain("Hello, AsyncFw AES-256-GCM!");
+
+  // 1. Standard roundtrip + randomized IV
+  {
+    DataArray enc1, enc2, dec;
+    EXPECT(Cryptor::encrypt(key, plain, enc1));
+    EXPECT(Cryptor::encrypt(key, plain, enc2));
+    EXPECT(enc1.size() == plain.size() + 16 + 12);
+    EXPECT_MSG(enc1 != enc2, "two encryptions of same plaintext must produce different IV/ciphertext");
+
+    EXPECT(Cryptor::decrypt(key, enc1, dec));
+    EXPECT(dec == plain);
+  }
+
+  // 2. Empty payload roundtrip
+  {
+    DataArray emptyPlain, enc, dec("stale");
+    EXPECT(Cryptor::encrypt(key, emptyPlain, enc));
+    EXPECT(enc.size() == 16 + 12);
+    EXPECT(Cryptor::decrypt(key, enc, dec));
+    EXPECT(dec.empty());
+  }
+
+  // 3. In-place aliasing (input view points to output DataArray)
+  {
+    DataArray buf = plain;
+    EXPECT(Cryptor::encrypt(key, buf.view(), buf));
+    EXPECT(buf.size() == plain.size() + 16 + 12);
+    EXPECT(Cryptor::decrypt(key, buf.view(), buf));
+    EXPECT(buf == plain);
+  }
+
+  // 4. Authentication & negative cases (output must remain untouched on failure)
+  {
+    DataArray enc;
+    EXPECT(Cryptor::encrypt(key, plain, enc));
+
+    const DataArray sentinel("untouched");
+    DataArray out = sentinel;
+
+    // Wrong key
+    EXPECT(!Cryptor::decrypt(wrongKey, enc, out));
+    EXPECT(out == sentinel);
+
+    // Invalid key length
+    EXPECT(!Cryptor::encrypt("short-key", plain, out));
+    EXPECT(!Cryptor::decrypt("short-key", enc, out));
+    EXPECT(out == sentinel);
+
+    // Truncated input (< tag + iv)
+    EXPECT(!Cryptor::decrypt(key, enc.view(0, 27), out));
+    EXPECT(out == sentinel);
+
+    // Bit-flip in ciphertext body
+    DataArray tamperedBody = enc;
+    tamperedBody[0] ^= 0x01;
+    EXPECT(!Cryptor::decrypt(key, tamperedBody, out));
+    EXPECT(out == sentinel);
+
+    // Bit-flip in GCM tag
+    DataArray tamperedTag = enc;
+    tamperedTag[plain.size()] ^= 0x80;
+    EXPECT(!Cryptor::decrypt(key, tamperedTag, out));
+    EXPECT(out == sentinel);
+
+    // Bit-flip in IV
+    DataArray tamperedIv = enc;
+    tamperedIv.back() ^= 0x01;
+    EXPECT(!Cryptor::decrypt(key, tamperedIv, out));
+    EXPECT(out == sentinel);
+  }
+}
+
 }  // namespace
+
 int main(int, char **) {
   LogStream::setCompleted(&log_output);
   Thread tstThread("Main3-test");
@@ -237,6 +318,9 @@ int main(int, char **) {
   });
   tstThread.start();
   tstThread.waitFinished();
+
+  test_cryptor();
+
   if (g_failed.load()) {
     lsError() << LogStream::Color::Red << "tests-main3: " << g_failed.load() << '/' << g_total.load() << " checks failed";
     return 1;
