@@ -2030,6 +2030,9 @@ void test_http_keepalive_empty_then_chunked() {
   });
 
   guards += client->received.connect([&](const DataArray &da) {
+    HttpSocket::Response resp(da);
+    EXPECT(!resp.fail());
+    EXPECT(resp.statusCode() == HttpSocket::Response::StatusCode::Ok);
     const int p = phase.load();
     if (p == 1) {
       phase1Bytes.store(static_cast<int>(da.size()));
@@ -2042,7 +2045,7 @@ void test_http_keepalive_empty_then_chunked() {
       phase.store(2);
     } else if (p == 2) {
       phase2Bytes.store(static_cast<int>(da.size()));
-      auto body = client->content();
+      auto body = resp.content();
       phase2Body.assign(body.begin(), body.end());
       gotBoth.store(true);
       client->disconnect();

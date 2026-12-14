@@ -75,12 +75,8 @@ public:
     Request(const std::string_view &);
     virtual ~Request();
 
-    /** @brief Returns the string representation of the HTTP method (e.g., "GET", "POST"). */
-    std::string methodName() const;
     /** @brief Returns the absolute path requested by the client (e.g., "/index.html"). */
     std::string path() const;
-    /** @brief Extracts the value of a specific HTTP header. @param name The target header key (case-insensitive depending on parser rules). @return The associated header value or an empty string if missing. */
-    std::string headerItemValue(const std::string &) const;
     /** @brief Extracts a specific key's value from the URL query string. @param name Query parameter name. @return Parameter value or an empty string. */
     std::string queryItemValue(const std::string &) const;
     /** @brief Returns the client remote IP address. */
@@ -93,8 +89,6 @@ public:
     Response *response() const { return response_; }
     /** @brief Checks if the client headers request a protocol switch (e.g., WebSocket upgrade). */
     bool switchingProtocols() const;
-    /** @brief Evaluates whether the request parser flagged any structural formatting errors. */
-    bool fail() const;
 
   private:
     Response *response_ = nullptr;

@@ -27,23 +27,32 @@ public:
   public:
     virtual ~HttpData() = default;
 
-    /** @brief Appends a custom HTTP header line to the response. @param ba The fully formatted header string (e.g., "X-Custom-Header: value"). */
+    /** @brief Appends a custom HTTP header line to the message. @param ba The fully formatted header string (e.g., "X-Custom-Header: value"). */
     void addHeaderItem(const std::string &ba) { header_items_.push_back(ba); }
-    /** @brief Retrieves the current MIME type of the response. */
+    /** @brief Extracts the value of a specific HTTP header (case-insensitive). @param name The target header key (case-insensitive depending on parser rules). @return The associated header value or an empty string if missing. */
+    std::string headerItemValue(const std::string &) const;
+    /** @brief Retrieves the current MIME type. */
     std::string mimeType() const { return mimeType_; }
-    /** @brief Sets the MIME content type of the response. @param mime The MIME type string (e.g., "text/html", "application/json"). */
+    /** @brief Sets the MIME content type. @param mime The MIME type string (e.g., "text/html", "application/json"). */
     void setMimeType(const std::string &mime) { mimeType_ = mime; }
-    /** @brief Retrieves the current response payload body. */
+    /** @brief Retrieves the HTTP protocol version string (e.g., "1.1"). */
+    std::string version() const { return version_; }
+    /** @brief Retrieves the current payload body. */
     const DataArray &content() const { return content_; }
     /** @brief Sets the payload content from a raw DataArray. */
     void setContent(const AsyncFw::DataArray &);
+    /** @brief Evaluates whether the request parser flagged any structural formatting errors. */
+    bool fail() const { return fail_; }
 
   protected:
+    bool parse(const DataArrayView &, std::string_view *);
+
     std::string version_ = "1.1";
     std::string mimeType_;
     DataArray content_;
     uint64_t contentLength_ = 0;
     std::vector<std::string> header_items_;
+    bool fail_ = false;
   };
 
   class Request : public HttpData {
@@ -64,13 +73,19 @@ public:
     };
 
     Request(Method method = Method::Get, const std::string &path = "/");
+    Request(const DataArrayView &);
     virtual ~Request() override;
     /** @brief Returns the HTTP method of the request. */
     Method method() const { return method_; }
+    /** @brief Returns the string representation of the HTTP method (e.g., "GET", "POST"). */
+    std::string methodName() const;
+
+    std::string uri() const;
 
     void send(HttpSocket *);
+
   protected:
-    Method method_;
+    Method method_ = Method::Unknown;
 
   private:
     struct Private;
@@ -79,9 +94,9 @@ public:
 
   class Response : public HttpData {
   public:
-    virtual ~Response() = default;
     /** @brief Standard HTTP status codes (as per RFC 7231). */
     enum class StatusCode {
+      Unknown = 0,
       Continue = 100,
       SwitchingProtocols = 101,
       Processing = 102,
@@ -146,11 +161,18 @@ public:
       NetworkConnectTimeoutError = 599
     };
 
+    Response();
+    Response(const DataArrayView &);
+    virtual ~Response();
     /** @brief Retrieves the currently assigned HTTP status code. */
     StatusCode statusCode() { return statusCode_; }
 
   protected:
     StatusCode statusCode_ = Response::StatusCode::Ok;
+
+  private:
+    struct Private;
+    Private &private_;
   };
 
   /** @brief Creates a new HttpSocket instance bound to the specified thread. @param _t Target execution thread. If nullptr, binds to the current thread. @return Pointer to the newly allocated HttpSocket instance. */
@@ -177,9 +199,9 @@ public:
   void destroy() override;
 
   /** @brief Returns a non-owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF). @return DataArrayView pointing to the raw HTTP headers. */
-  DataArrayView header();
+  //DataArrayView header();
   /** @brief Returns a non-owning view of the assembled HTTP message body. @return DataArrayView pointing to the payload bytes. */
-  DataArrayView content();
+  //DataArrayView content();
   /** @brief Opens a local file and streams its contents asynchronously over the socket.
   @details Emits progress() updates as chunks are written and automatically disconnects if connectionClose is set or a read error occurs.
   @param fn Path to the regular file to transmit. */

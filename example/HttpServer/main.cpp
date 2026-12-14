@@ -69,15 +69,16 @@ int main(int argc, char *argv[]) {
       if (state == AsyncFw::AbstractSocket::State::Unconnected) MainThread::exit();
     });
     _socket->received.connect<AbstractFunctionConnector::Connection::Queued>([_socket](const AsyncFw::DataArray &_da) {
+      HttpSocket::Response resp(_da);
       lsDebug() << _da.view(0, _da.size() > 1024 ? 1024 : _da.size());
-      if (_da.view(9, 3) == "403") {
+      if (resp.statusCode() == HttpSocket::Response::StatusCode::Forbidden) {
         logDebug() << "Send quit";
         HttpSocket::Request request(HttpSocket::Request::Method::Get, "/quit");
         request.addHeaderItem("Host: localhost");
         request.send(_socket);
         return;
       }
-      if (_da.view(9, 3) == "200" && _da.view().find("Content-Length: 0") != std::string_view::npos) {
+      if (resp.statusCode() == HttpSocket::Response::StatusCode::Ok && resp.headerItemValue("Content-Length") == "0") {
         _socket->disconnect();
         return;
       }

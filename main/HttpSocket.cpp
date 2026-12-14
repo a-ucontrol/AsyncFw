@@ -290,9 +290,51 @@ struct HttpSocket::Request::Private {
   std::string path = "/";
 };
 
+struct HttpSocket::Response::Private {
+  std::string path = "/";
+};
+
 void HttpSocket::HttpData::setContent(const DataArray &ba) {
   content_ = ba;
   contentLength_ = ba.size();
+}
+
+std::string HttpSocket::HttpData::headerItemValue(const std::string &name) const {
+  for (const std::string &item : header_items_) {
+    std::size_t colon = item.find(':');
+    if (colon == std::string_view::npos) continue;
+    if (iequals(trimView(std::string_view(item).substr(0, colon)), name)) { return std::string(trimView(std::string_view(item).substr(colon + 1))); }
+  }
+  return {};
+}
+
+bool HttpSocket::HttpData::parse(const DataArrayView &data, std::string_view *startLine) {
+  std::size_t hdrEnd = data.find("\r\n\r\n");
+  if (hdrEnd == std::string_view::npos) return false;
+
+  std::string_view hdr = data.substr(0, hdrEnd);
+  std::size_t lineEnd = hdr.find("\r\n");
+  if (startLine) *startLine = (lineEnd == std::string_view::npos) ? hdr : hdr.substr(0, lineEnd);
+
+  std::size_t pos = (lineEnd == std::string_view::npos) ? hdr.size() : lineEnd + 2;
+  while (pos < hdr.size()) {
+    std::size_t next = hdr.find("\r\n", pos);
+    std::string_view line = (next == std::string_view::npos) ? hdr.substr(pos) : hdr.substr(pos, next - pos);
+    if (!line.empty()) {
+      std::size_t colon = line.find(':');
+      if (colon == std::string_view::npos || colon == 0) return false;
+      header_items_.emplace_back(line);
+      std::string_view k = trimView(line.substr(0, colon));
+      std::string_view v = trimView(line.substr(colon + 1));
+      if (iequals(k, "Content-Type")) mimeType_ = std::string(v);
+    }
+    if (next == std::string_view::npos) break;
+    pos = next + 2;
+  }
+
+  std::string_view body = data.substr(hdrEnd + 4);
+  if (!body.empty()) setContent({body.begin(), body.end()});
+  return true;
 }
 
 HttpSocket::Request::Request(Method method, const std::string &path) : private_(*new Private()) {
@@ -300,21 +342,71 @@ HttpSocket::Request::Request(Method method, const std::string &path) : private_(
   private_.path = path.empty() ? "/" : path;
 }
 
+HttpSocket::Request::Request(const DataArrayView &data) : private_(*new Private()) {
+  std::string_view startLine;
+  if (!parse(data, &startLine)) {
+    fail_ = true;
+    lsWarning() << "HTTP request parse failed";
+    return;
+  }
+
+  std::size_t sp1 = startLine.find(' ');
+  std::size_t sp2 = (sp1 != std::string_view::npos) ? startLine.find(' ', sp1 + 1) : std::string_view::npos;
+  if (sp1 == std::string_view::npos || sp2 == std::string_view::npos) {
+    fail_ = true;
+    lsWarning() << "Invalid HTTP request line:" << startLine;
+    return;
+  }
+
+  std::string_view methodStr = startLine.substr(0, sp1);
+  std::string_view uriStr = startLine.substr(sp1 + 1, sp2 - sp1 - 1);
+  std::string_view verStr = startLine.substr(sp2 + 1);
+  if (uriStr.empty() || !verStr.starts_with("HTTP/") || verStr.size() <= 5) {
+    fail_ = true;
+    lsWarning() << "Invalid HTTP request line:" << startLine;
+    return;
+  }
+
+  private_.path = std::string(uriStr);
+  version_ = std::string(verStr.substr(5));
+
+  if (methodStr == "GET") method_ = Method::Get;
+  else if (methodStr == "PUT") method_ = Method::Put;
+  else if (methodStr == "DELETE") method_ = Method::Delete;
+  else if (methodStr == "POST") method_ = Method::Post;
+  else if (methodStr == "HEAD") method_ = Method::Head;
+  else if (methodStr == "OPTIONS") method_ = Method::Options;
+  else if (methodStr == "PATCH") method_ = Method::Patch;
+  else if (methodStr == "CONNECT") method_ = Method::Connect;
+  else if (methodStr == "TRACE") method_ = Method::Trace;
+  else method_ = Method::Unknown;
+}
+
 HttpSocket::Request::~Request() { delete &private_; }
 
-void HttpSocket::Request::send(HttpSocket *socket) {
-  DataArray _da;
+std::string HttpSocket::Request::methodName() const {
   switch (method_) {
-    case Method::Get: _da += "GET"; break;
-    case Method::Put: _da += "PUT"; break;
-    case Method::Delete: _da += "DELETE"; break;
-    case Method::Post: _da += "POST"; break;
-    case Method::Head: _da += "HEAD"; break;
-    case Method::Options: _da += "OPTIONS"; break;
-    case Method::Patch: _da += "PATCH"; break;
-    case Method::Connect: _da += "CONNECT"; break;
-    case Method::Trace: _da += "TRACE"; break;
-    default: lsError() << "unknown method" << (int)method_; return;
+    case Method::Get: return "GET";
+    case Method::Put: return "PUT";
+    case Method::Delete: return "DELETE";
+    case Method::Post: return "POST";
+    case Method::Head: return "HEAD";
+    case Method::Options: return "OPTIONS";
+    case Method::Patch: return "PATCH";
+    case Method::Connect: return "CONNECT";
+    case Method::Trace: return "TRACE";
+    default: lsTrace() << LogStream::Color::Red << "unknown method" << static_cast<int>(method_);
+  }
+  return {};
+}
+
+std::string HttpSocket::Request::uri() const { return private_.path; }
+
+void HttpSocket::Request::send(HttpSocket *socket) {
+  DataArray _da = methodName();
+  if (_da.empty()) {
+    lsError() << "unknown method" << static_cast<int>(method_);
+    return;
   }
   _da += ' ' + private_.path + " HTTP/" + version_ + "\r\n";
   for (auto &item : header_items_) { _da += item + "\r\n"; }
@@ -325,6 +417,49 @@ void HttpSocket::Request::send(HttpSocket *socket) {
   } else _da += "\r\n";
   socket->write(_da);
 }
+
+HttpSocket::Response::Response() : private_(*new Private) {}
+
+HttpSocket::Response::Response(const DataArrayView &data) : private_(*new Private()) {
+  std::string_view startLine;
+  if (!parse(data, &startLine) || !startLine.starts_with("HTTP/")) {
+    statusCode_ = StatusCode::Unknown;
+    fail_ = true;
+    lsWarning() << "HTTP response parse failed";
+    return;
+  }
+
+  std::size_t sp1 = startLine.find(' ', 5);
+  if (sp1 == std::string_view::npos) {
+    statusCode_ = StatusCode::Unknown;
+    fail_ = true;
+    return;
+  }
+  version_ = std::string(startLine.substr(5, sp1 - 5));
+
+  std::string_view rest = trimView(startLine.substr(sp1 + 1));
+  std::size_t sp2 = rest.find(' ');
+  std::string_view codeStr = (sp2 == std::string_view::npos) ? rest : rest.substr(0, sp2);
+
+  int code = 0;
+  for (char c : codeStr) {
+    if (c < '0' || c > '9') {
+      code = 0;
+      break;
+    }
+    code = code * 10 + (c - '0');
+  }
+  if (code < 100 || code > 599) {
+    statusCode_ = StatusCode::Unknown;
+    fail_ = true;
+    lsWarning() << "Invalid HTTP status code:" << codeStr;
+    return;
+  }
+  statusCode_ = static_cast<StatusCode>(code);
+  //!!! if (sp2 != std::string_view::npos) private_.statusMessage = std::string(trimView(rest.substr(sp2 + 1)));
+}
+
+HttpSocket::Response::~Response() { delete &private_; }
 
 HttpSocket *HttpSocket::create(AsyncFw::Thread *_t) {
   HttpSocket *_s;
@@ -605,9 +740,9 @@ void HttpSocket::destroy() {
   thread_->invoke([this]() { AbstractTlsSocket::destroy(); });
 }
 
-DataArrayView HttpSocket::header() { return private_.received.view(0, private_.headerSize); }
+//DataArrayView HttpSocket::header() { return private_.received.view(0, private_.headerSize); }
 
-DataArrayView HttpSocket::content() { return private_.received.view(private_.headerSize + 4); }
+//DataArrayView HttpSocket::content() { return private_.received.view(private_.headerSize + 4); }
 
 void HttpSocket::clearReceived() {
   private_.received.clear();

@@ -58,9 +58,10 @@ int main(int, char **) {
     }
   });
   socket->received.connect([socket](const AsyncFw::DataArray &answer) {
-    logDebug() << socket->header();
-    logDebug() << socket->content();
-    logNotice() << answer.view(0, 4096);
+    AsyncFw::HttpSocket::Response resp(answer);
+    logNotice() << static_cast<int>(resp.statusCode()) << resp.mimeType();
+    //logNotice() << resp.header();
+    logNotice() << resp.content().view(0, 4096);
     socket->disconnect();
   });
 

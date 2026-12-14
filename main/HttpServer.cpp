@@ -13,8 +13,6 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 #include "HttpServer.h"
 
-#include "3rdparty/httpparser/src/httpparser/httprequestparser.h"
-#include "3rdparty/httpparser/src/httpparser/request.h"
 #include "3rdparty/simple-uri-parser/uri_parser.h"
 
 #ifdef EXTEND_HTTP_TRACE
@@ -357,15 +355,8 @@ struct HttpServer::Private {
 
 struct HttpServer::Request::Private {
   friend class HttpServer;
-  Private(const std::string_view &str) : req_(str) {
-    httpparser::HttpRequestParser parser;
-    res = parser.parse(request, str.data(), str.data() + str.size());
-    uri = std::make_unique<uri::Uri>(uri::parse_uri(".://" + request.uri));
-  }
-  httpparser::Request request;
-  std::unique_ptr<uri::Uri> uri;
-  httpparser::HttpRequestParser::ParseResult res;
-
+  Private(const std::string &uri, std::string_view raw) : uri(uri::parse_uri(".://" + uri)), req_(raw) {}
+  uri::Uri uri;
   std::string_view req_;
 };
 
@@ -379,8 +370,6 @@ HttpServer::TcpSocket::TcpSocket(HttpServer *server) : HttpSocket(), server_(ser
   });
   received.connect([this](const DataArray &request) {
     if (server_) server_->received(this, request.view());
-    trace() << LogStream::Color::Magenta << header();
-    trace() << LogStream::Color::Cyan << content();
   });
   progress.connect([this](int progress) {
     if (server_) server_->fileUploadProgress(this, progress);
@@ -543,7 +532,7 @@ void HttpServer::received(TcpSocket *socket, const std::string_view &ba) {
     req.response_->socket_ = socket;
     socket->response = req.response_;
 
-    if (req.private_.request.versionMajor == 1 && req.private_.request.versionMinor == 0) {
+    if (req.version() == "1.0") {
       socket->connectionClose = true;
       req.response_->version_ = "1.0";
     } else req.response_->cors_headers_enabled = cors_request_enabled;
@@ -624,8 +613,8 @@ bool HttpServer::Response::send(const std::string &fn) {
       if (mimeType_.empty()) {
         std::string ext = std::filesystem::path(fn).extension().string();
         if (!ext.empty()) ext = ext.substr(1);
-        std::unordered_map<std::string, std::string>::iterator it = Private::mimeTypes.find(ext);
-        mimeType_ = (it != Private::mimeTypes.end()) ? it->second : "application/octet-stream";
+        std::unordered_map<std::string, std::string>::iterator it = HttpServer::Private::mimeTypes.find(ext);
+        mimeType_ = (it != HttpServer::Private::mimeTypes.end()) ? it->second : "application/octet-stream";
       }
       uint64_t size = std::filesystem::file_size(fn, ec);
       if (!ec) {
@@ -651,50 +640,15 @@ bool HttpServer::Response::send(const std::string &fn) {
   return true;
 }
 
-HttpServer::Request::Request(const std::string_view &str) : private_(*new Private(str)) {
-  if (private_.res != httpparser::HttpRequestParser::ParsingCompleted) {
-    method_ = Method::Unknown;
-    lsWarning() << "Parsing failed\n" << str;
-    return;
-  }
-
-  setContent(std::move(private_.request.content));
-
-  if (private_.request.method == "GET") method_ = Method::Get;
-  else if (private_.request.method == "PUT") method_ = Method::Put;
-  else if (private_.request.method == "DELETE") method_ = Method::Delete;
-  else if (private_.request.method == "POST") method_ = Method::Post;
-  else if (private_.request.method == "HEAD") method_ = Method::Head;
-  else if (private_.request.method == "OPTIONS") method_ = Method::Options;
-  else if (private_.request.method == "PATCH") method_ = Method::Patch;
-  else if (private_.request.method == "CONNECT") method_ = Method::Connect;
-  else if (private_.request.method == "TRACE") method_ = Method::Trace;
-  else method_ = Method::Unknown;
-}
+HttpServer::Request::Request(const std::string_view &str) : HttpSocket::Request(str), private_(*new Private(uri(), str)) {}
 
 HttpServer::Request::~Request() { delete &private_; }
 
-std::string HttpServer::Request::methodName() const { return private_.request.method; }
-
-std::string HttpServer::Request::path() const { return private_.uri->path; }
-
-std::string HttpServer::Request::headerItemValue(const std::string &name) const {
-  for (const httpparser::Request::HeaderItem &item : private_.request.headers) {
-    if (name.size() == item.name.size()) {
-      for (size_t i = 0; i != name.size(); ++i) {
-        if (std::tolower(static_cast<unsigned char>(name[i])) != std::tolower(static_cast<unsigned char>(item.name[i]))) goto FAIL;
-      }
-      return item.value;
-    FAIL:
-      continue;
-    }
-  }
-  return "";
-}
+std::string HttpServer::Request::path() const { return private_.uri.path; }
 
 std::string HttpServer::Request::queryItemValue(const std::string &name) const {
-  auto it = private_.uri->query.find(name);
-  if (it != private_.uri->query.end()) return it->second;
+  auto it = private_.uri.query.find(name);
+  if (it != private_.uri.query.end()) return it->second;
   return {};
 }
 
@@ -708,8 +662,6 @@ bool HttpServer::Request::switchingProtocols() const {
   response_->destroy();
   return true;
 }
-
-bool HttpServer::Request::fail() const { return private_.res != httpparser::HttpRequestParser::ParsingCompleted; }
 
 namespace AsyncFw {
 LogStream &operator<<(LogStream &log, const HttpServer &s) {
