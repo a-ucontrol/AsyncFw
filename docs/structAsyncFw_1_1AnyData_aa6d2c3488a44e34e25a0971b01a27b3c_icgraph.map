@@ -49,6 +49,6 @@
 <area shape="poly" id="edge25_Node000018_Node000008" title=" " alt="" coords="455,708,443,705,383,673,333,642,334,637,386,669,445,700,460,709"/>
 <area shape="poly" id="edge26_Node000018_Node000014" title=" " alt="" coords="600,706,635,688,650,676,660,663,682,633,750,559,755,557,686,636,665,667,654,679,638,693,602,711"/>
 <area shape="poly" id="edge27_Node000018_Node000019" title=" " alt="" coords="440,748,397,756,396,751,435,749"/>
-<area shape="rect" id="Node000021" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="225,448,375,491"/>
+<area shape="rect" id="Node000021" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF)." alt="" coords="225,448,375,491"/>
 <area shape="poly" id="edge29_Node000020_Node000021" title=" " alt="" coords="447,470,376,472,375,467,452,468"/>
 </map>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Opens a local file and streams its contents asynchronously over the socket.">
+<g id="a_Node000001"><a xlink:title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF).">
 <polygon fill="#999999" stroke="#666666" points="112.75,-157 0,-157 0,-125 112.75,-125 112.75,-157"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-143.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="56.38" y="-131.5" font-family="Helvetica,sans-Serif" font-size="10.00">::sendFile</text>

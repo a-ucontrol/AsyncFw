@@ -8,8 +8,6 @@ var classAsyncFw_1_1HttpSocket =
     [ "disconnect", "classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb", null ],
     [ "close", "classAsyncFw_1_1HttpSocket.html#a96932e5f6b5f84c4f204b0e6e4ef8472", null ],
     [ "destroy", "classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff", null ],
-    [ "header", "classAsyncFw_1_1HttpSocket.html#a9cd5b1825fdfbc215da56e8d782c6e63", null ],
-    [ "content", "classAsyncFw_1_1HttpSocket.html#a5d51a6a942eefc74872e5315bebb86f8", null ],
     [ "sendFile", "classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786", null ],
     [ "setIdleTimeout", "classAsyncFw_1_1HttpSocket.html#a41a82cef954e7090088d9c9062f2e27c", null ],
     [ "setMaxReadSize", "classAsyncFw_1_1HttpSocket.html#aa7cefa4c08ca5772ef0f149825a9beec", null ],

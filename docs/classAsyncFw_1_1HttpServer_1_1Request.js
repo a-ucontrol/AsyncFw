@@ -1,14 +1,11 @@
 var classAsyncFw_1_1HttpServer_1_1Request =
 [
     [ "Request", "classAsyncFw_1_1HttpServer_1_1Request.html#adb47352909f6cc86597a33950b5f19a6", null ],
-    [ "methodName", "classAsyncFw_1_1HttpServer_1_1Request.html#a86b3acbb445c3fde881a1fe31441a9c8", null ],
     [ "path", "classAsyncFw_1_1HttpServer_1_1Request.html#afa488a05d879b6cbdca0853401352d19", null ],
-    [ "headerItemValue", "classAsyncFw_1_1HttpServer_1_1Request.html#aa7be1f1b63b631ba9cbf133b4f2ddc9c", null ],
     [ "queryItemValue", "classAsyncFw_1_1HttpServer_1_1Request.html#a425bab4718cc7b8958b3db159335f471", null ],
     [ "peerAddress", "classAsyncFw_1_1HttpServer_1_1Request.html#ae6dd1000936e0237652c11a2845b3f7d", null ],
     [ "setSocketData", "classAsyncFw_1_1HttpServer_1_1Request.html#ae6490e010a9dc63eda1c86296bd5e7ed", null ],
     [ "socketData", "classAsyncFw_1_1HttpServer_1_1Request.html#a80a8403dbddf8e7b6bd5f9f687f5e543", null ],
     [ "response", "classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c", null ],
-    [ "switchingProtocols", "classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96", null ],
-    [ "fail", "classAsyncFw_1_1HttpServer_1_1Request.html#a3ca24aa59e822e625aa5c75b85e0d70b", null ]
+    [ "switchingProtocols", "classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96", null ]
 ];

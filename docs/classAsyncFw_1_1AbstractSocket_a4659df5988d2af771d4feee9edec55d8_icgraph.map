@@ -22,6 +22,6 @@
 <area shape="rect" id="Node000010" href="$classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b" title="Drives chunked file streaming or emits writeContent() when the write buffer has space." alt="" coords="216,429,366,472"/>
 <area shape="poly" id="edge11_Node000004_Node000010" title=" " alt="" coords="431,280,428,286,415,302,408,318,404,351,400,384,393,402,380,419,365,431,363,426,376,415,389,399,395,383,399,350,403,317,411,299,424,282,427,283"/>
 <area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="323,81,312,77,291,75,271,77,259,81,254,87,256,96,251,95,249,86,256,77,270,71,291,69,313,72,328,80"/>
-<area shape="rect" id="Node000011" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="5,429,156,472"/>
+<area shape="rect" id="Node000011" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF)." alt="" coords="5,429,156,472"/>
 <area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="197,451,156,453,156,448,203,450"/>
 </map>

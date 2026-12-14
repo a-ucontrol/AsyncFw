@@ -1,5 +1,5 @@
 <map id="AsyncFw::HttpSocket::sendFile" name="AsyncFw::HttpSocket::sendFile">
-<area shape="rect" id="Node000001" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="5,105,156,148"/>
+<area shape="rect" id="Node000001" title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF)." alt="" coords="5,105,156,148"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b" title="Drives chunked file streaming or emits writeContent() when the write buffer has space." alt="" coords="204,105,354,148"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,124,191,125,186,128,157,129"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a850500f019ae1a39cee8b52cf50ea548" title="Resets the internal receive buffer and parser state for the next keep&#45;alive message." alt="" coords="414,5,564,48"/>

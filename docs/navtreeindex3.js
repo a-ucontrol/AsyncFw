@@ -1,10 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"structAsyncFw_1_1ApplicationNotifier_1_1Value.html":[2,0,0,17,0],
-"structAsyncFw_1_1CoroutineAwait.html":[2,0,0,20],
-"structAsyncFw_1_1CoroutineInvokeAwait.html":[2,0,0,21],
-"structAsyncFw_1_1CoroutineTask.html":[2,0,0,19],
-"structAsyncFw_1_1CoroutineTask.html#a820a0a3410c4a14a71ad3599f46c1bb0":[2,0,0,19,1],
 "structAsyncFw_1_1CoroutineTask_1_1promise__type.html":[2,0,0,19,0],
 "structAsyncFw_1_1CoroutineTask_1_1promise__type.html#a6ef8c84c53068677172b21f5e08aa0b7":[2,0,0,19,0,0],
 "structAsyncFw_1_1FunctionConnector_1_1Policy.html":[2,0,0,9,0],

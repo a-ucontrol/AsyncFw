@@ -223,8 +223,8 @@ Friends</h2></td></tr>
 <div class="line">  <a class="code hl_class" href="classAsyncFw_1_1HttpServer.html">HttpServer</a> _http {HTTP_SERVER_HOME};</div>
 <div class="line"> </div>
 <div class="line">  _http.<a class="code hl_function" href="#ad0bb08fb4a0ef0fd28961e29a8275bd0">setPeek</a>([](<span class="keyword">const</span> <a class="code hl_class" href="classAsyncFw_1_1HttpServer_1_1Request.html">HttpServer::Request</a> &amp;request, std::any) {</div>
-<div class="line">    lsTrace() &lt;&lt; request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#afa488a05d879b6cbdca0853401352d19">path</a>() &lt;&lt; request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#aa7be1f1b63b631ba9cbf133b4f2ddc9c">headerItemValue</a>(<span class="stringliteral">&quot;ID&quot;</span>);</div>
-<div class="line">    <span class="keywordflow">if</span> (request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#aa7be1f1b63b631ba9cbf133b4f2ddc9c">headerItemValue</a>(<span class="stringliteral">&quot;ID&quot;</span>) == <span class="stringliteral">&quot;A1&quot;</span>) {</div>
+<div class="line">    lsTrace() &lt;&lt; request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#afa488a05d879b6cbdca0853401352d19">path</a>() &lt;&lt; request.headerItemValue(<span class="stringliteral">&quot;ID&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">if</span> (request.headerItemValue(<span class="stringliteral">&quot;ID&quot;</span>) == <span class="stringliteral">&quot;A1&quot;</span>) {</div>
 <div class="line">      request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>()-&gt;<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#a3bd5303884754553c8dcf33c3b98da3c">setStatusCode</a>(HttpServer::Response::StatusCode::Forbidden);</div>
 <div class="line">      request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>()-&gt;<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#a65a034a79ecd24e9e40a364575f03fd8">send</a>();</div>
 <div class="line">      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -274,15 +274,16 @@ Friends</h2></td></tr>
 <div class="line">      <span class="keywordflow">if</span> (state == <a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">AsyncFw::AbstractSocket::State::Unconnected</a>) <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">MainThread::exit</a>();</div>
 <div class="line">    });</div>
 <div class="line">    _socket-&gt;<a class="code hl_variable" href="classAsyncFw_1_1HttpSocket.html#a5a90fcaf372708a13a0f3152fc32bf2d">received</a>.connect&lt;<a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f">AbstractFunctionConnector::Connection::Queued</a>&gt;([_socket](<span class="keyword">const</span> <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> &amp;_da) {</div>
+<div class="line">      HttpSocket::Response resp(_da);</div>
 <div class="line">      lsDebug() &lt;&lt; _da.view(0, _da.size() &gt; 1024 ? 1024 : _da.size());</div>
-<div class="line">      <span class="keywordflow">if</span> (_da.view(9, 3) == <span class="stringliteral">&quot;403&quot;</span>) {</div>
+<div class="line">      <span class="keywordflow">if</span> (resp.statusCode() == HttpSocket::Response::StatusCode::Forbidden) {</div>
 <div class="line">        logDebug() &lt;&lt; <span class="stringliteral">&quot;Send quit&quot;</span>;</div>
 <div class="line">        HttpSocket::Request request(HttpSocket::Request::Method::Get, <span class="stringliteral">&quot;/quit&quot;</span>);</div>
 <div class="line">        request.addHeaderItem(<span class="stringliteral">&quot;Host: localhost&quot;</span>);</div>
 <div class="line">        request.send(_socket);</div>
 <div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">      }</div>
-<div class="line">      <span class="keywordflow">if</span> (_da.view(9, 3) == <span class="stringliteral">&quot;200&quot;</span> &amp;&amp; _da.view().find(<span class="stringliteral">&quot;Content-Length: 0&quot;</span>) != std::string_view::npos) {</div>
+<div class="line">      <span class="keywordflow">if</span> (resp.statusCode() == HttpSocket::Response::StatusCode::Ok &amp;&amp; resp.headerItemValue(<span class="stringliteral">&quot;Content-Length&quot;</span>) == <span class="stringliteral">&quot;0&quot;</span>) {</div>
 <div class="line">        _socket-&gt;<a class="code hl_function" href="classAsyncFw_1_1HttpSocket.html#a33dadd18584b3b2b76a02dffa0a831fb">disconnect</a>();</div>
 <div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">      }</div>

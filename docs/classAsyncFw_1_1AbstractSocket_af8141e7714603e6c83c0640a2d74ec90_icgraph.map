@@ -24,6 +24,6 @@
 <area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="425,384,397,387,396,381,431,384"/>
 <area shape="rect" id="Node000010" href="$classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d" title="Completes TLS handshake if configured and arms the read timeout timer." alt="" coords="5,296,156,339"/>
 <area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="186,319,157,320,155,315,191,316"/>
-<area shape="rect" id="Node000013" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="225,429,375,472"/>
+<area shape="rect" id="Node000013" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF)." alt="" coords="225,429,375,472"/>
 <area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="438,451,375,453,375,448,444,451"/>
 </map>

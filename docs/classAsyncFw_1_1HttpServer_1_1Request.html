@@ -103,14 +103,9 @@ $(function(){initNavTree('classAsyncFw_1_1HttpServer_1_1Request.html','','classA
 Public Member Functions</h2></td></tr>
 <tr class="memitem:adb47352909f6cc86597a33950b5f19a6" id="r_adb47352909f6cc86597a33950b5f19a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adb47352909f6cc86597a33950b5f19a6">Request</a> (const std::string_view &amp;)</td></tr>
 <tr class="memdesc:adb47352909f6cc86597a33950b5f19a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses and initializes a <a class="el" href="classAsyncFw_1_1HttpServer_1_1Request.html">Request</a> instance from a raw stream string view.  <br /></td></tr>
-<tr class="memitem:a86b3acbb445c3fde881a1fe31441a9c8" id="r_a86b3acbb445c3fde881a1fe31441a9c8"><td class="memItemLeft"><a id="a86b3acbb445c3fde881a1fe31441a9c8" name="a86b3acbb445c3fde881a1fe31441a9c8"></a>
-std::string&#160;</td><td class="memItemRight"><b>methodName</b> () const</td></tr>
-<tr class="memdesc:a86b3acbb445c3fde881a1fe31441a9c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the string representation of the HTTP method (e.g., "GET", "POST"). <br /></td></tr>
 <tr class="memitem:afa488a05d879b6cbdca0853401352d19" id="r_afa488a05d879b6cbdca0853401352d19"><td class="memItemLeft"><a id="afa488a05d879b6cbdca0853401352d19" name="afa488a05d879b6cbdca0853401352d19"></a>
 std::string&#160;</td><td class="memItemRight"><b>path</b> () const</td></tr>
 <tr class="memdesc:afa488a05d879b6cbdca0853401352d19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the absolute path requested by the client (e.g., "/index.html"). <br /></td></tr>
-<tr class="memitem:aa7be1f1b63b631ba9cbf133b4f2ddc9c" id="r_aa7be1f1b63b631ba9cbf133b4f2ddc9c"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#aa7be1f1b63b631ba9cbf133b4f2ddc9c">headerItemValue</a> (const std::string &amp;) const</td></tr>
-<tr class="memdesc:aa7be1f1b63b631ba9cbf133b4f2ddc9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts the value of a specific HTTP header.  <br /></td></tr>
 <tr class="memitem:a425bab4718cc7b8958b3db159335f471" id="r_a425bab4718cc7b8958b3db159335f471"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a425bab4718cc7b8958b3db159335f471">queryItemValue</a> (const std::string &amp;) const</td></tr>
 <tr class="memdesc:a425bab4718cc7b8958b3db159335f471"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts a specific key's value from the URL query string.  <br /></td></tr>
 <tr class="memitem:ae6dd1000936e0237652c11a2845b3f7d" id="r_ae6dd1000936e0237652c11a2845b3f7d"><td class="memItemLeft"><a id="ae6dd1000936e0237652c11a2845b3f7d" name="ae6dd1000936e0237652c11a2845b3f7d"></a>
@@ -127,9 +122,6 @@ std::any &amp;&#160;</td><td class="memItemRight"><b>socketData</b> () const</td
 <tr class="memitem:a2af52a5e15a5072bc2ae2561eb631a96" id="r_a2af52a5e15a5072bc2ae2561eb631a96"><td class="memItemLeft"><a id="a2af52a5e15a5072bc2ae2561eb631a96" name="a2af52a5e15a5072bc2ae2561eb631a96"></a>
 bool&#160;</td><td class="memItemRight"><b>switchingProtocols</b> () const</td></tr>
 <tr class="memdesc:a2af52a5e15a5072bc2ae2561eb631a96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the client headers request a protocol switch (e.g., WebSocket upgrade). <br /></td></tr>
-<tr class="memitem:a3ca24aa59e822e625aa5c75b85e0d70b" id="r_a3ca24aa59e822e625aa5c75b85e0d70b"><td class="memItemLeft"><a id="a3ca24aa59e822e625aa5c75b85e0d70b" name="a3ca24aa59e822e625aa5c75b85e0d70b"></a>
-bool&#160;</td><td class="memItemRight"><b>fail</b> () const</td></tr>
-<tr class="memdesc:a3ca24aa59e822e625aa5c75b85e0d70b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates whether the request parser flagged any structural formatting errors. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -164,38 +156,22 @@ class&#160;</td><td class="memItemRight"><b>HttpServer</b></td></tr>
   </table>
   </dd>
 </dl>
+<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpServer_1_1Request_adb47352909f6cc86597a33950b5f19a6_cgraph.svg" width="159" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-1-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-1-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpServer_1_1Request_adb47352909f6cc86597a33950b5f19a6_icgraph.svg" width="159" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aa7be1f1b63b631ba9cbf133b4f2ddc9c" name="aa7be1f1b63b631ba9cbf133b4f2ddc9c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7be1f1b63b631ba9cbf133b4f2ddc9c">&#9670;&#160;</a></span>headerItemValue()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string HttpServer::Request::headerItemValue </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Extracts the value of a specific HTTP header. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>The target header key (case-insensitive depending on parser rules). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The associated header value or an empty string if missing. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpServer_2main_8cpp-example.html#a4">HttpServer/main.cpp</a>.</dd>
-</dl>
-
-</div>
-</div>
 <a id="a425bab4718cc7b8958b3db159335f471" name="a425bab4718cc7b8958b3db159335f471"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a425bab4718cc7b8958b3db159335f471">&#9670;&#160;</a></span>queryItemValue()</h2>
 

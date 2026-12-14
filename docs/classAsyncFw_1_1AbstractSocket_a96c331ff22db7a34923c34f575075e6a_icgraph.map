@@ -23,6 +23,6 @@
 <area shape="rect" id="Node000009" href="$classAsyncFw_1_1HttpServer.html#a8f4f0809de66b8631a9134fd823772f3" title="Stops the server listener immediately, preventing any new connections from being accepted." alt="" coords="5,105,153,148"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="184,128,154,129,152,124,189,125"/>
 <area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="524,214,513,210,491,208,471,210,459,215,454,221,455,230,450,227,449,219,455,210,470,205,491,203,514,205,530,214"/>
-<area shape="rect" id="Node000013" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Opens a local file and streams its contents asynchronously over the socket." alt="" coords="201,296,351,339"/>
+<area shape="rect" id="Node000013" href="$classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF)." alt="" coords="201,296,351,339"/>
 <area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="397,317,352,320,351,315,403,317"/>
 </map>
