@@ -346,7 +346,7 @@ HttpSocket::Request::Request(const DataArrayView &data) : private_(*new Private(
   std::string_view startLine;
   if (!parse(data, &startLine)) {
     fail_ = true;
-    lsWarning() << "HTTP request parse failed";
+    lsWarning() << "request parse failed";
     return;
   }
 
@@ -354,7 +354,7 @@ HttpSocket::Request::Request(const DataArrayView &data) : private_(*new Private(
   std::size_t sp2 = (sp1 != std::string_view::npos) ? startLine.find(' ', sp1 + 1) : std::string_view::npos;
   if (sp1 == std::string_view::npos || sp2 == std::string_view::npos) {
     fail_ = true;
-    lsWarning() << "Invalid HTTP request line:" << startLine;
+    lsWarning() << "invalid request line:" << startLine;
     return;
   }
 
@@ -363,7 +363,7 @@ HttpSocket::Request::Request(const DataArrayView &data) : private_(*new Private(
   std::string_view verStr = startLine.substr(sp2 + 1);
   if (uriStr.empty() || !verStr.starts_with("HTTP/") || verStr.size() <= 5) {
     fail_ = true;
-    lsWarning() << "Invalid HTTP request line:" << startLine;
+    lsWarning() << "invalid request:" << startLine;
     return;
   }
 
@@ -820,7 +820,7 @@ void HttpSocket::clearReceived() {
   private_.received.clear();
   private_.full = false;
   private_.contentLength = std::string::npos;
-  lsTrace();
+  trace();
 }
 
 void HttpSocket::sendFile(const std::string &fn) {
