@@ -318,8 +318,11 @@ void HttpSocket::Request::send(HttpSocket *socket) {
   }
   _da += ' ' + private_.path + " HTTP/" + version_ + "\r\n";
   for (auto &item : header_items_) { _da += item + "\r\n"; }
-  _da += "\r\n";
-  if (!content().empty()) _da += content_;
+  if (!mimeType_.empty()) _da += "Content-Type: " + mimeType_ + "\r\n";
+  if (!content().empty()) {
+    _da += "Content-Length: " + std::to_string(content_.size()) + "\r\n\r\n";
+    _da += content_;
+  } else _da += "\r\n";
   socket->write(_da);
 }
 

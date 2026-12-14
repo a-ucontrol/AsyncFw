@@ -47,7 +47,9 @@ int main(int, char **) {
   socket->stateChanged.connect<AsyncFw::AbstractFunctionConnector::Connection::Direct>([&socket](const AsyncFw::AbstractSocket::State state) {
     if (state == AsyncFw::AbstractSocket::State::Active) {
       logDebug() << "Send request";
-      socket->write("GET " GET_FILE " HTTP/1.1\r\nHost:" SERVER_NAME "\r\n\r\n");
+      AsyncFw::HttpSocket::Request request(AsyncFw::HttpSocket::Request::Method::Get, GET_FILE);
+      request.addHeaderItem("Host: " SERVER_NAME);
+      request.send(socket);
     } else if (state == AsyncFw::AbstractSocket::State::Unconnected) {
       AsyncFw::AbstractSocket::Error _error = socket->error();
       if (_error == AsyncFw::AbstractSocket::Error::Closed) logInfo() << "Unconnected";

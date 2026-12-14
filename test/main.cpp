@@ -2022,7 +2022,9 @@ void test_http_keepalive_empty_then_chunked() {
   guards += client->stateChanged.connect([&](AbstractSocket::State s) {
     if (s != AbstractSocket::State::Active) return;
     if (phase.load() == 0) {
-      client->write("GET /empty HTTP/1.1\r\nHost: x\r\n\r\n");
+      HttpSocket::Request req(HttpSocket::Request::Method::Get, "/empty");
+      req.addHeaderItem("Host: x");
+      req.send(client);
       phase.store(1);
     }
   });
@@ -2034,7 +2036,9 @@ void test_http_keepalive_empty_then_chunked() {
       // Same connection, second request. Without fix 3.2 the chunked
       // response below hits "unexpected data after body" and disconnects
       // before invoking received() again -> timeout.
-      client->write("GET /chunked HTTP/1.1\r\nHost: x\r\n\r\n");
+      HttpSocket::Request req(HttpSocket::Request::Method::Get, "/chunked");
+      req.addHeaderItem("Host: x");
+      req.send(client);
       phase.store(2);
     } else if (p == 2) {
       phase2Bytes.store(static_cast<int>(da.size()));
