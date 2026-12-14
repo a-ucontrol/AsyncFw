@@ -81,7 +81,7 @@ bool SystemProcess::start() {
       private_.thread_->removePollDescriptor(private_.out);
       ::close(private_.out);
       private_.out = -1;
-      lsTrace() << LogStream::Color::Red << "closed out";
+      lsTrace() << LogStream::Color::DarkRed << "closed out";
       if (private_.err == -1) finality();
     }
   });
@@ -96,7 +96,7 @@ bool SystemProcess::start() {
       private_.thread_->removePollDescriptor(private_.err);
       ::close(private_.err);
       private_.err = -1;
-      lsTrace() << LogStream::Color::Red << "closed err";
+      lsTrace() << LogStream::Color::DarkRed << "closed err";
       if (private_.out == -1) finality();
     }
   });
@@ -134,7 +134,7 @@ void SystemProcess::finality() {
     ::close(private_.in);
     private_.in = -1;
   }
-  lsTrace() << LogStream::Color::Red << "closed input";
+  lsTrace() << LogStream::Color::DarkRed << "closed input";
 
   if (waitpid(private_.pid_, &r, 0) == private_.pid_) {
     private_.state_ = (WIFEXITED(r)) ? Finished : Crashed;
@@ -148,7 +148,7 @@ void SystemProcess::finality() {
   if (private_.waiter_.waiting()) private_.waiter_.complete();
 
   stateChanged(private_.state_);
-  lsTrace() << LogStream::Color::Red << "End: " + private_.cmdline_ << r << (int)private_.state_;
+  lsTrace() << LogStream::Color::DarkRed << "End: " + private_.cmdline_ << r << static_cast<int>(private_.state_);
 }
 
 bool SystemProcess::Private::process() {
