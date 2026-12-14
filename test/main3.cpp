@@ -25,103 +25,95 @@ std::atomic<int> g_failed {0};
 std::atomic<int> g_total {0};
 
 #define EXPECT(cond)                                                                        \
-do {                                                                                      \
-      ++g_total;                                                                              \
-      if (!(cond)) {                                                                          \
-        ++g_failed;                                                                           \
-        lsError() << LogStream::Color::Red << "FAIL" << __FILE__ << ':' << __LINE__ << #cond; \
-  }                                                                                       \
-} while (0)
+  do {                                                                                      \
+    ++g_total;                                                                              \
+    if (!(cond)) {                                                                          \
+      ++g_failed;                                                                           \
+      lsError() << LogStream::Color::Red << "FAIL" << __FILE__ << ':' << __LINE__ << #cond; \
+    }                                                                                       \
+  } while (0)
 
 #define EXPECT_MSG(cond, msg)                                                                                 \
-    do {                                                                                                        \
-      ++g_total;                                                                                                \
-      if (!(cond)) {                                                                                            \
-        ++g_failed;                                                                                             \
-        lsError() << LogStream::Color::Red << "FAIL" << __FILE__ << ':' << __LINE__ << #cond << " — " << (msg); \
-  }                                                                                                         \
-} while (0)
+  do {                                                                                                        \
+    ++g_total;                                                                                                \
+    if (!(cond)) {                                                                                            \
+      ++g_failed;                                                                                             \
+      lsError() << LogStream::Color::Red << "FAIL" << __FILE__ << ':' << __LINE__ << #cond << " — " << (msg); \
+    }                                                                                                         \
+  } while (0)
 
-  // ============================================================================
-  // 1. Unit tests for HttpSocket::Response parsing (valid + malformed inputs)
-  // ============================================================================
-  void test_http_response_parsing() {
-    lsNotice() << "=== HttpSocket::Response unit parsing ===";
+// ============================================================================
+// 1. Unit tests for HttpSocket::Response parsing (valid + malformed inputs)
+// ============================================================================
+void test_http_response_parsing() {
+  lsNotice() << "=== HttpSocket::Response unit parsing ===";
 
-    // 1.1 Valid response with status message, headers (case-insensitive) and body
-    {
-      const std::string raw =
-          "HTTP/1.1 201 Created\r\n"
-          "Content-Type: application/json; charset=utf-8\r\n"
-          "X-Request-Id: req-42\r\n"
-          "Content-Length: 15\r\n"
-          "\r\n"
-          "{\"created\":true}";
+  // 1.1 Valid response with status message, headers (case-insensitive) and body
+  {
+    const std::string raw =
+        "HTTP/1.1 201 Created\r\n"
+        "Content-Type: application/json; charset=utf-8\r\n"
+        "X-Request-Id: req-42\r\n"
+        "Content-Length: 15\r\n"
+        "\r\n"
+        "{\"created\":true}";
 
-      const HttpSocket::Response resp(raw);
-      EXPECT(!resp.fail());
-      EXPECT(resp.version() == "1.1");
-      EXPECT(resp.statusCode() == HttpSocket::Response::StatusCode::Created);
-      EXPECT_MSG(resp.statusMessage() == "Created", "statusMessage='" + resp.statusMessage() + "'");
-      EXPECT(resp.mimeType() == "application/json; charset=utf-8");
-      EXPECT(resp.headerItemValue("x-request-id") == "req-42");
-      EXPECT(resp.headerItemValue("X-REQUEST-ID") == "req-42");
-      EXPECT(resp.headerItemValue("X-Missing").empty());
-      EXPECT(resp.content() == DataArray("{\"created\":true}"));
-    }
-
-    // 1.2 Multi-word status message and empty body
-    {
-      const std::string raw =
-          "HTTP/1.0 503 Service Unavailable\r\n"
-          "Retry-After: 120\r\n"
-          "\r\n";
-
-      const HttpSocket::Response resp(raw);
-      EXPECT(!resp.fail());
-      EXPECT(resp.version() == "1.0");
-      EXPECT(resp.statusCode() == HttpSocket::Response::StatusCode::ServiceUnavailable);
-      EXPECT_MSG(resp.statusMessage() == "Service Unavailable", "statusMessage='" + resp.statusMessage() + "'");
-      EXPECT(resp.headerItemValue("Retry-After") == "120");
-      EXPECT(resp.content().empty());
-    }
-
-    // 1.3 Status line without reason phrase (RFC 7230 allows empty reason-phrase)
-    {
-      const std::string raw =
-          "HTTP/1.1 204\r\n"
-          "X-Empty: 1\r\n"
-          "\r\n";
-
-      const HttpSocket::Response resp(raw);
-      EXPECT(!resp.fail());
-      EXPECT(resp.statusCode() == HttpSocket::Response::StatusCode::NoContent);
-      EXPECT_MSG(resp.statusMessage().empty(), "expected empty statusMessage, got '" + resp.statusMessage() + "'");
-      EXPECT(resp.headerItemValue("X-Empty") == "1");
-    }
-
-    // 1.4 Malformed responses -> fail() == true && statusCode() == Unknown
-    const struct {
-      const char *label;
-      std::string raw;
-    } brokenCases[] = {
-                       {"empty input", ""},
-                       {"missing CRLFCRLF terminator", "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n"},
-                       {"not HTTP protocol", "FTP/1.1 200 OK\r\n\r\n"},
-                       {"missing status code", "HTTP/1.1\r\n\r\n"},
-                       {"non-numeric status code", "HTTP/1.1 20A OK\r\n\r\n"},
-                       {"status code below 100", "HTTP/1.1 99 Info\r\n\r\n"},
-                       {"status code above 599", "HTTP/1.1 600 Invalid\r\n\r\n"},
-                       {"header line without colon", "HTTP/1.1 200 OK\r\nBrokenHeaderLine\r\n\r\n"},
-                       {"header line with empty name", "HTTP/1.1 200 OK\r\n: value\r\n\r\n"},
-                       };
-
-    for (const auto &tc : brokenCases) {
-      const HttpSocket::Response resp(tc.raw);
-      EXPECT_MSG(resp.fail(), std::string("expected fail() for: ") + tc.label);
-      EXPECT_MSG(resp.statusCode() == HttpSocket::Response::StatusCode::Unknown, std::string("expected Unknown statusCode for: ") + tc.label);
-    }
+    const HttpSocket::Response resp(raw);
+    EXPECT(!resp.fail());
+    EXPECT(resp.version() == "1.1");
+    EXPECT(resp.statusCode() == HttpSocket::Response::StatusCode::Created);
+    EXPECT_MSG(resp.statusMessage() == "Created", "statusMessage='" + resp.statusMessage() + "'");
+    EXPECT(resp.mimeType() == "application/json; charset=utf-8");
+    EXPECT(resp.headerItemValue("x-request-id") == "req-42");
+    EXPECT(resp.headerItemValue("X-REQUEST-ID") == "req-42");
+    EXPECT(resp.headerItemValue("X-Missing").empty());
+    EXPECT(resp.content() == DataArray("{\"created\":true}"));
   }
+
+  // 1.2 Multi-word status message and empty body
+  {
+    const std::string raw =
+        "HTTP/1.0 503 Service Unavailable\r\n"
+        "Retry-After: 120\r\n"
+        "\r\n";
+
+    const HttpSocket::Response resp(raw);
+    EXPECT(!resp.fail());
+    EXPECT(resp.version() == "1.0");
+    EXPECT(resp.statusCode() == HttpSocket::Response::StatusCode::ServiceUnavailable);
+    EXPECT_MSG(resp.statusMessage() == "Service Unavailable", "statusMessage='" + resp.statusMessage() + "'");
+    EXPECT(resp.headerItemValue("Retry-After") == "120");
+    EXPECT(resp.content().empty());
+  }
+
+  // 1.3 Status line without reason phrase (RFC 7230 allows empty reason-phrase)
+  {
+    const std::string raw =
+        "HTTP/1.1 204\r\n"
+        "X-Empty: 1\r\n"
+        "\r\n";
+
+    const HttpSocket::Response resp(raw);
+    EXPECT(!resp.fail());
+    EXPECT(resp.statusCode() == HttpSocket::Response::StatusCode::NoContent);
+    EXPECT_MSG(resp.statusMessage().empty(), "expected empty statusMessage, got '" + resp.statusMessage() + "'");
+    EXPECT(resp.headerItemValue("X-Empty") == "1");
+  }
+
+  // 1.4 Malformed responses -> fail() == true && statusCode() == Unknown
+  const struct {
+    const char *label;
+    std::string raw;
+  } brokenCases[] = {
+      {"empty input", ""}, {"missing CRLFCRLF terminator", "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n"}, {"not HTTP protocol", "FTP/1.1 200 OK\r\n\r\n"}, {"missing status code", "HTTP/1.1\r\n\r\n"}, {"non-numeric status code", "HTTP/1.1 20A OK\r\n\r\n"}, {"status code below 100", "HTTP/1.1 99 Info\r\n\r\n"}, {"status code above 599", "HTTP/1.1 600 Invalid\r\n\r\n"}, {"header line without colon", "HTTP/1.1 200 OK\r\nBrokenHeaderLine\r\n\r\n"}, {"header line with empty name", "HTTP/1.1 200 OK\r\n: value\r\n\r\n"},
+  };
+
+  for (const auto &tc : brokenCases) {
+    const HttpSocket::Response resp(tc.raw);
+    EXPECT_MSG(resp.fail(), std::string("expected fail() for: ") + tc.label);
+    EXPECT_MSG(resp.statusCode() == HttpSocket::Response::StatusCode::Unknown, std::string("expected Unknown statusCode for: ") + tc.label);
+  }
+}
 
 // ============================================================================
 // 2. End-to-end client HttpSocket::Request (POST + mimeType + body)
@@ -234,7 +226,7 @@ void test_http_client_post_roundtrip() {
   EXPECT_MSG(clientContentLength == std::to_string(responsePayload.size()), "unexpected Content-Length='" + clientContentLength + "'");
   EXPECT_MSG(clientBody == responsePayload, "response body mismatch");
 }
-} // namespace
+}  // namespace
 int main(int, char **) {
   LogStream::setCompleted(&log_output);
   Thread tstThread("Main3-test");
