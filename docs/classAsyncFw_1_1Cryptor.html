@@ -99,28 +99,21 @@ $(function(){initNavTree('classAsyncFw_1_1Cryptor.html','','classAsyncFw_1_1Cryp
 </div><!--header-->
 <div class="contents">
 
-<p>Utility class providing static interfaces for high-performance symmetric data cryptography.  
+<p>Utility class providing static interfaces for authenticated symmetric data cryptography (AES-256-GCM).  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Cryptor_8h_source.html">AsyncFw/Cryptor</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a85041f8d5b2a6c69be47a811039b2aec" id="r_a85041f8d5b2a6c69be47a811039b2aec"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a85041f8d5b2a6c69be47a811039b2aec">encrypt</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;)</td></tr>
-<tr class="memdesc:a85041f8d5b2a6c69be47a811039b2aec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-safely encrypts raw data payload into a secure ciphertext buffer.  <br /></td></tr>
-<tr class="memitem:acfeb3368adf946544bf0341cda8338ef" id="r_acfeb3368adf946544bf0341cda8338ef"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#acfeb3368adf946544bf0341cda8338ef">decrypt</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;)</td></tr>
-<tr class="memdesc:acfeb3368adf946544bf0341cda8338ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-safely decrypts ciphertext back into the original raw data layout.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pro-static-methods" class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
-Static Protected Member Functions</h2></td></tr>
-<tr class="memitem:a09ad9b06d3963fc3519785bd9ac532be" id="r_a09ad9b06d3963fc3519785bd9ac532be"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a09ad9b06d3963fc3519785bd9ac532be">encrypt</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;)</td></tr>
-<tr class="memdesc:a09ad9b06d3963fc3519785bd9ac532be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal low-level block encryption engine accepting an explicit Initialization Vector (IV) token view.  <br /></td></tr>
-<tr class="memitem:a554d294ea456a4eb8afc83261e8cdce5" id="r_a554d294ea456a4eb8afc83261e8cdce5"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a554d294ea456a4eb8afc83261e8cdce5">decrypt</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;)</td></tr>
-<tr class="memdesc:a554d294ea456a4eb8afc83261e8cdce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal low-level block decryption engine accepting an explicit Initialization Vector (IV) token view.  <br /></td></tr>
+<tr class="memitem:a7b6f4a447258796ab1dbf829d1664db7" id="r_a7b6f4a447258796ab1dbf829d1664db7"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a7b6f4a447258796ab1dbf829d1664db7">encrypt</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;key, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;text, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;ctext)</td></tr>
+<tr class="memdesc:a7b6f4a447258796ab1dbf829d1664db7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encrypts a raw data payload using AES-256-GCM.  <br /></td></tr>
+<tr class="memitem:aea443ad5cb62909e70f5e08d31d83049" id="r_aea443ad5cb62909e70f5e08d31d83049"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aea443ad5cb62909e70f5e08d31d83049">decrypt</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;key, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;ctext, <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;text)</td></tr>
+<tr class="memdesc:aea443ad5cb62909e70f5e08d31d83049"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decrypts and authenticates an AES-256-GCM ciphertext produced by <a class="el" href="#a7b6f4a447258796ab1dbf829d1664db7" title="Encrypts a raw data payload using AES-256-GCM.">encrypt()</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Utility class providing static interfaces for high-performance symmetric data cryptography. </p>
-<p>Wraps low-level cryptographic backends (e.g., OpenSSL cipher suites) into a clean, type-safe interface operating with the framework's <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> and <a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> containers. Natively supports automated Initialization Vector (IV) generation and secure block padding. </p><dl class="section user"><dt>Example</dt><dd><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;AsyncFw/MainThread&gt;</span></div>
+<div class="textblock"><p>Utility class providing static interfaces for authenticated symmetric data cryptography (AES-256-GCM). </p>
+<p>Wraps OpenSSL AEAD cipher primitives into a safe interface operating with <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> and <a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> containers. Generates a random 12-byte IV (nonce) per encryption and appends a 16-byte authentication tag and the IV to the ciphertext (ciphertext || tag || iv). </p><dl class="section user"><dt>Example</dt><dd><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;AsyncFw/MainThread&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/Cryptor&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/LogStream&gt;</span></div>
 <div class="line"> </div>
@@ -133,11 +126,11 @@ Static Protected Member Functions</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> _encrypted;</div>
 <div class="line">  <a class="code hl_class" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> _decrypted;</div>
-<div class="line">  <span class="keywordtype">bool</span> _r = <a class="code hl_function" href="#a85041f8d5b2a6c69be47a811039b2aec">AsyncFw::Cryptor::encrypt</a>(_key, _str, _encrypted);</div>
+<div class="line">  <span class="keywordtype">bool</span> _r = <a class="code hl_function" href="#a7b6f4a447258796ab1dbf829d1664db7">AsyncFw::Cryptor::encrypt</a>(_key, _str, _encrypted);</div>
 <div class="line"> </div>
 <div class="line">  lsDebug() &lt;&lt; _r &lt;&lt; std::endl &lt;&lt; _encrypted;</div>
 <div class="line"> </div>
-<div class="line">  _r = <a class="code hl_function" href="#acfeb3368adf946544bf0341cda8338ef">AsyncFw::Cryptor::decrypt</a>(_key, _encrypted, _decrypted);</div>
+<div class="line">  _r = <a class="code hl_function" href="#aea443ad5cb62909e70f5e08d31d83049">AsyncFw::Cryptor::decrypt</a>(_key, _encrypted, _decrypted);</div>
 <div class="line"> </div>
 <div class="line">  lsInfo() &lt;&lt; _r &lt;&lt; std::endl &lt;&lt; _decrypted;</div>
 <div class="line"> </div>
@@ -145,8 +138,8 @@ Static Protected Member Functions</h2></td></tr>
 <div class="line">}</div>
 </div><!-- fragment --> </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a85041f8d5b2a6c69be47a811039b2aec" name="a85041f8d5b2a6c69be47a811039b2aec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a85041f8d5b2a6c69be47a811039b2aec">&#9670;&#160;</a></span>encrypt() <span class="overload">[1/2]</span></h2>
+<a id="a7b6f4a447258796ab1dbf829d1664db7" name="a7b6f4a447258796ab1dbf829d1664db7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b6f4a447258796ab1dbf829d1664db7">&#9670;&#160;</a></span>encrypt()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -177,35 +170,23 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Type-safely encrypts raw data payload into a secure ciphertext buffer. </p>
-<p>Accepts input parameters via lightweight <a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> to avoid expensive memory allocations and copies when passing strings, raw buffers, or vector slices. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Encrypts a raw data payload using AES-256-GCM. </p>
+<p>Generates a fresh 12-byte random IV, encrypts text, and writes ciphertext || tag (16 bytes) || iv (12 bytes) into ctext. Safe for in-place encryption where text views ctext. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">key</td><td>The symmetric encryption key view (e.g., must be 32 bytes for AES-256).</td></tr>
-    <tr><td class="paramname">text</td><td>The source raw unencrypted input text or binary byte buffer view.</td></tr>
-    <tr><td class="paramname">ctext</td><td>Out-parameter array container where the computed encrypted data stream will be appended. </td></tr>
+    <tr><td class="paramname">key</td><td>The 32-byte symmetric encryption key view.</td></tr>
+    <tr><td class="paramname">text</td><td>The source unencrypted data view.</td></tr>
+    <tr><td class="paramname">ctext</td><td>Output array where the encrypted payload, authentication tag, and IV will be stored. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>True if the cipher cryptographic context successfully initialized and finalized. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>True on success, false if key/input size is invalid or OpenSSL fails. </dd></dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Cryptor_2main_8cpp-example.html#a1">Cryptor/main.cpp</a>.</dd>
 </dl>
-<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1Cryptor_a85041f8d5b2a6c69be47a811039b2aec_cgraph.svg" width="380" height="70"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-1-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1Cryptor_a85041f8d5b2a6c69be47a811039b2aec_icgraph.svg" width="190" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 
 </div>
 </div>
-<a id="acfeb3368adf946544bf0341cda8338ef" name="acfeb3368adf946544bf0341cda8338ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acfeb3368adf946544bf0341cda8338ef">&#9670;&#160;</a></span>decrypt() <span class="overload">[1/2]</span></h2>
+<a id="aea443ad5cb62909e70f5e08d31d83049" name="aea443ad5cb62909e70f5e08d31d83049"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea443ad5cb62909e70f5e08d31d83049">&#9670;&#160;</a></span>decrypt()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -236,129 +217,17 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Type-safely decrypts ciphertext back into the original raw data layout. </p>
-<p>Accepts input parameters via lightweight <a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> to maximize performance during block parsing and secure package unpacking. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Decrypts and authenticates an AES-256-GCM ciphertext produced by <a class="el" href="#a7b6f4a447258796ab1dbf829d1664db7" title="Encrypts a raw data payload using AES-256-GCM.">encrypt()</a>. </p>
+<p>Extracts the trailing 12-byte IV and 16-byte authentication tag, verifies authenticity, and writes the recovered plaintext into text only if verification succeeds. Safe for in-place decryption where ctext views text. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">key</td><td>The symmetric decryption key view matching the one used for encryption.</td></tr>
-    <tr><td class="paramname">ctext</td><td>The input encrypted ciphertext byte buffer sequence view.</td></tr>
-    <tr><td class="paramname">text</td><td>Out-parameter array container where the original decrypted data will be recovered and appended. </td></tr>
+    <tr><td class="paramname">key</td><td>The 32-byte symmetric decryption key view matching the encryption key.</td></tr>
+    <tr><td class="paramname">ctext</td><td>The input encrypted buffer view (ciphertext || tag || iv).</td></tr>
+    <tr><td class="paramname">text</td><td>Output array where the verified decrypted data will be stored. Left unchanged on failure. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>True if decryption and block padding validation succeeded without corruption. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>True if authentication and decryption succeeded, false otherwise. </dd></dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Cryptor_2main_8cpp-example.html#a2">Cryptor/main.cpp</a>.</dd>
-</dl>
-<div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-2-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1Cryptor_acfeb3368adf946544bf0341cda8338ef_cgraph.svg" width="190" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-3-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1Cryptor_acfeb3368adf946544bf0341cda8338ef_icgraph.svg" width="190" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a09ad9b06d3963fc3519785bd9ac532be" name="a09ad9b06d3963fc3519785bd9ac532be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a09ad9b06d3963fc3519785bd9ac532be">&#9670;&#160;</a></span>encrypt() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void Cryptor::encrypt </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>iv</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctext</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Internal low-level block encryption engine accepting an explicit Initialization Vector (IV) token view. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>Symmetric key buffer view reference.</td></tr>
-    <tr><td class="paramname">iv</td><td>Immutable light block view referencing the specific Initialization Vector bytes.</td></tr>
-    <tr><td class="paramname">text</td><td>Immutable light block view referencing the source unencrypted memory sequence.</td></tr>
-    <tr><td class="paramname">ctext</td><td>Pre-allocated data block array targeting the final cipher payload destination. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a554d294ea456a4eb8afc83261e8cdce5" name="a554d294ea456a4eb8afc83261e8cdce5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a554d294ea456a4eb8afc83261e8cdce5">&#9670;&#160;</a></span>decrypt() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void Cryptor::decrypt </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>iv</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctext</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Internal low-level block decryption engine accepting an explicit Initialization Vector (IV) token view. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>Symmetric key buffer view reference.</td></tr>
-    <tr><td class="paramname">iv</td><td>Immutable light block view referencing the specific Initialization Vector bytes.</td></tr>
-    <tr><td class="paramname">ctext</td><td>Immutable light block view referencing the input encrypted ciphertext sequence.</td></tr>
-    <tr><td class="paramname">text</td><td>Pre-allocated data block array targeting the final decrypted plaintext destination. </td></tr>
-  </table>
-  </dd>
 </dl>
 
 </div>
