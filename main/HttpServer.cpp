@@ -571,7 +571,7 @@ bool HttpServer::hasTls() { return !private_.tlsContext.empty(); }
 void HttpServer::setTlsContext(const TlsContext &ctx) { private_.tlsContext = ctx; }
 
 std::string HttpServer::Response::header() const {
-  std::string ba = "HTTP/" + version_ + ' ' + std::to_string(static_cast<int>(statusCode_)) + "\r\n";
+  std::string ba = "HTTP/" + version_ + ' ' + std::to_string(static_cast<int>(statusCode_)) + ' ' + reasonPhrase(statusCode_) + "\r\n";
   if (!mimeType_.empty()) ba += "Content-Type: " + mimeType_ + "\r\n";
   else {
     if (!contentLength_) ba += "Content-Type: application/octet-stream\r\n";

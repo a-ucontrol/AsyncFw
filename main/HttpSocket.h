@@ -165,7 +165,9 @@ public:
     Response(const DataArrayView &);
     virtual ~Response();
     /** @brief Retrieves the currently assigned HTTP status code. */
-    StatusCode statusCode() { return statusCode_; }
+    StatusCode statusCode() const { return statusCode_; }
+    std::string &statusMessage() const;
+    std::string reasonPhrase(StatusCode) const;
 
   protected:
     StatusCode statusCode_ = Response::StatusCode::Ok;
