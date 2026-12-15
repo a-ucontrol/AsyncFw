@@ -27,8 +27,8 @@ struct CoroutineTask {
     CoroutineTask get_return_object();
     std::suspend_never initial_suspend() noexcept;
     std::suspend_always final_suspend() noexcept;
-    void unhandled_exception() {}
-    void return_void();
+    void unhandled_exception();
+    void return_void() {}
     /** @brief Schedules the coroutine continuation on the thread where the promise_type was created.
     @details Postpones or queues coroutine_handle::resume via the thread event loop.
     @note This guarantees that all subsequent code execution following a co_await split point always resumes safely inside the caller's original thread context. */
@@ -113,17 +113,20 @@ public:
   void await_suspend(CoroutineHandle h) const noexcept {
     h_ = h;
     ThreadPool::async(t_ ? t_ : ThreadPool::instance()->getThread(), [this]() {
-      if constexpr (std::is_void_v<R>) {
-        std::apply(*f_, std::move(a_));
-      } else {
-        h_.promise().setData(std::apply(*f_, std::move(a_)));
-      }
+      try {
+        if constexpr (std::is_void_v<R>) {
+          std::apply(*f_, std::move(a_));
+        } else {
+          h_.promise().setData(std::apply(*f_, std::move(a_)));
+        }
+      } catch (...) { e_ = std::current_exception(); }
       h_.promise().resume_queued();
     });
   }
 
   bool await_ready() const noexcept { return false; }
-  R await_resume() const noexcept {
+  R await_resume() const {
+    if (e_) std::rethrow_exception(e_);
     if constexpr (!std::is_void_v<R>) return h_.promise().data<R>();
   }
 
@@ -140,6 +143,7 @@ private:
   Invocable<R(Args...)>::Abstract *f_;
   mutable CoroutineHandle h_;
   mutable std::tuple<Args...> a_;
+  mutable std::exception_ptr e_;
 };
 
 /** @defgroup coroutine_api Coroutine API Helpers

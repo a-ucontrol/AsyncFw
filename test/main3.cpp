@@ -363,6 +363,117 @@ void test_coroutine_coInvoke_prvalue_lifetime() {
   EXPECT_MSG(observedStr == expectedStr, "payload content corrupted: '" + observedStr + "'");
 }
 
+// ============================================================================
+// 5. Coroutine exception propagation (coInvoke across threads & CoroutineTask::wait)
+// ============================================================================
+void test_coroutine_exception_propagation() {
+  lsNotice() << "=== Coroutine exception propagation ===";
+
+  Instance<ThreadPool>::create("Main3ExcPool");
+
+  Thread driver("co-exc-driver");
+  driver.start();
+
+  Thread worker("co-exc-worker");
+  worker.start();
+
+  bool caughtInCoroFromPool = false;
+  bool caughtInCoroFromThread = false;
+  bool caughtInCoroVoid = false;
+  bool caughtFromWait = false;
+  bool caughtSyncBeforeSuspend = false;
+  std::string msgPool;
+  std::string msgThread;
+  std::string msgVoid;
+  std::string msgWait;
+  std::string msgSync;
+
+  driver.invoke([&]() {
+    // 1. Exception thrown inside coInvoke on ThreadPool and caught inside coroutine
+    {
+      auto task = [&]() -> CoroutineTask {
+        try {
+          int v = co_await coInvoke([]() -> int { throw std::runtime_error("pool-boom"); });
+          (void)v;
+        } catch (const std::runtime_error &e) {
+          caughtInCoroFromPool = true;
+          msgPool = e.what();
+        }
+      };
+      task().wait();
+    }
+
+    // 2. Exception thrown inside coInvoke on explicit Thread (void return) and caught inside coroutine
+    {
+      auto task = [&]() -> CoroutineTask {
+        try {
+          co_await coInvoke(&worker, []() { throw std::logic_error("worker-void-boom"); });
+        } catch (const std::logic_error &e) {
+          caughtInCoroVoid = true;
+          msgVoid = e.what();
+        }
+      };
+      task().wait();
+    }
+
+    // 3. Uncaught exception inside coroutine after co_await -> rethrown from CoroutineTask::wait()
+    {
+      auto task = [&]() -> CoroutineTask {
+        int base = co_await coInvoke(&worker, []() -> int { return 10; });
+        if (base == 10) throw std::runtime_error("uncaught-after-await");
+      };
+      CoroutineTask ct = task();
+      try {
+        ct.wait();
+      } catch (const std::runtime_error &e) {
+        caughtFromWait = true;
+        msgWait = e.what();
+      }
+    }
+
+    // 4. Synchronous exception before first suspension point -> rethrown from CoroutineTask::wait()
+    {
+      auto task = [&]() -> CoroutineTask {
+        if (true) throw std::invalid_argument("sync-before-suspend");
+        co_await coInvoke([]() {});
+      };
+      CoroutineTask ct = task();
+      try {
+        ct.wait();
+      } catch (const std::invalid_argument &e) {
+        caughtSyncBeforeSuspend = true;
+        msgSync = e.what();
+      }
+    }
+
+    // 5. Exception from coInvoke propagated out of coroutine through wait()
+    {
+      auto task = [&]() -> CoroutineTask {
+        (void)co_await coInvoke(&worker, []() -> int { throw std::runtime_error("rethrow-via-wait"); });
+      };
+      CoroutineTask ct = task();
+      try {
+        ct.wait();
+      } catch (const std::runtime_error &e) {
+        caughtInCoroFromThread = true;
+        msgThread = e.what();
+      }
+    }
+  }, true);
+
+  worker.quit();
+  worker.waitFinished();
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
+
+  EXPECT_MSG(caughtInCoroFromPool && msgPool == "pool-boom", "failed to catch pool exception in coroutine: '" + msgPool + "'");
+  EXPECT_MSG(caughtInCoroVoid && msgVoid == "worker-void-boom", "failed to catch void worker exception in coroutine: '" + msgVoid + "'");
+  EXPECT_MSG(caughtFromWait && msgWait == "uncaught-after-await", "failed to rethrow uncaught coroutine exception from wait(): '" + msgWait + "'");
+  EXPECT_MSG(caughtSyncBeforeSuspend && msgSync == "sync-before-suspend", "failed to rethrow synchronous coroutine exception from wait(): '" + msgSync + "'");
+  EXPECT_MSG(caughtInCoroFromThread && msgThread == "rethrow-via-wait", "failed to propagate worker exception through wait(): '" + msgThread + "'");
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -372,6 +483,7 @@ int main(int, char **) {
     test_http_response_parsing();
     test_http_client_post_roundtrip();
     test_coroutine_coInvoke_prvalue_lifetime();
+    test_coroutine_exception_propagation();
     tstThread.quit();
   });
   tstThread.start();

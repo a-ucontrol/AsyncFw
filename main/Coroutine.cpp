@@ -17,6 +17,7 @@ struct CoroutineTask::promise_type::Private {
   AbstractThread *thread;
   AbstractThread::Waiter waiter;
   bool finished = false;
+  std::exception_ptr exception;
 };
 
 CoroutineTask::CoroutineTask(promise_type *p) : promise(p) {
@@ -32,8 +33,8 @@ CoroutineTask::~CoroutineTask() {
 }
 
 void CoroutineTask::wait() {
-  if (promise->private_.finished) return;
-  promise->private_.waiter.wait();
+  if (!promise->private_.finished) promise->private_.waiter.wait();
+  if (promise->private_.exception) std::rethrow_exception(promise->private_.exception);
 }
 
 CoroutineTask::promise_type::promise_type() : private_(*new Private) {
@@ -51,13 +52,15 @@ CoroutineTask CoroutineTask::promise_type::get_return_object() { return Coroutin
 std::suspend_never CoroutineTask::promise_type::initial_suspend() noexcept { return {}; }
 
 std::suspend_always CoroutineTask::promise_type::final_suspend() noexcept {
+  if (private_.waiter.waiting()) private_.waiter.complete();
+  private_.finished = true;
   if (!private_.task) private_.thread->invoke([this]() { std::coroutine_handle<promise_type>::from_promise(*this).destroy(); });
   return {};
 }
 
-void CoroutineTask::promise_type::return_void() {
-  if (private_.waiter.waiting()) private_.waiter.complete();
-  private_.finished = true;
+void CoroutineTask::promise_type::unhandled_exception() {
+  private_.exception = std::current_exception();
+  lsTrace();
 }
 
 void CoroutineTask::promise_type::resume_queued() {
