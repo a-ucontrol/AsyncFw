@@ -18,6 +18,9 @@ struct CoroutineTask::promise_type::Private {
   AbstractThread::Waiter waiter;
   bool finished = false;
   std::exception_ptr exception;
+  std::mutex mutex;
+  std::coroutine_handle<promise_type> continuation;
+  std::exception_ptr *continuation_exception = nullptr;
 };
 
 CoroutineTask::CoroutineTask(promise_type *p) : promise(p) {
@@ -37,6 +40,24 @@ void CoroutineTask::wait() {
   if (promise->private_.exception) std::rethrow_exception(promise->private_.exception);
 }
 
+CoroutineAwait<void> CoroutineTask::operator co_await() const {
+  return CoroutineAwait<void>([p = promise](CoroutineHandle h, std::exception_ptr *e) {
+    bool done = false;
+    {
+      std::lock_guard<std::mutex> lock(p->private_.mutex);
+      if (p->private_.finished) done = true;
+      else {
+        p->private_.continuation = h;
+        p->private_.continuation_exception = e;
+      }
+    }
+    if (done) {
+      *e = p->private_.exception;
+      h.resume();
+    }
+  });
+}
+
 CoroutineTask::promise_type::promise_type() : private_(*new Private) {
   private_.thread = AbstractThread::current();
   lsTrace();
@@ -52,8 +73,15 @@ CoroutineTask CoroutineTask::promise_type::get_return_object() { return Coroutin
 std::suspend_never CoroutineTask::promise_type::initial_suspend() noexcept { return {}; }
 
 std::suspend_always CoroutineTask::promise_type::final_suspend() noexcept {
+  std::coroutine_handle<promise_type> _h;
+  {  //lock scope
+    std::lock_guard<std::mutex> lock(private_.mutex);
+    private_.finished = true;
+    _h = private_.continuation;
+    if (private_.continuation_exception) *private_.continuation_exception = private_.exception;
+  }
   if (private_.waiter.waiting()) private_.waiter.complete();
-  private_.finished = true;
+  if (_h) _h.promise().resume_queued();
   if (!private_.task) private_.thread->invoke([this]() { std::coroutine_handle<promise_type>::from_promise(*this).destroy(); });
   return {};
 }

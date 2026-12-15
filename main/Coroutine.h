@@ -15,6 +15,8 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include "ThreadPool.h"
 
 namespace AsyncFw {
+template <typename>
+struct CoroutineAwait;
 /** @struct CoroutineTask Coroutine.h <AsyncFw/Coroutine> @brief A class representing a coroutine task that can be suspended and resumed.
 @details It manages the C++20 coroutine state, holds the underlying handle, and orchestrates the lifecycle via its internal promise_type. */
 struct CoroutineTask {
@@ -41,6 +43,7 @@ struct CoroutineTask {
   ~CoroutineTask();
   /** @brief Runs nested Thread::exec() and wait for task finished. */
   void wait();
+  CoroutineAwait<void> operator co_await() const;
 
 private:
   CoroutineTask(promise_type *);
@@ -54,7 +57,9 @@ using CoroutineHandle = std::coroutine_handle<CoroutineTask::promise_type>;
 /** @struct CoroutineAwait Coroutine.h <AsyncFw/Coroutine> @brief Generic awaiter for wrapping asynchronous triggers or callback-based APIs into co_await. @tparam R The return type yielded by co_await */
 template <typename R>
 struct CoroutineAwait {
+  friend struct CoroutineTask;
   template <typename T>
+    requires std::invocable<const T, CoroutineHandle>
   CoroutineAwait(T f) : f_(new Invocable<void(const CoroutineHandle)>::Function(std::forward<T>(f))) {}
   CoroutineAwait() = default;
   CoroutineAwait(CoroutineAwait &&) = delete;
@@ -66,12 +71,17 @@ struct CoroutineAwait {
     if (f_) (*f_)(h);
   }
   virtual bool await_ready() const noexcept { return false; }
-  virtual R await_resume() const noexcept {
+  virtual R await_resume() const {
+    if (e_) std::rethrow_exception(e_);
     if constexpr (!std::is_void_v<R>) return h_.promise().data<R>();
   }
 
 private:
+  template <typename T>
+    requires std::invocable<const T, CoroutineHandle, std::exception_ptr *>
+  CoroutineAwait(T f) : f_(new Invocable<void(const CoroutineHandle)>::Function([f = std::move(f), e = &e_](CoroutineHandle h) { f(h, e); })) {}
   mutable CoroutineHandle h_;
+  mutable std::exception_ptr e_;
   Invocable<void(const CoroutineHandle)>::Abstract *f_ = nullptr;
 };
 
