@@ -19,6 +19,8 @@
   #include <winsock2.h>
 #endif
 
+#include <openssl/ssl.h>
+
 #include <AsyncFw/AbstractTlsSocket>
 #include <AsyncFw/DataArray>
 #include <AsyncFw/FunctionConnector>
@@ -472,6 +474,148 @@ void test_socket_handshake_write_buffer_drain() {
   EXPECT_MSG(clientSocket.reachedActive, "client never reached Active after draining handshake write buffer");
   EXPECT_MSG(serverPeer && serverPeer->totalRead == 256 * 1024, "server received " + std::to_string(serverPeer ? serverPeer->totalRead : 0) + " bytes (expected 262144)");
 }
+
+// ============================================================================
+// Group D. TLS graceful shutdown sends close_notify before TCP FIN
+// ============================================================================
+//
+// Regression for AbstractTlsSocket::disconnect() under USE_SSL_BIO_PAIR:
+// SSL_shutdown() writes the TLS close_notify alert into private_.bio; without
+// draining private_.bio into AbstractSocket::write_fd() before
+// AbstractSocket::disconnect(), the peer only observes a bare TCP FIN and
+// SSL_get_shutdown() lacks SSL_RECEIVED_SHUTDOWN.
+
+void test_tls_shutdown_close_notify() {
+  lsNotice() << "=== TLS graceful shutdown: close_notify delivery ===";
+
+  PkiBundle pki;
+  EXPECT(buildPkiBundle(pki, [](TlsContext &c) { return c.generateKey("prime256v1"); }, [](TlsContext &c) { return c.generateKey("prime256v1"); }));
+
+  // Raw server socket using memory BIOs so we inspect every byte arriving
+  // on the wire and verify OpenSSL decodes SSL_RECEIVED_SHUTDOWN.
+  class RawTlsServerSocket : public AbstractSocket {
+  public:
+    explicit RawTlsServerSocket(SSL_CTX *ctx) {
+      ssl_ = SSL_new(ctx);
+      rbio_ = BIO_new(BIO_s_mem());
+      wbio_ = BIO_new(BIO_s_mem());
+      SSL_set_bio(ssl_, rbio_, wbio_);
+      SSL_set_accept_state(ssl_);
+    }
+    ~RawTlsServerSocket() override {
+      if (ssl_) SSL_free(ssl_);
+    }
+
+    FunctionConnector<>::Protected<RawTlsServerSocket> disconnected;
+    bool handshakeDone = false;
+    bool gotPayload = false;
+    bool gotCloseNotify = false;
+
+  protected:
+    void flushOut() {
+      int pending = BIO_ctrl_pending(wbio_);
+      if (pending > 0) {
+        DataArray out(static_cast<std::size_t>(pending));
+        int n = BIO_read(wbio_, out.data(), pending);
+        if (n > 0) write(out.data(), n);
+      }
+    }
+
+    void readEvent() override {
+      DataArray raw = read();
+      if (raw.empty()) return;
+      BIO_write(rbio_, raw.data(), raw.size());
+
+      if (!handshakeDone) {
+        int r = SSL_accept(ssl_);
+        flushOut();
+        if (r == 1) handshakeDone = true;
+        return;
+      }
+
+      char buf[256];
+      for (;;) {
+        int n = SSL_read(ssl_, buf, sizeof(buf));
+        if (n > 0) {
+          if (std::string_view(buf, n) == "ping") gotPayload = true;
+        } else {
+          int err = SSL_get_error(ssl_, n);
+          if (err == SSL_ERROR_ZERO_RETURN || (SSL_get_shutdown(ssl_) & SSL_RECEIVED_SHUTDOWN)) { gotCloseNotify = true; }
+          break;
+        }
+      }
+      flushOut();
+    }
+
+    void stateEvent() override {
+      if (state_ == Unconnected) disconnected();
+    }
+
+  private:
+    SSL *ssl_ = nullptr;
+    BIO *rbio_ = nullptr;
+    BIO *wbio_ = nullptr;
+  };
+
+  struct CtxAccess : TlsContext {
+    using TlsContext::opensslCtx;
+  };
+  SSL_CTX *rawServerCtx = static_cast<CtxAccess &>(pki.server).opensslCtx();
+
+  ListenSocket listener;
+  std::unique_ptr<RawTlsServerSocket> serverSocket;
+  std::unique_ptr<TlsPeerSocket> clientSocket = std::make_unique<TlsPeerSocket>();
+
+  AbstractThread::Waiter waiter;
+  bool timedOut = false;
+  int settledCount = 0;
+  auto onSettled = [&]() {
+    if (++settledCount == 2 && waiter.waiting()) waiter.complete();
+  };
+
+  FunctionConnectionGuardList guards;
+
+  guards += listener.incoming.connect([&](int fd, const std::string &, bool *accept) {
+    serverSocket = std::make_unique<RawTlsServerSocket>(rawServerCtx);
+    guards += serverSocket->disconnected.connect(onSettled);
+    serverSocket->setDescriptor(fd);
+    *accept = true;
+  });
+
+  EXPECT(listener.listen("127.0.0.1", 0));
+  uint16_t port = listener.port();
+  EXPECT(port > 0);
+
+  clientSocket->setContext(pki.client);
+  guards += clientSocket->activated.connect([&]() {
+    clientSocket->write("ping");
+    // Give the payload a tick to flush, then initiate graceful TLS disconnect().
+    Timer::single(10, [&]() { clientSocket->disconnect(); });
+  });
+  guards += clientSocket->disconnected.connect(onSettled);
+
+  int timeoutId = AbstractThread::current()->appendTimerTask(3000, [&]() {
+    timedOut = true;
+    if (waiter.waiting()) waiter.complete();
+  });
+
+  EXPECT(clientSocket->connect("127.0.0.1", port));
+  waiter.wait();
+  AbstractThread::current()->removeTimer(timeoutId);
+  guards.clear();
+
+  const bool serverGotPayload = serverSocket && serverSocket->gotPayload;
+  const bool serverGotCloseNotify = serverSocket && serverSocket->gotCloseNotify;
+
+  if (serverSocket) serverSocket->close();
+  clientSocket->close();
+  listener.close();
+
+  EXPECT_MSG(!timedOut, "TLS close_notify test timed out");
+  EXPECT_MSG(serverGotPayload, "server did not receive encrypted payload before disconnect");
+  EXPECT_MSG(serverGotCloseNotify, "server did not receive TLS close_notify alert before TCP FIN (USE_SSL_BIO_PAIR drain regression)");
+}
+
 }  // namespace
 // ============================================================================
 // main
@@ -484,6 +628,7 @@ int main(int, char **) {
     test_tls_handshake_ecdsa_and_eddsa();
     test_tls_handshake_verification_failure();
     test_socket_handshake_write_buffer_drain();
+    test_tls_shutdown_close_notify();
     tst_thread.quit();
   });
   tst_thread.start();

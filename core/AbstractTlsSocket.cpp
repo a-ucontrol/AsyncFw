@@ -73,7 +73,17 @@ bool AbstractTlsSocket::connect(const std::string &address, uint16_t port) {
 }
 
 void AbstractTlsSocket::disconnect() {
-  if (private_.ssl && state_ == State::Active) SSL_shutdown(private_.ssl);
+  if (private_.ssl && state_ == State::Active) {
+    SSL_shutdown(private_.ssl);
+#ifdef USE_SSL_BIO_PAIR
+    int _s = BIO_ctrl_pending(private_.bio);
+    if (_s > 0) {
+      std::vector<uint8_t> buf(_s);
+      _s = BIO_read(private_.bio, buf.data(), _s);
+      if (_s > 0) AbstractSocket::write_fd(buf.data(), _s);
+    }
+#endif
+  }
   AbstractSocket::disconnect();
 }
 
