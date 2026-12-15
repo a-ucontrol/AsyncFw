@@ -306,6 +306,63 @@ void test_cryptor() {
   }
 }
 
+// ============================================================================
+// 4. Coroutine coInvoke: lifetime of temporary (prvalue) arguments across suspend
+// ============================================================================
+void test_coroutine_coInvoke_prvalue_lifetime() {
+  lsNotice() << "=== Coroutine coInvoke prvalue lifetime ===";
+
+  struct TempPayload {
+    std::string data;
+    std::atomic<bool> *destroyedFlag;
+
+    TempPayload(std::string s, std::atomic<bool> *flag) : data(std::move(s)), destroyedFlag(flag) {}
+    TempPayload(const TempPayload &) = delete;
+    TempPayload(TempPayload &&) = delete;
+    ~TempPayload() {
+      if (destroyedFlag) destroyedFlag->store(true, std::memory_order_release);
+      data = "CORRUPTED_MEMORY_0000000000000000";
+    }
+  };
+
+  Instance<ThreadPool>::create("Main3Pool");
+
+  Thread driver("co-prvalue-driver");
+  driver.start();
+
+  std::atomic<bool> dtorCalledBeforeWorker {false};
+  std::atomic<bool> destroyed {false};
+  std::atomic<std::size_t> observedLen {0};
+  std::string observedStr;
+
+  const std::string expectedStr = "This is a long string exceeding SSO buffer to trigger heap allocation!";
+
+  driver.invoke([&]() {
+    auto task = [&]() -> CoroutineTask {
+      std::size_t len = co_await coInvoke([&](const TempPayload &payload) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        if (destroyed.load(std::memory_order_acquire)) dtorCalledBeforeWorker.store(true, std::memory_order_relaxed);
+        observedStr = payload.data;
+        return payload.data.size();
+      }, TempPayload(expectedStr, &destroyed));
+
+      observedLen.store(len, std::memory_order_relaxed);
+    };
+
+    CoroutineTask ct = task();
+    ct.wait();
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
+
+  EXPECT_MSG(!dtorCalledBeforeWorker.load(), "temporary argument was destroyed before worker finished reading it");
+  EXPECT_MSG(destroyed.load(), "temporary argument destructor was never called");
+  EXPECT_MSG(observedLen.load() == expectedStr.size(), "unexpected payload length: " + std::to_string(observedLen.load()));
+  EXPECT_MSG(observedStr == expectedStr, "payload content corrupted: '" + observedStr + "'");
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -314,6 +371,7 @@ int main(int, char **) {
   tstThread.invoke([&]() {
     test_http_response_parsing();
     test_http_client_post_roundtrip();
+    test_coroutine_coInvoke_prvalue_lifetime();
     tstThread.quit();
   });
   tstThread.start();

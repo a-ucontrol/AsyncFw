@@ -32,8 +32,10 @@ int main(int argc, char *argv[]) {
     resp->setMimeType("octet-stream");
     resp->setStatusCode(HttpServer::Response::StatusCode::Ok);
     resp->send();
-    _http.close();
-    if (!_tst) MainThread::exit();
+    if (!_tst) {
+      _http.close();
+      MainThread::exit();
+    }
   });
 
   if (_tst) {
