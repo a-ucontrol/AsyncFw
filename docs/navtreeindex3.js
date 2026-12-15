@@ -1,7 +1,7 @@
 var NAVTREEINDEX3 =
 {
-"structAsyncFw_1_1CoroutineTask_1_1promise__type.html":[2,0,0,19,0],
-"structAsyncFw_1_1CoroutineTask_1_1promise__type.html#a6ef8c84c53068677172b21f5e08aa0b7":[2,0,0,19,0,0],
+"structAsyncFw_1_1CoroutineTask_1_1promise__type.html":[2,0,0,20,0],
+"structAsyncFw_1_1CoroutineTask_1_1promise__type.html#a6ef8c84c53068677172b21f5e08aa0b7":[2,0,0,20,0,0],
 "structAsyncFw_1_1FunctionConnector_1_1Policy.html":[2,0,0,9,0],
 "structAsyncFw_1_1LockData.html":[2,0,0,12],
 "structAsyncFw_1_1LockData.html#a0844d740fdb993a3227bfe55cd4012ea":[2,0,0,12,3],
