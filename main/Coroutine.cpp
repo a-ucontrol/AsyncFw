@@ -19,19 +19,20 @@ struct AbstractCoroutineTask::promise_type::Private {
   bool finished = false;
   std::exception_ptr exception;
   std::mutex mutex;
-  std::coroutine_handle<promise_type> continuation;
+  std::coroutine_handle<> handle;
+  CoroutineHandle continuation;
   std::exception_ptr *continuation_exception = nullptr;
 };
 
-AbstractCoroutineTask::AbstractCoroutineTask(promise_type *p) : promise(p) {
+AbstractCoroutineTask::AbstractCoroutineTask(promise_type *p, std::coroutine_handle<> h) : promise(p) {
   p->private_.task = this;
+  p->private_.handle = h;
   lsTrace();
 }
 
 AbstractCoroutineTask::~AbstractCoroutineTask() {
-  std::coroutine_handle<promise_type> h = std::coroutine_handle<promise_type>::from_promise(*promise);
-  if (h.promise().private_.finished) h.destroy();
-  else { h.promise().private_.task = nullptr; }
+  if (promise->private_.finished) promise->private_.handle.destroy();
+  else promise->private_.task = nullptr;
   lsTrace();
 }
 
@@ -40,7 +41,7 @@ void AbstractCoroutineTask::wait() {
   if (promise->private_.exception) std::rethrow_exception(promise->private_.exception);
 }
 
-void AbstractCoroutineTask::setContinuation(std::coroutine_handle<promise_type> h, std::exception_ptr *e) const {
+void AbstractCoroutineTask::setContinuation(CoroutineHandle h, std::exception_ptr *e) const {
   bool done = false;
   {
     std::lock_guard<std::mutex> lock(promise->private_.mutex);
@@ -69,7 +70,7 @@ AbstractCoroutineTask::promise_type::~promise_type() {
 std::suspend_never AbstractCoroutineTask::promise_type::initial_suspend() noexcept { return {}; }
 
 std::suspend_always AbstractCoroutineTask::promise_type::final_suspend() noexcept {
-  std::coroutine_handle<promise_type> _h;
+  CoroutineHandle _h;
   {  //lock scope
     std::lock_guard<std::mutex> lock(private_.mutex);
     private_.finished = true;
@@ -78,7 +79,7 @@ std::suspend_always AbstractCoroutineTask::promise_type::final_suspend() noexcep
   }
   if (private_.waiter.waiting()) private_.waiter.complete();
   if (_h) _h.promise().resume_queued();
-  if (!private_.task) private_.thread->invoke([this]() { std::coroutine_handle<promise_type>::from_promise(*this).destroy(); });
+  if (!private_.task) private_.thread->invoke([h = private_.handle]() { h.destroy(); });
   return {};
 }
 
@@ -88,5 +89,5 @@ void AbstractCoroutineTask::promise_type::unhandled_exception() {
 }
 
 void AbstractCoroutineTask::promise_type::resume_queued() {
-  private_.thread->invoke([this]() { std::coroutine_handle<promise_type>::from_promise(*this).resume(); });
+  private_.thread->invoke([h = private_.handle]() { h.resume(); });
 }

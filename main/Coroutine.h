@@ -17,6 +17,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 namespace AsyncFw {
 template <typename>
 struct CoroutineAwait;
+struct CoroutineHandle;
 /** @struct AbstractCoroutineTask Coroutine.h <AsyncFw/Coroutine> @brief Base class representing a coroutine task that can be suspended and resumed.
 @details Manages the C++20 coroutine state, holds the underlying handle, and orchestrates the lifecycle via its internal promise_type. */
 struct AbstractCoroutineTask {
@@ -43,20 +44,38 @@ struct AbstractCoroutineTask {
   void wait();
 
 protected:
-  AbstractCoroutineTask(promise_type *);
+  AbstractCoroutineTask(promise_type *, std::coroutine_handle<>);  //!!! std::coroutine_handle<> -> CoroutineHandle ???
   AbstractCoroutineTask(const AbstractCoroutineTask &) = delete;
   AbstractCoroutineTask &operator=(const AbstractCoroutineTask &) = delete;
-  void setContinuation(std::coroutine_handle<promise_type>, std::exception_ptr *) const;
+  void setContinuation(CoroutineHandle, std::exception_ptr *) const;
   template <typename R>
   CoroutineAwait<R> coAwait() const;
   promise_type *promise;
+};
+
+/** @struct CoroutineHandle Coroutine.h <AsyncFw/Coroutine> @brief Type-erased coroutine handle carrying both the raw frame handle and the base promise pointer. */
+struct CoroutineHandle {
+  CoroutineHandle(std::coroutine_handle<> h = nullptr) noexcept : handle_(h) {}
+  template <typename P>
+    requires std::is_base_of_v<AbstractCoroutineTask::promise_type, P>
+  CoroutineHandle(std::coroutine_handle<P> h) noexcept : handle_(h), promise_(&h.promise()) {}
+  explicit operator bool() const noexcept { return static_cast<bool>(handle_); }
+  bool operator==(const CoroutineHandle &) const noexcept = default;
+  void resume() const { handle_.resume(); }
+  void destroy() const { handle_.destroy(); }
+  AbstractCoroutineTask::promise_type &promise() const noexcept { return *promise_; }
+  std::coroutine_handle<> handle() const noexcept { return handle_; }
+
+private:
+  std::coroutine_handle<> handle_;
+  AbstractCoroutineTask::promise_type *promise_ = nullptr;
 };
 
 /** @struct CoroutineTask Coroutine.h <AsyncFw/Coroutine> @brief A class representing a coroutine task that can be suspended and resumed, optionally returning a value of type T. */
 template <typename T = void>
 struct CoroutineTask : public AbstractCoroutineTask {
   struct promise_type : public AbstractCoroutineTask::promise_type {
-    CoroutineTask get_return_object() { return CoroutineTask(this); }
+    CoroutineTask get_return_object() { return CoroutineTask(this, std::coroutine_handle<promise_type>::from_promise(*this)); }
     template <typename U>
     void return_value(U &&v) {
       setData(T(std::forward<U>(v)));
@@ -73,14 +92,12 @@ struct CoroutineTask : public AbstractCoroutineTask {
 template <>
 struct CoroutineTask<void> : public AbstractCoroutineTask {
   struct promise_type : public AbstractCoroutineTask::promise_type {
-    CoroutineTask<void> get_return_object() { return CoroutineTask<void>(this); }
+    CoroutineTask<void> get_return_object() { return CoroutineTask<void>(this, std::coroutine_handle<promise_type>::from_promise(*this)); }
     void return_void() {}
   };
   using AbstractCoroutineTask::AbstractCoroutineTask;
   CoroutineAwait<void> operator co_await() const;
 };
-
-using CoroutineHandle = std::coroutine_handle<AbstractCoroutineTask::promise_type>;
 
 /** @struct CoroutineAwait Coroutine.h <AsyncFw/Coroutine> @brief Generic awaiter for wrapping asynchronous triggers or callback-based APIs into co_await. @tparam R The return type yielded by co_await */
 template <typename R>
@@ -94,10 +111,9 @@ struct CoroutineAwait {
   virtual ~CoroutineAwait() {
     if (f_) delete f_;
   }
-  template <typename P>
-  void await_suspend(std::coroutine_handle<P> h) const noexcept {
-    h_ = CoroutineHandle::from_promise(h.promise());
-    if (f_) (*f_)(h_);
+  void await_suspend(CoroutineHandle h) const noexcept {
+    h_ = h;
+    if (f_) (*f_)(h);
   }
   bool await_ready() const noexcept { return false; }
   R await_resume() const {
@@ -159,10 +175,8 @@ public:
   ~CoroutineInvokeAwait() { delete f_; }
   CoroutineInvokeAwait(const CoroutineInvokeAwait &) = delete;
   CoroutineInvokeAwait &operator=(const CoroutineInvokeAwait &) = delete;
-
-  template <typename P>
-  void await_suspend(std::coroutine_handle<P> h) const noexcept {
-    h_ = CoroutineHandle::from_promise(h.promise());
+  void await_suspend(CoroutineHandle h) const noexcept {
+    h_ = h;
     ThreadPool::async(t_ ? t_ : ThreadPool::instance()->getThread(), [this]() {
       try {
         if constexpr (std::is_void_v<R>) {

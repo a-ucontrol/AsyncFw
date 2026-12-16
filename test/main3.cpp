@@ -15,6 +15,29 @@
 
 using namespace AsyncFw;
 
+struct ForeignPromise {
+  struct FinalAwaiter {
+    bool await_ready() noexcept { return false; }
+    void await_suspend(std::coroutine_handle<>) noexcept {}
+    void await_resume() noexcept {}
+  };
+  void get_return_object() {}
+  std::suspend_never initial_suspend() noexcept { return {}; }
+  FinalAwaiter final_suspend() noexcept { return {}; }
+  void return_void() {}
+  void unhandled_exception() {}
+};
+
+static_assert(std::is_default_constructible_v<AsyncFw::CoroutineHandle>);
+static_assert(std::is_constructible_v<AsyncFw::CoroutineHandle, std::nullptr_t>);
+static_assert(std::is_trivially_copyable_v<AsyncFw::CoroutineHandle>);
+static_assert(std::equality_comparable<AsyncFw::CoroutineHandle>);
+static_assert(std::is_constructible_v<AsyncFw::CoroutineHandle, std::coroutine_handle<AsyncFw::AbstractCoroutineTask::promise_type>>);
+static_assert(std::is_constructible_v<AsyncFw::CoroutineHandle, std::coroutine_handle<AsyncFw::CoroutineTask<int>::promise_type>>);
+static_assert(std::is_constructible_v<AsyncFw::CoroutineHandle, std::coroutine_handle<AsyncFw::CoroutineTask<void>::promise_type>>);
+static_assert(std::is_constructible_v<AsyncFw::CoroutineHandle, std::coroutine_handle<>>);
+static_assert(std::is_constructible_v<AsyncFw::CoroutineHandle, std::coroutine_handle<ForeignPromise>>);
+
 namespace {
 
 void log_output(const LogStream::Message &message, uint8_t flags) {
@@ -895,6 +918,111 @@ void test_coroutine_coInvoke_member_and_signatures() {
   EXPECT_MSG(resumedThread == &driver, "coroutine did not resume on driver thread");
 }
 
+// ============================================================================
+// 9. Polymorphic promise_type with non-zero base offset (regression for UB in
+//    std::coroutine_handle<BasePromise>::from_promise)
+// ============================================================================
+struct PromisePrefix {
+  uint64_t guard[4] = {0xDEADBEEFCAFEBABEULL, 0x1122334455667788ULL, 0x99AABBCCDDEEFF00ULL, 0x0123456789ABCDEFULL};
+  bool intact() const noexcept { return guard[0] == 0xDEADBEEFCAFEBABEULL && guard[1] == 0x1122334455667788ULL && guard[2] == 0x99AABBCCDDEEFF00ULL && guard[3] == 0x0123456789ABCDEFULL; }
+};
+
+struct CustomOffsetTask : public AbstractCoroutineTask {
+  struct promise_type : PromisePrefix, AbstractCoroutineTask::promise_type {
+    CustomOffsetTask get_return_object() { return CustomOffsetTask(this, std::coroutine_handle<promise_type>::from_promise(*this)); }
+    void return_value(int v) { setData(v); }
+  };
+
+  using AbstractCoroutineTask::AbstractCoroutineTask;
+
+  int wait() {
+    AbstractCoroutineTask::wait();
+    return std::any_cast<int>(promise->data());
+  }
+
+  CoroutineAwait<int> operator co_await() const { return coAwait<int>(); }
+};
+
+void test_coroutine_custom_offset_promise() {
+  lsNotice() << "=== Coroutine custom promise_type with non-zero base offset ===";
+
+  Instance<ThreadPool>::create("Main3OffsetPromisePool");
+
+  Thread driver("co-offset-driver");
+  driver.start();
+
+  bool prefixIntactBeforeAwait = false;
+  bool prefixIntactAfterTimeout = false;
+  bool prefixIntactAfterInvoke = false;
+  bool prefixIntactInNested = false;
+  int directResult = 0;
+  int nestedResult = 0;
+  bool fireAndForgetDestroyed = false;
+
+  driver.invoke([&]() {
+    // 1. Direct CustomOffsetTask exercising coTimeout + coInvoke + wait()
+    auto leafCustom = [&](int baseVal) -> CustomOffsetTask {
+      auto checkPrefix = []() -> CoroutineAwait<bool> {
+        return CoroutineAwait<bool>([](CoroutineHandle h) {
+          auto *fullPromise = static_cast<CustomOffsetTask::promise_type *>(&h.promise());
+          h.promise().setData(fullPromise->intact());
+          h.resume();
+        });
+      };
+
+      prefixIntactBeforeAwait = co_await checkPrefix();
+
+      co_await coTimeout(10);
+      prefixIntactAfterTimeout = co_await checkPrefix();
+
+      int computed = co_await coInvoke([baseVal]() { return baseVal + 100; });
+      prefixIntactAfterInvoke = co_await checkPrefix();
+
+      co_return computed;
+    };
+
+    directResult = leafCustom(23).wait();
+
+    // 2. Standard CoroutineTask awaiting CustomOffsetTask (exercises setContinuation + resume_queued)
+    auto outerStandard = [&]() -> CoroutineTask<int> {
+      int v = co_await leafCustom(50);
+      prefixIntactInNested = prefixIntactAfterInvoke;
+      co_return v * 2;
+    };
+
+    nestedResult = outerStandard().wait();
+
+    // 3. Fire-and-forget CustomOffsetTask (exercises final_suspend async handle.destroy())
+    struct DtorFlag {
+      bool *flag;
+      ~DtorFlag() { *flag = true; }
+    };
+
+    AbstractThread::Waiter waiter;
+    auto detachedCustom = [&]() -> CustomOffsetTask {
+      DtorFlag dtor {&fireAndForgetDestroyed};
+      co_await coTimeout(10);
+      Timer::single(10, [&waiter]() { waiter.complete(); });
+      co_return 7;
+    };
+
+    detachedCustom();
+    waiter.wait();
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
+
+  EXPECT_MSG(prefixIntactBeforeAwait, "PromisePrefix corrupted before await");
+  EXPECT_MSG(prefixIntactAfterTimeout, "PromisePrefix corrupted after coTimeout");
+  EXPECT_MSG(prefixIntactAfterInvoke, "PromisePrefix corrupted after coInvoke");
+  EXPECT_MSG(prefixIntactInNested, "PromisePrefix corrupted in nested co_await");
+  EXPECT_MSG(directResult == 123, "unexpected directResult=" + std::to_string(directResult) + " (expected 123)");
+  EXPECT_MSG(nestedResult == 300, "unexpected nestedResult=" + std::to_string(nestedResult) + " (expected 300)");
+  EXPECT_MSG(fireAndForgetDestroyed, "detached CustomOffsetTask frame was not destroyed");
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -909,6 +1037,7 @@ int main(int, char **) {
     test_coroutine_multilevel_chain();
     test_timer_coTimeout_and_destroy();
     test_coroutine_coInvoke_member_and_signatures();
+    test_coroutine_custom_offset_promise();
     tstThread.quit();
   });
   tstThread.start();
