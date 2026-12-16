@@ -12,8 +12,8 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 using namespace AsyncFw;
 
-struct CoroutineTask::promise_type::Private {
-  CoroutineTask *task;
+struct AbstractCoroutineTask::promise_type::Private {
+  AbstractCoroutineTask *task;
   AbstractThread *thread;
   AbstractThread::Waiter waiter;
   bool finished = false;
@@ -23,56 +23,52 @@ struct CoroutineTask::promise_type::Private {
   std::exception_ptr *continuation_exception = nullptr;
 };
 
-CoroutineTask::CoroutineTask(promise_type *p) : promise(p) {
+AbstractCoroutineTask::AbstractCoroutineTask(promise_type *p) : promise(p) {
   p->private_.task = this;
   lsTrace();
 }
 
-CoroutineTask::~CoroutineTask() {
+AbstractCoroutineTask::~AbstractCoroutineTask() {
   std::coroutine_handle<promise_type> h = std::coroutine_handle<promise_type>::from_promise(*promise);
   if (h.promise().private_.finished) h.destroy();
   else { h.promise().private_.task = nullptr; }
   lsTrace();
 }
 
-void CoroutineTask::wait() {
+void AbstractCoroutineTask::wait() {
   if (!promise->private_.finished) promise->private_.waiter.wait();
   if (promise->private_.exception) std::rethrow_exception(promise->private_.exception);
 }
 
-CoroutineAwait<void> CoroutineTask::operator co_await() const {
-  return CoroutineAwait<void>([p = promise](CoroutineHandle h, std::exception_ptr *e) {
-    bool done = false;
-    {
-      std::lock_guard<std::mutex> lock(p->private_.mutex);
-      if (p->private_.finished) done = true;
-      else {
-        p->private_.continuation = h;
-        p->private_.continuation_exception = e;
-      }
+void AbstractCoroutineTask::setContinuation(std::coroutine_handle<promise_type> h, std::exception_ptr *e) const {
+  bool done = false;
+  {
+    std::lock_guard<std::mutex> lock(promise->private_.mutex);
+    if (promise->private_.finished) done = true;
+    else {
+      promise->private_.continuation = h;
+      promise->private_.continuation_exception = e;
     }
-    if (done) {
-      *e = p->private_.exception;
-      h.resume();
-    }
-  });
+  }
+  if (done) {
+    *e = promise->private_.exception;
+    h.resume();
+  }
 }
 
-CoroutineTask::promise_type::promise_type() : private_(*new Private) {
+AbstractCoroutineTask::promise_type::promise_type() : private_(*new Private) {
   private_.thread = AbstractThread::current();
   lsTrace();
 }
 
-CoroutineTask::promise_type::~promise_type() {
+AbstractCoroutineTask::promise_type::~promise_type() {
   delete &private_;
   lsTrace();
 }
 
-CoroutineTask CoroutineTask::promise_type::get_return_object() { return CoroutineTask(this); }
+std::suspend_never AbstractCoroutineTask::promise_type::initial_suspend() noexcept { return {}; }
 
-std::suspend_never CoroutineTask::promise_type::initial_suspend() noexcept { return {}; }
-
-std::suspend_always CoroutineTask::promise_type::final_suspend() noexcept {
+std::suspend_always AbstractCoroutineTask::promise_type::final_suspend() noexcept {
   std::coroutine_handle<promise_type> _h;
   {  //lock scope
     std::lock_guard<std::mutex> lock(private_.mutex);
@@ -86,11 +82,11 @@ std::suspend_always CoroutineTask::promise_type::final_suspend() noexcept {
   return {};
 }
 
-void CoroutineTask::promise_type::unhandled_exception() {
+void AbstractCoroutineTask::promise_type::unhandled_exception() {
   private_.exception = std::current_exception();
   lsTrace();
 }
 
-void CoroutineTask::promise_type::resume_queued() {
+void AbstractCoroutineTask::promise_type::resume_queued() {
   private_.thread->invoke([this]() { std::coroutine_handle<promise_type>::from_promise(*this).resume(); });
 }

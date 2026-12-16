@@ -127,7 +127,7 @@ int main(int, char **) {
   TlsEchoSocket client;
   client.setContext(cliCtx);
 
-  auto clientTask = [&client]() -> AsyncFw::CoroutineTask {
+  auto clientTask = [&client]() -> AsyncFw::CoroutineTask<> {
     co_await client.coConnect("127.0.0.1", 10443);
     if (client.error() != AsyncFw::AbstractSocket::None) {
       AsyncFw::MainThread::exit(-1);

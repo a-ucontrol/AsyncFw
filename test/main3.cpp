@@ -338,7 +338,7 @@ void test_coroutine_coInvoke_prvalue_lifetime() {
   const std::string expectedStr = "This is a long string exceeding SSO buffer to trigger heap allocation!";
 
   driver.invoke([&]() {
-    auto task = [&]() -> CoroutineTask {
+    auto task = [&]() -> CoroutineTask<> {
       std::size_t len = co_await coInvoke([&](const TempPayload &payload) {
         std::this_thread::sleep_for(std::chrono::milliseconds(20));
         if (destroyed.load(std::memory_order_acquire)) dtorCalledBeforeWorker.store(true, std::memory_order_relaxed);
@@ -391,7 +391,7 @@ void test_coroutine_exception_propagation() {
   driver.invoke([&]() {
     // 1. Exception thrown inside coInvoke on ThreadPool and caught inside coroutine
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         try {
           int v = co_await coInvoke([]() -> int { throw std::runtime_error("pool-boom"); });
           (void)v;
@@ -405,7 +405,7 @@ void test_coroutine_exception_propagation() {
 
     // 2. Exception thrown inside coInvoke on explicit Thread (void return) and caught inside coroutine
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         try {
           co_await coInvoke(&worker, []() { throw std::logic_error("worker-void-boom"); });
         } catch (const std::logic_error &e) {
@@ -418,7 +418,7 @@ void test_coroutine_exception_propagation() {
 
     // 3. Uncaught exception inside coroutine after co_await -> rethrown from CoroutineTask::wait()
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         int base = co_await coInvoke(&worker, []() -> int { return 10; });
         if (base == 10) throw std::runtime_error("uncaught-after-await");
       };
@@ -433,7 +433,7 @@ void test_coroutine_exception_propagation() {
 
     // 4. Synchronous exception before first suspension point -> rethrown from CoroutineTask::wait()
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         if (true) throw std::invalid_argument("sync-before-suspend");
         co_await coInvoke([]() {});
       };
@@ -448,7 +448,7 @@ void test_coroutine_exception_propagation() {
 
     // 5. Exception from coInvoke propagated out of coroutine through wait()
     {
-      auto task = [&]() -> CoroutineTask { (void)co_await coInvoke(&worker, []() -> int { throw std::runtime_error("rethrow-via-wait"); }); };
+      auto task = [&]() -> CoroutineTask<> { (void)co_await coInvoke(&worker, []() -> int { throw std::runtime_error("rethrow-via-wait"); }); };
       CoroutineTask ct = task();
       try {
         ct.wait();
@@ -504,7 +504,7 @@ void test_coroutine_exceptions_and_nested_await() {
   driver.invoke([&]() {
     // 1. Exception thrown inside coInvoke on ThreadPool and caught inside coroutine
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         try {
           int v = co_await coInvoke([]() -> int { throw std::runtime_error("pool-boom"); });
           (void)v;
@@ -518,7 +518,7 @@ void test_coroutine_exceptions_and_nested_await() {
 
     // 2. Exception thrown inside coInvoke on explicit Thread (void return) and caught inside coroutine
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         try {
           co_await coInvoke(&worker, []() { throw std::logic_error("worker-void-boom"); });
         } catch (const std::logic_error &e) {
@@ -531,7 +531,7 @@ void test_coroutine_exceptions_and_nested_await() {
 
     // 3. Uncaught exception inside coroutine after co_await -> rethrown from CoroutineTask::wait()
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         int base = co_await coInvoke(&worker, []() -> int { return 10; });
         if (base == 10) throw std::runtime_error("uncaught-after-await");
       };
@@ -546,7 +546,7 @@ void test_coroutine_exceptions_and_nested_await() {
 
     // 4. Synchronous exception before first suspension point -> rethrown from CoroutineTask::wait()
     {
-      auto task = [&]() -> CoroutineTask {
+      auto task = [&]() -> CoroutineTask<> {
         if (true) throw std::invalid_argument("sync-before-suspend");
         co_await coInvoke([]() {});
       };
@@ -561,12 +561,12 @@ void test_coroutine_exceptions_and_nested_await() {
 
     // 5. Nested co_await CoroutineTask chain + exception propagation across nested coroutines
     {
-      auto syncChild = [](bool shouldThrow) -> CoroutineTask {
+      auto syncChild = [](bool shouldThrow) -> CoroutineTask<> {
         if (shouldThrow) throw std::logic_error("nested-sync-boom");
         co_return;
       };
 
-      auto leafWorker = [&worker](bool shouldThrow) -> CoroutineTask {
+      auto leafWorker = [&worker](bool shouldThrow) -> CoroutineTask<> {
         int val = co_await coInvoke(&worker, [shouldThrow]() -> int {
           std::this_thread::sleep_for(std::chrono::milliseconds(5));
           if (shouldThrow) throw std::runtime_error("nested-worker-boom");
@@ -575,12 +575,12 @@ void test_coroutine_exceptions_and_nested_await() {
         EXPECT(val == 42);
       };
 
-      auto middlePipeline = [&](bool failInWorker) -> CoroutineTask {
+      auto middlePipeline = [&](bool failInWorker) -> CoroutineTask<> {
         co_await syncChild(false);
         co_await leafWorker(failInWorker);
       };
 
-      auto root = [&]() -> CoroutineTask {
+      auto root = [&]() -> CoroutineTask<> {
         // Normal nested chain
         co_await middlePipeline(false);
         nestedChainOk = true;

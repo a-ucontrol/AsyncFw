@@ -16,7 +16,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 using namespace AsyncFw;
 
-CoroutineTask task(uint64_t &end, int _ms) {
+CoroutineTask<> task(uint64_t &end, int _ms) {
   logDebug() << "task started";
   co_await CoroutineAwait<void>([&end, &_ms](CoroutineHandle _h) {
     ThreadPool::async([&_ms]() {

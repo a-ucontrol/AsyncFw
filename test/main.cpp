@@ -16,7 +16,6 @@
 //     any later invokeTask() would silently return false.
 //
 
-#include <cstring>
 #include <set>
 #ifndef _WIN32
   #include <pthread.h>
@@ -344,7 +343,7 @@ void test_threadpool_getthread_with_log_on_owner() {
 void test_coroutine_basic_suspend_resume() {
   std::atomic<int> steps {0};
 
-  auto coro = [&]() -> CoroutineTask {
+  auto coro = [&]() -> CoroutineTask<> {
     ++steps;
     co_await CoroutineAwait<void>([](CoroutineHandle h) {
       h.resume();  // resume immediately, still inside await_suspend
@@ -367,7 +366,7 @@ void test_coroutine_wait_blocks_until_done() {
   std::atomic<bool> waitReturned {false};
 
   t.invoke([&]() {
-    auto coro = [&]() -> CoroutineTask {
+    auto coro = [&]() -> CoroutineTask<> {
       co_await CoroutineAwait<void>([](CoroutineHandle h) { Timer::single(20, [h]() { h.resume(); }); });
       completed = true;
     };
@@ -391,7 +390,7 @@ void test_coroutine_coInvoke_returns_value() {
   std::atomic<bool> finished {false};
 
   t.invoke([&]() {
-    auto coro = [&]() -> CoroutineTask {
+    auto coro = [&]() -> CoroutineTask<> {
       int r = co_await coInvoke([]() -> int { return 42; });
       result = r;
       finished = true;
@@ -412,7 +411,7 @@ void test_coroutine_coInvoke_void() {
   std::atomic<bool> finished {false};
 
   t.invoke([&]() {
-    auto coro = [&]() -> CoroutineTask {
+    auto coro = [&]() -> CoroutineTask<> {
       co_await coInvoke([&]() { ranCallable = true; });
       finished = true;
     };
@@ -989,7 +988,7 @@ void test_coroutine_coInvoke_pool_lvalue_tst() {
     Thread driver("co-pool-lv");
     driver.start();
     driver.invoke([&]() {
-      auto coro = [&]() -> CoroutineTask {
+      auto coro = [&]() -> CoroutineTask<> {
         TST arg {7};
         int c0 = TST::copies_.load();
         int m0 = TST::moves_.load();
@@ -1026,7 +1025,7 @@ void test_coroutine_coInvoke_pool_xvalue_tst() {
     Thread driver("co-pool-xv");
     driver.start();
     driver.invoke([&]() {
-      auto coro = [&]() -> CoroutineTask {
+      auto coro = [&]() -> CoroutineTask<> {
         TST arg {7};
         int c0 = TST::copies_.load();
         int m0 = TST::moves_.load();
@@ -1067,7 +1066,7 @@ void test_coroutine_coInvoke_thread_lvalue_tst() {
     Thread driver("co-driver-lv");
     driver.start();
     driver.invoke([&]() {
-      auto coro = [&]() -> CoroutineTask {
+      auto coro = [&]() -> CoroutineTask<> {
         TST arg {7};
         int c0 = TST::copies_.load();
         int m0 = TST::moves_.load();
@@ -1106,7 +1105,7 @@ void test_coroutine_coInvoke_thread_xvalue_tst() {
     Thread driver("co-driver-xv");
     driver.start();
     driver.invoke([&]() {
-      auto coro = [&]() -> CoroutineTask {
+      auto coro = [&]() -> CoroutineTask<> {
         TST arg {7};
         int c0 = TST::copies_.load();
         int m0 = TST::moves_.load();
@@ -1142,7 +1141,7 @@ void test_coroutine_coInvoke_returns_tst() {
     Thread driver("co-return-tst");
     driver.start();
     driver.invoke([&]() {
-      auto coro = [&]() -> CoroutineTask {
+      auto coro = [&]() -> CoroutineTask<> {
         TST r = co_await coInvoke([]() -> TST { return TST {42}; });
         resultVal = r.val;
         finished = true;
@@ -1169,7 +1168,7 @@ void test_coroutine_coInvoke_lambda_capture_tst() {
     Thread driver("co-cap-tst");
     driver.start();
     driver.invoke([&]() {
-      auto coro = [&]() -> CoroutineTask {
+      auto coro = [&]() -> CoroutineTask<> {
         TST cap {111};
         auto lambda = [&, cap](TST t) {
           captureSeenVal = cap.val;

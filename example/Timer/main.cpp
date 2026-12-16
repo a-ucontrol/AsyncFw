@@ -10,7 +10,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include <AsyncFw/Timer>
 #include <AsyncFw/LogStream>
 
-AsyncFw::CoroutineTask task(AsyncFw::Timer *timer) {
+AsyncFw::CoroutineTask<> task(AsyncFw::Timer *timer) {
   lsDebug() << "coro task - 1";
   co_await timer->coTimeout(10);
   lsDebug() << "coro task - 2";

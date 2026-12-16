@@ -31,7 +31,7 @@ public:
   }
 };
 
-CoroutineTask task() {
+CoroutineTask<> task() {
   Thread _thread = Thread("CoroutineInvokeAwait");
   _thread.start();
 
