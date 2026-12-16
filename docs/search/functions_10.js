@@ -20,7 +20,7 @@ var searchData=
   ['requestinterrupt_17',['requestInterrupt',['../classAsyncFw_1_1AbstractThread.html#a16affc1626e26d18cc2d9eab21315591',1,'AsyncFw::AbstractThread']]],
   ['resolve_18',['resolve',['../classAsyncFw_1_1AddressResolver.html#a80b4997bc86ba13a75bced6f3bd261bf',1,'AsyncFw::AddressResolver']]],
   ['response_19',['response',['../classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c',1,'AsyncFw::HttpServer::Request']]],
-  ['resume_5fqueued_20',['resume_queued',['../structAsyncFw_1_1CoroutineTask_1_1promise__type.html#a6ef8c84c53068677172b21f5e08aa0b7',1,'AsyncFw::CoroutineTask::promise_type']]],
+  ['resume_5fqueued_20',['resume_queued',['../structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html#aed88bbde0ea7538db209056c57915d38',1,'AsyncFw::AbstractCoroutineTask::promise_type']]],
   ['rrd_21',['Rrd',['../classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1',1,'AsyncFw::Rrd::Rrd(int, int, int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#a98c7829cc6177c80245cf95095deb3ba',1,'AsyncFw::Rrd::Rrd(int, int, int)'],['../classAsyncFw_1_1Rrd.html#aaea6a63444ab427f801be34f26d930d5',1,'AsyncFw::Rrd::Rrd(int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#aa54ae298c96e9efe88b644931b12f734',1,'AsyncFw::Rrd::Rrd(int)']]],
   ['rrdclient_22',['RrdClient',['../classAsyncFw_1_1RrdClient.html#a99c8606f7788c0ab1d468b61b4de9adf',1,'AsyncFw::RrdClient']]],
   ['rrditemfrommessage_23',['rrdItemFromMessage',['../classAsyncFw_1_1Log.html#a36128876c58bc05a4b8ec59144abdaa1',1,'AsyncFw::Log']]],

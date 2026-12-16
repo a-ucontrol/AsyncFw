@@ -146,7 +146,7 @@ Public Attributes</h2></td></tr>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/Timer&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/LogStream&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask</a> task(<a class="code hl_class" href="classAsyncFw_1_1Timer.html">AsyncFw::Timer</a> *timer) {</div>
+<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask&lt;&gt;</a> task(<a class="code hl_class" href="classAsyncFw_1_1Timer.html">AsyncFw::Timer</a> *timer) {</div>
 <div class="line">  lsDebug() &lt;&lt; <span class="stringliteral">&quot;coro task - 1&quot;</span>;</div>
 <div class="line">  <span class="keyword">co_await</span> timer-&gt;<a class="code hl_function" href="#aad1874fc8c5f41c278e4e4de81609e54">coTimeout</a>(10);</div>
 <div class="line">  lsDebug() &lt;&lt; <span class="stringliteral">&quot;coro task - 2&quot;</span>;</div>

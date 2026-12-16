@@ -1,0 +1,7 @@
+<map id="AsyncFw::AbstractCoroutineTask" name="AsyncFw::AbstractCoroutineTask">
+<area shape="rect" id="Node000001" title="Base class representing a coroutine task that can be suspended and resumed." alt="" coords="5,196,223,223"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html" title="Base promise type object required by the C++20 coroutine standard." alt="" coords="19,81,209,124"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,138,117,196,111,194,112,141"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="46,5,182,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,45,117,82,111,81,113,50"/>
+</map>

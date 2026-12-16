@@ -1,7 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classAsyncFw_1_1AbstractLog.html" title="The AbstractLog class provides the core thread&#45;safe infrastructure for log management and duplicate r..." alt="" coords="5,5,160,32"/>
-<area shape="rect" id="Node000001" href="$classAsyncFw_1_1Log.html" title="Asynchronous log manager with circular database (Rrd) backend and duplicate compression." alt="" coords="208,31,313,57"/>
-<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="175,29,210,36,204,37,175,35"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1Rrd.html" title="A high&#45;performance circular database engine (Round&#45;Robin Database) for time&#45;series and structural dat..." alt="" coords="30,56,135,83"/>
-<area shape="poly" id="edge4_Node000002_Node000001" title=" " alt="" coords="150,57,210,51,205,52,151,62"/>
+<area shape="rect" id="Node000000" href="$classAsyncFw_1_1AbstractInstance.html" title="Abstract base class for global default service providers and managed instances." alt="" coords="5,43,189,69"/>
+<area shape="rect" id="Node000001" href="$classAsyncFw_1_1Instance.html" title=" " alt="" coords="249,5,391,48"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="204,39,251,35,245,37,205,45"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1Instance.html" title="A template&#45;based global registry wrapper for managing application&#45;wide default objects (Global Defaul..." alt="" coords="237,72,403,99"/>
+<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="204,67,239,74,233,74,204,73"/>
 </map>

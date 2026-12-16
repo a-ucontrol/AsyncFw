@@ -111,17 +111,18 @@ template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a4d08ba451967f5617e310f2130213330 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><b>CoroutineAwait</b> (T f)</td></tr>
 <tr class="memitem:a0814a7325b37fda7ad86dcba2033f916" id="r_a0814a7325b37fda7ad86dcba2033f916"><td class="memItemLeft"><a id="a0814a7325b37fda7ad86dcba2033f916" name="a0814a7325b37fda7ad86dcba2033f916"></a>
 &#160;</td><td class="memItemRight"><b>CoroutineAwait</b> (CoroutineAwait &amp;&amp;)=delete</td></tr>
-<tr class="memitem:a0e468d3442798331e72ed85933b49798" id="r_a0e468d3442798331e72ed85933b49798"><td class="memItemLeft"><a id="a0e468d3442798331e72ed85933b49798" name="a0e468d3442798331e72ed85933b49798"></a>
-virtual void&#160;</td><td class="memItemRight"><b>await_suspend</b> (CoroutineHandle h) const noexcept</td></tr>
-<tr class="memitem:a723fc6d804c407947f8c28fe97f27f61" id="r_a723fc6d804c407947f8c28fe97f27f61"><td class="memItemLeft"><a id="a723fc6d804c407947f8c28fe97f27f61" name="a723fc6d804c407947f8c28fe97f27f61"></a>
-virtual bool&#160;</td><td class="memItemRight"><b>await_ready</b> () const noexcept</td></tr>
-<tr class="memitem:a5bbca9e18340ca7b409993aa970c5fb6" id="r_a5bbca9e18340ca7b409993aa970c5fb6"><td class="memItemLeft"><a id="a5bbca9e18340ca7b409993aa970c5fb6" name="a5bbca9e18340ca7b409993aa970c5fb6"></a>
-virtual R&#160;</td><td class="memItemRight"><b>await_resume</b> () const</td></tr>
+<tr class="memitem:a65b8b479601c1cec2a4b20a014ad66ad" id="r_a65b8b479601c1cec2a4b20a014ad66ad"><td class="memTemplParams" colspan="2"><a id="a65b8b479601c1cec2a4b20a014ad66ad" name="a65b8b479601c1cec2a4b20a014ad66ad"></a>
+template&lt;typename P&gt; </td></tr>
+<tr class="memitem:a65b8b479601c1cec2a4b20a014ad66ad template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>await_suspend</b> (std::coroutine_handle&lt; P &gt; h) const noexcept</td></tr>
+<tr class="memitem:adbb86b4cf04f5a668a4b6d1c2a79e9dc" id="r_adbb86b4cf04f5a668a4b6d1c2a79e9dc"><td class="memItemLeft"><a id="adbb86b4cf04f5a668a4b6d1c2a79e9dc" name="adbb86b4cf04f5a668a4b6d1c2a79e9dc"></a>
+bool&#160;</td><td class="memItemRight"><b>await_ready</b> () const noexcept</td></tr>
+<tr class="memitem:aa79984c89cc1fd38dbf62a9788a2d47e" id="r_aa79984c89cc1fd38dbf62a9788a2d47e"><td class="memItemLeft"><a id="aa79984c89cc1fd38dbf62a9788a2d47e" name="aa79984c89cc1fd38dbf62a9788a2d47e"></a>
+R&#160;</td><td class="memItemRight"><b>await_resume</b> () const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
-<tr class="memitem:aecf316705b67c35bdea64933b7113517" id="r_aecf316705b67c35bdea64933b7113517"><td class="memItemLeft"><a id="aecf316705b67c35bdea64933b7113517" name="aecf316705b67c35bdea64933b7113517"></a>
-struct&#160;</td><td class="memItemRight"><b>CoroutineTask</b></td></tr>
+<tr class="memitem:a35ce17de8fd3fb28ec6b41ee58c6c211" id="r_a35ce17de8fd3fb28ec6b41ee58c6c211"><td class="memItemLeft"><a id="a35ce17de8fd3fb28ec6b41ee58c6c211" name="a35ce17de8fd3fb28ec6b41ee58c6c211"></a>
+struct&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename R&gt;<br />

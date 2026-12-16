@@ -1,5 +1,8 @@
 var hierarchy =
 [
+    [ "AsyncFw::AbstractCoroutineTask", "structAsyncFw_1_1AbstractCoroutineTask.html", [
+      [ "AsyncFw::CoroutineTask< T >", "structAsyncFw_1_1CoroutineTask.html", null ]
+    ] ],
     [ "AsyncFw::AbstractFunctionConnector", "classAsyncFw_1_1AbstractFunctionConnector.html", null ],
     [ "AsyncFw::AbstractInstance", "classAsyncFw_1_1AbstractInstance.html", [
       [ "AsyncFw::Instance< Log >", "classAsyncFw_1_1Instance.html", null ],
@@ -27,6 +30,7 @@ var hierarchy =
     ] ],
     [ "AsyncFw::AddressResolver", "classAsyncFw_1_1AddressResolver.html", null ],
     [ "AsyncFw::AnyData", "structAsyncFw_1_1AnyData.html", [
+      [ "AsyncFw::AbstractCoroutineTask::promise_type", "structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html", null ],
       [ "AsyncFw::AbstractSocket", "classAsyncFw_1_1AbstractSocket.html", [
         [ "AsyncFw::AbstractTlsSocket", "classAsyncFw_1_1AbstractTlsSocket.html", [
           [ "AsyncFw::DataArraySocket", "classAsyncFw_1_1DataArraySocket.html", null ],
@@ -39,15 +43,13 @@ var hierarchy =
       [ "AsyncFw::AbstractTask", "classAsyncFw_1_1AbstractTask.html", [
         [ "AsyncFw::Task< F >", "classAsyncFw_1_1Task.html", null ]
       ] ],
-      [ "AsyncFw::ApplicationNotifier::Value", "structAsyncFw_1_1ApplicationNotifier_1_1Value.html", null ],
-      [ "AsyncFw::CoroutineTask::promise_type", "structAsyncFw_1_1CoroutineTask_1_1promise__type.html", null ]
+      [ "AsyncFw::ApplicationNotifier::Value", "structAsyncFw_1_1ApplicationNotifier_1_1Value.html", null ]
     ] ],
     [ "AsyncFw::ApplicationNotifier", "classAsyncFw_1_1ApplicationNotifier.html", null ],
     [ "AsyncFw::Cache&lt; T &gt;", "classAsyncFw_1_1Cache.html", null ],
     [ "AsyncFw::AbstractFunctionConnector::Connection", "classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html", null ],
     [ "AsyncFw::CoroutineAwait&lt; R &gt;", "structAsyncFw_1_1CoroutineAwait.html", null ],
     [ "AsyncFw::CoroutineInvokeAwait&lt; T &gt;", "structAsyncFw_1_1CoroutineInvokeAwait.html", null ],
-    [ "AsyncFw::CoroutineTask", "structAsyncFw_1_1CoroutineTask.html", null ],
     [ "AsyncFw::Cryptor", "classAsyncFw_1_1Cryptor.html", null ],
     [ "AsyncFw::DataArray", "classAsyncFw_1_1DataArray.html", null ],
     [ "AsyncFw::DataArrayList", "classAsyncFw_1_1DataArrayList.html", null ],

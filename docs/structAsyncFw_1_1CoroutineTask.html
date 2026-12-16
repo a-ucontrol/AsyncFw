@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>AsyncFw: AsyncFw::CoroutineTask Struct Reference</title>
+<title>AsyncFw: AsyncFw::CoroutineTask&lt; T &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -95,36 +95,67 @@ $(function(){initNavTree('structAsyncFw_1_1CoroutineTask.html','','structAsyncFw
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">AsyncFw::CoroutineTask Struct Reference</div></div>
+  <div class="headertitle"><div class="title">AsyncFw::CoroutineTask&lt; T &gt; Struct Template Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>A class representing a coroutine task that can be suspended and resumed.  
+<p>A class representing a coroutine task that can be suspended and resumed, optionally returning a value of type T.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Coroutine_8h_source.html">AsyncFw/Coroutine</a>&gt;</code></p>
+<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Inheritance diagram for AsyncFw::CoroutineTask&lt; T &gt;:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structAsyncFw_1_1CoroutineTask__inherit__graph.svg" width="228" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
+<div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Collaboration diagram for AsyncFw::CoroutineTask&lt; T &gt;:</div>
+<div id="dynsection-1-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-1-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structAsyncFw_1_1CoroutineTask__coll__graph.svg" width="228" height="304"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:promise_5Ftype" id="r_promise_5Ftype"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structAsyncFw_1_1CoroutineTask_1_1promise__type.html">promise_type</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The promise type object required by the C++20 coroutine standard.  <a href="structAsyncFw_1_1CoroutineTask_1_1promise__type.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a820a0a3410c4a14a71ad3599f46c1bb0" id="r_a820a0a3410c4a14a71ad3599f46c1bb0"><td class="memItemLeft"><a id="a820a0a3410c4a14a71ad3599f46c1bb0" name="a820a0a3410c4a14a71ad3599f46c1bb0"></a>
+<tr class="memitem:a9fadb7ece96ba8ceb46b28f8c6b863e7" id="r_a9fadb7ece96ba8ceb46b28f8c6b863e7"><td class="memItemLeft"><a id="a9fadb7ece96ba8ceb46b28f8c6b863e7" name="a9fadb7ece96ba8ceb46b28f8c6b863e7"></a>
+T&#160;</td><td class="memItemRight"><b>wait</b> ()</td></tr>
+<tr class="memitem:a0326f07b5f5f14cc71683f758332c535" id="r_a0326f07b5f5f14cc71683f758332c535"><td class="memItemLeft"><a id="a0326f07b5f5f14cc71683f758332c535" name="a0326f07b5f5f14cc71683f758332c535"></a>
+<a class="el" href="structAsyncFw_1_1CoroutineAwait.html">CoroutineAwait</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>operator co_await</b> () const</td></tr>
+<tr class="memitem:a9b9f57c8456fa90417e55b9c95c01b31" id="r_a9b9f57c8456fa90417e55b9c95c01b31"><td class="memItemLeft"><a id="a9b9f57c8456fa90417e55b9c95c01b31" name="a9b9f57c8456fa90417e55b9c95c01b31"></a>
+&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (promise_type *)</td></tr>
+<tr class="memitem:ace883d5024211a83ffdfb781a35e2cf1" id="r_ace883d5024211a83ffdfb781a35e2cf1"><td class="memItemLeft"><a id="ace883d5024211a83ffdfb781a35e2cf1" name="ace883d5024211a83ffdfb781a35e2cf1"></a>
+&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (const AbstractCoroutineTask &amp;)=delete</td></tr>
+<tr class="inherit_header pub_methods_structAsyncFw_1_1AbstractCoroutineTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structAsyncFw_1_1AbstractCoroutineTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask.html">AsyncFw::AbstractCoroutineTask</a></td></tr>
+<tr class="memitem:a04f3c86210998771445efb32af3844d5 inherit pub_methods_structAsyncFw_1_1AbstractCoroutineTask" id="r_a04f3c86210998771445efb32af3844d5"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>wait</b> ()</td></tr>
-<tr class="memdesc:a820a0a3410c4a14a71ad3599f46c1bb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs nested <a class="el" href="classAsyncFw_1_1AbstractThread.html#a1abe0f5c637dcc6af5aff00c5291bd4f" title="Run manage loop.">Thread::exec()</a> and wait for task finished. <br /></td></tr>
-<tr class="memitem:ac6b11cc29cf71267b23e22f542913c8a" id="r_ac6b11cc29cf71267b23e22f542913c8a"><td class="memItemLeft"><a id="ac6b11cc29cf71267b23e22f542913c8a" name="ac6b11cc29cf71267b23e22f542913c8a"></a>
-<a class="el" href="structAsyncFw_1_1CoroutineAwait.html">CoroutineAwait</a>&lt; void &gt;&#160;</td><td class="memItemRight"><b>operator co_await</b> () const</td></tr>
+<tr class="memdesc:a04f3c86210998771445efb32af3844d5 inherit pub_methods_structAsyncFw_1_1AbstractCoroutineTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs nested <a class="el" href="classAsyncFw_1_1AbstractThread.html#a1abe0f5c637dcc6af5aff00c5291bd4f" title="Run manage loop.">Thread::exec()</a> and wait for task finished. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pro_methods_structAsyncFw_1_1AbstractCoroutineTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_structAsyncFw_1_1AbstractCoroutineTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask.html">AsyncFw::AbstractCoroutineTask</a></td></tr>
+<tr class="memitem:a9b9f57c8456fa90417e55b9c95c01b31 inherit pro_methods_structAsyncFw_1_1AbstractCoroutineTask" id="r_a9b9f57c8456fa90417e55b9c95c01b31"><td class="memItemLeft">
+&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (<a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a> *)</td></tr>
+<tr class="memitem:ace883d5024211a83ffdfb781a35e2cf1 inherit pro_methods_structAsyncFw_1_1AbstractCoroutineTask" id="r_ace883d5024211a83ffdfb781a35e2cf1"><td class="memItemLeft">
+&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (const AbstractCoroutineTask &amp;)=delete</td></tr>
+<tr class="memitem:a630d6cb954aea9d96db891361061097a inherit pro_methods_structAsyncFw_1_1AbstractCoroutineTask" id="r_a630d6cb954aea9d96db891361061097a"><td class="memItemLeft">
+AbstractCoroutineTask &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const AbstractCoroutineTask &amp;)=delete</td></tr>
+<tr class="memitem:a6dcd133a347cb249849a7a2f0e5874b6 inherit pro_methods_structAsyncFw_1_1AbstractCoroutineTask" id="r_a6dcd133a347cb249849a7a2f0e5874b6"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>setContinuation</b> (std::coroutine_handle&lt; <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a> &gt;, std::exception_ptr *) const</td></tr>
+<tr class="memitem:a178f798b29a34b9b6188b72f2512a4d9 inherit pro_methods_structAsyncFw_1_1AbstractCoroutineTask" id="r_a178f798b29a34b9b6188b72f2512a4d9"><td class="memTemplParams" colspan="2">
+template&lt;typename R&gt; </td></tr>
+<tr class="memitem:a178f798b29a34b9b6188b72f2512a4d9 inherit pro_methods_structAsyncFw_1_1AbstractCoroutineTask template"><td class="memItemLeft"><a class="el" href="structAsyncFw_1_1CoroutineAwait.html">CoroutineAwait</a>&lt; R &gt;&#160;</td><td class="memItemRight"><b>coAwait</b> () const</td></tr>
+<tr class="inherit_header pro_attribs_structAsyncFw_1_1AbstractCoroutineTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_structAsyncFw_1_1AbstractCoroutineTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask.html">AsyncFw::AbstractCoroutineTask</a></td></tr>
+<tr class="memitem:a21de36c69d8747f200673ed3c323564a inherit pro_attribs_structAsyncFw_1_1AbstractCoroutineTask" id="r_a21de36c69d8747f200673ed3c323564a"><td class="memItemLeft">
+<a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a> *&#160;</td><td class="memItemRight"><b>promise</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A class representing a coroutine task that can be suspended and resumed. </p>
-<p>It manages the C++20 coroutine state, holds the underlying handle, and orchestrates the lifecycle via its internal <a class="el" href="structAsyncFw_1_1CoroutineTask_1_1promise__type.html" title="The promise type object required by the C++20 coroutine standard.">promise_type</a>. </p>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T = void&gt;<br />
+struct AsyncFw::CoroutineTask&lt; T &gt;</div><p>A class representing a coroutine task that can be suspended and resumed, optionally returning a value of type T. </p>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Coroutine_2main_8cpp-example.html#_a0">Coroutine/main.cpp</a>, <a class="el" href="CoroutineInvoke_2main_8cpp-example.html#_a1">CoroutineInvoke/main.cpp</a>, <a class="el" href="CoroutineWait_2main_8cpp-example.html#_a0">CoroutineWait/main.cpp</a>, <a class="el" href="Socket_2main_8cpp-example.html#_a23">Socket/main.cpp</a>, and <a class="el" href="Timer_2main_8cpp-example.html#_a0">Timer/main.cpp</a>.</dd>
 </dl>
-</div><hr/>The documentation for this struct was generated from the following files:<ul>
+</div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>main/<a class="el" href="Coroutine_8h_source.html">Coroutine.h</a></li>
-<li>main/<b>Coroutine.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

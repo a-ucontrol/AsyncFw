@@ -26,7 +26,7 @@ var searchData=
   ['resolve_23',['resolve',['../classAsyncFw_1_1AddressResolver.html#a80b4997bc86ba13a75bced6f3bd261bf',1,'AsyncFw::AddressResolver']]],
   ['response_24',['Response',['../classAsyncFw_1_1HttpServer_1_1Response.html',1,'AsyncFw::HttpServer']]],
   ['response_25',['response',['../classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c',1,'AsyncFw::HttpServer::Request']]],
-  ['resume_5fqueued_26',['resume_queued',['../structAsyncFw_1_1CoroutineTask_1_1promise__type.html#a6ef8c84c53068677172b21f5e08aa0b7',1,'AsyncFw::CoroutineTask::promise_type']]],
+  ['resume_5fqueued_26',['resume_queued',['../structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html#aed88bbde0ea7538db209056c57915d38',1,'AsyncFw::AbstractCoroutineTask::promise_type']]],
   ['rpc_20style_20dispatch_3a_20coinvoke_27',['3. Coroutines and RPC-Style Dispatch: &lt;span class=&quot;tt&quot;&gt;coInvoke&lt;/span&gt;',['../index.html#autotoc_md5',1,'']]],
   ['rrd_28',['Rrd',['../classAsyncFw_1_1Rrd.html',1,'AsyncFw::Rrd'],['../classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1',1,'AsyncFw::Rrd::Rrd(int, int, int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#a98c7829cc6177c80245cf95095deb3ba',1,'AsyncFw::Rrd::Rrd(int, int, int)'],['../classAsyncFw_1_1Rrd.html#aaea6a63444ab427f801be34f26d930d5',1,'AsyncFw::Rrd::Rrd(int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#aa54ae298c96e9efe88b644931b12f734',1,'AsyncFw::Rrd::Rrd(int)']]],
   ['rrd_2eh_29',['Rrd.h',['../Rrd_8h.html',1,'']]],

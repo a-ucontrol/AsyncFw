@@ -401,7 +401,7 @@ std::any&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
 <div class="line">  TlsEchoSocket client;</div>
 <div class="line">  client.setContext(cliCtx);</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> clientTask = [&amp;client]() -&gt; <a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask</a> {</div>
+<div class="line">  <span class="keyword">auto</span> clientTask = [&amp;client]() -&gt; <a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask&lt;&gt;</a> {</div>
 <div class="line">    <span class="keyword">co_await</span> client.coConnect(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, 10443);</div>
 <div class="line">    <span class="keywordflow">if</span> (client.error() != <a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">AsyncFw::AbstractSocket::None</a>) {</div>
 <div class="line">      <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a>(-1);</div>

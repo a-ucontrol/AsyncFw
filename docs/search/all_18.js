@@ -16,6 +16,6 @@ var searchData=
   ['pools_13',['pools',['../classAsyncFw_1_1AbstractThreadPool.html#a89ef9246b5902a96003925e0072f29c6',1,'AsyncFw::AbstractThreadPool']]],
   ['port_14',['port',['../structAsyncFw_1_1MulticastDns_1_1Host.html#a52a728b597d34fc89757944f97a002b8',1,'AsyncFw::MulticastDns::Host::port'],['../classAsyncFw_1_1AbstractSocket.html#aa29d033332c09e341d159b2189c774e9',1,'AsyncFw::AbstractSocket::port()'],['../classAsyncFw_1_1HttpServer.html#ae1ea4f1df23f9d51820cd75d0adb7cac',1,'AsyncFw::HttpServer::port()'],['../classAsyncFw_1_1ListenSocket.html#aa29d033332c09e341d159b2189c774e9',1,'AsyncFw::ListenSocket::port()']]],
   ['progress_15',['progress',['../classAsyncFw_1_1HttpSocket.html#a8a61ab170c809435fa82c37a68619650',1,'AsyncFw::HttpSocket']]],
-  ['promise_5ftype_16',['promise_type',['../structAsyncFw_1_1CoroutineTask_1_1promise__type.html',1,'AsyncFw::CoroutineTask']]],
+  ['promise_5ftype_16',['promise_type',['../structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html',1,'AsyncFw::AbstractCoroutineTask']]],
   ['protected_17',['Protected',['../classAsyncFw_1_1FunctionConnector.html#a9fb8f282c88da90aeaab52a3c174d82b',1,'AsyncFw::FunctionConnector']]]
 ];
