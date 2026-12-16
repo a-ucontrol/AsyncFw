@@ -129,14 +129,15 @@ void&#160;</td><td class="memItemRight"><b>wait</b> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a9b9f57c8456fa90417e55b9c95c01b31" id="r_a9b9f57c8456fa90417e55b9c95c01b31"><td class="memItemLeft"><a id="a9b9f57c8456fa90417e55b9c95c01b31" name="a9b9f57c8456fa90417e55b9c95c01b31"></a>
-&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (<a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a> *)</td></tr>
+<tr class="memitem:a44d6fb096b09b6969344be8c9bb8ecf0" id="r_a44d6fb096b09b6969344be8c9bb8ecf0"><td class="memItemLeft"><a id="a44d6fb096b09b6969344be8c9bb8ecf0" name="a44d6fb096b09b6969344be8c9bb8ecf0"></a>
+&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (<a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a> *, std::coroutine_handle&lt;&gt;)</td></tr>
 <tr class="memitem:ace883d5024211a83ffdfb781a35e2cf1" id="r_ace883d5024211a83ffdfb781a35e2cf1"><td class="memItemLeft"><a id="ace883d5024211a83ffdfb781a35e2cf1" name="ace883d5024211a83ffdfb781a35e2cf1"></a>
 &#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (const AbstractCoroutineTask &amp;)=delete</td></tr>
+<tr class="memdesc:ace883d5024211a83ffdfb781a35e2cf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">!! std::coroutine_handle&lt;&gt; -&gt; <a class="el" href="structAsyncFw_1_1CoroutineHandle.html" title="Type-erased coroutine handle carrying both the raw frame handle and the base promise pointer.">CoroutineHandle</a> ??? <br /></td></tr>
 <tr class="memitem:a630d6cb954aea9d96db891361061097a" id="r_a630d6cb954aea9d96db891361061097a"><td class="memItemLeft"><a id="a630d6cb954aea9d96db891361061097a" name="a630d6cb954aea9d96db891361061097a"></a>
 AbstractCoroutineTask &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const AbstractCoroutineTask &amp;)=delete</td></tr>
-<tr class="memitem:a6dcd133a347cb249849a7a2f0e5874b6" id="r_a6dcd133a347cb249849a7a2f0e5874b6"><td class="memItemLeft"><a id="a6dcd133a347cb249849a7a2f0e5874b6" name="a6dcd133a347cb249849a7a2f0e5874b6"></a>
-void&#160;</td><td class="memItemRight"><b>setContinuation</b> (std::coroutine_handle&lt; <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a> &gt;, std::exception_ptr *) const</td></tr>
+<tr class="memitem:ab0c0378685272c5a4f7adfbc7878b6ee" id="r_ab0c0378685272c5a4f7adfbc7878b6ee"><td class="memItemLeft"><a id="ab0c0378685272c5a4f7adfbc7878b6ee" name="ab0c0378685272c5a4f7adfbc7878b6ee"></a>
+void&#160;</td><td class="memItemRight"><b>setContinuation</b> (<a class="el" href="structAsyncFw_1_1CoroutineHandle.html">CoroutineHandle</a>, std::exception_ptr *) const</td></tr>
 <tr class="memitem:a178f798b29a34b9b6188b72f2512a4d9" id="r_a178f798b29a34b9b6188b72f2512a4d9"><td class="memTemplParams" colspan="2"><a id="a178f798b29a34b9b6188b72f2512a4d9" name="a178f798b29a34b9b6188b72f2512a4d9"></a>
 template&lt;typename R&gt; </td></tr>
 <tr class="memitem:a178f798b29a34b9b6188b72f2512a4d9 template"><td class="memItemLeft"><a class="el" href="structAsyncFw_1_1CoroutineAwait.html">CoroutineAwait</a>&lt; R &gt;&#160;</td><td class="memItemRight"><b>coAwait</b> () const</td></tr>

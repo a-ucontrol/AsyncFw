@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['abstractcoroutinetask_0',['AbstractCoroutineTask',['../structAsyncFw_1_1AbstractCoroutineTask.html',1,'AsyncFw']]],
+  ['abstractcoroutinetask_0',['AbstractCoroutineTask',['../structAsyncFw_1_1AbstractCoroutineTask.html',1,'AsyncFw::AbstractCoroutineTask'],['../structAsyncFw_1_1AbstractCoroutineTask.html#ace883d5024211a83ffdfb781a35e2cf1',1,'AsyncFw::AbstractCoroutineTask::AbstractCoroutineTask()'],['../structAsyncFw_1_1CoroutineTask.html#ace883d5024211a83ffdfb781a35e2cf1',1,'AsyncFw::CoroutineTask::AbstractCoroutineTask()']]],
   ['abstractfunctionconnector_1',['AbstractFunctionConnector',['../classAsyncFw_1_1AbstractFunctionConnector.html',1,'AsyncFw']]],
   ['abstractinstance_2',['AbstractInstance',['../classAsyncFw_1_1AbstractInstance.html',1,'AsyncFw::AbstractInstance'],['../classAsyncFw_1_1AbstractInstance.html#a81882a11abd8747733a34c270ca43866',1,'AsyncFw::AbstractInstance::AbstractInstance()']]],
   ['abstractlog_3',['AbstractLog',['../classAsyncFw_1_1AbstractLog.html',1,'AsyncFw']]],

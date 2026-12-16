@@ -49,6 +49,7 @@ var hierarchy =
     [ "AsyncFw::Cache&lt; T &gt;", "classAsyncFw_1_1Cache.html", null ],
     [ "AsyncFw::AbstractFunctionConnector::Connection", "classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html", null ],
     [ "AsyncFw::CoroutineAwait&lt; R &gt;", "structAsyncFw_1_1CoroutineAwait.html", null ],
+    [ "AsyncFw::CoroutineHandle", "structAsyncFw_1_1CoroutineHandle.html", null ],
     [ "AsyncFw::CoroutineInvokeAwait&lt; T &gt;", "structAsyncFw_1_1CoroutineInvokeAwait.html", null ],
     [ "AsyncFw::Cryptor", "classAsyncFw_1_1Cryptor.html", null ],
     [ "AsyncFw::DataArray", "classAsyncFw_1_1DataArray.html", null ],
