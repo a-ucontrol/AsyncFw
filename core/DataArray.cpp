@@ -95,6 +95,10 @@ DataArray::DataArray(const char c) : std::vector<uint8_t>(1, c) {}
 
 DataArray::DataArray(const std::vector<char> &v) : std::vector<uint8_t>(v.begin(), v.end()) {}
 
+DataArray::DataArray(const std::vector<uint8_t> &v) : std::vector<uint8_t>(v) {}
+
+DataArray::DataArray(std::vector<uint8_t> &&v) noexcept : std::vector<uint8_t>(std::move(v)) {}
+
 const DataArrayView DataArray::view(std::size_t i, std::size_t j) const {
   std::size_t n = std::vector<uint8_t>::size();
   if (i >= n) return {};
@@ -127,6 +131,8 @@ DataArray DataArray::operator+(const char v) const {
 DataArrayView::DataArrayView(const uint8_t *data, std::size_t size) : std::string_view(reinterpret_cast<const char *>(data), size) {}
 
 DataArrayView::DataArrayView(const DataArray &da) : DataArrayView(da.data(), da.size()) {}
+
+DataArrayView::DataArrayView(const std::vector<uint8_t> &v) : DataArrayView(v.data(), v.size()) {}
 
 DataArrayList DataArrayView::split(const char c) const {
   if (empty()) return {};

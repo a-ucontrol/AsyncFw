@@ -36,6 +36,10 @@ public:
   DataArray(const char);
   /** @brief Constructs a byte array by copying raw values from a signed character vector. */
   DataArray(const std::vector<char> &);
+  /** @brief Constructs a byte array by copying raw values from an unsigned character vector. */
+  DataArray(const std::vector<uint8_t> &);
+  /** @brief Constructs a byte array by moving raw values from an unsigned character vector. */
+  DataArray(std::vector<uint8_t> &&) noexcept;
   /** @brief Creates a lightweight, non-allocating view slicing a sub-region of this byte array. @param i The starting index of the slice. Defaults to 0. @param j The length of the slice. If 0, captures everything up to the end of the array. @return A read-only DataArrayView mapping the selected range. */
   const DataArrayView view(std::size_t = 0, std::size_t = 0) const;
   /** @brief Appends the contents of a data view directly to the end of this array. */
@@ -60,6 +64,8 @@ public:
   DataArrayView(const uint8_t *, std::size_t);
   /** @brief Constructs a data view mapping the entire memory buffer of an existing DataArray. */
   DataArrayView(const DataArray &);
+  /** @brief Constructs a data view mapping the entire memory buffer of an unsigned character vector. */
+  DataArrayView(const std::vector<uint8_t> &);
   /** @brief Splices the viewed binary stream into a tokenized list using a specific delimiter character. @param c The dividing boundary byte/character. @return A newly constructed list container holding independent slices. */
   DataArrayList split(const char) const;
 };
