@@ -4,6 +4,7 @@ var examples =
     [ "Cache/main.cpp", "Cache_2main_8cpp-example.html", null ],
     [ "ContainerTask/main.cpp", "ContainerTask_2main_8cpp-example.html", null ],
     [ "Coroutine/main.cpp", "Coroutine_2main_8cpp-example.html", null ],
+    [ "CoroutineTask/main.cpp", "CoroutineTask_2main_8cpp-example.html", null ],
     [ "CoroutineInvoke/main.cpp", "CoroutineInvoke_2main_8cpp-example.html", null ],
     [ "CoroutineWait/main.cpp", "CoroutineWait_2main_8cpp-example.html", null ],
     [ "Cryptor/main.cpp", "Cryptor_2main_8cpp-example.html", null ],
@@ -25,5 +26,6 @@ var examples =
     [ "ThreadPool/main.cpp", "ThreadPool_2main_8cpp-example.html", null ],
     [ "Timer/main.cpp", "Timer_2main_8cpp-example.html", null ],
     [ "TlsContext/main.cpp", "TlsContext_2main_8cpp-example.html", null ],
-    [ "Uart/main.cpp", "Uart_2main_8cpp-example.html", null ]
+    [ "Uart/main.cpp", "Uart_2main_8cpp-example.html", null ],
+    [ "CoroutineTaskWait/main.cpp", "CoroutineTaskWait_2main_8cpp-example.html", null ]
 ];

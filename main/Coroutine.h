@@ -8,7 +8,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #pragma once
 
 /** @file Coroutine.h @brief The CoroutineTask, CoroutineAwait, CoroutineInvokeAwait structs. */
-/** @example Coroutine/main.cpp Coroutine example @example CoroutineWait/main.cpp CoroutineWait example @example CoroutineInvoke/main.cpp CoroutineInvoke example */
+/** @example Coroutine/main.cpp Coroutine example @example CoroutineTaskWait/main.cpp CoroutineTaskWait example @example CoroutineWait/main.cpp CoroutineWait example @example CoroutineInvoke/main.cpp CoroutineInvoke example */
 
 #include <coroutine>
 #include "../core/AnyData.h"

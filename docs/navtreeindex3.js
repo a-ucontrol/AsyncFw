@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"structAsyncFw_1_1AnyData.html#af4204174192d3b8c2f83dda18366a953":[2,0,0,3,3],
+"structAsyncFw_1_1ApplicationNotifier_1_1Value.html":[2,0,0,17,0],
 "structAsyncFw_1_1CoroutineAwait.html":[2,0,0,19],
 "structAsyncFw_1_1CoroutineInvokeAwait.html":[2,0,0,22],
 "structAsyncFw_1_1CoroutineTask.html":[2,0,0,21],

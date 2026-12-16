@@ -2,6 +2,7 @@
 /** @example Cache/main.cpp Cache example */
 /** @example ContainerTask/main.cpp Task in container example */
 /** @example Coroutine/main.cpp Coroutine example */
+/** @example CoroutineTask/main.cpp Coroutine task example */
 /** @example CoroutineInvoke/main.cpp Coroutine invoke example */
 /** @example CoroutineWait/main.cpp Coroutine wait example */
 /** @example Cryptor/main.cpp Cryptor example */

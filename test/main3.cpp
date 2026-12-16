@@ -622,6 +622,279 @@ void test_coroutine_exceptions_and_nested_await() {
   EXPECT_MSG(caughtNestedWorkerException && msgNestedWorker == "nested-worker-boom", "failed to propagate worker exception through nested CoroutineTask chain: '" + msgNestedWorker + "'");
 }
 
+// ============================================================================
+// 6. Multi-level CoroutineTask hierarchy: value bubbling, middle recovery,
+//    & deep exception propagation (ported from example/misc/main.cpp)
+// ============================================================================
+void test_coroutine_multilevel_chain() {
+  lsNotice() << "=== Coroutine multi-level chain (MiscExample) ===";
+
+  Instance<ThreadPool>::create("Main3MiscChainPool");
+
+  Thread driver("co-chain-driver");
+  driver.start();
+
+  int successfulTotal = 0;
+  bool successfulCompleted = false;
+  int recoveredValue = 0;
+  bool caughtDeepException = false;
+  bool postThrowCodeExecuted = false;
+  std::string caughtMessage;
+
+  driver.invoke([&]() {
+    // Level 4 — leaves
+    auto fetchDelayed = [](int delayMs, int value) -> CoroutineTask<int> {
+      co_await coTimeout(delayMs);
+      co_return value;
+    };
+
+    auto fetchThatThrows = []() -> CoroutineTask<int> {
+      co_await coTimeout(10);
+      throw std::runtime_error("leaf failure");
+      co_return 0;
+    };
+
+    // Level 3 — middle combinators
+    auto combine = [&](int a, int b) -> CoroutineTask<int> {
+      int va = co_await fetchDelayed(20, a);
+      int vb = co_await fetchDelayed(30, b);
+      co_return va + vb;
+    };
+
+    auto middleWithBug = [&]() -> CoroutineTask<int> {
+      int v = co_await fetchThatThrows();
+      postThrowCodeExecuted = true;
+      co_return v * 2;
+    };
+
+    auto middleWithRecovery = [&]() -> CoroutineTask<int> {
+      try {
+        co_return co_await fetchThatThrows();
+      } catch (const std::runtime_error &e) {
+        if (std::string_view(e.what()) == "leaf failure") co_return -1;
+        throw;
+      }
+    };
+
+    // Level 2 — chains
+    auto successfulChain = [&]() -> CoroutineTask<> {
+      int s1 = co_await combine(10, 20);    // 30
+      int s2 = co_await combine(100, 200);  // 300
+      successfulTotal = s1 + s2;
+      successfulCompleted = true;
+    };
+
+    auto failingChain = [&]() -> CoroutineTask<> {
+      int v = co_await middleWithBug();
+      postThrowCodeExecuted = true;
+      (void)v;
+    };
+
+    // Level 1 — root
+    auto rootTask = [&]() -> CoroutineTask<> {
+      // 1. Value aggregation bottom-up
+      co_await successfulChain();
+
+      // 2. Exception caught and recovered at intermediate level
+      recoveredValue = co_await middleWithRecovery();
+
+      // 3. Uncaught exception bubbling through 4 levels to root
+      try {
+        co_await failingChain();
+      } catch (const std::exception &e) {
+        caughtDeepException = true;
+        caughtMessage = e.what();
+      }
+    };
+
+    CoroutineTask ct = rootTask();
+    ct.wait();
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
+
+  EXPECT_MSG(successfulCompleted, "successfulChain did not complete");
+  EXPECT_MSG(successfulTotal == 330, "unexpected successfulTotal=" + std::to_string(successfulTotal) + " (expected 330)");
+  EXPECT_MSG(recoveredValue == -1, "unexpected recoveredValue=" + std::to_string(recoveredValue) + " (expected -1)");
+  EXPECT_MSG(caughtDeepException, "rootTask did not catch exception from 4-level chain");
+  EXPECT_MSG(caughtMessage == "leaf failure", "unexpected exception message: '" + caughtMessage + "'");
+  EXPECT_MSG(!postThrowCodeExecuted, "code after throwing co_await must not execute");
+}
+
+// ============================================================================
+// 7. Timer::coTimeout() normal completion & coroutine destruction on ~Timer()
+// ============================================================================
+void test_timer_coTimeout_and_destroy() {
+  lsNotice() << "=== Timer::coTimeout() & destruction while awaiting ===";
+
+  Thread driver("timer-co-driver");
+  driver.start();
+
+  bool normalCompleted = false;
+  bool destroyedWhileSuspended = false;
+  bool resumedAfterTimerDestroy = false;
+
+  driver.invoke([&]() {
+    // 1. Normal coTimeout completion
+    {
+      Timer timer;
+      auto task = [&]() -> CoroutineTask<> {
+        co_await timer.coTimeout(15);
+        normalCompleted = true;
+      };
+      task().wait();
+    }
+
+    // 2. Timer destroyed while coroutine is suspended in co_await timer.coTimeout()
+    {
+      struct ScopeProbe {
+        bool *destroyedFlag;
+        ~ScopeProbe() { *destroyedFlag = true; }
+      };
+
+      AbstractThread::Waiter waiter;
+      auto timer = std::make_unique<Timer>();
+
+      auto task = [&]() -> CoroutineTask<> {
+        ScopeProbe probe {&destroyedWhileSuspended};
+        co_await timer->coTimeout(60000);
+        resumedAfterTimerDestroy = true;
+      };
+
+      // Fire-and-forget coroutine (CoroutineTask temporary destroyed immediately;
+      // coroutine frame remains owned by the suspended promise until h.destroy())
+      task();
+
+      Timer::single(15, [&]() {
+        // Destroying Timer emits destroying(), which calls h.destroy() on the
+        // suspended coroutine frame and unwinds local variables (ScopeProbe).
+        timer.reset();
+        waiter.complete();
+      });
+
+      waiter.wait();
+    }
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+
+  EXPECT_MSG(normalCompleted, "Timer::coTimeout(15) did not complete");
+  EXPECT_MSG(destroyedWhileSuspended, "coroutine frame was not destroyed when Timer was destroyed");
+  EXPECT_MSG(!resumedAfterTimerDestroy, "coroutine body must not resume after Timer destruction");
+}
+
+// ============================================================================
+// 8. Coroutine coInvoke: member functions, non-const ref args, void & lambdas
+//    (ported from example/CoroutineInvoke/main.cpp)
+// ============================================================================
+void test_coroutine_coInvoke_member_and_signatures() {
+  lsNotice() << "=== Coroutine coInvoke member functions & signatures ===";
+
+  struct WorkerTarget {
+    double compute(int v1, double v2) const {
+      std::this_thread::sleep_for(std::chrono::milliseconds(5));
+      return v1 + v2 + 10000.0;
+    }
+
+    void recordThread(const std::string &tag, std::string *outTag, AbstractThread **outThread) const {
+      std::this_thread::sleep_for(std::chrono::milliseconds(5));
+      *outTag = tag;
+      *outThread = AbstractThread::current();
+    }
+
+    std::string mutateAndReturn(std::string &s) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(5));
+      s = "-" + s + "-";
+      return "***";
+    }
+  };
+
+  Instance<ThreadPool>::create("Main3CoInvokePool");
+
+  Thread driver("co-invoke-driver");
+  driver.start();
+
+  Thread worker("co-invoke-worker");
+  worker.start();
+
+  double resPoolMember = 0.0;
+  double resThreadMember = 0.0;
+  std::string voidPoolTag;
+  std::string voidThreadTag;
+  AbstractThread *voidPoolThread = nullptr;
+  AbstractThread *voidThreadPtr = nullptr;
+  std::string mutableArg = "payload";
+  std::string resMutateReturn;
+  double resPoolLambda = 0.0;
+  double resThreadLambda = 0.0;
+  double resScopedLambda = 0.0;
+  AbstractThread *resumedThread = nullptr;
+
+  driver.invoke([&]() {
+    auto task = [&]() -> CoroutineTask<> {
+      WorkerTarget target;
+
+      // 1. Const member function returning double (ThreadPool vs explicit Thread)
+      resPoolMember = co_await coInvoke(&WorkerTarget::compute, &target, 10, 10.5);
+      resThreadMember = co_await coInvoke(&worker, &WorkerTarget::compute, &target, 10, 11.5);
+
+      // 2. Void member function (ThreadPool vs explicit Thread)
+      co_await coInvoke(&WorkerTarget::recordThread, &target, std::string {"pool-call"}, &voidPoolTag, &voidPoolThread);
+      const std::string threadTag {"thread-call"};
+      co_await coInvoke(&worker, &WorkerTarget::recordThread, &target, threadTag, &voidThreadTag, &voidThreadPtr);
+
+      // 3. Non-const member function mutating lvalue reference argument
+      resMutateReturn = co_await coInvoke(&worker, &WorkerTarget::mutateAndReturn, &target, mutableArg);
+
+      // 4. Lambdas on ThreadPool & explicit Thread
+      resPoolLambda = co_await coInvoke([](double a, double b) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        return a + b + 2.5;
+      }, 100.5, 15.5);
+
+      resThreadLambda = co_await coInvoke(&worker, [](double a, double b) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        return a + b + 3.5;
+      }, 100.5, 15.5);
+
+      // 5. Lambda object in inner scope moved into CoroutineInvokeAwait
+      {
+        auto scopedLambda = [](double a, double b) {
+          std::this_thread::sleep_for(std::chrono::milliseconds(5));
+          return a + b + 30.5;
+        };
+        resScopedLambda = co_await coInvoke(&worker, scopedLambda, 100.5, 15.5);
+      }
+
+      resumedThread = AbstractThread::current();
+    };
+
+    task().wait();
+  }, true);
+
+  worker.quit();
+  worker.waitFinished();
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
+
+  EXPECT_MSG(resPoolMember == 10020.5, "unexpected resPoolMember=" + std::to_string(resPoolMember));
+  EXPECT_MSG(resThreadMember == 10021.5, "unexpected resThreadMember=" + std::to_string(resThreadMember));
+  EXPECT_MSG(voidPoolTag == "pool-call", "unexpected voidPoolTag='" + voidPoolTag + "'");
+  EXPECT_MSG(voidPoolThread != nullptr && voidPoolThread != &driver && voidPoolThread != &worker, "pool member did not run on ThreadPool worker");
+  EXPECT_MSG(voidThreadTag == "thread-call", "unexpected voidThreadTag='" + voidThreadTag + "'");
+  EXPECT_MSG(voidThreadPtr == &worker, "thread member did not run on explicit worker thread");
+  EXPECT_MSG(mutableArg == "-payload-", "lvalue ref argument not mutated: '" + mutableArg + "'");
+  EXPECT_MSG(resMutateReturn == "***", "unexpected resMutateReturn='" + resMutateReturn + "'");
+  EXPECT_MSG(resPoolLambda == 118.5, "unexpected resPoolLambda=" + std::to_string(resPoolLambda));
+  EXPECT_MSG(resThreadLambda == 119.5, "unexpected resThreadLambda=" + std::to_string(resThreadLambda));
+  EXPECT_MSG(resScopedLambda == 146.5, "unexpected resScopedLambda=" + std::to_string(resScopedLambda));
+  EXPECT_MSG(resumedThread == &driver, "coroutine did not resume on driver thread");
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -633,6 +906,9 @@ int main(int, char **) {
     test_coroutine_coInvoke_prvalue_lifetime();
     test_coroutine_exception_propagation();
     test_coroutine_exceptions_and_nested_await();
+    test_coroutine_multilevel_chain();
+    test_timer_coTimeout_and_destroy();
+    test_coroutine_coInvoke_member_and_signatures();
     tstThread.quit();
   });
   tstThread.start();

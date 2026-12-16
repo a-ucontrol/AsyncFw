@@ -60,9 +60,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AbstractSocket_8h.html",
-"classAsyncFw_1_1AbstractTlsSocket.html#a7244e3b461e0012dab1d9c3b1c0db78e",
-"classAsyncFw_1_1Log.html#a27bf2284363cc365c8af12e923b95db5",
-"structAsyncFw_1_1CoroutineAwait.html"
+"classAsyncFw_1_1AbstractTlsSocket.html#a46dbd8e4895445214a4f46ee46433d6c",
+"classAsyncFw_1_1ListenSocket.html#ad0eef1c8a0e89ee08edc4b40d4cb87e4",
+"structAsyncFw_1_1AnyData.html#af4204174192d3b8c2f83dda18366a953"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -19,7 +19,7 @@ void run_examples(bool _socket) {
   std::string err;
 
   bool ok = true;
-  process.output.connect([](const std::string &str, bool err) { logInfo() << (err ? "OUT[stderr]:\n" : "OUT[stdout]:\n") + str; });
+  process.output.connect([](const std::string &str, bool err) { logInfo() << (err ? "[stderr]\n" : "[stdout]\n") + str; });
   process.stateChanged.connect([&ok, &process, &err, &app](AsyncFw::SystemProcess::State _s) {
     if (_s == AsyncFw::SystemProcess::Running) return;
     if (_s != AsyncFw::SystemProcess::Finished || process.exitCode()) {
@@ -39,6 +39,10 @@ void run_examples(bool _socket) {
   process.start(app);
   process.wait();
   app = EXAMPLES_PATH "CoroutineExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
+  app = EXAMPLES_PATH "CoroutineTaskExample";
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
