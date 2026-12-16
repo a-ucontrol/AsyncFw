@@ -91,8 +91,6 @@ DataArray::DataArray(const std::string &string) : std::vector<uint8_t>(string.be
 
 DataArray::DataArray(const char *string) : DataArray(std::string(string)) {}
 
-DataArray::DataArray(const char c) : std::vector<uint8_t>(1, c) {}
-
 DataArray::DataArray(const std::vector<char> &v) : std::vector<uint8_t>(v.begin(), v.end()) {}
 
 DataArray::DataArray(const std::vector<uint8_t> &v) : std::vector<uint8_t>(v) {}

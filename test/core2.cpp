@@ -515,7 +515,7 @@ void test_tls_shutdown_close_notify() {
     void flushOut() {
       int pending = BIO_ctrl_pending(wbio_);
       if (pending > 0) {
-        DataArray out(static_cast<std::size_t>(pending));
+        DataArray out(pending);
         int n = BIO_read(wbio_, out.data(), pending);
         if (n > 0) write(out.data(), n);
       }
