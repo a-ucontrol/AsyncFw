@@ -27,6 +27,8 @@ struct AnyData {
   std::any &data() const { return data_; }
   /** @brief Overwrites or assigns a new type-safe payload inside the storage box. */
   void setData(const std::any &data) const { data_ = data; }
+  /** @brief Move-assigns a new type-safe payload inside the storage box without copying the contained value. */
+  void setData(std::any &&data) const noexcept { data_ = std::move(data); }
   /** @brief Checks if the container currently holds no data payload values. */
   bool empty() const { return !data_.has_value(); }
 

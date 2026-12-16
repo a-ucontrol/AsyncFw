@@ -76,9 +76,8 @@ template <typename T = void>
 struct CoroutineTask : public AbstractCoroutineTask {
   struct promise_type : public AbstractCoroutineTask::promise_type {
     CoroutineTask get_return_object() { return CoroutineTask(this, std::coroutine_handle<promise_type>::from_promise(*this)); }
-    template <typename U>
-    void return_value(U &&v) {
-      setData(T(std::forward<U>(v)));
+    void return_value(T v) {
+      setData(std::move(v));
     }
   };
   using AbstractCoroutineTask::AbstractCoroutineTask;

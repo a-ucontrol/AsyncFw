@@ -1023,6 +1023,197 @@ void test_coroutine_custom_offset_promise() {
   EXPECT_MSG(fireAndForgetDestroyed, "detached CustomOffsetTask frame was not destroyed");
 }
 
+// ============================================================================
+// 10. CoroutineTask<T> co_return value categories & implicit conversions
+// ============================================================================
+void test_coroutine_return_value_categories() {
+  lsNotice() << "=== CoroutineTask<T> co_return lvalue / rvalue / implicit conversions ===";
+
+  struct PairPayload {
+    int a;
+    int b;
+    bool operator==(const PairPayload &) const = default;
+  };
+
+  Thread driver("co-ret-val-driver");
+  driver.start();
+
+  std::string resLvalue;
+  std::string resXvalue;
+  std::string resImplicitStr;
+  double resImplicitNum = 0.0;
+  PairPayload resBraceInit {0, 0};
+  std::string resNestedAwaited;
+
+  driver.invoke([&]() {
+    // 1. co_return lvalue (must copy into promise without moving-from caller local)
+    auto retLvalue = []() -> CoroutineTask<std::string> {
+      std::string local = "lvalue-payload-exceeding-sso-buffer";
+      co_await coTimeout(5);
+      co_return local;
+    };
+
+    // 2. co_return xvalue (std::move)
+    auto retXvalue = []() -> CoroutineTask<std::string> {
+      std::string local = "xvalue-payload-exceeding-sso-buffer";
+      co_await coTimeout(5);
+      co_return std::move(local);
+    };
+
+    // 3. co_return with implicit conversion (const char* -> std::string)
+    auto retImplicitString = []() -> CoroutineTask<std::string> {
+      co_await coTimeout(5);
+      co_return "implicit-cstr-literal";
+    };
+
+    // 4. co_return with implicit numeric promotion (int -> double)
+    auto retImplicitDouble = []() -> CoroutineTask<double> {
+      int v = 42;
+      co_return v;
+    };
+
+    // 5. co_return with braced-init list ({a, b} -> PairPayload)
+    auto retBraceInit = []() -> CoroutineTask<PairPayload> {
+      co_await coTimeout(5);
+      co_return {10, 20};
+    };
+
+    // 6. Nested co_await consuming lvalue & implicit return values
+    auto nestedConsumer = [&]() -> CoroutineTask<std::string> {
+      std::string s1 = co_await retLvalue();
+      std::string s2 = co_await retImplicitString();
+      co_return s1 + "|" + s2;
+    };
+
+    // 7. co_return non-local lvalue of exact type T (implicit move does NOT apply)
+    std::string externalLvalue = "external-lvalue-string";
+    auto retNonLocalLvalue = [&externalLvalue]() -> CoroutineTask<std::string> { co_return externalLvalue; };
+    std::string resNonLocal = retNonLocalLvalue().wait();
+    EXPECT_MSG(resNonLocal == "external-lvalue-string", "unexpected resNonLocal='" + resNonLocal + "'");
+    EXPECT_MSG(externalLvalue == "external-lvalue-string", "externalLvalue must not be moved-from");
+
+    resLvalue = retLvalue().wait();
+    resXvalue = retXvalue().wait();
+    resImplicitStr = retImplicitString().wait();
+    resImplicitNum = retImplicitDouble().wait();
+    resBraceInit = retBraceInit().wait();
+    resNestedAwaited = nestedConsumer().wait();
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+
+  EXPECT_MSG(resLvalue == "lvalue-payload-exceeding-sso-buffer", "unexpected resLvalue='" + resLvalue + "'");
+  EXPECT_MSG(resXvalue == "xvalue-payload-exceeding-sso-buffer", "unexpected resXvalue='" + resXvalue + "'");
+  EXPECT_MSG(resImplicitStr == "implicit-cstr-literal", "unexpected resImplicitStr='" + resImplicitStr + "'");
+  EXPECT_MSG(resImplicitNum == 42.0, "unexpected resImplicitNum=" + std::to_string(resImplicitNum));
+  EXPECT_MSG((resBraceInit == PairPayload {10, 20}), "unexpected resBraceInit");
+  EXPECT_MSG(resNestedAwaited == "lvalue-payload-exceeding-sso-buffer|implicit-cstr-literal", "unexpected resNestedAwaited='" + resNestedAwaited + "'");
+}
+
+// ============================================================================
+// 11. CoroutineTask<T> co_return copy/move count verification
+// ============================================================================
+struct RetProbe {
+  static inline std::atomic<int> copies {0};
+  static inline std::atomic<int> moves {0};
+  static inline std::atomic<int> live {0};
+
+  int val = 0;
+
+  RetProbe(int v = 0) : val(v) { ++live; }
+  RetProbe(const RetProbe &o) : val(o.val) {
+    ++live;
+    ++copies;
+  }
+  RetProbe(RetProbe &&o) noexcept : val(o.val) {
+    o.val = -1;
+    ++live;
+    ++moves;
+  }
+  RetProbe &operator=(const RetProbe &o) {
+    val = o.val;
+    ++copies;
+    return *this;
+  }
+  RetProbe &operator=(RetProbe &&o) noexcept {
+    if (this != &o) {
+      val = o.val;
+      o.val = -1;
+      ++moves;
+    }
+    return *this;
+  }
+  ~RetProbe() { --live; }
+};
+
+void test_coroutine_return_copy_move_counts() {
+  lsNotice() << "=== CoroutineTask<T> co_return copy/move counts ===";
+
+  Thread driver("co-ret-probe-driver");
+  driver.start();
+
+  driver.invoke([&]() {
+    // 1. Non-local lvalue: exactly 1 copy (into return_value parameter), 0 extra copies
+    {
+      RetProbe external {10};
+      const int c0 = RetProbe::copies.load();
+      auto coro = [&external]() -> CoroutineTask<RetProbe> { co_return external; };
+      RetProbe res = coro().wait();
+      EXPECT_MSG(res.val == 10, "unexpected res.val=" + std::to_string(res.val));
+      EXPECT_MSG(external.val == 10, "external lvalue must not be moved-from");
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 1, "lvalue co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 1)");
+    }
+
+    // 2. Xvalue (std::move): 0 copies
+    {
+      RetProbe local {20};
+      const int c0 = RetProbe::copies.load();
+      auto coro = [&local]() -> CoroutineTask<RetProbe> { co_return std::move(local); };
+      RetProbe res = coro().wait();
+      EXPECT_MSG(res.val == 20, "unexpected res.val=" + std::to_string(res.val));
+      EXPECT_MSG(local.val == -1, "xvalue source must be moved-from");
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "xvalue co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+    }
+
+    // 3. Prvalue: 0 copies (guaranteed copy elision into parameter)
+    {
+      const int c0 = RetProbe::copies.load();
+      auto coro = []() -> CoroutineTask<RetProbe> { co_return RetProbe {30}; };
+      RetProbe res = coro().wait();
+      EXPECT_MSG(res.val == 30, "unexpected res.val=" + std::to_string(res.val));
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "prvalue co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+    }
+
+    // 4. Implicit conversion from int: 0 copies (direct construction of parameter)
+    {
+      const int c0 = RetProbe::copies.load();
+      auto coro = []() -> CoroutineTask<RetProbe> { co_return 40; };
+      RetProbe res = coro().wait();
+      EXPECT_MSG(res.val == 40, "unexpected res.val=" + std::to_string(res.val));
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "implicit conversion co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+    }
+
+    // 5. Nested co_await propagation: 0 copies across await boundary
+    {
+      auto child = []() -> CoroutineTask<RetProbe> {
+        co_await coTimeout(5);
+        co_return RetProbe {50};
+      };
+      const int c0 = RetProbe::copies.load();
+      auto parent = [&]() -> CoroutineTask<RetProbe> { co_return co_await child(); };
+      RetProbe res = parent().wait();
+      EXPECT_MSG(res.val == 50, "unexpected res.val=" + std::to_string(res.val));
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "nested co_await co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+    }
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+
+  EXPECT_MSG(RetProbe::live.load() == 0, "RetProbe leak: live=" + std::to_string(RetProbe::live.load()));
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -1038,6 +1229,8 @@ int main(int, char **) {
     test_timer_coTimeout_and_destroy();
     test_coroutine_coInvoke_member_and_signatures();
     test_coroutine_custom_offset_promise();
+    test_coroutine_return_value_categories();
+    test_coroutine_return_copy_move_counts();
     tstThread.quit();
   });
   tstThread.start();
