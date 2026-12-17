@@ -6,8 +6,8 @@
 <area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="573,31,544,81,524,141,520,138,539,79,569,34"/>
 <area shape="rect" id="Node000014" href="$AbstractTlsSocket_8h.html" title="The AbstractTlsSocket class." alt="" coords="553,80,735,107"/>
 <area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="592,30,625,69,620,68,590,35"/>
-<area shape="rect" id="Node000019" href="$File_8h.html" title="Definition of the File class for file system operations." alt="" coords="759,80,812,107"/>
-<area shape="poly" id="edge21_Node000001_Node000019" title=" " alt="" coords="616,30,747,77,741,78,616,35"/>
+<area shape="rect" id="Node000020" href="$File_8h.html" title="Definition of the File class for file system operations." alt="" coords="759,80,812,107"/>
+<area shape="poly" id="edge22_Node000001_Node000020" title=" " alt="" coords="616,30,747,77,741,78,616,35"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="146,155,206,181"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="269,109,211,148,207,144,273,106"/>
 <area shape="rect" id="Node000004" href="$AbstractThread_8h.html" title="The AbstractThread class." alt="" coords="230,155,351,181"/>
@@ -37,9 +37,11 @@
 <area shape="poly" id="edge18_Node000015_Node000016" title=" " alt="" coords="688,179,754,221,749,221,687,184"/>
 <area shape="rect" id="Node000017" href="$AnyData_8h.html" title="The AnyData class." alt="" coords="652,229,735,256"/>
 <area shape="poly" id="edge19_Node000015_Node000017" title=" " alt="" coords="673,180,686,216,681,214,670,184"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="672,304,714,331"/>
-<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="695,255,695,290,691,287,691,258"/>
-<area shape="poly" id="edge23_Node000019_Node000016" title=" " alt="" coords="787,105,788,215,783,212,783,109"/>
-<area shape="rect" id="Node000020" title=" " alt="" coords="822,155,861,181"/>
-<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="796,105,825,143,820,142,794,110"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="714,304,756,331"/>
+<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="702,254,723,292,718,290,699,259"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="615,304,689,331"/>
+<area shape="poly" id="edge21_Node000017_Node000019" title=" " alt="" coords="688,255,668,293,665,288,684,258"/>
+<area shape="poly" id="edge24_Node000020_Node000016" title=" " alt="" coords="787,105,788,215,783,212,783,109"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="822,155,861,181"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="796,105,825,143,820,142,794,110"/>
 </map>

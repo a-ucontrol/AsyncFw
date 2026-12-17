@@ -1,9 +1,9 @@
 <map id="AsyncFw::AddressResolver::coResolve" name="AsyncFw::AddressResolver::coResolve">
-<area shape="rect" id="Node000001" title="Asynchronously resolves the specified hostname (for coroutines)." alt="" coords="5,35,190,77"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AddressResolver.html#a80b4997bc86ba13a75bced6f3bd261bf" title="Starts an asynchronous DNS resolution for the specified hostname." alt="" coords="240,5,424,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,42,227,40,222,41,190,47"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html#af4204174192d3b8c2f83dda18366a953" title="Overwrites or assigns a new type&#45;safe payload inside the storage box." alt="" coords="238,72,427,99"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,65,225,71,219,72,190,70"/>
-<area shape="rect" id="Node000004" href="$structAsyncFw_1_1AnyData.html#aa6d2c3488a44e34e25a0971b01a27b3c" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="475,72,643,99"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="427,83,462,85,456,85,427,88"/>
+<area shape="rect" id="Node000001" title="Asynchronously resolves the specified hostname (for coroutines)." alt="" coords="5,39,190,81"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AddressResolver.html#a80b4997bc86ba13a75bced6f3bd261bf" title="Starts an asynchronous DNS resolution for the specified hostname." alt="" coords="238,5,422,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,44,225,41,220,43,191,49"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1internal_1_1AnyData.html#a7d513a4b6310db77a7b368d6c9cc62b2" title="Overwrites or assigns a new type&#45;safe payload inside the storage box." alt="" coords="263,72,397,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,71,250,81,244,82,190,76"/>
+<area shape="rect" id="Node000004" href="$structAsyncFw_1_1internal_1_1AnyData.html#af58dc6d61f5b804cbb63e29c1d357890" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="470,72,604,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="398,91,457,93,452,93,398,96"/>
 </map>

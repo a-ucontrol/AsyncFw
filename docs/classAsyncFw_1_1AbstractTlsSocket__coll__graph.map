@@ -1,13 +1,17 @@
 <map id="AsyncFw::AbstractTlsSocket" name="AsyncFw::AbstractTlsSocket">
-<area shape="rect" id="Node000001" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="5,337,198,364"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="14,261,189,288"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,301,104,338,99,336,100,305"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="12,163,148,189"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,202,101,261,96,261,85,207"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1Thread.html" title="AsyncFw::Thread thread with sockets." alt="" coords="171,163,296,189"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="202,201,120,263,117,259,206,197"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management." alt="" coords="43,13,216,40"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="148,50,227,162,222,163,146,56"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1FunctionConnector.html" title="Provides a thread&#45;safe, publisher&#45;subscriber mechanism to establish sender&#45;to&#45;receivers connections." alt="" coords="240,5,435,48"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="316,59,244,164,240,161,312,62"/>
+<area shape="rect" id="Node000001" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="1042,51,1234,77"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="818,51,993,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1008,61,1044,64,1039,64,1008,67"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="584,23,719,49"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="735,42,820,54,815,55,735,48"/>
+<area shape="rect" id="Node000004" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="299,8,442,51"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="458,29,586,34,581,35,458,34"/>
+<area shape="rect" id="Node000005" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="5,8,147,51"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="162,27,301,28,297,31,163,32"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1Thread.html" title="AsyncFw::Thread thread with sockets." alt="" coords="590,75,714,101"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="729,84,794,80,833,78,827,78,795,85,730,90"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractThread.html" title="The AbstractThread class provides the base functionality for thread management." alt="" coords="284,75,458,101"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="473,85,592,88,587,88,473,91"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1FunctionConnector.html" title="Provides a thread&#45;safe, publisher&#45;subscriber mechanism to establish sender&#45;to&#45;receivers connections." alt="" coords="274,153,468,196"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="483,174,522,168,559,158,582,146,604,130,636,103,641,100,607,134,585,150,561,162,523,174,484,180"/>
 </map>

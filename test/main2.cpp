@@ -96,6 +96,8 @@
 #include <AsyncFw/AddressResolver>
 #include <AsyncFw/Timer>
 #include <AsyncFw/HttpServer>
+#include <AsyncFw/RrdServer>
+#include <AsyncFw/RrdClient>
 
 using namespace AsyncFw;
 
@@ -1599,6 +1601,7 @@ ResolveOutcome runResolve(const std::vector<std::string> &servers, const std::st
 // Baseline: single UDP socket, no TC flag. Must pass before and after the
 // multi-socket fix; guards against regressions in the simple path.
 void test_address_resolver_single_socket() {
+  lsNotice() << "=== AddressResolver single UDP socket ===";
   MockDnsServer dns;
   EXPECT_MSG(dns.start(10053, {.udp_tc = false, .tcp_answer = true}), "mock DNS bind on 127.0.0.1:10053 failed (port busy?)");
 
@@ -1615,6 +1618,7 @@ void test_address_resolver_single_socket() {
 // resolve completes in < 100ms with a real address. Broken: 2000ms timeout
 // (ARES_ECANCELLED) because the TCP socket never enters poll.
 void test_address_resolver_tcp_fallback() {
+  lsNotice() << "=== AddressResolver UDP TC=1 -> TCP fallback ===";
   MockDnsServer dns;
   EXPECT_MSG(dns.start(10053, {.udp_tc = true, .tcp_answer = true}), "mock DNS bind on 127.0.0.1:10053 failed");
 
@@ -1633,6 +1637,7 @@ void test_address_resolver_tcp_fallback() {
 // test framework treats any ~AbstractThread warning as a soft signal
 // captured in the test output.
 void test_address_resolver_tcp_fallback_iterations() {
+  lsNotice() << "=== AddressResolver TCP fallback stress iterations ===";
   constexpr int kIter = 5;
   MockDnsServer dns;
   EXPECT_MSG(dns.start(10053, {.udp_tc = true, .tcp_answer = true}), "mock DNS bind on 127.0.0.1:10053 failed");
@@ -2019,6 +2024,96 @@ void test_da_destroy_socket_owner_quit_race() {
   EXPECT_MSG(finalThreads == baselineThreads, "orphaned threads left in AbstractThread::threads(): before=" + std::to_string(baselineThreads) + " after=" + std::to_string(finalThreads));
 }
 
+// ============================================================================
+// RrdServer + RrdClient synchronization & lag-reset recovery
+// ============================================================================
+void test_rrd_client_server_sync(AbstractThread *poolOwner) {
+  lsNotice() << "=== RrdServer + RrdClient sync & lag recovery ===";
+
+  constexpr int kDbSize = 10;
+  constexpr uint16_t kPort = 18996;
+
+  Rrd serverRrd0(kDbSize);
+  Rrd serverRrd1(kDbSize);
+  for (int i = 1; i <= 5; ++i) {
+    serverRrd0.append(DataArray("s0-" + std::to_string(i)));
+    serverRrd1.append(DataArray("s1-" + std::to_string(i)));
+  }
+
+  DataArrayTcpServer *tcpServer = nullptr;
+  RrdServer *rrdServer = nullptr;
+  bool listenOk = false;
+
+  poolOwner->invoke([&]() {
+    tcpServer = new DataArrayTcpServer("RrdTestServer");
+    rrdServer = new RrdServer(tcpServer, {&serverRrd0, &serverRrd1});
+    listenOk = tcpServer->listen("127.0.0.1", kPort);
+  }, true);
+
+  EXPECT_MSG(listenOk, "RrdTestServer listen failed");
+  if (!listenOk) {
+    poolOwner->invoke([&]() {
+      delete rrdServer;
+      delete tcpServer;
+    }, true);
+    return;
+  }
+
+  Rrd clientRrd0(kDbSize);
+  Rrd clientRrd1(kDbSize);
+
+  DataArrayTcpClient *tcpClient = nullptr;
+  DataArraySocket *clientSocket = nullptr;
+  RrdClient *rrdClient = nullptr;
+
+  poolOwner->invoke([&]() {
+    tcpClient = new DataArrayTcpClient("RrdTestClient");
+    tcpClient->setReconnectTimeout(0);
+    clientSocket = tcpClient->createSocket();
+  }, true);
+
+  // RrdClient binds its timer to socket->thread(), so construct it there
+  clientSocket->thread()->invoke([&]() { rrdClient = new RrdClient(clientSocket, {&clientRrd0, &clientRrd1}); }, true);
+
+  rrdClient->connectToHost("127.0.0.1", kPort);
+
+  // 1. Initial sync of 5 items across both Rrd tracks
+  EXPECT_MSG(wait_for([&] { return clientRrd0.count() == 5 && clientRrd1.count() == 5; }, 3000), "initial RrdClient sync failed: c0=" + std::to_string(clientRrd0.count()) + " c1=" + std::to_string(clientRrd1.count()));
+
+  {
+    DataArrayList items;
+    clientRrd0.read(&items);
+    EXPECT(items.size() == 5);
+    if (items.size() == 5) {
+      EXPECT(items.front() == DataArray("s0-1"));
+      EXPECT(items.back() == DataArray("s0-5"));
+    }
+  }
+
+  // 2. Lag > dbSize recovery: append 20 more items on server (total 25, server holds 16..25).
+  //    Client (at 5) detects gap > dbSize (25 - 5 > 10), clears local Rrd, and resyncs 16..25.
+  for (int i = 6; i <= 25; ++i) { serverRrd0.append(DataArray("s0-" + std::to_string(i))); }
+
+  EXPECT_MSG(wait_for(
+                 [&] {
+    if (clientRrd0.count() != kDbSize) return false;
+    DataArrayList items;
+    clientRrd0.read(&items);
+    return items.size() == kDbSize && items.front() == DataArray("s0-16") && items.back() == DataArray("s0-25");
+  }, 4000),
+             "RrdClient did not recover after server wrapped past dbSize");
+
+  // Teardown in ownership order
+  clientSocket->thread()->invoke([&]() { delete rrdClient; }, true);
+  tcpClient->destroySocket(clientSocket);
+
+  poolOwner->invoke([&]() {
+    delete tcpClient;
+    delete rrdServer;
+    delete tcpServer;
+  }, true);
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -2055,6 +2150,7 @@ int main(int, char **) {
     test_da_state_sequence(*dac);
     test_da_no_reconnect_with_zero_timeout(*dac);
     test_tcp_server_roundtrip(&poolOwner, *dac);
+    test_rrd_client_server_sync(&poolOwner);
 
     poolOwner.invoke([&dac]() {
       delete dac;

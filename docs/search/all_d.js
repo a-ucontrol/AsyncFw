@@ -1,7 +1,7 @@
 var searchData=
 [
   ['emergency_0',['Emergency',['../classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731a66e8e44e1adfebd567c25c6611a5e418',1,'AsyncFw::LogStream']]],
-  ['empty_1',['empty',['../structAsyncFw_1_1AnyData.html#aebf00018fdebd3ad5e628f349f09f0e2',1,'AsyncFw::AnyData::empty()'],['../classAsyncFw_1_1TlsContext.html#a84b0d6eb6ccb1e73664cb059e4ae0bb6',1,'AsyncFw::TlsContext::empty()']]],
+  ['empty_1',['empty',['../structAsyncFw_1_1internal_1_1AnyData.html#a31ede1b4b855c22905416e93d140799c',1,'AsyncFw::internal::AnyData::empty()'],['../classAsyncFw_1_1TlsContext.html#a84b0d6eb6ccb1e73664cb059e4ae0bb6',1,'AsyncFw::TlsContext::empty()']]],
   ['encrypt_2',['encrypt',['../classAsyncFw_1_1Cryptor.html#a7b6f4a447258796ab1dbf829d1664db7',1,'AsyncFw::Cryptor']]],
   ['end_3',['end',['../classAsyncFw_1_1DataStream.html#ad09c9469f0e49d48d030e474d06801a3',1,'AsyncFw::DataStream']]],
   ['error_4',['Error',['../classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415',1,'AsyncFw::AbstractSocket::Error'],['../classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731a735a344d42befe22f3f60ed4f1125351',1,'AsyncFw::LogStream::Error'],['../classAsyncFw_1_1SystemProcess.html#afad39352d4d8376d1304bc340a0cf32fa49cb88a476197da70de9c7ea73b5d089',1,'AsyncFw::SystemProcess::Error']]],

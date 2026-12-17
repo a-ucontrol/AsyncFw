@@ -1,9 +1,15 @@
 <map id="AsyncFw::CoroutineTask&lt; T &gt;" name="AsyncFw::CoroutineTask&lt; T &gt;">
-<area shape="rect" id="Node000001" title="A class representing a coroutine task that can be suspended and resumed, optionally returning a value..." alt="" coords="14,272,214,299"/>
-<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AbstractCoroutineTask.html" title="Base class representing a coroutine task that can be suspended and resumed." alt="" coords="5,196,223,223"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,236,116,273,112,271,112,240"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html" title="Base promise type object required by the C++20 coroutine standard." alt="" coords="19,81,209,124"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,137,117,196,111,195,113,142"/>
-<area shape="rect" id="Node000004" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="46,5,182,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="115,45,117,82,111,81,113,50"/>
+<area shape="rect" id="Node000001" title="A class representing a coroutine task that can be suspended and resumed, optionally returning a value..." alt="" coords="63,479,264,505"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AbstractCoroutineTask.html" title="Base class representing a coroutine task that can be suspended and resumed." alt="" coords="55,403,272,429"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,443,166,480,161,477,162,446"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html" title="Base promise type object required by the C++20 coroutine standard." alt="" coords="69,288,258,331"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="165,344,166,403,161,401,162,349"/>
+<area shape="rect" id="Node000004" href="$structAsyncFw_1_1UniqueAnyData.html" title="A generic, type&#45;safe move&#45;only data container block wrapper utilizing UniqueAny." alt="" coords="75,212,252,239"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="164,252,166,289,161,287,163,257"/>
+<area shape="rect" id="Node000005" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="83,120,244,163"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="164,176,166,212,161,211,163,181"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1UniqueAny.html" title="A move&#45;only type&#45;erased container supporting both copyable and move&#45;only types." alt="" coords="5,13,154,40"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="98,50,151,119,146,120,98,55"/>
+<area shape="rect" id="Node000007" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="178,5,320,48"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="223,63,181,121,177,118,226,58"/>
 </map>

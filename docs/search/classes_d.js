@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['waiter_0',['Waiter',['../classAsyncFw_1_1AbstractThread_1_1Waiter.html',1,'AsyncFw::AbstractThread']]]
+  ['value_0',['Value',['../structAsyncFw_1_1ApplicationNotifier_1_1Value.html',1,'AsyncFw::ApplicationNotifier']]],
+  ['version_1',['Version',['../structAsyncFw_1_1Version.html',1,'AsyncFw']]]
 ];

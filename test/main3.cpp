@@ -2,6 +2,7 @@
 // (valid fields + malformed responses).
 
 #include <atomic>
+#include <cstring>
 #include <memory>
 #include <string>
 
@@ -14,6 +15,7 @@
 #include <AsyncFw/Timer>
 #include <AsyncFw/Cryptor>
 #include <AsyncFw/Task>
+#include <AsyncFw/Cache>
 
 using namespace AsyncFw;
 
@@ -1340,105 +1342,388 @@ void test_coroutine_move_only_unique_ptr() {
   EXPECT_MSG(customAwaitOk, "CoroutineAwait<std::unique_ptr> failed");
   EXPECT_MSG(liveResources.load() == 0, "UniqueResource leak: live=" + std::to_string(liveResources.load()));
 }
-#if 0
+
 // ============================================================================
-// 13. Task & AbstractTask with UniqueAnyData (copyable & std::unique_ptr)
+// 13. Task & AbstractTask with AnyData (inline, cross-thread & reuse)
 // ============================================================================
-void test_task_unique_any_data() {
-  lsNotice() << "=== Task & AbstractTask with UniqueAnyData ===";
+void test_task() {
+  lsNotice() << "=== Task & AbstractTask with AnyData ===";
 
   std::atomic<int> liveResources {0};
 
-  struct TaskPayload {
+  struct Payload {
     std::atomic<int> *live;
     int value = 0;
     std::string name;
 
-    TaskPayload(std::atomic<int> *l, int v, std::string n) : live(l), value(v), name(std::move(n)) { ++(*live); }
-    TaskPayload(const TaskPayload &) = delete;
-    TaskPayload &operator=(const TaskPayload &) = delete;
-    TaskPayload(TaskPayload &&) = delete;
-    TaskPayload &operator=(TaskPayload &&) = delete;
-    ~TaskPayload() { --(*live); }
+    Payload(std::atomic<int> *l, int v, std::string n) : live(l), value(v), name(std::move(n)) { ++(*live); }
+    Payload(const Payload &o) : live(o.live), value(o.value), name(o.name) { ++(*live); }
+    Payload(Payload &&o) noexcept : live(o.live), value(o.value), name(std::move(o.name)) { ++(*live); }
+    Payload &operator=(const Payload &) = default;
+    Payload &operator=(Payload &&) = default;
+    ~Payload() { --(*live); }
   };
 
-  using PayloadPtr = std::unique_ptr<TaskPayload>;
-
-  Thread worker("task-unique-worker");
+  Thread worker("task-worker");
   worker.start();
 
-  // 1. Inline execution (thread == nullptr) with std::unique_ptr payload
+  // 1. Inline execution (thread == nullptr) & reusable runs
   {
     int observedVal = 0;
     std::string observedName;
-    bool movedOutOk = false;
+    int runCount = 0;
 
-    auto task = std::make_shared<Task>([&](UniqueAny *data) {
-      auto &ptr = data->get<PayloadPtr>();
-      if (ptr) {
-        observedVal = ptr->value;
-        observedName = ptr->name;
-        PayloadPtr extracted = std::move(ptr);
-        movedOutOk = (extracted != nullptr && ptr == nullptr);
-      }
-    });
+    auto task = std::shared_ptr<AbstractTask>(new Task([&](std::any *data) {
+      const auto &p = std::any_cast<const Payload &>(*data);
+      observedVal = p.value;
+      observedName = p.name;
+      ++runCount;
+    }));
 
-    EXPECT_MSG(task->empty(), "newly created Task must have empty UniqueAnyData");
-    task->setData(std::make_unique<TaskPayload>(&liveResources, 77, "inline-unique"));
+    EXPECT_MSG(task->empty(), "newly created Task must have empty AnyData");
+    task->setData(Payload {&liveResources, 77, "inline-payload"});
     EXPECT_MSG(!task->empty(), "Task must not be empty after setData");
+    EXPECT_MSG(task->data<Payload>().value == 77, "Task::data<Payload>() mismatch");
 
     (*task)();
+    (*task)();  // second run: copyable AnyData must remain intact
 
     EXPECT_MSG(!task->running(), "inline Task must not stay in running state after completion");
-    EXPECT_MSG(observedVal == 77 && observedName == "inline-unique", "unexpected inline payload: val=" + std::to_string(observedVal) + " name='" + observedName + "'");
-    EXPECT_MSG(movedOutOk, "failed to move std::unique_ptr out of Task UniqueAny");
+    EXPECT_MSG(runCount == 2, "expected 2 runs of reusable Task, got " + std::to_string(runCount));
+    EXPECT_MSG(observedVal == 77 && observedName == "inline-payload", "unexpected inline payload: val=" + std::to_string(observedVal) + " name='" + observedName + "'");
   }
-  EXPECT_MSG(liveResources.load() == 0, "TaskPayload leaked after inline Task: live=" + std::to_string(liveResources.load()));
+  EXPECT_MSG(liveResources.load() == 0, "Payload leaked after inline Task: live=" + std::to_string(liveResources.load()));
 
-  // 2. Cross-thread execution on worker Thread with std::unique_ptr payload
+  // 2. Cross-thread execution on worker Thread
   {
+    AbstractThread *caller = AbstractThread::current();
     AbstractThread::Waiter waiter;
     std::atomic<int> workerVal {0};
     std::string workerName;
     std::atomic<bool> ranOnWorker {false};
 
-    auto task = std::make_shared<Task>([&](UniqueAny *data) {
+    auto task = std::shared_ptr<AbstractTask>(new Task([&](std::any *data) {
       ranOnWorker.store(AbstractThread::current() == &worker, std::memory_order_relaxed);
-      auto ptr = std::move(data->get<PayloadPtr>());
-      if (ptr) {
-        workerVal.store(ptr->value, std::memory_order_relaxed);
-        workerName = ptr->name;
-      }
-      waiter.complete();
-    }, &worker);
+      const auto &p = std::any_cast<const Payload &>(*data);
+      workerVal.store(p.value, std::memory_order_relaxed);
+      workerName = p.name;
+      caller->invoke([&waiter]() { waiter.complete(); });
+    }, &worker));
 
-    task->setData(std::make_unique<TaskPayload>(&liveResources, 99, "worker-unique"));
+    task->setData(Payload {&liveResources, 99, "worker-payload"});
     (*task)();
     waiter.wait();
 
-    // Wait briefly until task->running_ flips to false after callback returns
+    // Barrier: wait until task->running_ flips to false after callback returns
     worker.invoke([]() {}, true);
 
     EXPECT_MSG(ranOnWorker.load(), "Task did not execute on target worker thread");
     EXPECT_MSG(!task->running(), "worker Task still marked running after completion");
-    EXPECT_MSG(workerVal.load() == 99 && workerName == "worker-unique", "unexpected worker payload: val=" + std::to_string(workerVal.load()) + " name='" + workerName + "'");
+    EXPECT_MSG(workerVal.load() == 99 && workerName == "worker-payload", "unexpected worker payload: val=" + std::to_string(workerVal.load()) + " name='" + workerName + "'");
   }
-  EXPECT_MSG(liveResources.load() == 0, "TaskPayload leaked after worker Task: live=" + std::to_string(liveResources.load()));
-
-  // 3. Copyable payload compatibility (int)
-  {
-    int sum = 0;
-    auto task = std::make_shared<Task>([&](UniqueAny *data) { sum = data->cast<int>() + 8; });
-    task->setData(34);
-    EXPECT_MSG(task->data<int>() == 34, "Task::data<int>() mismatch");
-    (*task)();
-    EXPECT_MSG(sum == 42, "unexpected sum=" + std::to_string(sum));
-  }
+  EXPECT_MSG(liveResources.load() == 0, "Payload leaked after worker Task: live=" + std::to_string(liveResources.load()));
 
   worker.quit();
   worker.waitFinished();
 }
-  #endif
+
+// ============================================================================
+// 14. WebSocket binary frames (7/16/64-bit length), Ping/Pong & mask check
+// ============================================================================
+void test_websocket_frames_and_ping_pong() {
+  lsNotice() << "=== WebSocket binary frames (125 / 16-bit / 64-bit), Ping/Pong & mask check ===";
+
+  HttpServer server;
+  std::atomic<int> serverMsgs {0};
+  std::atomic<bool> serverRejectedUnmasked {false};
+
+  server.addRoute("/ws", HttpServer::Request::Method::Get, [](const HttpServer::Request &req) {
+    if (!req.switchingProtocols()) {
+      req.response()->setStatusCode(HttpServer::Response::StatusCode::BadRequest);
+      req.response()->send();
+    }
+  });
+
+  server.webSocketReceived.connect([&server, &serverMsgs](const HttpSocket *socket, const DataArray &msg, bool bin) {
+    ++serverMsgs;
+    // Echo binary/text frames back to the sender
+    server.webSocketSend(socket, msg, bin);
+  });
+
+  const bool listenOk = server.listen(0);
+  EXPECT_MSG(listenOk, "HttpServer::listen(0) failed");
+  if (!listenOk) return;
+
+  const uint16_t port = server.port();
+  EXPECT(port > 0);
+
+  // Build deterministic binary payloads covering all 3 RFC 6455 length encodings:
+  //   - 100 bytes   -> 7-bit length (<= 125)
+  //   - 1000 bytes  -> 16-bit extended length (126)
+  //   - 70000 bytes -> 64-bit extended length (127)
+  auto makeBinaryPayload = [](std::size_t size, uint8_t seed) {
+    DataArray da(size);
+    for (std::size_t i = 0; i < size; ++i) da[i] = static_cast<uint8_t>((i * 31 + seed) & 0xFF);
+    return da;
+  };
+
+  const DataArray payloadSmall = makeBinaryPayload(100, 1);
+  const DataArray payloadMedium = makeBinaryPayload(1000, 2);
+  const DataArray payloadLarge = makeBinaryPayload(70000, 3);
+
+  // --------------------------------------------------------------------------
+  // Part A: Binary 7-bit, 16-bit, 64-bit frames + client Ping -> server Pong
+  // --------------------------------------------------------------------------
+  {
+    HttpSocket *client = HttpSocket::create();
+    AbstractThread::Waiter waiter;
+    bool timedOut = false;
+
+    int step = 0;
+    bool smallOk = false;
+    bool mediumOk = false;
+    bool largeOk = false;
+    bool afterPingOk = false;
+    bool allBinaryFlags = true;
+
+    FunctionConnectionGuardList guards;
+
+    guards += client->stateChanged.connect<AbstractFunctionConnector::Connection::Direct>([&](AbstractSocket::State state) {
+      if (state == AbstractSocket::State::Active) {
+        EXPECT_MSG(client->webSocketUpgrade("/ws", "localhost"), "webSocketUpgrade failed");
+      } else if (state == AbstractSocket::State::Unconnected) {
+        if (waiter.waiting()) waiter.complete();
+      }
+    });
+
+    guards += client->webSocketConnected.connect<AbstractFunctionConnector::Connection::Direct>([&]() {
+      step = 1;
+      EXPECT_MSG(client->webSocketSend(payloadSmall, true), "send small binary frame failed");
+    });
+
+    guards += client->webSocketReceived.connect<AbstractFunctionConnector::Connection::Direct>([&](const DataArray &msg, bool bin) {
+      if (!bin) allBinaryFlags = false;
+      if (step == 1) {
+        smallOk = (msg == payloadSmall);
+        step = 2;
+        EXPECT_MSG(client->webSocketSend(payloadMedium, true), "send medium (16-bit) binary frame failed");
+      } else if (step == 2) {
+        mediumOk = (msg == payloadMedium);
+        step = 3;
+        EXPECT_MSG(client->webSocketSend(payloadLarge, true), "send large (64-bit) binary frame failed");
+      } else if (step == 3) {
+        largeOk = (msg == payloadLarge);
+        step = 4;
+
+        // Send a raw masked Ping frame (opcode 0x9, FIN=1, MASK=1, payload="hb-42")
+        // Server must reply with an unmasked Pong frame (0xA) without emitting webSocketReceived.
+        const uint8_t mask[4] = {0x12, 0x34, 0x56, 0x78};
+        const char pingText[] = "hb-42";
+        DataArray pingFrame(2 + 4 + 5);
+        pingFrame[0] = 0x89;  // FIN | Ping
+        pingFrame[1] = 0x80 | 5;
+        std::memcpy(pingFrame.data() + 2, mask, 4);
+        for (int i = 0; i < 5; ++i) pingFrame[6 + i] = static_cast<uint8_t>(pingText[i]) ^ mask[i & 3];
+        client->write(pingFrame);
+
+        // Immediately follow with another binary frame to verify Pong is cleanly consumed
+        EXPECT_MSG(client->webSocketSend(payloadSmall, true), "send post-ping binary frame failed");
+      } else if (step == 4) {
+        afterPingOk = (msg == payloadSmall);
+        client->disconnect();
+      }
+    });
+
+    const int timeoutId = AbstractThread::current()->appendTimerTask(4000, [&]() {
+      timedOut = true;
+      client->close();
+      if (waiter.waiting()) waiter.complete();
+    });
+
+    EXPECT(client->connect("127.0.0.1", port));
+    waiter.wait();
+    AbstractThread::current()->removeTimer(timeoutId);
+
+    guards.clear();
+    client->destroy();
+
+    EXPECT_MSG(!timedOut, "WebSocket binary/ping-pong roundtrip timed out at step " + std::to_string(step));
+    EXPECT_MSG(allBinaryFlags, "expected bin == true for all binary frames");
+    EXPECT_MSG(smallOk, "small binary frame (<= 125 bytes) mismatch");
+    EXPECT_MSG(mediumOk, "medium binary frame (16-bit length, 1000 bytes) mismatch");
+    EXPECT_MSG(largeOk, "large binary frame (64-bit length, 70000 bytes) mismatch");
+    EXPECT_MSG(afterPingOk, "frame after Ping/Pong exchange failed or Pong leaked into webSocketReceived");
+    EXPECT_MSG(serverMsgs.load() == 4, "expected 4 data frames on server (Ping must not trigger webSocketReceived), got " + std::to_string(serverMsgs.load()));
+  }
+
+  // --------------------------------------------------------------------------
+  // Part B: Server must reject unmasked client frames per RFC 6455
+  // --------------------------------------------------------------------------
+  {
+    HttpSocket *badClient = HttpSocket::create();
+    AbstractThread::Waiter waiter;
+    bool timedOut = false;
+    bool upgraded = false;
+
+    FunctionConnectionGuardList guards;
+
+    guards += badClient->stateChanged.connect<AbstractFunctionConnector::Connection::Direct>([&](AbstractSocket::State state) {
+      if (state == AbstractSocket::State::Active) {
+        badClient->webSocketUpgrade("/ws", "localhost");
+      } else if (state == AbstractSocket::State::Unconnected) {
+        if (upgraded) serverRejectedUnmasked.store(true);
+        if (waiter.waiting()) waiter.complete();
+      }
+    });
+
+    guards += badClient->webSocketConnected.connect<AbstractFunctionConnector::Connection::Direct>([&]() {
+      upgraded = true;
+      // Construct an UNMASKED client frame (mask = false) — violates RFC 6455 Section 5.1
+      DataArray unmaskedFrame;
+      HttpSocket::makeWebSocketFrame(DataArray("unmasked"), &unmaskedFrame, false, false);
+      badClient->write(unmaskedFrame);
+    });
+
+    const int timeoutId = AbstractThread::current()->appendTimerTask(3000, [&]() {
+      timedOut = true;
+      badClient->close();
+      if (waiter.waiting()) waiter.complete();
+    });
+
+    EXPECT(badClient->connect("127.0.0.1", port));
+    waiter.wait();
+    AbstractThread::current()->removeTimer(timeoutId);
+
+    guards.clear();
+    badClient->destroy();
+
+    EXPECT_MSG(!timedOut, "server did not close connection on unmasked client WebSocket frame");
+    EXPECT_MSG(serverRejectedUnmasked.load(), "server failed to disconnect client sending unmasked frame");
+    EXPECT_MSG(serverMsgs.load() == 4, "unmasked frame must not be delivered to webSocketReceived");
+  }
+
+  server.close();
+}
+
+// ============================================================================
+// 15. Cache<T> — TTL, Stale-While-Revalidate, refresh() & concurrent readers
+// ============================================================================
+void test_cache() {
+  lsNotice() << "=== Cache<T> (TTL, Stale-While-Revalidate & refresh) ===";
+
+  struct Entry {
+    int version = 0;
+    std::string label;
+  };
+
+  Thread updaterThread("cache-updater");
+  updaterThread.start();
+
+  // 1. Starts expired -> first acquire() triggers update() once; store() resets TTL
+  {
+    Cache<Entry> cache(500);
+    EXPECT_MSG(cache.expired(), "new Cache must start in expired state");
+
+    std::atomic<int> updateCalls {0};
+    FunctionConnectionGuard g = cache.update.connect<AbstractFunctionConnector::Connection::Direct>([&]() {
+      ++updateCalls;
+    });
+
+    {
+      auto lock = cache.acquire();
+      lock->version = 1;
+      lock->label = "initial";
+      cache.touch();
+    }
+
+    EXPECT_MSG(updateCalls.load() == 1, "first acquire() must emit update() once");
+    EXPECT_MSG(!cache.expired(), "Cache must not be expired right after touch()");
+
+    // Fresh Shared reads must not re-trigger update()
+    {
+      auto r1 = cache.acquire<Mode::Lock::Shared>();
+      auto r2 = cache.acquire<Mode::Lock::Shared>();
+      EXPECT(r1->version == 1 && r1->label == "initial");
+      EXPECT(r2->version == 1 && r2->label == "initial");
+    }
+    EXPECT_MSG(updateCalls.load() == 1, "fresh reads must not emit update()");
+
+    // Force invalidation via refresh()
+    cache.refresh();
+    EXPECT_MSG(cache.expired(), "Cache must be expired after refresh()");
+    EXPECT_MSG(updateCalls.load() == 2, "refresh() must emit update() once");
+    // Second refresh() while update is already in flight (expire_ == 0) is a no-op
+    cache.refresh();
+    EXPECT_MSG(updateCalls.load() == 2, "duplicate refresh() while updating must be ignored");
+
+    cache.store({2, "stored"});
+    EXPECT_MSG(!cache.expired(), "Cache must be fresh after store()");
+    {
+      auto r = cache.acquire<Mode::Lock::Shared>();
+      EXPECT(r->version == 2 && r->label == "stored");
+    }
+  }
+
+  // 2. Stale-While-Revalidate across threads:
+  //    When TTL expires, only one caller triggers async refresh on updaterThread;
+  //    concurrent readers immediately receive the stale value without blocking.
+  {
+    Cache<Entry> cache(30);
+    cache.store({10, "v10"});
+
+    std::atomic<int> updateEmits {0};
+    std::atomic<bool> refreshStarted {false};
+    std::atomic<bool> allowFinish {false};
+
+    FunctionConnectionGuard g;
+    updaterThread.invoke([&]() {
+      g = cache.update.connect([&]() {
+        updateEmits.fetch_add(1, std::memory_order_relaxed);
+        refreshStarted.store(true, std::memory_order_release);
+        while (!allowFinish.load(std::memory_order_acquire)) { std::this_thread::yield(); }
+        auto lock = cache.acquire();
+        lock->version = 20;
+        lock->label = "v20";
+        cache.touch();
+      });
+    }, true);
+
+    // Wait for TTL (30ms) to expire
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    EXPECT(cache.expired());
+
+    // Launch multiple concurrent readers right after expiration
+    constexpr int kReaders = 4;
+    std::vector<std::thread> readers;
+    std::atomic<int> sawStale {0};
+    for (int i = 0; i < kReaders; ++i) {
+      readers.emplace_back([&]() {
+        auto r = cache.acquire<Mode::Lock::Shared>();
+        if (r->version == 10 && r->label == "v10") sawStale.fetch_add(1, std::memory_order_relaxed);
+      });
+    }
+    for (auto &t : readers) t.join();
+
+    EXPECT_MSG(sawStale.load() == kReaders, "all concurrent readers during refresh must receive stale value v10, got " + std::to_string(sawStale.load()));
+
+    // Wait until updaterThread enters callback, then let it finish
+    while (!refreshStarted.load(std::memory_order_acquire)) { std::this_thread::yield(); }
+    allowFinish.store(true, std::memory_order_release);
+    updaterThread.invoke([]() {}, true);
+
+    EXPECT_MSG(updateEmits.load() == 1, "expected single update() emit across concurrent readers, got " + std::to_string(updateEmits.load()));
+    EXPECT_MSG(!cache.expired(), "Cache must be fresh after async update");
+
+    auto fresh = cache.acquire<Mode::Lock::Shared>();
+    EXPECT_MSG(fresh->version == 20 && fresh->label == "v20", "expected updated value v20");
+
+    updaterThread.invoke([&]() { g = {}; }, true);
+  }
+
+  updaterThread.quit();
+  updaterThread.waitFinished();
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -1457,6 +1742,9 @@ int main(int, char **) {
     test_coroutine_return_value_categories();
     test_coroutine_return_copy_move_counts();
     test_coroutine_move_only_unique_ptr();
+    test_task();
+    test_websocket_frames_and_ping_pong();
+    test_cache();
     tstThread.quit();
   });
   tstThread.start();

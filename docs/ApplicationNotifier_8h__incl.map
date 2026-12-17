@@ -1,15 +1,15 @@
 <map id="main/ApplicationNotifier.h" name="main/ApplicationNotifier.h">
-<area shape="rect" id="Node000001" title="The ApplicationNotifier class." alt="" coords="253,5,423,32"/>
-<area shape="rect" id="Node000002" href="$FunctionConnector_8h.html" title="The AbstractFunctionConnector, FunctionConnector, FunctionConnectorProtected, FunctionConnectionGuard..." alt="" coords="70,80,252,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="305,34,207,76,204,71,309,31"/>
-<area shape="rect" id="Node000011" href="$AnyData_8h.html" title="The AnyData class." alt="" coords="276,80,400,107"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="339,30,340,65,336,63,337,35"/>
-<area shape="rect" id="Node000013" href="$Instance_8h.html" title="The AbstractInstance and Instance classes." alt="" coords="425,80,507,107"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="360,30,433,72,428,72,360,35"/>
+<area shape="rect" id="Node000001" title="The ApplicationNotifier class." alt="" coords="283,5,452,32"/>
+<area shape="rect" id="Node000002" href="$FunctionConnector_8h.html" title="The AbstractFunctionConnector, FunctionConnector, FunctionConnectorProtected, FunctionConnectionGuard..." alt="" coords="99,80,281,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="334,34,236,76,234,71,338,31"/>
+<area shape="rect" id="Node000011" href="$AnyData_8h.html" title="The AnyData class." alt="" coords="305,80,430,107"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="369,30,370,65,365,63,366,35"/>
+<area shape="rect" id="Node000014" href="$Instance_8h.html" title="The AbstractInstance and Instance classes." alt="" coords="454,80,536,107"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="390,30,462,72,457,72,389,35"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="52,155,112,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="145,109,109,146,105,142,148,105"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="170,109,115,148,112,144,173,105"/>
 <area shape="rect" id="Node000004" href="$AbstractThread_8h.html" title="The AbstractThread class." alt="" coords="136,155,257,181"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="168,105,186,141,181,141,166,110"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="192,105,197,140,192,138,190,110"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="5,229,63,256"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="167,184,78,225,75,220,169,179"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="87,229,144,256"/>
@@ -22,8 +22,10 @@
 <area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="235,179,363,223,358,225,234,185"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="242,304,346,331"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="296,255,296,290,292,287,292,258"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="317,155,359,181"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="339,105,340,140,336,138,337,109"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="432,155,500,181"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="468,105,468,140,464,138,464,109"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="292,155,334,181"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="360,105,333,144,329,140,356,109"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="358,155,432,181"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="373,105,388,141,382,139,371,110"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="462,155,529,181"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="497,105,498,140,493,138,494,109"/>
 </map>

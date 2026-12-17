@@ -30,8 +30,7 @@ public:
   using std::vector<uint8_t>::vector;
   /** @brief Constructs a single-byte array containing the provided character. */
   template <typename T>
-    requires std::same_as<std::remove_cvref_t<T>, char>
-  DataArray(T c) : std::vector<uint8_t>(1, static_cast<uint8_t>(c)) {}
+  requires std::same_as<std::remove_cvref_t<T>, char> DataArray(T c) : std::vector<uint8_t>(1, static_cast<uint8_t>(c)) {}
   /** @brief Constructs a byte array from a standard string instance. */
   DataArray(const std::string &);
   /** @brief Constructs a byte array from a null-terminated C-style string. */

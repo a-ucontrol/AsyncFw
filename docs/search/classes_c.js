@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['value_0',['Value',['../structAsyncFw_1_1ApplicationNotifier_1_1Value.html',1,'AsyncFw::ApplicationNotifier']]],
-  ['version_1',['Version',['../structAsyncFw_1_1Version.html',1,'AsyncFw']]]
+  ['uniqueany_0',['UniqueAny',['../classAsyncFw_1_1UniqueAny.html',1,'AsyncFw']]],
+  ['uniqueanydata_1',['UniqueAnyData',['../structAsyncFw_1_1UniqueAnyData.html',1,'AsyncFw']]],
+  ['uniqueanyvalue_2',['UniqueAnyValue',['../structAsyncFw_1_1UniqueAnyValue.html',1,'AsyncFw']]]
 ];

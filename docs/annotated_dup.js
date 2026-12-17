@@ -1,10 +1,16 @@
 var annotated_dup =
 [
     [ "AsyncFw", null, [
+      [ "internal", null, [
+        [ "AnyData", "structAsyncFw_1_1internal_1_1AnyData.html", "structAsyncFw_1_1internal_1_1AnyData" ]
+      ] ],
       [ "AbstractSocket", "classAsyncFw_1_1AbstractSocket.html", "classAsyncFw_1_1AbstractSocket" ],
       [ "AbstractThread", "classAsyncFw_1_1AbstractThread.html", "classAsyncFw_1_1AbstractThread" ],
       [ "AbstractTlsSocket", "classAsyncFw_1_1AbstractTlsSocket.html", "classAsyncFw_1_1AbstractTlsSocket" ],
-      [ "AnyData", "structAsyncFw_1_1AnyData.html", "structAsyncFw_1_1AnyData" ],
+      [ "UniqueAnyValue", "structAsyncFw_1_1UniqueAnyValue.html", null ],
+      [ "UniqueAny", "classAsyncFw_1_1UniqueAny.html", "classAsyncFw_1_1UniqueAny" ],
+      [ "AnyData", "structAsyncFw_1_1AnyData.html", null ],
+      [ "UniqueAnyData", "structAsyncFw_1_1UniqueAnyData.html", null ],
       [ "DataArray", "classAsyncFw_1_1DataArray.html", "classAsyncFw_1_1DataArray" ],
       [ "DataArrayView", "classAsyncFw_1_1DataArrayView.html", "classAsyncFw_1_1DataArrayView" ],
       [ "DataArrayList", "classAsyncFw_1_1DataArrayList.html", "classAsyncFw_1_1DataArrayList" ],

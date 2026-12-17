@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['empty_0',['empty',['../structAsyncFw_1_1AnyData.html#aebf00018fdebd3ad5e628f349f09f0e2',1,'AsyncFw::AnyData::empty()'],['../classAsyncFw_1_1TlsContext.html#a84b0d6eb6ccb1e73664cb059e4ae0bb6',1,'AsyncFw::TlsContext::empty()']]],
+  ['empty_0',['empty',['../structAsyncFw_1_1internal_1_1AnyData.html#a31ede1b4b855c22905416e93d140799c',1,'AsyncFw::internal::AnyData::empty()'],['../classAsyncFw_1_1TlsContext.html#a84b0d6eb6ccb1e73664cb059e4ae0bb6',1,'AsyncFw::TlsContext::empty()']]],
   ['encrypt_1',['encrypt',['../classAsyncFw_1_1Cryptor.html#a7b6f4a447258796ab1dbf829d1664db7',1,'AsyncFw::Cryptor']]],
   ['end_2',['end',['../classAsyncFw_1_1DataStream.html#ad09c9469f0e49d48d030e474d06801a3',1,'AsyncFw::DataStream']]],
   ['error_3',['error',['../classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52',1,'AsyncFw::AbstractSocket']]],

@@ -1,0 +1,11 @@
+<map id="AsyncFw::internal::AnyData::data" name="AsyncFw::internal::AnyData::data">
+<area shape="rect" id="Node000001" title="Type&#45;safely extracts and returns the stored data value." alt="" coords="420,72,554,115"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1internal_1_1AnyData.html#af5baa06252aa65aa63f361fa6f356796" title="Constructs an AnyData storage shell with an optional initial type&#45;safe payload." alt="" coords="238,5,372,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="410,66,365,51,365,46,415,66"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1internal_1_1AnyData.html#a7d513a4b6310db77a7b368d6c9cc62b2" title="Overwrites or assigns a new type&#45;safe payload inside the storage box." alt="" coords="238,72,372,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="402,94,373,96,372,91,407,93"/>
+<area shape="rect" id="Node000005" href="$structAsyncFw_1_1internal_1_1AnyData.html#a2c6279e723984081d5721d0becb53238" title="Move&#45;assigns a new type&#45;safe payload inside the storage box without copying the contained value." alt="" coords="238,139,372,181"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="415,120,366,141,364,136,410,121"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AddressResolver.html#a59f08f5d62fba62538b9094548fa1fd0" title="Asynchronously resolves the specified hostname (for coroutines)." alt="" coords="5,72,190,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="219,94,191,96,190,91,225,93"/>
+</map>

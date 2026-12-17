@@ -1,7 +1,11 @@
 <map id="AsyncFw::ListenSocket" name="AsyncFw::ListenSocket">
-<area shape="rect" id="Node000001" title="Server&#45;side socket wrapper specialized for listening and accepting incoming network connections." alt="" coords="12,155,173,181"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="5,80,180,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,121,95,155,90,153,91,124"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="25,5,160,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,45,95,80,90,79,91,50"/>
+<area shape="rect" id="Node000001" title="Server&#45;side socket wrapper specialized for listening and accepting incoming network connections." alt="" coords="12,364,173,391"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="5,288,180,315"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,328,95,365,90,363,91,332"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="25,212,160,239"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,251,95,288,90,287,91,256"/>
+<area shape="rect" id="Node000004" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="21,120,164,163"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="93,176,95,212,90,211,92,181"/>
+<area shape="rect" id="Node000005" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="22,5,163,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="93,61,95,120,90,119,92,66"/>
 </map>

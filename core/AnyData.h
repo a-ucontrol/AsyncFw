@@ -49,11 +49,13 @@ public:
     delete _p;
     return p->value;
   }
+  /** @brief Type-safely extracts a reference to the stored value without transferring ownership. @tparam T The expected concrete type of the stored payload. @return Reference to the managed value of type T. @note Throws std::bad_cast if empty or if T does not match the stored type. */
   template <typename T>
   T &cast() const {
     if (!ptr_ || ptr_->type() != typeid(std::remove_cvref_t<T>)) throw std::bad_cast {};
     return static_cast<UniqueAnyValue<std::remove_cvref_t<T>> *>(ptr_)->value;
   }
+  /** @brief Moves the stored value out of the container and resets it to empty. @tparam T The expected concrete type of the stored payload. @return The extracted value of type T. @note Throws std::bad_cast if empty or if T does not match the stored type (leaving the container unchanged). */
   template <typename T>
   std::remove_cvref_t<T> take() {
     std::remove_cvref_t<T> result = std::move(cast<std::remove_cvref_t<T>>());
@@ -84,6 +86,7 @@ struct AnyData {
   T &data() const requires std::same_as<Storage, UniqueAny> {
     return data_.template cast<T>();
   }
+  /** @brief Moves the stored value out of the container and resets it to empty. @tparam T The expected concrete type of the stored data payload. @return The extracted data object of type T. @note Throws std::bad_any_cast (or std::bad_cast for UniqueAnyData) if empty or if T does not match the stored type. */
   template <typename T>
   std::remove_cvref_t<T> takeData() const requires std::same_as<Storage, std::any> {
     std::remove_cvref_t<T> result = std::move(std::any_cast<std::remove_cvref_t<T> &>(data_));

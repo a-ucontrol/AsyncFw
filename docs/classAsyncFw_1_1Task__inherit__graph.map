@@ -1,7 +1,11 @@
 <map id="AsyncFw::Task&lt; F &gt;" name="AsyncFw::Task&lt; F &gt;">
-<area shape="rect" id="Node000001" title="A template container to execute custom callable payloads with dynamic data binding." alt="" coords="14,155,158,181"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTask.html" title="Base polymorphic class for tasks with dynamic runtime data encapsulation." alt="" coords="5,80,167,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,121,88,155,84,153,84,124"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="18,5,154,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,45,89,80,83,79,85,50"/>
+<area shape="rect" id="Node000001" title="A template container to execute custom callable payloads with dynamic data binding." alt="" coords="14,364,158,391"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTask.html" title="Base polymorphic class for tasks with dynamic runtime data encapsulation." alt="" coords="5,288,167,315"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,328,89,365,83,363,84,332"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="18,212,154,239"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,251,89,288,83,287,85,256"/>
+<area shape="rect" id="Node000004" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="14,120,158,163"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="87,176,89,212,83,211,85,181"/>
+<area shape="rect" id="Node000005" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="15,5,157,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="86,61,89,120,83,119,86,66"/>
 </map>

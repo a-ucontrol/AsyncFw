@@ -1,5 +1,7 @@
 <map id="core/AnyData.h" name="core/AnyData.h">
-<area shape="rect" id="Node000001" title="The AnyData class." alt="" coords="5,5,118,32"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="40,80,83,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,30,64,65,59,64,60,35"/>
+<area shape="rect" id="Node000001" title="The AnyData class." alt="" coords="12,5,124,32"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,80,48,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,31,43,68,39,65,59,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="72,80,146,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="76,30,97,67,92,67,74,35"/>
 </map>

@@ -29,21 +29,28 @@ var hierarchy =
       [ "AsyncFw::ThreadPool", "classAsyncFw_1_1ThreadPool.html", null ]
     ] ],
     [ "AsyncFw::AddressResolver", "classAsyncFw_1_1AddressResolver.html", null ],
-    [ "AsyncFw::AnyData", "structAsyncFw_1_1AnyData.html", [
-      [ "AsyncFw::AbstractCoroutineTask::promise_type", "structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html", null ],
-      [ "AsyncFw::AbstractSocket", "classAsyncFw_1_1AbstractSocket.html", [
-        [ "AsyncFw::AbstractTlsSocket", "classAsyncFw_1_1AbstractTlsSocket.html", [
-          [ "AsyncFw::DataArraySocket", "classAsyncFw_1_1DataArraySocket.html", null ],
-          [ "AsyncFw::HttpSocket", "classAsyncFw_1_1HttpSocket.html", [
-            [ "AsyncFw::HttpServer::TcpSocket", "classAsyncFw_1_1HttpServer_1_1TcpSocket.html", null ]
-          ] ]
+    [ "AsyncFw::internal::AnyData&lt; Storage &gt;", "structAsyncFw_1_1internal_1_1AnyData.html", null ],
+    [ "AsyncFw::internal::AnyData&lt; std::any &gt;", "structAsyncFw_1_1internal_1_1AnyData.html", [
+      [ "AsyncFw::AnyData", "structAsyncFw_1_1AnyData.html", [
+        [ "AsyncFw::AbstractSocket", "classAsyncFw_1_1AbstractSocket.html", [
+          [ "AsyncFw::AbstractTlsSocket", "classAsyncFw_1_1AbstractTlsSocket.html", [
+            [ "AsyncFw::DataArraySocket", "classAsyncFw_1_1DataArraySocket.html", null ],
+            [ "AsyncFw::HttpSocket", "classAsyncFw_1_1HttpSocket.html", [
+              [ "AsyncFw::HttpServer::TcpSocket", "classAsyncFw_1_1HttpServer_1_1TcpSocket.html", null ]
+            ] ]
+          ] ],
+          [ "AsyncFw::ListenSocket", "classAsyncFw_1_1ListenSocket.html", null ]
         ] ],
-        [ "AsyncFw::ListenSocket", "classAsyncFw_1_1ListenSocket.html", null ]
-      ] ],
-      [ "AsyncFw::AbstractTask", "classAsyncFw_1_1AbstractTask.html", [
-        [ "AsyncFw::Task< F >", "classAsyncFw_1_1Task.html", null ]
-      ] ],
-      [ "AsyncFw::ApplicationNotifier::Value", "structAsyncFw_1_1ApplicationNotifier_1_1Value.html", null ]
+        [ "AsyncFw::AbstractTask", "classAsyncFw_1_1AbstractTask.html", [
+          [ "AsyncFw::Task< F >", "classAsyncFw_1_1Task.html", null ]
+        ] ],
+        [ "AsyncFw::ApplicationNotifier::Value", "structAsyncFw_1_1ApplicationNotifier_1_1Value.html", null ]
+      ] ]
+    ] ],
+    [ "AsyncFw::internal::AnyData&lt; UniqueAny &gt;", "structAsyncFw_1_1internal_1_1AnyData.html", [
+      [ "AsyncFw::UniqueAnyData", "structAsyncFw_1_1UniqueAnyData.html", [
+        [ "AsyncFw::AbstractCoroutineTask::promise_type", "structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html", null ]
+      ] ]
     ] ],
     [ "AsyncFw::ApplicationNotifier", "classAsyncFw_1_1ApplicationNotifier.html", null ],
     [ "AsyncFw::Cache&lt; T &gt;", "classAsyncFw_1_1Cache.html", null ],
@@ -78,6 +85,8 @@ var hierarchy =
     [ "AsyncFw::SystemProcess", "classAsyncFw_1_1SystemProcess.html", null ],
     [ "AsyncFw::Timer", "classAsyncFw_1_1Timer.html", null ],
     [ "AsyncFw::TlsContext", "classAsyncFw_1_1TlsContext.html", null ],
+    [ "AsyncFw::UniqueAny", "classAsyncFw_1_1UniqueAny.html", null ],
+    [ "AsyncFw::UniqueAnyValue&lt; T &gt;", "structAsyncFw_1_1UniqueAnyValue.html", null ],
     [ "AsyncFw::Version", "structAsyncFw_1_1Version.html", null ],
     [ "AsyncFw::AbstractThread::Waiter", "classAsyncFw_1_1AbstractThread_1_1Waiter.html", null ]
 ];
