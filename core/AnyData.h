@@ -24,7 +24,7 @@ template <typename T>
 struct UniqueAnyValue final : AbstractUniqueAny {
   T value;
   template <typename... Args>
-  explicit UniqueAnyValue(Args &&...args) : value(std::forward<Args>(args)...) {}
+  UniqueAnyValue(Args &&...args) : value(std::forward<Args>(args)...) {}
   const std::type_info &type() const noexcept override { return typeid(T); }
 };
 
@@ -51,8 +51,14 @@ public:
   }
   template <typename T>
   T &cast() const {
-    if (auto *p = (ptr_ && ptr_->type() == typeid(std::remove_cvref_t<T>)) ? &static_cast<UniqueAnyValue<std::remove_cvref_t<T>> *>(ptr_)->value : nullptr) return *p;
-    throw std::bad_cast {};
+    if (!ptr_ || ptr_->type() != typeid(std::remove_cvref_t<T>)) throw std::bad_cast {};
+    return static_cast<UniqueAnyValue<std::remove_cvref_t<T>> *>(ptr_)->value;
+  }
+  template <typename T>
+  std::remove_cvref_t<T> take() {
+    std::remove_cvref_t<T> result = std::move(cast<std::remove_cvref_t<T>>());
+    reset();
+    return result;
   }
 
   void reset() noexcept;
@@ -77,6 +83,16 @@ struct AnyData {
   template <typename T>
   T &data() const requires std::same_as<Storage, UniqueAny> {
     return data_.template cast<T>();
+  }
+  template <typename T>
+  std::remove_cvref_t<T> takeData() const requires std::same_as<Storage, std::any> {
+    std::remove_cvref_t<T> result = std::move(std::any_cast<std::remove_cvref_t<T> &>(data_));
+    data_.reset();
+    return result;
+  }
+  template <typename T>
+  std::remove_cvref_t<T> takeData() const requires std::same_as<Storage, UniqueAny> {
+    return data_.template take<T>();
   }
 
   AnyData() = default;

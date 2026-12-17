@@ -80,7 +80,7 @@ struct CoroutineTask : public AbstractCoroutineTask {
   using AbstractCoroutineTask::AbstractCoroutineTask;
   T wait() {
     AbstractCoroutineTask::wait();
-    return std::move(promise->data<T>());
+    return promise->takeData<T>();
   }
   CoroutineAwait<T> operator co_await() const { return coAwait<T>(); }
 };
@@ -115,7 +115,7 @@ struct CoroutineAwait {
     if (e_) std::rethrow_exception(e_);
     if constexpr (!std::is_void_v<R>) {
       UniqueAnyData &d = p_ ? *p_ : static_cast<UniqueAnyData &>(h_.promise());
-      return std::move(d.data<R>());
+      return d.takeData<R>();
     }
   }
 
@@ -186,7 +186,7 @@ public:
   bool await_ready() const noexcept { return false; }
   R await_resume() const {
     if (e_) std::rethrow_exception(e_);
-    if constexpr (!std::is_void_v<R>) return std::move(h_.promise().data<R>());
+    if constexpr (!std::is_void_v<R>) return h_.promise().takeData<R>();
   }
 
   CoroutineInvokeAwait &&operator co_await() && noexcept { return std::forward<CoroutineInvokeAwait>(*this); }

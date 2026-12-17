@@ -616,6 +616,82 @@ void test_tls_shutdown_close_notify() {
   EXPECT_MSG(serverGotCloseNotify, "server did not receive TLS close_notify alert before TCP FIN (USE_SSL_BIO_PAIR drain regression)");
 }
 
+// ============================================================================
+// Group E. UniqueAny::take & AnyData::takeData
+// ============================================================================
+void test_unique_any_and_any_data_take() {
+  lsNotice() << "=== UniqueAny::take & AnyData::takeData ===";
+  // 1. UniqueAny::take<T>() moves value out and resets container
+  {
+    UniqueAny u = std::make_unique<int>(42);
+    EXPECT(u.has_value());
+    EXPECT(u.type() == typeid(std::unique_ptr<int>));
+
+    // Mismatched type must throw std::bad_cast without resetting stored value
+    bool threwWrongType = false;
+    try {
+      (void)u.take<std::string>();
+    } catch (const std::bad_cast &) { threwWrongType = true; }
+    EXPECT(threwWrongType);
+    EXPECT(u.has_value());
+
+    auto ptr = u.take<std::unique_ptr<int>>();
+    EXPECT(ptr != nullptr && *ptr == 42);
+    EXPECT(!u.has_value());
+    EXPECT(u.type() == typeid(void));
+
+    // Subsequent take/cast on emptied UniqueAny must throw std::bad_cast
+    bool threwEmptyTake = false;
+    try {
+      (void)u.take<std::unique_ptr<int>>();
+    } catch (const std::bad_cast &) { threwEmptyTake = true; }
+    EXPECT(threwEmptyTake);
+  }
+
+  // 2. UniqueAnyData::takeData<T>() destroys held node immediately on extraction
+  {
+    std::atomic<int> alive {0};
+    struct Probe {
+      std::atomic<int> *alive;
+      int v;
+      Probe(std::atomic<int> *a, int val) : alive(a), v(val) { ++(*alive); }
+      Probe(const Probe &) = delete;
+      Probe(Probe &&o) noexcept : alive(o.alive), v(o.v) { ++(*alive); }
+      ~Probe() { --(*alive); }
+    };
+
+    UniqueAnyData ud;
+    ud.setData(Probe {&alive, 99});
+    EXPECT(alive.load() == 1);
+    EXPECT(!ud.empty());
+
+    {
+      Probe extracted = ud.takeData<Probe>();
+      EXPECT(extracted.v == 99);
+      EXPECT(ud.empty());
+      EXPECT(alive.load() == 1);  // inner node already destroyed
+    }
+    EXPECT(alive.load() == 0);
+  }
+
+  // 3. AnyData::takeData<T>() (std::any storage)
+  {
+    AnyData ad(std::string("hello"));
+    EXPECT(!ad.empty());
+
+    bool threwBadAnyCast = false;
+    try {
+      (void)ad.takeData<int>();
+    } catch (const std::bad_any_cast &) { threwBadAnyCast = true; }
+    EXPECT(threwBadAnyCast);
+    EXPECT(!ad.empty());
+
+    std::string s = ad.takeData<std::string>();
+    EXPECT(s == "hello");
+    EXPECT(ad.empty());
+  }
+}
+
 }  // namespace
 // ============================================================================
 // main
@@ -629,6 +705,7 @@ int main(int, char **) {
     test_tls_handshake_verification_failure();
     test_socket_handshake_write_buffer_drain();
     test_tls_shutdown_close_notify();
+    test_unique_any_and_any_data_take();
     tst_thread.quit();
   });
   tst_thread.start();
