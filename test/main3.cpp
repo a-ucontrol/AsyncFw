@@ -2,6 +2,7 @@
 // (valid fields + malformed responses).
 
 #include <atomic>
+#include <memory>
 #include <string>
 
 #include <AsyncFw/DataArray>
@@ -12,6 +13,7 @@
 #include <AsyncFw/Thread>
 #include <AsyncFw/Timer>
 #include <AsyncFw/Cryptor>
+#include <AsyncFw/Task>
 
 using namespace AsyncFw;
 
@@ -937,7 +939,7 @@ struct CustomOffsetTask : public AbstractCoroutineTask {
 
   int wait() {
     AbstractCoroutineTask::wait();
-    return std::any_cast<int>(promise->data());
+    return promise->data<int>();
   }
 
   CoroutineAwait<int> operator co_await() const { return coAwait<int>(); }
@@ -1214,6 +1216,229 @@ void test_coroutine_return_copy_move_counts() {
   EXPECT_MSG(RetProbe::live.load() == 0, "RetProbe leak: live=" + std::to_string(RetProbe::live.load()));
 }
 
+// ============================================================================
+// 12. CoroutineTask<std::unique_ptr<T>> & coInvoke with move-only payloads
+// ============================================================================
+void test_coroutine_move_only_unique_ptr() {
+  lsNotice() << "=== CoroutineTask & coInvoke with std::unique_ptr (move-only) ===";
+
+  std::atomic<int> liveResources {0};
+
+  struct UniqueResource {
+    std::atomic<int> *live;
+    int id = 0;
+    std::string tag;
+
+    UniqueResource(std::atomic<int> *l, int i, std::string t) : live(l), id(i), tag(std::move(t)) { ++(*live); }
+    UniqueResource(const UniqueResource &) = delete;
+    UniqueResource &operator=(const UniqueResource &) = delete;
+    UniqueResource(UniqueResource &&) = delete;
+    UniqueResource &operator=(UniqueResource &&) = delete;
+    ~UniqueResource() { --(*live); }
+  };
+
+  using ResourcePtr = std::unique_ptr<UniqueResource>;
+
+  Instance<ThreadPool>::create("Main3UniquePtrPool");
+
+  Thread driver("co-unique-driver");
+  driver.start();
+
+  Thread worker("co-unique-worker");
+  worker.start();
+
+  int directId = 0;
+  std::string directTag;
+  int nestedId = 0;
+  std::string nestedTag;
+  int invokeTransformedId = 0;
+  std::string invokeTransformedTag;
+  bool customAwaitOk = false;
+
+  driver.invoke([&]() {
+    // 1. Direct CoroutineTask<std::unique_ptr<T>> with wait()
+    auto makeResource = [&liveResources](int id, std::string tag) -> CoroutineTask<ResourcePtr> {
+      co_await coTimeout(5);
+      co_return std::make_unique<UniqueResource>(&liveResources, id, std::move(tag));
+    };
+
+    {
+      ResourcePtr p = makeResource(101, "direct-wait").wait();
+      EXPECT_MSG(p != nullptr, "direct wait() returned null unique_ptr");
+      if (p) {
+        directId = p->id;
+        directTag = p->tag;
+      }
+    }
+
+    // 2. Nested co_await CoroutineTask<std::unique_ptr<T>> + coInvoke returning & accepting unique_ptr
+    auto pipeline = [&]() -> CoroutineTask<ResourcePtr> {
+      // Nested co_await of CoroutineTask<ResourcePtr>
+      ResourcePtr first = co_await makeResource(202, "nested-step");
+      EXPECT_MSG(first != nullptr, "nested co_await returned null unique_ptr");
+
+      // coInvoke returning std::unique_ptr on ThreadPool
+      ResourcePtr fromPool = co_await coInvoke([&liveResources]() -> ResourcePtr {
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        return std::make_unique<UniqueResource>(&liveResources, 303, "pool-created");
+      });
+      EXPECT_MSG(fromPool != nullptr, "coInvoke on ThreadPool returned null unique_ptr");
+
+      // coInvoke on explicit Thread accepting std::unique_ptr by move and returning modified std::unique_ptr
+      ResourcePtr transformed = co_await coInvoke(&worker, [](ResourcePtr in, int delta) -> ResourcePtr {
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        if (in) {
+          in->id += delta;
+          in->tag += "+worker";
+        }
+        return in;
+      }, std::move(fromPool), 100);
+
+      if (transformed) {
+        invokeTransformedId = transformed->id;
+        invokeTransformedTag = transformed->tag;
+      }
+
+      if (first && transformed) {
+        first->id += transformed->id;
+        first->tag += "|" + transformed->tag;
+      }
+      co_return first;
+    };
+
+    {
+      ResourcePtr finalPtr = pipeline().wait();
+      EXPECT_MSG(finalPtr != nullptr, "pipeline wait() returned null unique_ptr");
+      if (finalPtr) {
+        nestedId = finalPtr->id;
+        nestedTag = finalPtr->tag;
+      }
+    }
+
+    // 3. Direct CoroutineAwait<std::unique_ptr<T>> with setData / emplaceData
+    {
+      auto customAwaitTask = [&liveResources]() -> CoroutineTask<bool> {
+        ResourcePtr p = co_await CoroutineAwait<ResourcePtr>([&liveResources](CoroutineHandle h) {
+          h.promise().setData(std::make_unique<UniqueResource>(&liveResources, 555, "custom-await"));
+          h.resume();
+        });
+        co_return p && p->id == 555 && p->tag == "custom-await";
+      };
+      customAwaitOk = customAwaitTask().wait();
+    }
+  }, true);
+
+  worker.quit();
+  worker.waitFinished();
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
+
+  EXPECT_MSG(directId == 101 && directTag == "direct-wait", "unexpected direct result: id=" + std::to_string(directId) + " tag='" + directTag + "'");
+  EXPECT_MSG(invokeTransformedId == 403 && invokeTransformedTag == "pool-created+worker", "unexpected coInvoke transform result: id=" + std::to_string(invokeTransformedId) + " tag='" + invokeTransformedTag + "'");
+  EXPECT_MSG(nestedId == 605 && nestedTag == "nested-step|pool-created+worker", "unexpected nested pipeline result: id=" + std::to_string(nestedId) + " tag='" + nestedTag + "'");
+  EXPECT_MSG(customAwaitOk, "CoroutineAwait<std::unique_ptr> failed");
+  EXPECT_MSG(liveResources.load() == 0, "UniqueResource leak: live=" + std::to_string(liveResources.load()));
+}
+#if 0
+// ============================================================================
+// 13. Task & AbstractTask with UniqueAnyData (copyable & std::unique_ptr)
+// ============================================================================
+void test_task_unique_any_data() {
+  lsNotice() << "=== Task & AbstractTask with UniqueAnyData ===";
+
+  std::atomic<int> liveResources {0};
+
+  struct TaskPayload {
+    std::atomic<int> *live;
+    int value = 0;
+    std::string name;
+
+    TaskPayload(std::atomic<int> *l, int v, std::string n) : live(l), value(v), name(std::move(n)) { ++(*live); }
+    TaskPayload(const TaskPayload &) = delete;
+    TaskPayload &operator=(const TaskPayload &) = delete;
+    TaskPayload(TaskPayload &&) = delete;
+    TaskPayload &operator=(TaskPayload &&) = delete;
+    ~TaskPayload() { --(*live); }
+  };
+
+  using PayloadPtr = std::unique_ptr<TaskPayload>;
+
+  Thread worker("task-unique-worker");
+  worker.start();
+
+  // 1. Inline execution (thread == nullptr) with std::unique_ptr payload
+  {
+    int observedVal = 0;
+    std::string observedName;
+    bool movedOutOk = false;
+
+    auto task = std::make_shared<Task>([&](UniqueAny *data) {
+      auto &ptr = data->get<PayloadPtr>();
+      if (ptr) {
+        observedVal = ptr->value;
+        observedName = ptr->name;
+        PayloadPtr extracted = std::move(ptr);
+        movedOutOk = (extracted != nullptr && ptr == nullptr);
+      }
+    });
+
+    EXPECT_MSG(task->empty(), "newly created Task must have empty UniqueAnyData");
+    task->setData(std::make_unique<TaskPayload>(&liveResources, 77, "inline-unique"));
+    EXPECT_MSG(!task->empty(), "Task must not be empty after setData");
+
+    (*task)();
+
+    EXPECT_MSG(!task->running(), "inline Task must not stay in running state after completion");
+    EXPECT_MSG(observedVal == 77 && observedName == "inline-unique", "unexpected inline payload: val=" + std::to_string(observedVal) + " name='" + observedName + "'");
+    EXPECT_MSG(movedOutOk, "failed to move std::unique_ptr out of Task UniqueAny");
+  }
+  EXPECT_MSG(liveResources.load() == 0, "TaskPayload leaked after inline Task: live=" + std::to_string(liveResources.load()));
+
+  // 2. Cross-thread execution on worker Thread with std::unique_ptr payload
+  {
+    AbstractThread::Waiter waiter;
+    std::atomic<int> workerVal {0};
+    std::string workerName;
+    std::atomic<bool> ranOnWorker {false};
+
+    auto task = std::make_shared<Task>([&](UniqueAny *data) {
+      ranOnWorker.store(AbstractThread::current() == &worker, std::memory_order_relaxed);
+      auto ptr = std::move(data->get<PayloadPtr>());
+      if (ptr) {
+        workerVal.store(ptr->value, std::memory_order_relaxed);
+        workerName = ptr->name;
+      }
+      waiter.complete();
+    }, &worker);
+
+    task->setData(std::make_unique<TaskPayload>(&liveResources, 99, "worker-unique"));
+    (*task)();
+    waiter.wait();
+
+    // Wait briefly until task->running_ flips to false after callback returns
+    worker.invoke([]() {}, true);
+
+    EXPECT_MSG(ranOnWorker.load(), "Task did not execute on target worker thread");
+    EXPECT_MSG(!task->running(), "worker Task still marked running after completion");
+    EXPECT_MSG(workerVal.load() == 99 && workerName == "worker-unique", "unexpected worker payload: val=" + std::to_string(workerVal.load()) + " name='" + workerName + "'");
+  }
+  EXPECT_MSG(liveResources.load() == 0, "TaskPayload leaked after worker Task: live=" + std::to_string(liveResources.load()));
+
+  // 3. Copyable payload compatibility (int)
+  {
+    int sum = 0;
+    auto task = std::make_shared<Task>([&](UniqueAny *data) { sum = data->cast<int>() + 8; });
+    task->setData(34);
+    EXPECT_MSG(task->data<int>() == 34, "Task::data<int>() mismatch");
+    (*task)();
+    EXPECT_MSG(sum == 42, "unexpected sum=" + std::to_string(sum));
+  }
+
+  worker.quit();
+  worker.waitFinished();
+}
+  #endif
 }  // namespace
 
 int main(int, char **) {
@@ -1231,6 +1456,7 @@ int main(int, char **) {
     test_coroutine_custom_offset_promise();
     test_coroutine_return_value_categories();
     test_coroutine_return_copy_move_counts();
+    test_coroutine_move_only_unique_ptr();
     tstThread.quit();
   });
   tstThread.start();

@@ -23,7 +23,7 @@ struct CoroutineHandle;
 struct AbstractCoroutineTask {
   /** @struct promise_type Coroutine.h <AsyncFw/Coroutine> @brief Base promise type object required by the C++20 coroutine standard.
   @details Inherits from AnyData to allow coroutine state to pass and hold dynamic data types between suspension points and resumption steps. */
-  struct promise_type : public AnyData {
+  struct promise_type : public UniqueAnyData {
     friend AbstractCoroutineTask;
     promise_type();
     ~promise_type();
@@ -57,8 +57,7 @@ protected:
 struct CoroutineHandle {
   CoroutineHandle(std::coroutine_handle<> h = nullptr) noexcept : handle_(h) {}
   template <typename P>
-    requires std::is_base_of_v<AbstractCoroutineTask::promise_type, P>
-  CoroutineHandle(std::coroutine_handle<P> h) noexcept : handle_(h), promise_(&h.promise()) {}
+  requires std::is_base_of_v<AbstractCoroutineTask::promise_type, P> CoroutineHandle(std::coroutine_handle<P> h) noexcept : handle_(h), promise_(&h.promise()) {}
   explicit operator bool() const noexcept { return static_cast<bool>(handle_); }
   bool operator==(const CoroutineHandle &) const noexcept = default;
   void resume() const { handle_.resume(); }
@@ -76,14 +75,12 @@ template <typename T = void>
 struct CoroutineTask : public AbstractCoroutineTask {
   struct promise_type : public AbstractCoroutineTask::promise_type {
     CoroutineTask get_return_object() { return CoroutineTask(this, std::coroutine_handle<promise_type>::from_promise(*this)); }
-    void return_value(T v) {
-      setData(std::move(v));
-    }
+    void return_value(T v) { setData(std::move(v)); }
   };
   using AbstractCoroutineTask::AbstractCoroutineTask;
   T wait() {
     AbstractCoroutineTask::wait();
-    return std::move(std::any_cast<T &>(promise->data()));
+    return std::move(promise->data<T>());
   }
   CoroutineAwait<T> operator co_await() const { return coAwait<T>(); }
 };
@@ -103,8 +100,7 @@ template <typename R>
 struct CoroutineAwait {
   friend struct AbstractCoroutineTask;
   template <typename T>
-    requires std::invocable<const T, CoroutineHandle>
-  CoroutineAwait(T f) : f_(new Invocable<void(const CoroutineHandle)>::Function(std::forward<T>(f))) {}
+  requires std::invocable<const T, CoroutineHandle> CoroutineAwait(T f) : f_(new Invocable<void(const CoroutineHandle)>::Function(std::forward<T>(f))) {}
   CoroutineAwait() = default;
   CoroutineAwait(CoroutineAwait &&) = delete;
   virtual ~CoroutineAwait() {
@@ -118,15 +114,14 @@ struct CoroutineAwait {
   R await_resume() const {
     if (e_) std::rethrow_exception(e_);
     if constexpr (!std::is_void_v<R>) {
-      AnyData &d = p_ ? *p_ : static_cast<AnyData &>(h_.promise());
-      return std::move(std::any_cast<R &>(d.data()));
+      UniqueAnyData &d = p_ ? *p_ : static_cast<UniqueAnyData &>(h_.promise());
+      return std::move(d.data<R>());
     }
   }
 
 private:
   template <typename T>
-    requires std::invocable<const T, CoroutineHandle, std::exception_ptr *>
-  CoroutineAwait(AbstractCoroutineTask::promise_type *p, T f) : p_(p), f_(new Invocable<void(const CoroutineHandle)>::Function([f = std::move(f), e = &e_](CoroutineHandle h) { f(h, e); })) {}
+  requires std::invocable<const T, CoroutineHandle, std::exception_ptr *> CoroutineAwait(AbstractCoroutineTask::promise_type *p, T f) : p_(p), f_(new Invocable<void(const CoroutineHandle)>::Function([f = std::move(f), e = &e_](CoroutineHandle h) { f(h, e); })) {}
   AbstractCoroutineTask::promise_type *p_ = nullptr;
   mutable CoroutineHandle h_;
   mutable std::exception_ptr e_;
@@ -191,7 +186,7 @@ public:
   bool await_ready() const noexcept { return false; }
   R await_resume() const {
     if (e_) std::rethrow_exception(e_);
-    if constexpr (!std::is_void_v<R>) return h_.promise().data<R>();
+    if constexpr (!std::is_void_v<R>) return std::move(h_.promise().data<R>());
   }
 
   CoroutineInvokeAwait &&operator co_await() && noexcept { return std::forward<CoroutineInvokeAwait>(*this); }

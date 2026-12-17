@@ -10,29 +10,103 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 /** @file AnyData.h @brief The AnyData class. */
 
 #include <any>
+#include <concepts>
 
 namespace AsyncFw {
+/** @class UniqueAny AnyData.h <AsyncFw/AnyData> @brief A move-only type-erased container supporting both copyable and move-only types. */
+struct AbstractUniqueAny {
+  virtual ~AbstractUniqueAny() = default;
+  virtual const std::type_info &type() const noexcept = 0;
+};
+
+/** @struct UniqueAnyValue AnyData.h <AsyncFw/AnyData> @brief Concrete polymorphic node storing a payload of type T. */
+template <typename T>
+struct UniqueAnyValue final : AbstractUniqueAny {
+  T value;
+  template <typename... Args>
+  explicit UniqueAnyValue(Args &&...args) : value(std::forward<Args>(args)...) {}
+  const std::type_info &type() const noexcept override { return typeid(T); }
+};
+
+/** @class UniqueAny AnyData.h <AsyncFw/AnyData> @brief A move-only type-erased value container managing an AbstractUniqueAny instance. */
+class UniqueAny {
+public:
+  UniqueAny(AbstractUniqueAny * = nullptr) noexcept;
+  UniqueAny(UniqueAny &&) noexcept;
+  UniqueAny &operator=(UniqueAny &&) noexcept;
+  ~UniqueAny();
+
+  UniqueAny(const UniqueAny &) = delete;
+  UniqueAny &operator=(const UniqueAny &) = delete;
+
+  template <typename T>
+  requires(!std::same_as<std::decay_t<T>, UniqueAny> && !std::derived_from<std::decay_t<T>, AbstractUniqueAny>) UniqueAny(T &&value) : ptr_(new UniqueAnyValue<std::decay_t<T>>(std::forward<T>(value))) {}
+  template <typename T, typename... Args>
+  T &emplace(Args &&...args) {
+    auto *p = new UniqueAnyValue<std::decay_t<T>>(std::forward<Args>(args)...);
+    AbstractUniqueAny *_p = ptr_;
+    ptr_ = p;
+    delete _p;
+    return p->value;
+  }
+  template <typename T>
+  T &cast() const {
+    if (auto *p = (ptr_ && ptr_->type() == typeid(std::remove_cvref_t<T>)) ? &static_cast<UniqueAnyValue<std::remove_cvref_t<T>> *>(ptr_)->value : nullptr) return *p;
+    throw std::bad_cast {};
+  }
+
+  void reset() noexcept;
+  bool has_value() const noexcept { return ptr_ != nullptr; }
+  const std::type_info &type() const noexcept { return ptr_ ? ptr_->type() : typeid(void); }
+
+private:
+  AbstractUniqueAny *ptr_;
+};
+
+namespace internal {
+template <typename Storage>
 /** @class AnyData AnyData.h <AsyncFw/AnyData> @brief A generic, type-safe data container block wrapper utilizing std::any.
 @details Serves as a lightweight polymorphic data attachment layer. It allows high-level framework components (such as asynchronous sockets or compiler-generated coroutine promises) to store, transport, and retrieve arbitrary user context or state data without modifying underlying class hierarchies. */
 struct AnyData {
   /** @brief Type-safely extracts and returns the stored data value. @tparam T The expected concrete type of the stored data payload. @return A copy of the managed data object of type T.
   @note Throws std::bad_any_cast if the requested type T does not match the actual stored type. */
   template <typename T>
-  T data() const {
-    return std::any_cast<T>(data_);
+  T &data() const requires std::same_as<Storage, std::any> {
+    return std::any_cast<T &>(data_);
   }
+  template <typename T>
+  T &data() const requires std::same_as<Storage, UniqueAny> {
+    return data_.template cast<T>();
+  }
+
+  AnyData() = default;
   /** @brief Constructs an AnyData storage shell with an optional initial type-safe payload. */
-  AnyData(const std::any &data = {}) : data_(data) {}
+  AnyData(const Storage &data) requires std::copy_constructible<Storage> : data_(data) {}
+  AnyData(Storage &&data) noexcept : data_(std::move(data)) {}
+
   /** @brief Retrieves a mutable reference to the underlying global raw container block. */
-  std::any &data() const { return data_; }
+  Storage &data() const noexcept { return data_; }
   /** @brief Overwrites or assigns a new type-safe payload inside the storage box. */
-  void setData(const std::any &data) const { data_ = data; }
+  void setData(const Storage &data) const requires std::copyable<Storage> { data_ = data; }
   /** @brief Move-assigns a new type-safe payload inside the storage box without copying the contained value. */
-  void setData(std::any &&data) const noexcept { data_ = std::move(data); }
+  void setData(Storage &&data) const noexcept { data_ = std::move(data); }
   /** @brief Checks if the container currently holds no data payload values. */
   bool empty() const { return !data_.has_value(); }
 
 protected:
-  mutable std::any data_;  ///< Storage container for holding type-safe variables on the fly.
+  mutable Storage data_;  ///< Storage container for holding type-safe variables on the fly. Mutable  data is independent of the constness of the owning object.
+};
+}  // namespace internal
+
+/** @struct AnyData AnyData.h <AsyncFw/AnyData> @brief A generic, type-safe copyable data container block wrapper utilizing std::any.
+@details Serves as a lightweight polymorphic data attachment layer for components that require copy semantics. */
+struct AnyData : internal::AnyData<std::any> {
+  using internal::AnyData<std::any>::AnyData;
+  AnyData(const std::any &data = {}) : internal::AnyData<std::any>(data) {}
+};
+/** @struct UniqueAnyData AnyData.h <AsyncFw/AnyData> @brief A generic, type-safe move-only data container block wrapper utilizing UniqueAny.
+@details Serves as a lightweight polymorphic data attachment layer for non-copyable components supporting move-only payloads such as std::unique_ptr. */
+struct UniqueAnyData : internal::AnyData<UniqueAny> {
+  using internal::AnyData<UniqueAny>::AnyData;
 };
 }  // namespace AsyncFw

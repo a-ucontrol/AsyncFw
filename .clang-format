@@ -41,3 +41,4 @@ SpacesInParentheses: false
 Standard: Cpp11
 TabWidth: 2
 SortIncludes: false
+RequiresClausePosition: SingleLine

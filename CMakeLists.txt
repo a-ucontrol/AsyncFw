@@ -118,6 +118,7 @@ set(AsyncFw_CORE_SOURCES
   "core/LogStream.cpp"
   "core/TlsContext.cpp"
   "core/FunctionConnector.cpp"
+  "core/AnyData.cpp"
   "core/console_msg.cpp"
 )
 
