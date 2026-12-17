@@ -5,7 +5,6 @@ var searchData=
   ['unicast_2',['Unicast',['../classAsyncFw_1_1MulticastDns.html#a4db656bae572e9b28e1ebef4b6f05465a1951dca893badeb1f1992fa9805ebb91',1,'AsyncFw::MulticastDns']]],
   ['uniqueany_3',['UniqueAny',['../classAsyncFw_1_1UniqueAny.html',1,'AsyncFw']]],
   ['uniqueanydata_4',['UniqueAnyData',['../structAsyncFw_1_1UniqueAnyData.html',1,'AsyncFw']]],
-  ['uniqueanyvalue_5',['UniqueAnyValue',['../structAsyncFw_1_1UniqueAnyValue.html',1,'AsyncFw']]],
-  ['update_6',['update',['../classAsyncFw_1_1Cache.html#ac1428fc46c63c293d82c9c21f70c6fa0',1,'AsyncFw::Cache']]],
-  ['updated_7',['updated',['../classAsyncFw_1_1Rrd.html#a7ff19310fbae9fbf6b6a2b26bceb7cec',1,'AsyncFw::Rrd']]]
+  ['update_5',['update',['../classAsyncFw_1_1Cache.html#ac1428fc46c63c293d82c9c21f70c6fa0',1,'AsyncFw::Cache']]],
+  ['updated_6',['updated',['../classAsyncFw_1_1Rrd.html#a7ff19310fbae9fbf6b6a2b26bceb7cec',1,'AsyncFw::Rrd']]]
 ];

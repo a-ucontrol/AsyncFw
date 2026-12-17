@@ -1,5 +1,7 @@
 <map id="AsyncFw::UniqueAny::take" name="AsyncFw::UniqueAny::take">
-<area shape="rect" id="Node000001" title="Moves the stored value out of the container and resets it to empty." alt="" coords="5,5,154,48"/>
+<area shape="rect" id="Node000001" title="Moves the stored value out of the container and resets it to empty." alt="" coords="5,39,154,81"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1UniqueAny.html#acc67d629878ce64013121bc7d9b020bc" title="Type&#45;safely extracts a reference to the stored value without transferring ownership." alt="" coords="202,5,350,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,24,189,26,183,27,154,29"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,45,189,41,184,43,155,50"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1UniqueAny.html#a50e6a571a6ad586177853ce1f053edb3" title="Destroys the contained value, if any, leaving the container empty." alt="" coords="202,72,350,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,70,189,78,183,78,154,75"/>
 </map>

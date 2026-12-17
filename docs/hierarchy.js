@@ -28,6 +28,7 @@ var hierarchy =
       ] ],
       [ "AsyncFw::ThreadPool", "classAsyncFw_1_1ThreadPool.html", null ]
     ] ],
+    [ "AsyncFw::AbstractUniqueAny", "structAsyncFw_1_1AbstractUniqueAny.html", null ],
     [ "AsyncFw::AddressResolver", "classAsyncFw_1_1AddressResolver.html", null ],
     [ "AsyncFw::internal::AnyData&lt; Storage &gt;", "structAsyncFw_1_1internal_1_1AnyData.html", null ],
     [ "AsyncFw::internal::AnyData&lt; std::any &gt;", "structAsyncFw_1_1internal_1_1AnyData.html", [
@@ -86,7 +87,6 @@ var hierarchy =
     [ "AsyncFw::Timer", "classAsyncFw_1_1Timer.html", null ],
     [ "AsyncFw::TlsContext", "classAsyncFw_1_1TlsContext.html", null ],
     [ "AsyncFw::UniqueAny", "classAsyncFw_1_1UniqueAny.html", null ],
-    [ "AsyncFw::UniqueAnyValue&lt; T &gt;", "structAsyncFw_1_1UniqueAnyValue.html", null ],
     [ "AsyncFw::Version", "structAsyncFw_1_1Version.html", null ],
     [ "AsyncFw::AbstractThread::Waiter", "classAsyncFw_1_1AbstractThread_1_1Waiter.html", null ]
 ];

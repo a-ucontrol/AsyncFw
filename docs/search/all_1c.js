@@ -34,5 +34,5 @@ var searchData=
   ['transmit_31',['transmit',['../classAsyncFw_1_1DataArrayAbstractTcp.html#a081f4d502596fe7352d3b5e68344cab8',1,'AsyncFw::DataArrayAbstractTcp::transmit()'],['../classAsyncFw_1_1DataArraySocket.html#a0e2b04ec565fdc9bdac3f1c12967c326',1,'AsyncFw::DataArraySocket::transmit()'],['../classAsyncFw_1_1RrdClient.html#a69b362a29566f4721984cf1178decb30',1,'AsyncFw::RrdClient::transmit()'],['../classAsyncFw_1_1RrdServer.html#a518ff8e41bae78f1b1c0e099514e56eb',1,'AsyncFw::RrdServer::transmit()']]],
   ['trusted_32',['trusted',['../classAsyncFw_1_1TlsContext.html#a0c268a29a857a658f0ed1254cbff746b',1,'AsyncFw::TlsContext']]],
   ['type_33',['Type',['../classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6',1,'AsyncFw::AbstractFunctionConnector::Connection']]],
-  ['type_34',['type',['../structAsyncFw_1_1LogStream_1_1Message.html#a4b2b2b0ff46ffb2a1f949f4953b34895',1,'AsyncFw::LogStream::Message']]]
+  ['type_34',['type',['../structAsyncFw_1_1LogStream_1_1Message.html#a4b2b2b0ff46ffb2a1f949f4953b34895',1,'AsyncFw::LogStream::Message::type'],['../classAsyncFw_1_1UniqueAny.html#ac36a8e411cf4f8e49e27821dc5f74dd3',1,'AsyncFw::UniqueAny::type()']]]
 ];

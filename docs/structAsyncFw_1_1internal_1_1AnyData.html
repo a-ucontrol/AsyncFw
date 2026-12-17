@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>AsyncFw: AsyncFw::internal::AnyData&lt; Storage &gt; Class Template Reference</title>
+<title>AsyncFw: AsyncFw::internal::AnyData&lt; Storage &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -95,11 +95,11 @@ $(function(){initNavTree('structAsyncFw_1_1internal_1_1AnyData.html','','structA
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">AsyncFw::internal::AnyData&lt; Storage &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">AsyncFw::internal::AnyData&lt; Storage &gt; Struct Template Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>A generic, type-safe data container block wrapper utilizing std::any.  
+<p>Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a>).  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="AnyData_8h_source.html">AsyncFw/AnyData</a>&gt;</code></p>
@@ -115,11 +115,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af58dc6d61f5b804cbb63e29c1d357890" id="r_af58dc6d61f5b804cbb63e29c1d357890"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires std::same_as&lt;Storage, std::any&gt;</td></tr>
 <tr class="memitem:af58dc6d61f5b804cbb63e29c1d357890 template"><td class="memItemLeft">T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af58dc6d61f5b804cbb63e29c1d357890">data</a> () const</td></tr>
-<tr class="memdesc:af58dc6d61f5b804cbb63e29c1d357890"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-safely extracts and returns the stored data value.  <br /></td></tr>
-<tr class="memitem:a21c13ea5d6f924441f1f4ec02e470c69" id="r_a21c13ea5d6f924441f1f4ec02e470c69"><td class="memTemplParams" colspan="2"><a id="a21c13ea5d6f924441f1f4ec02e470c69" name="a21c13ea5d6f924441f1f4ec02e470c69"></a>
-template&lt;typename T&gt; <br />
+<tr class="memdesc:af58dc6d61f5b804cbb63e29c1d357890"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-safely extracts and returns a reference to the stored data value (for std::any storage).  <br /></td></tr>
+<tr class="memitem:a21c13ea5d6f924441f1f4ec02e470c69" id="r_a21c13ea5d6f924441f1f4ec02e470c69"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires std::same_as&lt;Storage, <a class="el" href="classAsyncFw_1_1UniqueAny.html">UniqueAny</a>&gt;</td></tr>
-<tr class="memitem:a21c13ea5d6f924441f1f4ec02e470c69 template"><td class="memItemLeft">T &amp;&#160;</td><td class="memItemRight"><b>data</b> () const</td></tr>
+<tr class="memitem:a21c13ea5d6f924441f1f4ec02e470c69 template"><td class="memItemLeft">T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a21c13ea5d6f924441f1f4ec02e470c69">data</a> () const</td></tr>
+<tr class="memdesc:a21c13ea5d6f924441f1f4ec02e470c69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-safely extracts and returns a reference to the stored data value (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a> storage).  <br /></td></tr>
 <tr class="memitem:a19c5b15284623be87cd8ac8127a80618" id="r_a19c5b15284623be87cd8ac8127a80618"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires std::same_as&lt;Storage, std::any&gt;</td></tr>
 <tr class="memitem:a19c5b15284623be87cd8ac8127a80618 template"><td class="memItemLeft">std::remove_cvref_t&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a19c5b15284623be87cd8ac8127a80618">takeData</a> () const</td></tr>
@@ -130,15 +130,16 @@ requires std::same_as&lt;Storage, <a class="el" href="classAsyncFw_1_1UniqueAny.
 <tr class="memitem:a54c2733e55e1439d6b7cc7ae78dc4485 template"><td class="memItemLeft">std::remove_cvref_t&lt; T &gt;&#160;</td><td class="memItemRight"><b>takeData</b> () const</td></tr>
 <tr class="memitem:af5baa06252aa65aa63f361fa6f356796" id="r_af5baa06252aa65aa63f361fa6f356796"><td class="memItemLeft"><a id="af5baa06252aa65aa63f361fa6f356796" name="af5baa06252aa65aa63f361fa6f356796"></a>
 &#160;</td><td class="memItemRight"><b>AnyData</b> (const Storage &amp;<a class="el" href="#af58dc6d61f5b804cbb63e29c1d357890">data</a>)</td></tr>
-<tr class="memdesc:af5baa06252aa65aa63f361fa6f356796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an <a class="el" href="structAsyncFw_1_1internal_1_1AnyData.html" title="A generic, type-safe data container block wrapper utilizing std::any.">AnyData</a> storage shell with an optional initial type-safe payload. <br /></td></tr>
+<tr class="memdesc:af5baa06252aa65aa63f361fa6f356796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an <a class="el" href="structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type-safe data container wrappers parameterized by the underlying Storage ...">AnyData</a> storage shell with a copy of an initial type-safe payload. <br /></td></tr>
 <tr class="memitem:ac38333d3e2cc9cf3e8bb78a06c11266a" id="r_ac38333d3e2cc9cf3e8bb78a06c11266a"><td class="memItemLeft"><a id="ac38333d3e2cc9cf3e8bb78a06c11266a" name="ac38333d3e2cc9cf3e8bb78a06c11266a"></a>
 &#160;</td><td class="memItemRight"><b>AnyData</b> (Storage &amp;&amp;<a class="el" href="#af58dc6d61f5b804cbb63e29c1d357890">data</a>) noexcept</td></tr>
+<tr class="memdesc:ac38333d3e2cc9cf3e8bb78a06c11266a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an <a class="el" href="structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type-safe data container wrappers parameterized by the underlying Storage ...">AnyData</a> storage shell by moving an initial type-safe payload. <br /></td></tr>
 <tr class="memitem:a6ddd378075da8c846224f81254ad23ce" id="r_a6ddd378075da8c846224f81254ad23ce"><td class="memItemLeft"><a id="a6ddd378075da8c846224f81254ad23ce" name="a6ddd378075da8c846224f81254ad23ce"></a>
 Storage &amp;&#160;</td><td class="memItemRight"><b>data</b> () const noexcept</td></tr>
-<tr class="memdesc:a6ddd378075da8c846224f81254ad23ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a mutable reference to the underlying global raw container block. <br /></td></tr>
+<tr class="memdesc:a6ddd378075da8c846224f81254ad23ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a mutable reference to the underlying raw storage container. <br /></td></tr>
 <tr class="memitem:a7d513a4b6310db77a7b368d6c9cc62b2" id="r_a7d513a4b6310db77a7b368d6c9cc62b2"><td class="memItemLeft"><a id="a7d513a4b6310db77a7b368d6c9cc62b2" name="a7d513a4b6310db77a7b368d6c9cc62b2"></a>
 void&#160;</td><td class="memItemRight"><b>setData</b> (const Storage &amp;<a class="el" href="#af58dc6d61f5b804cbb63e29c1d357890">data</a>) const</td></tr>
-<tr class="memdesc:a7d513a4b6310db77a7b368d6c9cc62b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overwrites or assigns a new type-safe payload inside the storage box. <br /></td></tr>
+<tr class="memdesc:a7d513a4b6310db77a7b368d6c9cc62b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overwrites or assigns a copy of a new type-safe payload inside the storage box. <br /></td></tr>
 <tr class="memitem:a2c6279e723984081d5721d0becb53238" id="r_a2c6279e723984081d5721d0becb53238"><td class="memItemLeft"><a id="a2c6279e723984081d5721d0becb53238" name="a2c6279e723984081d5721d0becb53238"></a>
 void&#160;</td><td class="memItemRight"><b>setData</b> (Storage &amp;&amp;<a class="el" href="#af58dc6d61f5b804cbb63e29c1d357890">data</a>) const noexcept</td></tr>
 <tr class="memdesc:a2c6279e723984081d5721d0becb53238"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-assigns a new type-safe payload inside the storage box without copying the contained value. <br /></td></tr>
@@ -154,11 +155,11 @@ Storage&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Storage&gt;<br />
-class AsyncFw::internal::AnyData&lt; Storage &gt;</div><p>A generic, type-safe data container block wrapper utilizing std::any. </p>
+struct AsyncFw::internal::AnyData&lt; Storage &gt;</div><p>Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a>). </p>
 <p>Serves as a lightweight polymorphic data attachment layer. It allows high-level framework components (such as asynchronous sockets or compiler-generated coroutine promises) to store, transport, and retrieve arbitrary user context or state data without modifying underlying class hierarchies. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="af58dc6d61f5b804cbb63e29c1d357890" name="af58dc6d61f5b804cbb63e29c1d357890"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af58dc6d61f5b804cbb63e29c1d357890">&#9670;&#160;</a></span>data()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af58dc6d61f5b804cbb63e29c1d357890">&#9670;&#160;</a></span>data() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -185,21 +186,61 @@ requires std::same_as&lt;Storage, std::any&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Type-safely extracts and returns the stored data value. </p>
+<p>Type-safely extracts and returns a reference to the stored data value (for std::any storage). </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>The expected concrete type of the stored data payload. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A copy of the managed data object of type T. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the managed data object of type T. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Throws std::bad_any_cast if the requested type T does not match the actual stored type. </dd></dl>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structAsyncFw_1_1internal_1_1AnyData_af58dc6d61f5b804cbb63e29c1d357890_icgraph.svg" width="560" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structAsyncFw_1_1internal_1_1AnyData_af58dc6d61f5b804cbb63e29c1d357890_icgraph.svg" width="560" height="254"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="a21c13ea5d6f924441f1f4ec02e470c69" name="a21c13ea5d6f924441f1f4ec02e470c69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21c13ea5d6f924441f1f4ec02e470c69">&#9670;&#160;</a></span>data() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Storage&gt; </div>
+<div class="memtemplate">
+template&lt;typename T&gt; <br />
+requires std::same_as&lt;Storage, <a class="el" href="classAsyncFw_1_1UniqueAny.html">UniqueAny</a>&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T &amp; <a class="el" href="structAsyncFw_1_1internal_1_1AnyData.html">AsyncFw::internal::AnyData</a>&lt; Storage &gt;::data </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Type-safely extracts and returns a reference to the stored data value (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a> storage). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The expected concrete type of the stored data payload. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the managed data object of type T. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Throws std::bad_cast if empty or if the requested type T does not match the actual stored type. </dd></dl>
 
 </div>
 </div>
@@ -239,11 +280,11 @@ requires std::same_as&lt;Storage, std::any&gt;</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The extracted data object of type T. </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Throws std::bad_any_cast (or std::bad_cast for <a class="el" href="structAsyncFw_1_1UniqueAnyData.html" title="A generic, type-safe move-only data container block wrapper utilizing UniqueAny.">UniqueAnyData</a>) if empty or if T does not match the stored type. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Throws std::bad_any_cast (for std::any) or std::bad_cast (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a>) if empty or if T does not match the stored type. </dd></dl>
 
 </div>
 </div>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>core/<a class="el" href="AnyData_8h_source.html">AnyData.h</a></li>
 </ul>
 </div><!-- contents -->

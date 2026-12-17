@@ -95,7 +95,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classAsyncFw_1_1UniqueAny.html" target="_top" xlink:title="A move&#45;only type&#45;erased container supporting both copyable and move&#45;only types.">
+<g id="a_Node000006"><a xlink:href="classAsyncFw_1_1UniqueAny.html" target="_top" xlink:title="A move&#45;only type&#45;erased value container managing an AbstractUniqueAny instance, supporting both copya...">
 <polygon fill="white" stroke="#666666" points="111.25,-369 0,-369 0,-349 111.25,-349 111.25,-369"/>
 <text xml:space="preserve" text-anchor="middle" x="55.62" y="-355.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::UniqueAny</text>
 </a>
@@ -114,7 +114,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html" target="_top" xlink:title="A generic, type&#45;safe data container block wrapper utilizing std::any.">
+<g id="a_Node000007"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html" target="_top" xlink:title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ...">
 <polygon fill="white" stroke="#666666" points="235.62,-375 129.62,-375 129.62,-343 235.62,-343 235.62,-375"/>
 <text xml:space="preserve" text-anchor="start" x="137.62" y="-361.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::internal::</text>
 <text xml:space="preserve" text-anchor="middle" x="182.62" y="-349.5" font-family="Helvetica,sans-Serif" font-size="10.00">AnyData&lt; Storage &gt;</text>

@@ -40,7 +40,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html#a7d513a4b6310db77a7b368d6c9cc62b2" target="_top" xlink:title="Overwrites or assigns a new type&#45;safe payload inside the storage box.">
+<g id="a_Node000003"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html#a7d513a4b6310db77a7b368d6c9cc62b2" target="_top" xlink:title="Overwrites or assigns a copy of a new type&#45;safe payload inside the storage box.">
 <polygon fill="white" stroke="#666666" points="293.75,-32 193,-32 193,0 293.75,0 293.75,-32"/>
 <text xml:space="preserve" text-anchor="start" x="201" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::internal::</text>
 <text xml:space="preserve" text-anchor="middle" x="243.38" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">AnyData::setData</text>
@@ -59,7 +59,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html#af58dc6d61f5b804cbb63e29c1d357890" target="_top" xlink:title="Type&#45;safely extracts and returns the stored data value.">
+<g id="a_Node000004"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html#af58dc6d61f5b804cbb63e29c1d357890" target="_top" xlink:title="Type&#45;safely extracts and returns a reference to the stored data value (for std::any storage).">
 <polygon fill="white" stroke="#666666" points="449.25,-32 348.5,-32 348.5,0 449.25,0 449.25,-32"/>
 <text xml:space="preserve" text-anchor="start" x="356.5" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::internal::</text>
 <text xml:space="preserve" text-anchor="middle" x="398.88" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">AnyData::data</text>

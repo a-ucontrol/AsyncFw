@@ -8,6 +8,6 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="102,251,104,288,99,287,101,256"/>
 <area shape="rect" id="Node000005" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="30,120,173,163"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="102,176,104,212,99,211,101,181"/>
-<area shape="rect" id="Node000006" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="31,5,172,48"/>
+<area shape="rect" id="Node000006" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ..." alt="" coords="31,5,172,48"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="102,61,104,120,99,119,101,66"/>
 </map>

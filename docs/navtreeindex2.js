@@ -161,8 +161,12 @@ var NAVTREEINDEX2 =
 "classAsyncFw_1_1TlsContext.html#afb5237df49026bf53948efaafaa2f0f9":[2,0,0,19,5],
 "classAsyncFw_1_1TlsContext.html#afc9e3204ccec18ac6029b5a4eb65f089":[2,0,0,19,12],
 "classAsyncFw_1_1UniqueAny.html":[2,0,0,5],
-"classAsyncFw_1_1UniqueAny.html#a78c85f52833a3edbdbd9e061105d23a1":[2,0,0,5,1],
-"classAsyncFw_1_1UniqueAny.html#acc67d629878ce64013121bc7d9b020bc":[2,0,0,5,0],
+"classAsyncFw_1_1UniqueAny.html#a3459c5195c8bd7011064f94e1f00f0fe":[2,0,0,5,0],
+"classAsyncFw_1_1UniqueAny.html#a50e6a571a6ad586177853ce1f053edb3":[2,0,0,5,3],
+"classAsyncFw_1_1UniqueAny.html#a78c85f52833a3edbdbd9e061105d23a1":[2,0,0,5,2],
+"classAsyncFw_1_1UniqueAny.html#ac36a8e411cf4f8e49e27821dc5f74dd3":[2,0,0,5,5],
+"classAsyncFw_1_1UniqueAny.html#acc67d629878ce64013121bc7d9b020bc":[2,0,0,5,1],
+"classAsyncFw_1_1UniqueAny.html#af8bc6abbb460c5cdcff441f62fd9c97b":[2,0,0,5,4],
 "classes.html":[2,1],
 "console__msg_8hpp_source.html":[3,0,0,4],
 "dir_4270bfced15e0e73154b13468c7c9ad9.html":[3,0,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX2 =
 "invocable_8hpp_source.html":[3,0,0,10],
 "log-types_8hpp_source.html":[3,0,1,15],
 "mdns-types_8h_source.html":[3,0,1,18],
-"pages.html":[],
-"structAsyncFw_1_1AbstractCoroutineTask.html":[2,0,0,24],
-"structAsyncFw_1_1AbstractCoroutineTask.html#a04f3c86210998771445efb32af3844d5":[2,0,0,24,2],
-"structAsyncFw_1_1AbstractCoroutineTask.html#ace883d5024211a83ffdfb781a35e2cf1":[2,0,0,24,1],
-"structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html":[2,0,0,24,0]
+"pages.html":[]
 };

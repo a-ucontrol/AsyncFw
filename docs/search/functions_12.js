@@ -11,5 +11,6 @@ var searchData=
   ['threads_8',['threads',['../classAsyncFw_1_1AbstractThread.html#ad35084148e99c6bbbec1a82df7c6e8c7',1,'AsyncFw::AbstractThread::threads()'],['../classAsyncFw_1_1AbstractThreadPool.html#afbdc0c0970148fa095acd3a4ca97e3bf',1,'AsyncFw::AbstractThreadPool::threads()']]],
   ['touch_9',['touch',['../classAsyncFw_1_1Cache.html#ae62164b66514fb2d77d01ff4b638f8f6',1,'AsyncFw::Cache']]],
   ['transmit_10',['transmit',['../classAsyncFw_1_1DataArrayAbstractTcp.html#a081f4d502596fe7352d3b5e68344cab8',1,'AsyncFw::DataArrayAbstractTcp::transmit()'],['../classAsyncFw_1_1DataArraySocket.html#a0e2b04ec565fdc9bdac3f1c12967c326',1,'AsyncFw::DataArraySocket::transmit()'],['../classAsyncFw_1_1RrdClient.html#a69b362a29566f4721984cf1178decb30',1,'AsyncFw::RrdClient::transmit()'],['../classAsyncFw_1_1RrdServer.html#a518ff8e41bae78f1b1c0e099514e56eb',1,'AsyncFw::RrdServer::transmit()']]],
-  ['trusted_11',['trusted',['../classAsyncFw_1_1TlsContext.html#a0c268a29a857a658f0ed1254cbff746b',1,'AsyncFw::TlsContext']]]
+  ['trusted_11',['trusted',['../classAsyncFw_1_1TlsContext.html#a0c268a29a857a658f0ed1254cbff746b',1,'AsyncFw::TlsContext']]],
+  ['type_12',['type',['../classAsyncFw_1_1UniqueAny.html#ac36a8e411cf4f8e49e27821dc5f74dd3',1,'AsyncFw::UniqueAny']]]
 ];

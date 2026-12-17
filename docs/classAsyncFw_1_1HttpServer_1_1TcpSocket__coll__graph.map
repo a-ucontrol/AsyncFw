@@ -10,7 +10,7 @@
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="845,59,958,73,1082,93,1152,111,1147,112,1081,99,957,79,845,65"/>
 <area shape="rect" id="Node000006" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="299,8,442,51"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="458,32,697,48,692,51,459,37"/>
-<area shape="rect" id="Node000007" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="A generic, type&#45;safe data container block wrapper utilizing std::any." alt="" coords="5,8,147,51"/>
+<area shape="rect" id="Node000007" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ..." alt="" coords="5,8,147,51"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="161,27,300,27,297,31,163,32"/>
 <area shape="rect" id="Node000008" href="$classAsyncFw_1_1Thread.html" title="AsyncFw::Thread thread with sockets." alt="" coords="700,112,824,139"/>
 <area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="840,123,1118,125,1112,126,840,128"/>

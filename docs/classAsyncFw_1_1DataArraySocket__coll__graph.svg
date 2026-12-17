@@ -93,7 +93,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html" target="_top" xlink:title="A generic, type&#45;safe data container block wrapper utilizing std::any.">
+<g id="a_Node000006"><a xlink:href="structAsyncFw_1_1internal_1_1AnyData.html" target="_top" xlink:title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ...">
 <polygon fill="white" stroke="#666666" points="106,-228 0,-228 0,-196 106,-196 106,-228"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-214.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::internal::</text>
 <text xml:space="preserve" text-anchor="middle" x="53" y="-202.5" font-family="Helvetica,sans-Serif" font-size="10.00">AnyData&lt; Storage &gt;</text>

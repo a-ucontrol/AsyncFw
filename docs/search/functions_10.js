@@ -18,12 +18,13 @@ var searchData=
   ['removetimer_15',['removeTimer',['../classAsyncFw_1_1AbstractThread.html#ae8fc0b3f68faed69e7f0b4e940ef12c0',1,'AsyncFw::AbstractThread']]],
   ['request_16',['Request',['../classAsyncFw_1_1HttpServer_1_1Request.html#adb47352909f6cc86597a33950b5f19a6',1,'AsyncFw::HttpServer::Request']]],
   ['requestinterrupt_17',['requestInterrupt',['../classAsyncFw_1_1AbstractThread.html#a16affc1626e26d18cc2d9eab21315591',1,'AsyncFw::AbstractThread']]],
-  ['resolve_18',['resolve',['../classAsyncFw_1_1AddressResolver.html#a80b4997bc86ba13a75bced6f3bd261bf',1,'AsyncFw::AddressResolver']]],
-  ['response_19',['response',['../classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c',1,'AsyncFw::HttpServer::Request']]],
-  ['resume_5fqueued_20',['resume_queued',['../structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html#aed88bbde0ea7538db209056c57915d38',1,'AsyncFw::AbstractCoroutineTask::promise_type']]],
-  ['rrd_21',['Rrd',['../classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1',1,'AsyncFw::Rrd::Rrd(int, int, int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#a98c7829cc6177c80245cf95095deb3ba',1,'AsyncFw::Rrd::Rrd(int, int, int)'],['../classAsyncFw_1_1Rrd.html#aaea6a63444ab427f801be34f26d930d5',1,'AsyncFw::Rrd::Rrd(int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#aa54ae298c96e9efe88b644931b12f734',1,'AsyncFw::Rrd::Rrd(int)']]],
-  ['rrdclient_22',['RrdClient',['../classAsyncFw_1_1RrdClient.html#a99c8606f7788c0ab1d468b61b4de9adf',1,'AsyncFw::RrdClient']]],
-  ['rrditemfrommessage_23',['rrdItemFromMessage',['../classAsyncFw_1_1Log.html#a36128876c58bc05a4b8ec59144abdaa1',1,'AsyncFw::Log']]],
-  ['rrdserver_24',['RrdServer',['../classAsyncFw_1_1RrdServer.html#a80621329e326c77a65c5e4e65efa511d',1,'AsyncFw::RrdServer']]],
-  ['running_25',['running',['../classAsyncFw_1_1AbstractThread.html#aa317731738402e37a8a05d5a5ec9d7c4',1,'AsyncFw::AbstractThread::running()'],['../classAsyncFw_1_1AbstractTask.html#ab5c6c7ec53a111afcbd485f8c13b81f0',1,'AsyncFw::AbstractTask::running()']]]
+  ['reset_18',['reset',['../classAsyncFw_1_1UniqueAny.html#a50e6a571a6ad586177853ce1f053edb3',1,'AsyncFw::UniqueAny']]],
+  ['resolve_19',['resolve',['../classAsyncFw_1_1AddressResolver.html#a80b4997bc86ba13a75bced6f3bd261bf',1,'AsyncFw::AddressResolver']]],
+  ['response_20',['response',['../classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c',1,'AsyncFw::HttpServer::Request']]],
+  ['resume_5fqueued_21',['resume_queued',['../structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html#aed88bbde0ea7538db209056c57915d38',1,'AsyncFw::AbstractCoroutineTask::promise_type']]],
+  ['rrd_22',['Rrd',['../classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1',1,'AsyncFw::Rrd::Rrd(int, int, int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#a98c7829cc6177c80245cf95095deb3ba',1,'AsyncFw::Rrd::Rrd(int, int, int)'],['../classAsyncFw_1_1Rrd.html#aaea6a63444ab427f801be34f26d930d5',1,'AsyncFw::Rrd::Rrd(int, const std::string &amp;)'],['../classAsyncFw_1_1Rrd.html#aa54ae298c96e9efe88b644931b12f734',1,'AsyncFw::Rrd::Rrd(int)']]],
+  ['rrdclient_23',['RrdClient',['../classAsyncFw_1_1RrdClient.html#a99c8606f7788c0ab1d468b61b4de9adf',1,'AsyncFw::RrdClient']]],
+  ['rrditemfrommessage_24',['rrdItemFromMessage',['../classAsyncFw_1_1Log.html#a36128876c58bc05a4b8ec59144abdaa1',1,'AsyncFw::Log']]],
+  ['rrdserver_25',['RrdServer',['../classAsyncFw_1_1RrdServer.html#a80621329e326c77a65c5e4e65efa511d',1,'AsyncFw::RrdServer']]],
+  ['running_26',['running',['../classAsyncFw_1_1AbstractThread.html#aa317731738402e37a8a05d5a5ec9d7c4',1,'AsyncFw::AbstractThread::running()'],['../classAsyncFw_1_1AbstractTask.html#ab5c6c7ec53a111afcbd485f8c13b81f0',1,'AsyncFw::AbstractTask::running()']]]
 ];
