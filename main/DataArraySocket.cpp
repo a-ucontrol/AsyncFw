@@ -255,7 +255,7 @@ void DataArraySocket::writeSocket() {
       lsWarning("tried write to unconnected socket");
       return;
     }
-    if (private_.transmitList.empty()) { break; }
+    if (private_.transmitList.empty()) break;
     write(private_.transmitList.front());
     private_.transmitList.pop_front();
   }
@@ -266,12 +266,13 @@ void DataArraySocket::writeSocket() {
 }
 
 bool DataArraySocket::transmit(const DataArray &ba, uint32_t pi) const {
-  if (!thread()) {
+  Thread *_t = thread();
+  if (!_t) {
     lsError("thread is nullptr") << static_cast<int>(state_);
     return false;
   }
   bool _r = false;
-  thread_->invoke([this, &_r, &ba, pi]() {
+  _t->invoke([this, &_r, &ba, pi]() {
     if (state_ != AbstractSocket::State::Active) {
       lsWarning("tried transmit to inactive socket");
       return;
@@ -282,31 +283,35 @@ bool DataArraySocket::transmit(const DataArray &ba, uint32_t pi) const {
       const_cast<DataArraySocket *>(this)->disconnect();
       return;
     }
-    int buffers = private_.transmitList.size();
+    int buffers = static_cast<int>(private_.transmitList.size());
     if (buffers >= private_.maxWriteBuffers) {
       setErrorString("Many transmit buffers (" + peerString() + ')');
       const_cast<DataArraySocket *>(this)->disconnect();
       return;
     }
-    int size = 0;
+    std::size_t queuedSize = 0;
     for (const DataArray &t : private_.transmitList) {
-      size += t.size() - 8;
-      if (size > private_.maxWriteSize) {
+      queuedSize += t.size() - 8;
+      if (queuedSize + ba.size() > static_cast<std::size_t>(private_.maxWriteSize)) {
         setErrorString("Transmit overflow (" + peerString() + ')');
         const_cast<DataArraySocket *>(this)->disconnect();
         return;
       }
     }
 
-    uint64_t _v = pi;
-    _v <<= 32;
-    _v |= static_cast<uint32_t>(ba.size());
+    uint64_t _v = (static_cast<uint64_t>(pi) << 32) | static_cast<uint32_t>(ba.size());
     _v = endian::to_le(_v);
-    DataArray _da(((uint8_t *)&_v), ((uint8_t *)&_v) + 8);
-    _da += ba;
-    private_.transmitList.push_back(_da);
-    if (buffers == 0) thread_->invoke([this]() { const_cast<DataArraySocket *>(this)->writeSocket(); });
+
+    DataArray _da;
+    _da.reserve(sizeof(_v) + ba.size());
+    const auto *hdr = reinterpret_cast<const uint8_t *>(&_v);
+    _da.insert(_da.end(), hdr, hdr + sizeof(_v));
+    _da.insert(_da.end(), ba.begin(), ba.end());
+
+    private_.transmitList.push_back(std::move(_da));
     _r = true;
+
+    if (buffers == 0) const_cast<DataArraySocket *>(this)->writeSocket();
   }, true);
   return _r;
 }
