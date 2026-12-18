@@ -16,6 +16,7 @@
 #include <AsyncFw/Cryptor>
 #include <AsyncFw/Task>
 #include <AsyncFw/Cache>
+#include "main/ListenSocket.h"
 
 using namespace AsyncFw;
 
@@ -1516,9 +1517,7 @@ void test_cache() {
     EXPECT_MSG(cache.expired(), "new Cache must start in expired state");
 
     std::atomic<int> updateCalls {0};
-    FunctionConnectionGuard g = cache.update.connect<AbstractFunctionConnector::Connection::Direct>([&]() {
-      ++updateCalls;
-    });
+    FunctionConnectionGuard g = cache.update.connect<AbstractFunctionConnector::Connection::Direct>([&]() { ++updateCalls; });
 
     {
       auto lock = cache.acquire();
@@ -1615,6 +1614,246 @@ void test_cache() {
   updaterThread.waitFinished();
 }
 
+// ============================================================================
+// 16. HttpSocket chunked: split 0\r\n + \r\n & sequential keep-alive
+// ============================================================================
+void test_http_chunked_split_and_keepalive() {
+  lsNotice() << "=== HttpSocket chunked split terminator & keep-alive ===";
+
+  ListenSocket listener;
+  struct ServerPeer : public AbstractSocket {
+    int step = 0;
+    DataArray rx;
+
+    void readEvent() override {
+      rx += read();
+      if (step == 0 && rx.view().find("\r\n\r\n") != std::string_view::npos) {
+        rx.clear();
+        step = 1;
+        // 1. Send headers + chunk + "0\r\n" without the trailing "\r\n"
+        write(
+            "HTTP/1.1 200 OK\r\n"
+            "Transfer-Encoding: chunked\r\n\r\n"
+            "5\r\nhello\r\n"
+            "0\r\n");
+        // Flush the final "\r\n" in a separate TCP segment
+        Timer::single(15, [this]() {
+          if (state_ == Active) write("\r\n");
+        });
+      } else if (step == 1 && rx.view().find("\r\n\r\n") != std::string_view::npos) {
+        rx.clear();
+        step = 2;
+        // 2. Chunked response with trailer headers
+        write(
+            "HTTP/1.1 200 OK\r\n"
+            "Transfer-Encoding: chunked\r\n\r\n"
+            "6\r\nworld!\r\n"
+            "0\r\nX-Checksum: 1234\r\n\r\n");
+      } else if (step == 2 && rx.view().find("\r\n\r\n") != std::string_view::npos) {
+        rx.clear();
+        step = 3;
+        // 3. Regular Content-Length response on the same keep-alive connection
+        write(
+            "HTTP/1.1 200 OK\r\n"
+            "Content-Length: 2\r\n\r\n"
+            "ok");
+      }
+    }
+  };
+
+  std::unique_ptr<ServerPeer> serverPeer;
+  AbstractThread::Waiter waiter;
+  bool timedOut = false;
+  int phase = 0;
+
+  DataArray body1;
+  DataArray body2;
+  DataArray body3;
+  bool allParsedOk = true;
+
+  FunctionConnectionGuardList guards;
+  guards += listener.incoming.connect([&](int fd, const std::string &, bool *accept) {
+    serverPeer = std::make_unique<ServerPeer>();
+    serverPeer->setDescriptor(fd);
+    *accept = true;
+  });
+
+  EXPECT_MSG(listener.listen("127.0.0.1", 0), "ListenSocket::listen failed");
+  const uint16_t port = listener.port();
+  EXPECT(port > 0);
+
+  HttpSocket *client = HttpSocket::create();
+  guards += client->stateChanged.connect<AbstractFunctionConnector::Connection::Direct>([&](AbstractSocket::State state) {
+    if (state == AbstractSocket::State::Active && phase == 0) {
+      phase = 1;
+      HttpSocket::Request req(HttpSocket::Request::Method::Get, "/chunk-split");
+      req.addHeaderItem("Host: 127.0.0.1");
+      req.send(client);
+    } else if (state == AbstractSocket::State::Unconnected) {
+      if (waiter.waiting()) waiter.complete();
+    }
+  });
+
+  guards += client->received.connect<AbstractFunctionConnector::Connection::Direct>([&](const DataArray &raw) {
+    HttpSocket::Response resp(raw);
+    if (resp.fail() || resp.statusCode() != HttpSocket::Response::StatusCode::Ok) allParsedOk = false;
+    if (phase == 1) {
+      body1 = resp.content();
+      phase = 2;
+      HttpSocket::Request req(HttpSocket::Request::Method::Get, "/chunk-trailer");
+      req.addHeaderItem("Host: 127.0.0.1");
+      req.send(client);
+    } else if (phase == 2) {
+      body2 = resp.content();
+      phase = 3;
+      HttpSocket::Request req(HttpSocket::Request::Method::Get, "/after-chunked");
+      req.addHeaderItem("Host: 127.0.0.1");
+      req.send(client);
+    } else if (phase == 3) {
+      body3 = resp.content();
+      client->disconnect();
+    }
+  });
+
+  const int timeoutId = AbstractThread::current()->appendTimerTask(3000, [&]() {
+    timedOut = true;
+    client->close();
+    if (waiter.waiting()) waiter.complete();
+  });
+
+  EXPECT(client->connect("127.0.0.1", port));
+  waiter.wait();
+  AbstractThread::current()->removeTimer(timeoutId);
+
+  guards.clear();
+  if (serverPeer) serverPeer->close();
+  client->destroy();
+  listener.close();
+
+  EXPECT_MSG(!timedOut, "chunked split/keep-alive test timed out at phase " + std::to_string(phase));
+  EXPECT_MSG(allParsedOk, "one or more keep-alive responses failed to parse");
+  EXPECT_MSG(body1 == DataArray("hello"), "unexpected body1");
+  EXPECT_MSG(body2 == DataArray("world!"), "unexpected body2");
+  EXPECT_MSG(body3 == DataArray("ok"), "unexpected body3");
+}
+
+// ============================================================================
+// 17. HttpServer / HttpSocket pipelining rejection (DoS protection)
+// ============================================================================
+void test_http_pipelining_rejected() {
+  lsNotice() << "=== HttpServer / HttpSocket pipelining rejection ===";
+
+  HttpServer server;
+  std::atomic<int> getHandled {0};
+  std::atomic<int> chunkedHandled {0};
+
+  server.addRoute("/ping", HttpServer::Request::Method::Get, [&](const HttpServer::Request &req) {
+    getHandled.fetch_add(1, std::memory_order_relaxed);
+    HttpServer::Response *resp = req.response();
+    resp->setStatusCode(HttpServer::Response::StatusCode::Ok);
+    resp->setContent(DataArray("1"));
+    resp->send();
+  });
+
+  server.addRoute("/ping-chunked", HttpServer::Request::Method::Post, [&](const HttpServer::Request &req) {
+    chunkedHandled.fetch_add(1, std::memory_order_relaxed);
+    HttpServer::Response *resp = req.response();
+    resp->setStatusCode(HttpServer::Response::StatusCode::Ok);
+    resp->setContent(DataArray("1"));
+    resp->send();
+  });
+
+  const bool listenOk = server.listen(0);
+  EXPECT_MSG(listenOk, "HttpServer::listen(0) failed");
+  if (!listenOk) return;
+
+  const uint16_t port = server.port();
+  EXPECT(port > 0);
+
+  // 1. Burst of 100000 pipelined GET requests must be rejected without stack overflow
+  {
+    constexpr int kRequests = 100000;
+    HttpSocket *client = HttpSocket::create();
+    AbstractThread::Waiter waiter;
+    bool timedOut = false;
+
+    FunctionConnectionGuardList guards;
+
+    guards += client->stateChanged.connect<AbstractFunctionConnector::Connection::Direct>([&](AbstractSocket::State state) {
+      if (state == AbstractSocket::State::Active) {
+        const std::string singleReq = "GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n";
+        DataArray burst;
+        burst.reserve(singleReq.size() * kRequests);
+        for (int i = 0; i < kRequests; ++i) burst += singleReq;
+        client->write(burst);
+      } else if (state == AbstractSocket::State::Unconnected) {
+        if (waiter.waiting()) waiter.complete();
+      }
+    });
+
+    const int timeoutId = AbstractThread::current()->appendTimerTask(3000, [&]() {
+      timedOut = true;
+      client->close();
+      if (waiter.waiting()) waiter.complete();
+    });
+
+    EXPECT(client->connect("127.0.0.1", port));
+    waiter.wait();
+    AbstractThread::current()->removeTimer(timeoutId);
+
+    guards.clear();
+    client->destroy();
+
+    EXPECT_MSG(!timedOut, "pipelining flood was not disconnected promptly");
+    EXPECT_MSG(getHandled.load() <= 1, "server must reject pipelined GET burst, handled=" + std::to_string(getHandled.load()));
+  }
+
+  // 2. Pipelined request trailing a chunked body in the same segment must be rejected
+  {
+    HttpSocket *client = HttpSocket::create();
+    AbstractThread::Waiter waiter;
+    bool timedOut = false;
+    int clientResponses = 0;
+
+    FunctionConnectionGuardList guards;
+
+    guards += client->stateChanged.connect<AbstractFunctionConnector::Connection::Direct>([&](AbstractSocket::State state) {
+      if (state == AbstractSocket::State::Active) {
+        client->write(
+            "POST /ping-chunked HTTP/1.1\r\n"
+            "Host: 127.0.0.1\r\n"
+            "Transfer-Encoding: chunked\r\n\r\n"
+            "5\r\nhello\r\n"
+            "0\r\n\r\n"
+            "GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+      } else if (state == AbstractSocket::State::Unconnected) {
+        if (waiter.waiting()) waiter.complete();
+      }
+    });
+
+    guards += client->received.connect<AbstractFunctionConnector::Connection::Direct>([&](const DataArray &) { ++clientResponses; });
+
+    const int timeoutId = AbstractThread::current()->appendTimerTask(3000, [&]() {
+      timedOut = true;
+      client->close();
+      if (waiter.waiting()) waiter.complete();
+    });
+
+    EXPECT(client->connect("127.0.0.1", port));
+    waiter.wait();
+    AbstractThread::current()->removeTimer(timeoutId);
+
+    guards.clear();
+    client->destroy();
+
+    EXPECT_MSG(!timedOut, "chunked pipelining was not disconnected promptly");
+    EXPECT_MSG(chunkedHandled.load() == 0, "server must not execute pipelined chunked request");
+    EXPECT_MSG(clientResponses == 0, "client must not receive response for rejected chunked pipelining");
+  }
+
+  server.close();
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -1635,6 +1874,8 @@ int main(int, char **) {
     test_task();
     test_websocket_frames_and_ping_pong();
     test_cache();
+    test_http_chunked_split_and_keepalive();
+    test_http_pipelining_rejected();
     tstThread.quit();
   });
   tstThread.start();

@@ -722,6 +722,7 @@ void HttpSocket::readEvent() {
     if (_l > private_.contentLength) {
       lsWarning() << "unexpected data after body:" << _l << "bytes, expected" << private_.contentLength << "(" << peerAddress() << ":" << peerPort() << ")";
       private_.contentLength = std::string::npos;
+      clearReceived();
       disconnect();
       return;
     }
@@ -736,6 +737,7 @@ void HttpSocket::readEvent() {
     if (_s == std::string::npos) {
       if (_da.size() > 64) {
         lsWarning("chunk header too long");
+        clearReceived();
         disconnect();
       }
       return;
@@ -749,12 +751,33 @@ void HttpSocket::readEvent() {
 
     if (_stream.fail() || _n < 0) {
       lsWarning("error chunk size");
+      clearReceived();
       disconnect();
       return;
     }
 
     if (_n == 0) {
-      _da.clear();
+      std::string_view tail = _da.view().substr(_s + 2);
+      if (tail.starts_with("\r\n")) {
+        _da.erase(_da.begin(), _da.begin() + _s + 4);
+      } else {
+        std::size_t end = tail.find("\r\n\r\n");
+        if (end == std::string_view::npos) {
+          if (_da.size() > private_.maxReadSize) {
+            lsWarning("chunk trailer too long");
+            clearReceived();
+            disconnect();
+          }
+          return;
+        }
+        _da.erase(_da.begin(), _da.begin() + _s + 2 + end + 4);
+      }
+      if (!_da.empty()) {
+        lsWarning() << "unexpected data after chunked body:" << _da.size() << "bytes (" << peerAddress() << ":" << peerPort() << ")";
+        clearReceived();
+        disconnect();
+        return;
+      }
       private_.full = true;
       received(private_.received);
       return;
