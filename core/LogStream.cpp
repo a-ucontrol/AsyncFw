@@ -246,7 +246,7 @@ LogStream &LogStream::flush() {
 }
 
 void LogStream::before() {
-  if ((flags & 0x4002) == 0x4002 && !stream.str().ends_with('\n')) stream << ' ';
+  if ((flags & 0x4002) == 0x4002 && !stream.view().ends_with('\n')) stream << ' ';
 }
 
 void LogStream::after() { flags |= 0xC000; }

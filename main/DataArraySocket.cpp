@@ -124,6 +124,7 @@ void DataArraySocket::stateEvent() {
 void DataArraySocket::timerEvent() {
   removeTimer();
   if (state_ == AbstractSocket::State::Active) {
+    // Strict equality (== 0x80): if 0x02 is already set (waiting for keep-alive reply), fall through to disconnect.
     if (private_.sslConnection != 3 && private_.flags == 0x80 && private_.readTimeout > 0) {
       sendKeepAlive(true);
     } else {
