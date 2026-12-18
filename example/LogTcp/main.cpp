@@ -29,9 +29,13 @@ int main(int, char **) {
   AsyncFw::RrdClient _rrd_client {_client_socket, {&_log}};
   _rrd_client.connectToHost("127.0.0.1", 10000);
 
+  _tcp_client.connectionStateChanged.connect([](const AsyncFw::DataArraySocket *socket) {
+    if (socket->state() == AsyncFw::AbstractSocket::Unconnected) AsyncFw::MainThread::exit();
+  });
+
   uint64_t index = 1;
   AsyncFw::FunctionConnectionGuard _g;
-  _g = _log.updated.connect<AsyncFw::AbstractFunctionConnector::Connection::Direct>([&_log, &index, &_g]() {
+  _g = _log.updated.connect<AsyncFw::AbstractFunctionConnector::Connection::Direct>([&_log, &index, &_g, &_tcp_client, &_client_socket]() {
     if (index == _log.lastIndex()) return;
     AsyncFw::Rrd::ItemList _list;
     std::cout << "=====" << index << "=====" << _log.lastIndex() << "=====";
@@ -40,9 +44,9 @@ int main(int, char **) {
       AsyncFw::LogStream::Message _message = _log.messageFromRrdItem(_item);
       std::cout << "-----" << _message.string << "-----" << std::endl;
       if (_message.string == "=Exit=") {
-        std::cout << "----- AsyncFw::MainThread::exit() -----" << std::endl;
+        std::cout << "----- =Exit= -----" << std::endl;
         _g = {};
-        AsyncFw::MainThread::exit();
+        _tcp_client.disconnectFromHost(_client_socket);
         break;
       }
     }
@@ -72,8 +76,6 @@ int main(int, char **) {
   lsNotice() << "Start Application";
   int ret = AsyncFw::MainThread::exec();
   lsNotice() << "End Application" << ret;
-
-  _tcp_client.disconnectFromHost(_client_socket);
 
   return ret;
 }

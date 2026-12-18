@@ -67,16 +67,16 @@ int main(int, char **) {
     lsDebug() << "Server received" << *socket << *data << id;
     socket->transmit("Ok", id);
   });
-  _client.received.connect([](const DataArraySocket *socket, DataArraySocket::ReceivedData data, uint32_t id) {
+  _client.received.connect([&_client](const DataArraySocket *socket, DataArraySocket::ReceivedData data, uint32_t id) {
     lsDebug() << "Client received" << *socket << *data << id;
-    if (id == 9) MainThread::exit();
+    if (id == 9) _client.disconnectFromHost(socket);
   });
 
   _client.connectionStateChanged.connect([](const DataArraySocket *socket) {
     lsDebug() << *socket;
     if (socket->state() == AbstractSocket::Active) {
       for (int i = 0; i != 10; ++i) socket->transmit("Client transmit", i);
-    }
+    } else MainThread::exit();
   });
 
   _server.listen("0.0.0.0", 18080);
@@ -86,8 +86,6 @@ int main(int, char **) {
   lsNotice() << "Start Application";
   int ret = MainThread::exec();
   lsNotice() << "End Application" << ret;
-
-  _client.disconnectFromHost(_socket);
 
   return ret;
 }
