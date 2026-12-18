@@ -16,7 +16,9 @@
 //     any later invokeTask() would silently return false.
 //
 
+#include <condition_variable>
 #include <set>
+#include <unordered_map>
 #ifndef _WIN32
   #include <pthread.h>
   #include <signal.h>
@@ -332,6 +334,489 @@ void test_threadpool_getthread_with_log_on_owner() {
   owner.invoke([]() {}, true);  // drain
 
   // ~owner runs here; its exec() is idle because everything above drained.
+}
+
+struct PoolWorkerStats {
+  std::atomic<int> active {0};
+  std::atomic<int> maxActive {0};
+  std::atomic<int> completed {0};
+};
+
+void update_max_atomic(std::atomic<int> &target, int value) {
+  int old = target.load(std::memory_order_relaxed);
+  while (old < value && !target.compare_exchange_weak(old, value, std::memory_order_relaxed)) {}
+}
+// Concurrent getThread() + invoke() from foreign producers:
+// verifies worker creation up to limit, per-worker callback serialization,
+// and exact once execution of all accepted tasks.
+void test_threadpool_concurrent_getthread_and_invoke() {
+  lsNotice() << "=== ThreadPool concurrent getThread() + invoke() ===";
+
+  constexpr int kMaxWorkers = 4;
+  constexpr int kProducers = 8;
+  constexpr int kTasksPerProducer = 128;
+  constexpr int kExpectedTasks = kProducers * kTasksPerProducer;
+
+  Thread owner("main-pool-concurrent-owner");
+  owner.start();
+
+  ThreadPool *pool = nullptr;
+  owner.invoke([&]() { pool = new ThreadPool("MainConcurrentPool", kMaxWorkers); }, true);
+  EXPECT(pool != nullptr);
+  if (!pool) return;
+
+  std::mutex statsMutex;
+  std::unordered_map<AbstractThreadPool::Thread *, std::shared_ptr<PoolWorkerStats>> statsByWorker;
+  std::atomic<int> ready {0};
+  std::atomic<bool> start {false};
+  std::atomic<int> accepted {0};
+  std::atomic<int> completed {0};
+  std::atomic<int> nullWorkers {0};
+  std::atomic<int> rejectedTasks {0};
+  std::atomic<int> wrongThread {0};
+  std::vector<std::unique_ptr<std::atomic<int>>> taskRuns;
+  taskRuns.reserve(kExpectedTasks);
+  for (int i = 0; i < kExpectedTasks; ++i) taskRuns.push_back(std::make_unique<std::atomic<int>>(0));
+
+  std::vector<std::thread> producers;
+  producers.reserve(kProducers);
+  for (int p = 0; p < kProducers; ++p) {
+    producers.emplace_back([&, p]() {
+      ready.fetch_add(1, std::memory_order_release);
+      while (!start.load(std::memory_order_acquire)) std::this_thread::yield();
+
+      for (int i = 0; i < kTasksPerProducer; ++i) {
+        const int taskId = p * kTasksPerProducer + i;
+        AbstractThreadPool::Thread *worker = pool->getThread();
+        if (!worker) {
+          nullWorkers.fetch_add(1, std::memory_order_relaxed);
+          continue;
+        }
+
+        std::shared_ptr<PoolWorkerStats> stats;
+        {
+          std::lock_guard<std::mutex> lock(statsMutex);
+          auto [it, inserted] = statsByWorker.try_emplace(worker);
+          if (inserted) it->second = std::make_shared<PoolWorkerStats>();
+          stats = it->second;
+        }
+
+        const bool queued = worker->invoke([&, worker, stats, taskId]() {
+          if (AbstractThread::current() != worker) wrongThread.fetch_add(1, std::memory_order_relaxed);
+          taskRuns[taskId]->fetch_add(1, std::memory_order_relaxed);
+
+          const int active = stats->active.fetch_add(1, std::memory_order_acq_rel) + 1;
+          update_max_atomic(stats->maxActive, active);
+
+          std::this_thread::sleep_for(std::chrono::microseconds(100));
+
+          stats->active.fetch_sub(1, std::memory_order_acq_rel);
+          stats->completed.fetch_add(1, std::memory_order_relaxed);
+          completed.fetch_add(1, std::memory_order_release);
+        });
+
+        if (queued) accepted.fetch_add(1, std::memory_order_relaxed);
+        else rejectedTasks.fetch_add(1, std::memory_order_relaxed);
+      }
+    });
+  }
+
+  EXPECT_MSG(wait_for([&]() { return ready.load(std::memory_order_acquire) == kProducers; }, 10000), "producer threads did not reach the start gate");
+  start.store(true, std::memory_order_release);
+
+  for (std::thread &producer : producers) producer.join();
+
+  EXPECT_MSG(wait_for([&]() { return completed.load(std::memory_order_acquire) == accepted.load(std::memory_order_relaxed); }, 10000), "accepted ThreadPool tasks did not all complete");
+  EXPECT(nullWorkers.load() == 0);
+  EXPECT(rejectedTasks.load() == 0);
+  EXPECT(accepted.load() == kExpectedTasks);
+  EXPECT(completed.load() == accepted.load());
+  EXPECT(wrongThread.load() == 0);
+
+  int missingOrDuplicate = 0;
+  for (const auto &runs : taskRuns) {
+    if (runs->load(std::memory_order_relaxed) != 1) ++missingOrDuplicate;
+  }
+  EXPECT(missingOrDuplicate == 0);
+
+  int workerCount = 0;
+  {
+    auto workers = pool->threads();
+    workerCount = static_cast<int>(workers->size());
+  }
+
+  int observedWorkers = 0;
+  int serializedWorkers = 0;
+  int workerCompleted = 0;
+  {
+    std::lock_guard<std::mutex> lock(statsMutex);
+    observedWorkers = static_cast<int>(statsByWorker.size());
+    for (const auto &[worker, stats] : statsByWorker) {
+      (void)worker;
+      workerCompleted += stats->completed.load(std::memory_order_relaxed);
+      if (stats->maxActive.load(std::memory_order_relaxed) == 1) ++serializedWorkers;
+    }
+  }
+
+  EXPECT(workerCount >= 1);
+  EXPECT(workerCount <= kMaxWorkers);
+  EXPECT(observedWorkers == workerCount);
+  EXPECT(serializedWorkers == observedWorkers);
+  EXPECT(workerCompleted == accepted.load());
+
+  owner.invoke([&]() {
+    delete pool;
+    pool = nullptr;
+  }, true);
+  EXPECT(pool == nullptr);
+}
+
+// ThreadPool destruction drains tasks already accepted into the worker queue
+// and blocks until the active task and all queued tasks finish.
+void test_threadpool_quit_drains_accepted_tasks() {
+  lsNotice() << "=== ThreadPool quit() drains accepted tasks ===";
+
+  constexpr int kQueuedTasks = 128;
+
+  Thread owner("main-pool-drain-owner");
+  owner.start();
+
+  ThreadPool *pool = nullptr;
+  owner.invoke([&]() { pool = new ThreadPool("MainDrainPool", 1); }, true);
+  EXPECT(pool != nullptr);
+  if (!pool) return;
+
+  AbstractThreadPool::Thread *worker = pool->getThread();
+  EXPECT(worker != nullptr);
+  if (!worker) {
+    owner.invoke([&]() {
+      delete pool;
+      pool = nullptr;
+    }, true);
+    return;
+  }
+
+  std::atomic<bool> blockerStarted {false};
+  std::atomic<bool> blockerSawQuit {false};
+  std::atomic<int> drained {0};
+  std::atomic<int> wrongThread {0};
+  std::atomic<int> lateCallbacks {0};
+  std::atomic<bool> poolDestroyed {false};
+  std::vector<std::unique_ptr<std::atomic<int>>> taskRuns;
+  taskRuns.reserve(kQueuedTasks);
+  for (int i = 0; i < kQueuedTasks; ++i) taskRuns.push_back(std::make_unique<std::atomic<int>>(0));
+
+  const bool blockerQueued = worker->invoke([&]() {
+    blockerStarted.store(true, std::memory_order_release);
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(15);
+    while (std::chrono::steady_clock::now() < deadline) {
+      if (AbstractThread::current()->interruptRequested()) {
+        blockerSawQuit.store(true, std::memory_order_release);
+        break;
+      }
+      std::this_thread::sleep_for(std::chrono::microseconds(100));
+    }
+  });
+  EXPECT(blockerQueued);
+  EXPECT_MSG(wait_for([&]() { return blockerStarted.load(std::memory_order_acquire); }, 10000), "blocking task did not start");
+
+  int accepted = 0;
+  for (int i = 0; i < kQueuedTasks; ++i) {
+    const bool queued = worker->invoke([&, worker, i]() {
+      if (AbstractThread::current() != worker) wrongThread.fetch_add(1, std::memory_order_relaxed);
+      if (poolDestroyed.load(std::memory_order_acquire)) lateCallbacks.fetch_add(1, std::memory_order_relaxed);
+      taskRuns[i]->fetch_add(1, std::memory_order_relaxed);
+      drained.fetch_add(1, std::memory_order_release);
+    });
+    if (queued) ++accepted;
+  }
+  EXPECT(accepted == kQueuedTasks);
+
+  owner.invoke([&]() {
+    delete pool;
+    pool = nullptr;
+  }, true);
+  poolDestroyed.store(true, std::memory_order_release);
+
+  std::this_thread::sleep_for(std::chrono::milliseconds(20));
+
+  EXPECT(pool == nullptr);
+  EXPECT(blockerSawQuit.load(std::memory_order_acquire));
+  EXPECT(drained.load(std::memory_order_acquire) == accepted);
+
+  int missingOrDuplicate = 0;
+  for (const auto &runs : taskRuns) {
+    if (runs->load(std::memory_order_relaxed) != 1) ++missingOrDuplicate;
+  }
+  EXPECT(missingOrDuplicate == 0);
+  EXPECT(wrongThread.load() == 0);
+  EXPECT(lateCallbacks.load() == 0);
+}
+
+// Concurrent submission attempts with a serialized shutdown boundary
+// when a foreign thread calls ThreadPool::quit().
+void test_threadpool_shutdown_with_concurrent_submission() {
+  lsNotice() << "=== ThreadPool concurrent submissions + foreign quit() ===";
+
+  constexpr int kProducers = 4;
+  constexpr int kTasksPerProducer = 32;
+  constexpr int kMaxWorkers = 1;
+  constexpr int kTaskCapacity = kProducers * kTasksPerProducer;
+
+  Thread owner("main-pool-submit-owner");
+  owner.start();
+
+  ThreadPool *pool = nullptr;
+  owner.invoke([&]() { pool = new ThreadPool("MainSubmitPool", kMaxWorkers); }, true);
+  EXPECT(pool != nullptr);
+  if (!pool) return;
+
+  AbstractThreadPool::Thread *worker = pool->getThread();
+  EXPECT(worker != nullptr);
+  if (!worker) {
+    owner.invoke([&]() {
+      delete pool;
+      pool = nullptr;
+    }, true);
+    return;
+  }
+
+  std::mutex blockerMutex;
+  std::condition_variable blockerCv;
+  bool releaseBlocker = false;
+  std::atomic<bool> blockerStarted {false};
+  const bool blockerQueued = worker->invoke([&]() {
+    blockerStarted.store(true, std::memory_order_release);
+    std::unique_lock<std::mutex> lock(blockerMutex);
+    blockerCv.notify_all();
+    blockerCv.wait(lock, [&]() { return releaseBlocker; });
+  });
+  EXPECT(blockerQueued);
+  EXPECT_MSG(wait_for([&]() { return blockerStarted.load(std::memory_order_acquire); }, 10000), "worker blocker did not start");
+
+  std::vector<std::unique_ptr<std::atomic<int>>> acceptedFlags;
+  std::vector<std::unique_ptr<std::atomic<int>>> taskRuns;
+  acceptedFlags.reserve(kTaskCapacity);
+  taskRuns.reserve(kTaskCapacity);
+  for (int i = 0; i < kTaskCapacity; ++i) {
+    acceptedFlags.push_back(std::make_unique<std::atomic<int>>(0));
+    taskRuns.push_back(std::make_unique<std::atomic<int>>(0));
+  }
+
+  std::mutex admissionMutex;
+  bool accepting = true;
+  std::atomic<int> ready {0};
+  std::atomic<bool> start {false};
+  std::atomic<int> readyForShutdown {0};
+  std::atomic<bool> allowPostCloseAttempt {false};
+  std::atomic<int> closedSubmissions {0};
+  std::atomic<int> unexpectedLateAccess {0};
+  std::atomic<int> accepted {0};
+  std::atomic<int> rejected {0};
+  std::atomic<int> completed {0};
+  std::atomic<int> wrongThread {0};
+  std::vector<std::thread> producers;
+  producers.reserve(kProducers);
+
+  for (int p = 0; p < kProducers; ++p) {
+    producers.emplace_back([&, p]() {
+      ready.fetch_add(1, std::memory_order_release);
+      while (!start.load(std::memory_order_acquire)) std::this_thread::yield();
+
+      for (int i = 0; i < kTasksPerProducer; ++i) {
+        const int taskId = p * kTasksPerProducer + i;
+        std::lock_guard<std::mutex> admission(admissionMutex);
+        if (!accepting) {
+          rejected.fetch_add(1, std::memory_order_relaxed);
+          break;
+        }
+
+        AbstractThreadPool::Thread *selected = pool->getThread();
+        if (!selected) {
+          rejected.fetch_add(1, std::memory_order_relaxed);
+          continue;
+        }
+
+        const bool queued = selected->invoke([&, selected, taskId]() {
+          if (AbstractThread::current() != selected) wrongThread.fetch_add(1, std::memory_order_relaxed);
+          taskRuns[taskId]->fetch_add(1, std::memory_order_relaxed);
+          completed.fetch_add(1, std::memory_order_release);
+        });
+
+        if (queued) {
+          acceptedFlags[taskId]->store(1, std::memory_order_release);
+          accepted.fetch_add(1, std::memory_order_relaxed);
+        } else {
+          rejected.fetch_add(1, std::memory_order_relaxed);
+        }
+      }
+
+      readyForShutdown.fetch_add(1, std::memory_order_release);
+      while (!allowPostCloseAttempt.load(std::memory_order_acquire)) std::this_thread::yield();
+      {
+        std::lock_guard<std::mutex> admission(admissionMutex);
+        if (accepting) unexpectedLateAccess.fetch_add(1, std::memory_order_relaxed);
+        else closedSubmissions.fetch_add(1, std::memory_order_relaxed);
+      }
+    });
+  }
+
+  EXPECT_MSG(wait_for([&]() { return ready.load(std::memory_order_acquire) == kProducers; }, 10000), "submission producers did not reach the start gate");
+  start.store(true, std::memory_order_release);
+
+  EXPECT_MSG(wait_for([&]() { return readyForShutdown.load(std::memory_order_acquire) == kProducers; }, 10000), "producers did not finish their pre-shutdown batches");
+  EXPECT(accepted.load() == kTaskCapacity);
+  EXPECT(rejected.load() == 0);
+
+  std::atomic<bool> quitEntered {false};
+  std::atomic<bool> quitReturned {false};
+  std::thread quitter([&]() {
+    std::unique_lock<std::mutex> admission(admissionMutex);
+    accepting = false;
+    quitEntered.store(true, std::memory_order_release);
+    pool->quit();
+    quitReturned.store(true, std::memory_order_release);
+  });
+
+  EXPECT_MSG(wait_for([&]() { return quitEntered.load(std::memory_order_acquire); }, 10000), "foreign thread did not enter pool quit()");
+  EXPECT_MSG(wait_for([&]() { return worker->interruptRequested(); }, 10000), "quit() did not request worker shutdown");
+  allowPostCloseAttempt.store(true, std::memory_order_release);
+
+  {
+    std::lock_guard<std::mutex> lock(blockerMutex);
+    releaseBlocker = true;
+  }
+  blockerCv.notify_all();
+
+  if (!wait_for([&]() { return quitReturned.load(std::memory_order_acquire); }, 10000)) {
+    lsError() << "foreign ThreadPool::quit() did not return after releasing the worker blocker";
+    std::_Exit(1);
+  }
+  quitter.join();
+  for (std::thread &producer : producers) producer.join();
+
+  EXPECT(accepted.load() == kTaskCapacity);
+  EXPECT(rejected.load() == 0);
+  EXPECT(closedSubmissions.load() == kProducers);
+  EXPECT(unexpectedLateAccess.load() == 0);
+  EXPECT(completed.load() == accepted.load());
+  EXPECT(wrongThread.load() == 0);
+
+  int mismatches = 0;
+  for (int i = 0; i < kTaskCapacity; ++i) {
+    const int expected = acceptedFlags[i]->load(std::memory_order_acquire);
+    const int actual = taskRuns[i]->load(std::memory_order_relaxed);
+    if (actual != expected) ++mismatches;
+  }
+  EXPECT_MSG(mismatches == 0, "accepted tasks must execute exactly once; rejected tasks must not execute");
+
+  {
+    auto workers = pool->threads();
+    EXPECT(workers->empty());
+  }
+  owner.invoke([&]() {
+    delete pool;
+    pool = nullptr;
+  }, true);
+  EXPECT(pool == nullptr);
+}
+
+// Repeated pool creation/destruction verifies workLoad() accounting
+// across busy workers and leaves no registry leaks.
+void test_threadpool_repeated_create_destroy() {
+  lsNotice() << "=== ThreadPool repeated create/destroy ===";
+
+  constexpr int kIterations = 24;
+  constexpr int kWorkersPerPool = 3;
+
+  Thread owner("main-pool-cycle-owner");
+  owner.start();
+
+  size_t baselineThreads = 0;
+  {
+    auto threads = AbstractThread::threads();
+    baselineThreads = threads->size();
+  }
+  size_t baselinePools = 0;
+  {
+    auto pools = AbstractThreadPool::pools();
+    baselinePools = pools->size();
+  }
+
+  for (int iteration = 0; iteration < kIterations; ++iteration) {
+    ThreadPool *pool = nullptr;
+    owner.invoke([&]() { pool = new ThreadPool("MainCyclePool-" + std::to_string(iteration), kWorkersPerPool); }, true);
+
+    EXPECT(pool != nullptr);
+    if (!pool) continue;
+
+    std::mutex blockerMutex;
+    std::condition_variable blockerCv;
+    bool releaseAll = false;
+    std::atomic<int> started {0};
+    std::atomic<int> completed {0};
+    std::atomic<int> wrongThread {0};
+    int rejected = 0;
+
+    std::vector<std::unique_ptr<std::atomic<int>>> runs;
+    runs.reserve(kWorkersPerPool);
+    for (int i = 0; i < kWorkersPerPool; ++i) runs.push_back(std::make_unique<std::atomic<int>>(0));
+
+    for (int i = 0; i < kWorkersPerPool; ++i) {
+      AbstractThreadPool::Thread *worker = pool->getThread();
+      if (!worker) {
+        ++rejected;
+        continue;
+      }
+      const bool queued = worker->invoke([&, worker, i]() {
+        if (AbstractThread::current() != worker) wrongThread.fetch_add(1, std::memory_order_relaxed);
+        runs[i]->fetch_add(1, std::memory_order_relaxed);
+        started.fetch_add(1, std::memory_order_release);
+        std::unique_lock<std::mutex> lock(blockerMutex);
+        blockerCv.notify_all();
+        blockerCv.wait(lock, [&]() { return releaseAll; });
+        completed.fetch_add(1, std::memory_order_release);
+      });
+      if (!queued) ++rejected;
+    }
+
+    EXPECT_MSG(wait_for([&]() { return started.load(std::memory_order_acquire) == kWorkersPerPool; }, 3000), "getThread() did not start a distinct busy worker in iteration " + std::to_string(iteration));
+
+    {
+      auto activeWorkers = pool->threads();
+      EXPECT_MSG(activeWorkers->size() == kWorkersPerPool, "pool worker registry size mismatch in iteration " + std::to_string(iteration));
+    }
+
+    {
+      std::lock_guard<std::mutex> lock(blockerMutex);
+      releaseAll = true;
+    }
+    blockerCv.notify_all();
+
+    EXPECT_MSG(wait_for([&]() { return completed.load(std::memory_order_acquire) == kWorkersPerPool; }, 10000), "pool worker task did not complete in iteration " + std::to_string(iteration));
+    EXPECT(rejected == 0);
+    EXPECT(wrongThread.load() == 0);
+    for (const auto &run : runs) EXPECT(run->load(std::memory_order_relaxed) == 1);
+
+    owner.invoke([&]() {
+      delete pool;
+      pool = nullptr;
+    }, true);
+    EXPECT(pool == nullptr);
+
+    size_t threadCount = 0;
+    {
+      auto threads = AbstractThread::threads();
+      threadCount = threads->size();
+    }
+    size_t poolCount = 0;
+    {
+      auto pools = AbstractThreadPool::pools();
+      poolCount = pools->size();
+    }
+    EXPECT_MSG(threadCount == baselineThreads, "managed thread registry did not return to baseline in iteration " + std::to_string(iteration));
+    EXPECT_MSG(poolCount == baselinePools, "thread-pool registry did not return to baseline in iteration " + std::to_string(iteration));
+  }
 }
 
 // ============================================================================
@@ -2319,6 +2804,10 @@ int main(int, char **) {
   lsNotice() << "restore log output after ~Log";
   LogStream::setCompleted(&log_output);
   test_threadpool_destroy_from_own_task();
+  test_threadpool_concurrent_getthread_and_invoke();
+  test_threadpool_quit_drains_accepted_tasks();
+  test_threadpool_shutdown_with_concurrent_submission();
+  test_threadpool_repeated_create_destroy();
 
   // --- Group B: Coroutine — basics ------------------------------------
   test_coroutine_basic_suspend_resume();
