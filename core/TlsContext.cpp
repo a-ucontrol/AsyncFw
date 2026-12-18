@@ -165,8 +165,9 @@ bool TlsContext::generateCertificate(const std::vector<std::pair<std::string, st
   }
   X509_set_version(_c, 2);
   ASN1_INTEGER_set(X509_get_serialNumber(_c), ++private_->serial);
-  X509_gmtime_adj(X509_get_notBefore(_c), 0);
-  X509_gmtime_adj(X509_get_notAfter(_c), days * 24 * 3600L);
+  time_t now = std::time(nullptr);
+  ASN1_TIME_adj(X509_getm_notBefore(_c), now, 0, 0);
+  ASN1_TIME_adj(X509_getm_notAfter(_c), now, days, 0);
   X509_set_pubkey(_c, _k);
   const X509_NAME *name = X509_get_subject_name(_c);
   for (const std::pair<std::string, std::string> &_e : subject) { X509_NAME_add_entry_by_txt(const_cast<X509_NAME *>(name), _e.first.c_str(), MBSTRING_ASC, reinterpret_cast<const unsigned char *>(_e.second.c_str()), -1, -1, 0); }
@@ -319,8 +320,9 @@ DataArray TlsContext::signRequest(DataArray &req, int days) {
   }
   X509_set_version(_rc, 2);
   ASN1_INTEGER_set(X509_get_serialNumber(_rc), ++private_->serial);
-  X509_gmtime_adj(X509_get_notBefore(_rc), 0);
-  X509_gmtime_adj(X509_get_notAfter(_rc), days * 24 * 3600L);
+  time_t now = std::time(nullptr);
+  ASN1_TIME_adj(X509_getm_notBefore(_rc), now, 0, 0);
+  ASN1_TIME_adj(X509_getm_notAfter(_rc), now, days, 0);
   X509_set_pubkey(_rc, _rk);
   EVP_PKEY_free(_rk);
   X509_set_issuer_name(_rc, X509_get_subject_name(_c));
