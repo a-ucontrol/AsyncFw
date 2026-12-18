@@ -6,7 +6,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 */
 
 //! [snippet]
-#include <AsyncFw/MainThread>
+#include <AsyncFw/MainThread> // initializes main thread context
 #include <AsyncFw/Coroutine>
 #include <AsyncFw/Timer>
 #include <AsyncFw/LogStream>
@@ -23,6 +23,7 @@ CoroutineTask<int> fetchValue(int delayMs, int value) {
 CoroutineTask<int> fetchBroken() {
   co_await coTimeout(10);
   throw std::runtime_error("remote service unavailable");
+  co_return 0;
 }
 
 // Intermediate coroutine combining results from two nested coroutines
@@ -33,7 +34,7 @@ CoroutineTask<int> fetchSum(int a, int b) {
 }
 
 // Root coroutine orchestrating nested tasks and handling errors
-CoroutineTask<> run() {
+CoroutineTask<int> run() {
   int total = co_await fetchSum(10, 32);
   logInfo() << "Result:" << total;
 
@@ -41,14 +42,13 @@ CoroutineTask<> run() {
     (void)co_await fetchBroken();
   } catch (const std::exception &e) { logWarning() << "Caught error:" << e.what(); }
 
-  MainThread::exit(0);
+  co_return 0;
 }
 
 int main(int, char **) {
-  run();
-
   logNotice() << "Start Application";
-  int ret = MainThread::exec();
+  auto t = run();
+  int ret = t.wait();
   logNotice() << "End Application" << ret;
   return ret;
 }

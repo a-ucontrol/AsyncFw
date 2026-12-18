@@ -106,7 +106,7 @@ $(function(){initNavTree('CoroutineTask_2main_8cpp-example.html','',''); });
 <div class="line"><span class="comment">See {Link: LICENSE file https://mit-license.org} in the project root for full license information.</span></div>
 <div class="line"><span class="comment">*/</span></div>
 <div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;AsyncFw/MainThread&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;AsyncFw/MainThread&gt;</span> <span class="comment">// initializes main thread context</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/Coroutine&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/Timer&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/LogStream&gt;</span></div>
@@ -123,6 +123,7 @@ $(function(){initNavTree('CoroutineTask_2main_8cpp-example.html','',''); });
 <div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">CoroutineTask&lt;int&gt;</a> fetchBroken() {</div>
 <div class="line">  <span class="keyword">co_await</span> <a class="code hl_function" href="group__coroutine__api.html#ga37b3a970310b55e69ed1cb7aa9ab3646">coTimeout</a>(10);</div>
 <div class="line">  <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;remote service unavailable&quot;</span>);</div>
+<div class="line">  <span class="keyword">co_return</span> 0;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Intermediate coroutine combining results from two nested coroutines</span></div>
@@ -133,7 +134,7 @@ $(function(){initNavTree('CoroutineTask_2main_8cpp-example.html','',''); });
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Root coroutine orchestrating nested tasks and handling errors</span></div>
-<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">CoroutineTask&lt;&gt;</a> run() {</div>
+<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">CoroutineTask&lt;int&gt;</a> run() {</div>
 <div class="line">  <span class="keywordtype">int</span> total = <span class="keyword">co_await</span> fetchSum(10, 32);</div>
 <div class="line">  logInfo() &lt;&lt; <span class="stringliteral">&quot;Result:&quot;</span> &lt;&lt; total;</div>
 <div class="line"> </div>
@@ -141,19 +142,16 @@ $(function(){initNavTree('CoroutineTask_2main_8cpp-example.html','',''); });
 <div class="line">    (void)<span class="keyword">co_await</span> fetchBroken();</div>
 <div class="line">  } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception &amp;e) { logWarning() &lt;&lt; <span class="stringliteral">&quot;Caught error:&quot;</span> &lt;&lt; e.what(); }</div>
 <div class="line"> </div>
-<div class="line">  <a id="_a2" name="_a2"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">MainThread::exit</a>(0);</div>
+<div class="line">  <span class="keyword">co_return</span> 0;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main(<span class="keywordtype">int</span>, <span class="keywordtype">char</span> **) {</div>
-<div class="line">  run();</div>
-<div class="line"> </div>
 <div class="line">  logNotice() &lt;&lt; <span class="stringliteral">&quot;Start Application&quot;</span>;</div>
-<div class="line">  <span class="keywordtype">int</span> ret = <a id="_a3" name="_a3"></a><a class="code hl_function" href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">MainThread::exec</a>();</div>
+<div class="line">  <span class="keyword">auto</span> t = run();</div>
+<div class="line">  <span class="keywordtype">int</span> ret = t.wait();</div>
 <div class="line">  logNotice() &lt;&lt; <span class="stringliteral">&quot;End Application&quot;</span> &lt;&lt; ret;</div>
 <div class="line">  <span class="keywordflow">return</span> ret;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassAsyncFw_1_1MainThread_html_a76fed3a2c1cfdbdb67f2b209e6457657"><div class="ttname"><a href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a></div><div class="ttdeci">static void exit()</div><div class="ttdoc">Signals the master event loop to terminate gracefully by executing the exit task. This call is safe t...</div><div class="ttdef"><b>Definition</b> MainThread.h:75</div></div>
-<div class="ttc" id="aclassAsyncFw_1_1MainThread_html_ad12e620772820ad751868c7b49fa4190"><div class="ttname"><a href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">AsyncFw::MainThread::exec</a></div><div class="ttdeci">static int exec()</div><div class="ttdoc">Starts the master application event loop on the current thread. This call is blocking.</div><div class="ttdef"><b>Definition</b> MainThread.h:58</div></div>
 <div class="ttc" id="agroup__coroutine__api_html_ga37b3a970310b55e69ed1cb7aa9ab3646"><div class="ttname"><a href="group__coroutine__api.html#ga37b3a970310b55e69ed1cb7aa9ab3646">AsyncFw::coTimeout</a></div><div class="ttdeci">CoroutineAwait&lt; void &gt; coTimeout(int)</div><div class="ttdoc">Non-blocking coroutine sleep for the specified timeout interval.</div><div class="ttdef"><b>Definition</b> Timer.cpp:52</div></div>
 <div class="ttc" id="astructAsyncFw_1_1CoroutineTask_html"><div class="ttname"><a href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask</a></div><div class="ttdoc">A class representing a coroutine task that can be suspended and resumed, optionally returning a value...</div><div class="ttdef"><b>Definition</b> Coroutine.h:75</div></div>
 </div><!-- fragment --> </div><!-- contents -->
