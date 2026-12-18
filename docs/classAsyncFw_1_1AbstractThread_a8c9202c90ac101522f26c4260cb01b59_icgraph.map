@@ -51,7 +51,7 @@
 <area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="721,750,709,764,690,794,682,824,682,853,686,883,690,913,690,944,682,974,661,1006,635,1025,633,1020,657,1002,677,972,684,943,685,913,681,884,677,854,677,823,685,792,705,761,717,754"/>
 <area shape="rect" id="Node000018" href="$classAsyncFw_1_1HttpServer.html#a522928fa8bf3b13b706ac997d4f100dd" title="Constructs the HTTP server instance." alt="" coords="241,1016,388,1059"/>
 <area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="468,1038,389,1040,388,1035,473,1037"/>
-<area shape="rect" id="Node000019" href="$classAsyncFw_1_1HttpServer.html#ad52f34791fe5848d9ba891b209fcdbe0" title="Accessor to fetch the globally managed singleton instance reference of the active HttpServer." alt="" coords="13,1016,160,1059"/>
+<area shape="rect" id="Node000019" href="$classAsyncFw_1_1HttpServer.html#ad52f34791fe5848d9ba891b209fcdbe0" title="Accessor to fetch the global default instance reference of the active HttpServer." alt="" coords="13,1016,160,1059"/>
 <area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="223,1039,161,1040,160,1035,228,1036"/>
 <area shape="rect" id="Node000021" href="$classAsyncFw_1_1FileSystemWatcher.html#a16b4210d215a3b340c98f650d2071114" title="Retrieves the global instance pointer of the active FileSystemWatcher." alt="" coords="461,1083,659,1125"/>
 <area shape="poly" id="edge20_Node000020_Node000021" title=" " alt="" coords="711,826,709,831,690,861,682,891,682,920,686,950,690,980,690,1010,682,1041,661,1072,648,1084,645,1080,657,1069,677,1039,684,1009,685,980,681,950,677,920,677,890,685,859,705,828,707,829"/>

@@ -195,7 +195,7 @@ public:
   @param size Maximum message size in bytes (default is 16 MiB). */
   void setMaxReadSize(std::size_t);
 
-  /** @brief Accessor to fetch the globally managed singleton instance reference of the active HttpServer. */
+  /** @brief Accessor to fetch the global default instance reference of the active HttpServer. */
   static HttpServer *instance() { return instance_.value; }
   /** @brief Signal connector emitted whenever a fresh client socket establishes a network link. */
   AsyncFw::FunctionConnector<int, const std::string &, bool *>::Policy<AsyncFw::AbstractFunctionConnector::SyncOnly>::Protected<HttpServer> incoming;

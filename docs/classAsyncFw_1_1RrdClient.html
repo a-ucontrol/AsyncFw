@@ -222,12 +222,11 @@ void&#160;</td><td class="memItemRight"><b>disconnectFromHost</b> ()</td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>The <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> payload containing the request or command.</td></tr>
-    <tr><td class="paramname">id</td><td>Network packet transaction identifier.</td></tr>
-    <tr><td class="paramname">wait</td><td>If true, blocks the calling thread until the data is successfully queued or sent. </td></tr>
+    <tr><td class="paramname">id</td><td>Network packet transaction identifier. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 or a positive tracking code on success, or a negative error status on failure. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the data was successfully queued for transmission. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The packetId (pi) corresponds to the target <a class="el" href="classAsyncFw_1_1Rrd.html" title="A high-performance circular database engine (Round-Robin Database) for time-series and structural dat...">Rrd</a> database index and must not exceed 0x0F. </dd></dl>
 
 </div>

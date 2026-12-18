@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1HttpServer.html#ad52f34791fe5848d9ba891b209fcdbe0" target="_top" xlink:title="Accessor to fetch the globally managed singleton instance reference of the active HttpServer.">
+<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1HttpServer.html#ad52f34791fe5848d9ba891b209fcdbe0" target="_top" xlink:title="Accessor to fetch the global default instance reference of the active HttpServer.">
 <polygon fill="white" stroke="#666666" points="110.5,-32 0,-32 0,0 110.5,0 110.5,-32"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpServer</text>
 <text xml:space="preserve" text-anchor="middle" x="55.25" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::instance</text>

@@ -79,7 +79,7 @@ public:
   DataArray generateRequest(const std::vector<std::pair<std::string, std::string>> &, const std::string & = {}, const std::string & = {});
   /** @brief Signs an external Certificate Signing Request (CSR) using the current context's private key.
   @details This method acts as a local Certificate Authority (CA). It extracts the public key and subject from the provided CSR, validates the integrity, and signs it to issue a brand-new X509 certificate.
-  @param requestBuffer Reference to the DataArray containing the raw CSR in PEM format. @param days The lifetime duration of the newly issued certificate in days (defaults to 1 year). @return A DataArray containing the signed X509 certificate in PEM format. */
+  @param req Reference to the DataArray containing the raw CSR in PEM format. @param days The lifetime duration of the newly issued certificate in days (defaults to 1 year). @return A DataArray containing the signed X509 certificate in PEM format. */
   DataArray signRequest(DataArray &, int = 365);
 
   /** @brief Return certificate common name */

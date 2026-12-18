@@ -28,7 +28,7 @@ public:
     Crashed,   ///< Process terminated abnormally by OS or crash.
     Error      ///< Failed to fork, exec, or open I/O channels.
   };
-  /** @brief Constructs a new SystemProcess manager. @param redirect_stdin @n **False (Default):** A private pipe is created. The child reads from it, and the parent writes via input(). @n **True:** The child inherits the parent's standard input file descriptor directly. The child keeps all tty properties (isatty, termios, job control, SIGWINCH, Ctrl+C delivery). input() returns false in this mode.
+  /** @brief Constructs a new SystemProcess manager. @param redirect_stdin @n **False (Default):** A private pipe is created. The child reads from it, and the parent writes via input(). @n **True:** The child inherits the parent's standard input file descriptor directly. The child keeps all tty properties (isatty, termios, job control, SIGWINCH, Ctrl+C delivery). input() returns a negative value in this mode.
   @warning When redirect_stdin is True, the parent must not read from stdin while the child is active. */
   SystemProcess(bool = false);
   /** @brief Destructor. Synchronously releases internal data structures. */

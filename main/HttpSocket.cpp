@@ -842,9 +842,9 @@ void HttpSocket::setIdleTimeout(int timeout) { private_.idleTimeout = timeout; }
 
 void HttpSocket::setMaxReadSize(std::size_t size) { private_.maxReadSize = size; }
 
-int HttpSocket::makeWebSocketFrame(const DataArray &_da, DataArray *_f, bool bin, bool mask) {
+int HttpSocket::makeWebSocketFrame(const DataArray &data, DataArray *out, bool bin, bool mask) {
   auto op = bin ? Private::Opcode::Binary : Private::Opcode::Text;
-  return Private::makeFrame(op, _da.data(), _da.size(), _f, mask);
+  return Private::makeFrame(op, data.data(), data.size(), out, mask);
 }
 
 bool HttpSocket::ws() const { return private_.wsMode_ == Private::WsMode::Server || private_.wsMode_ == Private::WsMode::Client; }

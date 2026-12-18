@@ -280,7 +280,7 @@ Public Attributes</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">redirect_stdin</td><td><br  />
  <b>False (Default):</b> A private pipe is created. The child reads from it, and the parent writes via <a class="el" href="#ae0cc5f003b07c5ff6368ea066e4360ef" title="Writes a data string to the standard input (stdin) of the child process.">input()</a>. <br  />
- <b>True:</b> The child inherits the parent's standard input file descriptor directly. The child keeps all tty properties (isatty, termios, job control, SIGWINCH, Ctrl+C delivery). <a class="el" href="#ae0cc5f003b07c5ff6368ea066e4360ef" title="Writes a data string to the standard input (stdin) of the child process.">input()</a> returns false in this mode. </td></tr>
+ <b>True:</b> The child inherits the parent's standard input file descriptor directly. The child keeps all tty properties (isatty, termios, job control, SIGWINCH, Ctrl+C delivery). <a class="el" href="#ae0cc5f003b07c5ff6368ea066e4360ef" title="Writes a data string to the standard input (stdin) of the child process.">input()</a> returns a negative value in this mode. </td></tr>
   </table>
   </dd>
 </dl>

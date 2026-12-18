@@ -22,7 +22,7 @@ struct CoroutineHandle;
 @details Manages the C++20 coroutine state, holds the underlying handle, and orchestrates the lifecycle via its internal promise_type. */
 struct AbstractCoroutineTask {
   /** @struct promise_type Coroutine.h <AsyncFw/Coroutine> @brief Base promise type object required by the C++20 coroutine standard.
-  @details Inherits from AnyData to allow coroutine state to pass and hold dynamic data types between suspension points and resumption steps. */
+  @details Inherits from UniqueAnyData to allow coroutine state to pass and hold dynamic data types between suspension points and resumption steps. */
   struct promise_type : public UniqueAnyData {
     friend AbstractCoroutineTask;
     promise_type();
@@ -40,7 +40,7 @@ struct AbstractCoroutineTask {
     Private &private_;
   };
   ~AbstractCoroutineTask();
-  /** @brief Runs nested Thread::exec() and wait for task finished. */
+  /** @brief Runs nested exec() and wait for task finished. */
   void wait();
 
 protected:

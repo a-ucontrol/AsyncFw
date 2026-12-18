@@ -124,7 +124,7 @@ public:
   Thread *createThread(const std::string &name, T f) {
     return createThread(name, new Invocable<void(Thread *)>::Function(std::forward<T>(f)));
   }
-  /** @brief Spawns a new worker thread with a empty name, running an initializer on the caller's thread before start().
+  /** @brief Spawns a new worker thread with an empty name, running an initializer on the caller's thread before start().
   @see createThread(const std::string &name, T f) */
   template <typename T, typename = std::enable_if_t<!std::is_convertible_v<T, std::string>>>
   Thread *createThread(T f) {
@@ -135,7 +135,7 @@ public:
   @param name Thread name. @return Newly created Thread. */
   Thread *createThread(const std::string &name = {}) { return createThread(name, nullptr); }
   /** @brief Selects and returns the least loaded thread from the pool for task distribution.
-  @details "Load" is task-queue depth (workLoad()), not CPU usage. If the pool is under max workers size and some worker has an empty queue, it is returned directly - already running, started() long since emitted. Otherwise a new worker is created via createThread(), with its started() timing (started() may fire before or after this returns) and no fun hook for deterministic pre-start wiring.
+  @details "Load" is task-queue depth (workLoad()), not CPU usage. If the pool is under max workers size and some worker has an empty queue, it is returned directly - already running, started() long since emitted. Otherwise a new worker is created via createThread(), with its started() timing (started() may fire before or after this returns) and no initializer hook for deterministic pre-start wiring.
   @note Thread-safe, blocks on pool-owner synchronization, and on new-worker startup.
   @return Selected worker, or nullptr if the pool was constructed with workThreads == 0. Callers almost always dereference the result immediately — nullptr means a near-certain crash. Treat workThreads >= 1 as a precondition, not a suggestion. */
   AbstractThreadPool::Thread *getThread();

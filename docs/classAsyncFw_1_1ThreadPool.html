@@ -127,7 +127,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa297f229f71ef76b920f918051203363"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawns a new named worker thread, optionally running an initializer on the caller's thread before start().  <br /></td></tr>
 <tr class="memitem:a61b73b5e26c50e4a2e1e58101fee632c" id="r_a61b73b5e26c50e4a2e1e58101fee632c"><td class="memTemplParams" colspan="2">template&lt;typename T, typename = std::enable_if_t&lt;!std::is_convertible_v&lt;T, std::string&gt;&gt;&gt; </td></tr>
 <tr class="memitem:a61b73b5e26c50e4a2e1e58101fee632c template"><td class="memItemLeft">Thread *&#160;</td><td class="memItemRight"><a class="el" href="#a61b73b5e26c50e4a2e1e58101fee632c">createThread</a> (T f)</td></tr>
-<tr class="memdesc:a61b73b5e26c50e4a2e1e58101fee632c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawns a new worker thread with a empty name, running an initializer on the caller's thread before start().  <br /></td></tr>
+<tr class="memdesc:a61b73b5e26c50e4a2e1e58101fee632c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawns a new worker thread with an empty name, running an initializer on the caller's thread before start().  <br /></td></tr>
 <tr class="memitem:a3c7ed8697167f822ae49076aa0edc08b" id="r_a3c7ed8697167f822ae49076aa0edc08b"><td class="memItemLeft">Thread *&#160;</td><td class="memItemRight"><a class="el" href="#a3c7ed8697167f822ae49076aa0edc08b">createThread</a> (const std::string &amp;<a class="el" href="classAsyncFw_1_1AbstractThreadPool.html#ac312e723c2e0fa3e4cc18e518853bdf2">name</a>={})</td></tr>
 <tr class="memdesc:a3c7ed8697167f822ae49076aa0edc08b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawns a new named worker thread with no pre-start initializer.  <br /></td></tr>
 <tr class="memitem:a4e73e16c0af130d6311c29952b11f720" id="r_a4e73e16c0af130d6311c29952b11f720"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1AbstractThreadPool_1_1Thread.html">AbstractThreadPool::Thread</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a4e73e16c0af130d6311c29952b11f720">getThread</a> ()</td></tr>
@@ -346,7 +346,7 @@ template&lt;typename T, typename = std::enable_if_t&lt;!std::is_convertible_v&lt
 </table>
 </div><div class="memdoc">
 
-<p>Spawns a new worker thread with a empty name, running an initializer on the caller's thread before start(). </p>
+<p>Spawns a new worker thread with an empty name, running an initializer on the caller's thread before start(). </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa297f229f71ef76b920f918051203363" title="Spawns a new named worker thread, optionally running an initializer on the caller&#39;s thread before sta...">createThread(const std::string &amp;name, T f)</a> </dd></dl>
 <div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
@@ -413,7 +413,7 @@ template&lt;typename T, typename = std::enable_if_t&lt;!std::is_convertible_v&lt
 </div><div class="memdoc">
 
 <p>Selects and returns the least loaded thread from the pool for task distribution. </p>
-<p>"Load" is task-queue depth (workLoad()), not CPU usage. If the pool is under max workers size and some worker has an empty queue, it is returned directly - already running, started() long since emitted. Otherwise a new worker is created via <a class="el" href="#aa297f229f71ef76b920f918051203363" title="Spawns a new named worker thread, optionally running an initializer on the caller&#39;s thread before sta...">createThread()</a>, with its started() timing (started() may fire before or after this returns) and no fun hook for deterministic pre-start wiring. </p><dl class="section note"><dt>Note</dt><dd>Thread-safe, blocks on pool-owner synchronization, and on new-worker startup. </dd></dl>
+<p>"Load" is task-queue depth (workLoad()), not CPU usage. If the pool is under max workers size and some worker has an empty queue, it is returned directly - already running, started() long since emitted. Otherwise a new worker is created via <a class="el" href="#aa297f229f71ef76b920f918051203363" title="Spawns a new named worker thread, optionally running an initializer on the caller&#39;s thread before sta...">createThread()</a>, with its started() timing (started() may fire before or after this returns) and no initializer hook for deterministic pre-start wiring. </p><dl class="section note"><dt>Note</dt><dd>Thread-safe, blocks on pool-owner synchronization, and on new-worker startup. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Selected worker, or nullptr if the pool was constructed with workThreads == 0. Callers almost always dereference the result immediately — nullptr means a near-certain crash. Treat workThreads &gt;= 1 as a precondition, not a suggestion. </dd></dl>
 <div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary" style="display:block;">

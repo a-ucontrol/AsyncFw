@@ -40,7 +40,7 @@ class AbstractThread {
   friend LogStream &operator<<(LogStream &, const AbstractThread &);
 
 public:
-  /** \enum PollEvents @brief Bitmask constants mirroring system poll definitions (POLLIN, POLLOUT, etc.) for I/O monitoring. */
+  /** @enum PollEvents @brief Bitmask constants mirroring system poll definitions (POLLIN, POLLOUT, etc.) for I/O monitoring. */
   enum PollEvents : uint16_t { PollNo = 0, PollIn = POLLIN_, PollPri = POLLPRI_, PollOut = POLLOUT_, PollErr = POLLERR_, PollHup = POLLHUP_ };
   /** @brief The LockGuard type. */
   using LockGuard = std::lock_guard<std::mutex>;
@@ -150,7 +150,7 @@ public:
   void waitFinished() const;
   /** @brief Returns the number of tasks in the queue, plus one if there are running task. */
   int workLoad() const;
-  /** @brief Returns name of managed thread */
+  /** @brief Returns name of managed thread. */
   std::string name() const;
   /** @brief Locks the managed thread and returns a LockGuard variable. The thread is unblocked after this variable is destroyed. */
   LockGuard lockGuard() const;

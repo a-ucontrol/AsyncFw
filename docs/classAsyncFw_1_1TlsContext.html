@@ -507,7 +507,7 @@ class&#160;</td><td class="memItemRight"><b>AbstractTlsSocket</b></td></tr>
 <p>Signs an external Certificate Signing Request (CSR) using the current context's private key. </p>
 <p>This method acts as a local Certificate Authority (CA). It extracts the public key and subject from the provided CSR, validates the integrity, and signs it to issue a brand-new X509 certificate. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">requestBuffer</td><td>Reference to the <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> containing the raw CSR in PEM format.</td></tr>
+    <tr><td class="paramname">req</td><td>Reference to the <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> containing the raw CSR in PEM format.</td></tr>
     <tr><td class="paramname">days</td><td>The lifetime duration of the newly issued certificate in days (defaults to 1 year). </td></tr>
   </table>
   </dd>
