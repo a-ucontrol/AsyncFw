@@ -13,16 +13,12 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include <concepts>
 
 namespace AsyncFw {
-/** @struct AbstractUniqueAny AnyData.h <AsyncFw/AnyData> @brief Abstract polymorphic base interface for type-erased values stored in UniqueAny. */
-struct AbstractUniqueAny {
-  virtual ~AbstractUniqueAny() = default;
-  virtual const std::type_info &type() const noexcept = 0;
-};
-
-/** @class UniqueAny AnyData.h <AsyncFw/AnyData> @brief A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copyable and move-only types. */
+/** @class UniqueAny AnyData.h <AsyncFw/AnyData> @brief A move-only type-erased value container supporting both copyable and move-only types. */
 class UniqueAny {
+  struct AbstractValue;
+
 public:
-  UniqueAny(AbstractUniqueAny * = nullptr) noexcept;
+  UniqueAny(AbstractValue * = nullptr) noexcept;
   UniqueAny(UniqueAny &&) noexcept;
   UniqueAny &operator=(UniqueAny &&) noexcept;
   ~UniqueAny();
@@ -31,12 +27,12 @@ public:
   UniqueAny &operator=(const UniqueAny &) = delete;
 
   template <typename T>
-  requires(!std::same_as<std::decay_t<T>, UniqueAny> && !std::derived_from<std::decay_t<T>, AbstractUniqueAny>) UniqueAny(T &&value) : ptr_(new UniqueAnyValue<std::decay_t<T>>(std::forward<T>(value))) {}
+  requires(!std::same_as<std::decay_t<T>, UniqueAny> && !std::derived_from<std::decay_t<T>, AbstractValue>) UniqueAny(T &&value) : ptr_(new Value<std::decay_t<T>>(std::forward<T>(value))) {}
   /** @brief Constructs a new payload of type T in place, destroying any previously held value. @tparam T The concrete type to construct. @param args Arguments forwarded to the constructor of T. @return Reference to the newly constructed value. */
   template <typename T, typename... Args>
   T &emplace(Args &&...args) {
-    auto *p = new UniqueAnyValue<std::decay_t<T>>(std::forward<Args>(args)...);
-    AbstractUniqueAny *_p = ptr_;
+    auto *p = new Value<std::decay_t<T>>(std::forward<Args>(args)...);
+    AbstractValue *_p = ptr_;
     ptr_ = p;
     delete _p;
     return p->value;
@@ -45,7 +41,7 @@ public:
   template <typename T>
   T &cast() const {
     if (!ptr_ || ptr_->type() != typeid(std::remove_cvref_t<T>)) throw std::bad_cast {};
-    return static_cast<UniqueAnyValue<std::remove_cvref_t<T>> *>(ptr_)->value;
+    return static_cast<Value<std::remove_cvref_t<T>> *>(ptr_)->value;
   }
   /** @brief Moves the stored value out of the container and resets it to empty. @tparam T The expected concrete type of the stored payload. @return The extracted value of type T. @note Throws std::bad_cast if empty or if T does not match the stored type (leaving the container unchanged). */
   template <typename T>
@@ -63,14 +59,18 @@ public:
   const std::type_info &type() const noexcept { return ptr_ ? ptr_->type() : typeid(void); }
 
 private:
+  struct AbstractValue {
+    virtual ~AbstractValue() = default;
+    virtual const std::type_info &type() const noexcept = 0;
+  };
   template <typename T>
-  struct UniqueAnyValue final : AbstractUniqueAny {
+  struct Value final : AbstractValue {
     T value;
     template <typename... Args>
-    UniqueAnyValue(Args &&...args) : value(std::forward<Args>(args)...) {}
+    Value(Args &&...args) : value(std::forward<Args>(args)...) {}
     const std::type_info &type() const noexcept override { return typeid(T); }
   };
-  AbstractUniqueAny *ptr_;
+  AbstractValue *ptr_;
 };
 
 namespace internal {
