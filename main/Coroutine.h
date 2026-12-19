@@ -40,11 +40,14 @@ struct AbstractCoroutineTask {
     Private &private_;
   };
   ~AbstractCoroutineTask();
+  AbstractCoroutineTask(AbstractCoroutineTask &&) noexcept;
+  AbstractCoroutineTask &operator=(AbstractCoroutineTask &&) noexcept;
+
   /** @brief Runs nested exec() and wait for task finished. */
   void wait();
 
 protected:
-  AbstractCoroutineTask(promise_type *, std::coroutine_handle<>);  //!!! std::coroutine_handle<> -> CoroutineHandle ???
+  AbstractCoroutineTask(promise_type *, std::coroutine_handle<>);
   AbstractCoroutineTask(const AbstractCoroutineTask &) = delete;
   AbstractCoroutineTask &operator=(const AbstractCoroutineTask &) = delete;
   void setContinuation(CoroutineHandle, std::exception_ptr *) const;

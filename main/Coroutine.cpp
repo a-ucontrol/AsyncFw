@@ -30,10 +30,44 @@ AbstractCoroutineTask::AbstractCoroutineTask(promise_type *p, std::coroutine_han
   lsTrace();
 }
 
-AbstractCoroutineTask::~AbstractCoroutineTask() {
-  if (promise->private_.finished) promise->private_.handle.destroy();
-  else promise->private_.task = nullptr;
+AbstractCoroutineTask::AbstractCoroutineTask(AbstractCoroutineTask &&other) noexcept : promise(other.promise) {
+  if (promise) {
+    std::lock_guard<std::mutex> lock(promise->private_.mutex);
+    promise->private_.task = this;
+    other.promise = nullptr;
+  }
   lsTrace();
+}
+
+AbstractCoroutineTask::~AbstractCoroutineTask() {
+  if (!promise) return;
+  bool _destroy;
+  {  //lock scope
+    std::lock_guard<std::mutex> lock(promise->private_.mutex);
+    if (!(_destroy = promise->private_.finished)) promise->private_.task = nullptr;
+  }
+  if (_destroy) promise->private_.handle.destroy();
+  lsTrace();
+}
+
+AbstractCoroutineTask &AbstractCoroutineTask::operator=(AbstractCoroutineTask &&other) noexcept {
+  if (this != &other) {
+    if (promise) {
+      bool _destroy;
+      {  //lock scope
+        std::lock_guard<std::mutex> lock(promise->private_.mutex);
+        if (!(_destroy = promise->private_.finished)) promise->private_.task = nullptr;
+      }
+      if (_destroy) promise->private_.handle.destroy();
+    }
+    promise = other.promise;
+    if (promise) {
+      std::lock_guard<std::mutex> lock(promise->private_.mutex);
+      promise->private_.task = this;
+      other.promise = nullptr;
+    }
+  }
+  return *this;
 }
 
 void AbstractCoroutineTask::wait() {
@@ -71,15 +105,17 @@ std::suspend_never AbstractCoroutineTask::promise_type::initial_suspend() noexce
 
 std::suspend_always AbstractCoroutineTask::promise_type::final_suspend() noexcept {
   CoroutineHandle _h;
+  bool _destroy;
   {  //lock scope
     std::lock_guard<std::mutex> lock(private_.mutex);
     private_.finished = true;
+    _destroy = !private_.task;
     _h = private_.continuation;
     if (private_.continuation_exception) *private_.continuation_exception = private_.exception;
   }
   if (private_.waiter.waiting()) private_.waiter.complete();
   if (_h) _h.promise().resume_queued();
-  if (!private_.task) private_.thread->invoke([h = private_.handle]() { h.destroy(); });
+  if (_destroy) private_.thread->invoke([h = private_.handle]() { h.destroy(); });
   return {};
 }
 
