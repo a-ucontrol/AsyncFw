@@ -120,12 +120,29 @@ $(function(){initNavTree('structAsyncFw_1_1AbstractCoroutineTask.html','','struc
 Classes</h2></td></tr>
 <tr class="memitem:promise_5Ftype" id="r_promise_5Ftype"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base promise type object required by the C++20 coroutine standard.  <a href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Deferred" id="r_Deferred"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html">Deferred</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-only wrapper for a coroutine whose invocation is deferred until <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html#a6e6acc1c4988296fa465676d25c8499b" title="Starts the deferred coroutine if it has not been started yet.">start()</a>, <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html#a6d165e93289b5dd165f0a2febb111cdb" title="Starts the coroutine (if needed) and blocks in a nested event loop until completion.">wait()</a>, or co_await.  <a href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a55a8374028707a669d28556dfe8789a9" id="r_a55a8374028707a669d28556dfe8789a9"><td class="memItemLeft"><a id="a55a8374028707a669d28556dfe8789a9" name="a55a8374028707a669d28556dfe8789a9"></a>
+&#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (AbstractCoroutineTask &amp;&amp;) noexcept</td></tr>
+<tr class="memitem:a8f479cbc30fde3fd8bef3f51a67743a6" id="r_a8f479cbc30fde3fd8bef3f51a67743a6"><td class="memItemLeft"><a id="a8f479cbc30fde3fd8bef3f51a67743a6" name="a8f479cbc30fde3fd8bef3f51a67743a6"></a>
+AbstractCoroutineTask &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (AbstractCoroutineTask &amp;&amp;) noexcept</td></tr>
 <tr class="memitem:a04f3c86210998771445efb32af3844d5" id="r_a04f3c86210998771445efb32af3844d5"><td class="memItemLeft"><a id="a04f3c86210998771445efb32af3844d5" name="a04f3c86210998771445efb32af3844d5"></a>
 void&#160;</td><td class="memItemRight"><b>wait</b> ()</td></tr>
 <tr class="memdesc:a04f3c86210998771445efb32af3844d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs nested exec() and wait for task finished. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:gabb68468414ed14c92f108e5dc3443516" id="r_gabb68468414ed14c92f108e5dc3443516"><td class="memTemplParams" colspan="2">
+template&lt;typename F, typename... Args&gt; </td></tr>
+<tr class="memitem:gabb68468414ed14c92f108e5dc3443516 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><b>deferred</b> (F &amp;&amp;f, Args &amp;&amp;...args)</td></tr>
+<tr class="memdesc:gabb68468414ed14c92f108e5dc3443516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a coroutine callable and its decayed arguments into a <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html" title="Move-only wrapper for a coroutine whose invocation is deferred until start(), wait(),...">Deferred</a> wrapper for later execution. <br /></td></tr>
+<tr class="memitem:ga1df043e456b3647d8b7ae6acb5e76ad2" id="r_ga1df043e456b3647d8b7ae6acb5e76ad2"><td class="memTemplParams" colspan="2">
+template&lt;typename M, typename O, typename... Args&gt; </td></tr>
+<tr class="memitem:ga1df043e456b3647d8b7ae6acb5e76ad2 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><b>deferred</b> (M m, O *o, Args &amp;&amp;...args)</td></tr>
+<tr class="memdesc:ga1df043e456b3647d8b7ae6acb5e76ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a member coroutine function and its decayed arguments into a <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html" title="Move-only wrapper for a coroutine whose invocation is deferred until start(), wait(),...">Deferred</a> wrapper for later execution. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -133,7 +150,6 @@ Protected Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (<a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html">promise_type</a> *, std::coroutine_handle&lt;&gt;)</td></tr>
 <tr class="memitem:ace883d5024211a83ffdfb781a35e2cf1" id="r_ace883d5024211a83ffdfb781a35e2cf1"><td class="memItemLeft"><a id="ace883d5024211a83ffdfb781a35e2cf1" name="ace883d5024211a83ffdfb781a35e2cf1"></a>
 &#160;</td><td class="memItemRight"><b>AbstractCoroutineTask</b> (const AbstractCoroutineTask &amp;)=delete</td></tr>
-<tr class="memdesc:ace883d5024211a83ffdfb781a35e2cf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">!! std::coroutine_handle&lt;&gt; -&gt; <a class="el" href="structAsyncFw_1_1CoroutineHandle.html" title="Type-erased coroutine handle carrying both the raw frame handle and the base promise pointer.">CoroutineHandle</a> ??? <br /></td></tr>
 <tr class="memitem:a630d6cb954aea9d96db891361061097a" id="r_a630d6cb954aea9d96db891361061097a"><td class="memItemLeft"><a id="a630d6cb954aea9d96db891361061097a" name="a630d6cb954aea9d96db891361061097a"></a>
 AbstractCoroutineTask &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const AbstractCoroutineTask &amp;)=delete</td></tr>
 <tr class="memitem:ab0c0378685272c5a4f7adfbc7878b6ee" id="r_ab0c0378685272c5a4f7adfbc7878b6ee"><td class="memItemLeft"><a id="ab0c0378685272c5a4f7adfbc7878b6ee" name="ab0c0378685272c5a4f7adfbc7878b6ee"></a>

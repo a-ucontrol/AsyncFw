@@ -28,7 +28,6 @@ var hierarchy =
       ] ],
       [ "AsyncFw::ThreadPool", "classAsyncFw_1_1ThreadPool.html", null ]
     ] ],
-    [ "AsyncFw::AbstractUniqueAny", "structAsyncFw_1_1AbstractUniqueAny.html", null ],
     [ "AsyncFw::AddressResolver", "classAsyncFw_1_1AddressResolver.html", null ],
     [ "AsyncFw::internal::AnyData&lt; Storage &gt;", "structAsyncFw_1_1internal_1_1AnyData.html", null ],
     [ "AsyncFw::internal::AnyData&lt; std::any &gt;", "structAsyncFw_1_1internal_1_1AnyData.html", [
@@ -64,6 +63,7 @@ var hierarchy =
     [ "AsyncFw::DataArrayList", "classAsyncFw_1_1DataArrayList.html", null ],
     [ "AsyncFw::DataArrayView", "classAsyncFw_1_1DataArrayView.html", null ],
     [ "AsyncFw::DataStream", "classAsyncFw_1_1DataStream.html", null ],
+    [ "AsyncFw::AbstractCoroutineTask::Deferred&lt; T &gt;", "structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html", null ],
     [ "AsyncFw::File", "classAsyncFw_1_1File.html", null ],
     [ "AsyncFw::FileSystemWatcher", "classAsyncFw_1_1FileSystemWatcher.html", null ],
     [ "AsyncFw::FunctionConnectionGuard", "classAsyncFw_1_1FunctionConnectionGuard.html", null ],

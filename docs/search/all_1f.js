@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['wait_0',['wait',['../classAsyncFw_1_1AbstractThread_1_1Waiter.html#ad2a62fc1276d8be1986a7e77f6dfb437',1,'AsyncFw::AbstractThread::Waiter::wait()'],['../structAsyncFw_1_1AbstractCoroutineTask.html#a04f3c86210998771445efb32af3844d5',1,'AsyncFw::AbstractCoroutineTask::wait()'],['../classAsyncFw_1_1SystemProcess.html#abc20bbb2a9fe769a1c06908d03349e2d',1,'AsyncFw::SystemProcess::wait()']]],
+  ['wait_0',['wait',['../classAsyncFw_1_1AbstractThread_1_1Waiter.html#ad2a62fc1276d8be1986a7e77f6dfb437',1,'AsyncFw::AbstractThread::Waiter::wait()'],['../structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html#a6d165e93289b5dd165f0a2febb111cdb',1,'AsyncFw::AbstractCoroutineTask::Deferred::wait()'],['../structAsyncFw_1_1AbstractCoroutineTask.html#a04f3c86210998771445efb32af3844d5',1,'AsyncFw::AbstractCoroutineTask::wait()'],['../classAsyncFw_1_1SystemProcess.html#abc20bbb2a9fe769a1c06908d03349e2d',1,'AsyncFw::SystemProcess::wait()']]],
   ['waiter_1',['Waiter',['../classAsyncFw_1_1AbstractThread_1_1Waiter.html',1,'AsyncFw::AbstractThread']]],
   ['waitfinished_2',['waitFinished',['../classAsyncFw_1_1AbstractThread.html#a4d12fe08b7d84311eaa56a9704b7c2ba',1,'AsyncFw::AbstractThread']]],
   ['waitforencryptiontimeout_3',['waitForEncryptionTimeout',['../classAsyncFw_1_1DataArrayAbstractTcp.html#ab4e8f2fc581da74be9e9f2a0845749d3',1,'AsyncFw::DataArrayAbstractTcp']]],

@@ -99,7 +99,7 @@ $(function(){initNavTree('structAsyncFw_1_1internal_1_1AnyData.html','','structA
 </div><!--header-->
 <div class="contents">
 
-<p>Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a>).  
+<p>Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container supporting both copyable and move-only types.">UniqueAny</a>).  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="AnyData_8h_source.html">AsyncFw/AnyData</a>&gt;</code></p>
@@ -119,7 +119,7 @@ requires std::same_as&lt;Storage, std::any&gt;</td></tr>
 <tr class="memitem:a21c13ea5d6f924441f1f4ec02e470c69" id="r_a21c13ea5d6f924441f1f4ec02e470c69"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires std::same_as&lt;Storage, <a class="el" href="classAsyncFw_1_1UniqueAny.html">UniqueAny</a>&gt;</td></tr>
 <tr class="memitem:a21c13ea5d6f924441f1f4ec02e470c69 template"><td class="memItemLeft">T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a21c13ea5d6f924441f1f4ec02e470c69">data</a> () const</td></tr>
-<tr class="memdesc:a21c13ea5d6f924441f1f4ec02e470c69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-safely extracts and returns a reference to the stored data value (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a> storage).  <br /></td></tr>
+<tr class="memdesc:a21c13ea5d6f924441f1f4ec02e470c69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-safely extracts and returns a reference to the stored data value (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container supporting both copyable and move-only types.">UniqueAny</a> storage).  <br /></td></tr>
 <tr class="memitem:a19c5b15284623be87cd8ac8127a80618" id="r_a19c5b15284623be87cd8ac8127a80618"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; <br />
 requires std::same_as&lt;Storage, std::any&gt;</td></tr>
 <tr class="memitem:a19c5b15284623be87cd8ac8127a80618 template"><td class="memItemLeft">std::remove_cvref_t&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a19c5b15284623be87cd8ac8127a80618">takeData</a> () const</td></tr>
@@ -155,7 +155,7 @@ Storage&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Storage&gt;<br />
-struct AsyncFw::internal::AnyData&lt; Storage &gt;</div><p>Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a>). </p>
+struct AsyncFw::internal::AnyData&lt; Storage &gt;</div><p>Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container supporting both copyable and move-only types.">UniqueAny</a>). </p>
 <p>Serves as a lightweight polymorphic data attachment layer. It allows high-level framework components (such as asynchronous sockets or compiler-generated coroutine promises) to store, transport, and retrieve arbitrary user context or state data without modifying underlying class hierarchies. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="af58dc6d61f5b804cbb63e29c1d357890" name="af58dc6d61f5b804cbb63e29c1d357890"></a>
@@ -232,7 +232,7 @@ requires std::same_as&lt;Storage, <a class="el" href="classAsyncFw_1_1UniqueAny.
 </table>
 </div><div class="memdoc">
 
-<p>Type-safely extracts and returns a reference to the stored data value (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a> storage). </p>
+<p>Type-safely extracts and returns a reference to the stored data value (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container supporting both copyable and move-only types.">UniqueAny</a> storage). </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>The expected concrete type of the stored data payload. </td></tr>
@@ -280,7 +280,7 @@ requires std::same_as&lt;Storage, std::any&gt;</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The extracted data object of type T. </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Throws std::bad_any_cast (for std::any) or std::bad_cast (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container managing an AbstractUniqueAny instance, supporting both copya...">UniqueAny</a>) if empty or if T does not match the stored type. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Throws std::bad_any_cast (for std::any) or std::bad_cast (for <a class="el" href="classAsyncFw_1_1UniqueAny.html" title="A move-only type-erased value container supporting both copyable and move-only types.">UniqueAny</a>) if empty or if T does not match the stored type. </dd></dl>
 
 </div>
 </div>

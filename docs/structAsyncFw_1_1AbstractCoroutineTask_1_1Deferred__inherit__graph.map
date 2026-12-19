@@ -1,0 +1,5 @@
+<map id="AsyncFw::AbstractCoroutineTask::Deferred&lt; T &gt;" name="AsyncFw::AbstractCoroutineTask::Deferred&lt; T &gt;">
+<area shape="rect" id="Node000001" title="Move&#45;only wrapper for a coroutine whose invocation is deferred until start(), wait(),..." alt="" coords="5,5,195,48"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="210,21,221,27,195,33,195,28,216,26,210,27"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="210,16,245,19,261,27,240,35,195,37,195,32,239,30,256,27,244,24,211,21"/>
+</map>

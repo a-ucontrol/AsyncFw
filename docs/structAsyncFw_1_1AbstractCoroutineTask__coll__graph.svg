@@ -77,7 +77,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classAsyncFw_1_1UniqueAny.html" target="_top" xlink:title="A move&#45;only type&#45;erased value container managing an AbstractUniqueAny instance, supporting both copya...">
+<g id="a_Node000005"><a xlink:href="classAsyncFw_1_1UniqueAny.html" target="_top" xlink:title="A move&#45;only type&#45;erased value container supporting both copyable and move&#45;only types.">
 <polygon fill="white" stroke="#666666" points="111.25,-312 0,-312 0,-292 111.25,-292 111.25,-312"/>
 <text xml:space="preserve" text-anchor="middle" x="55.62" y="-298.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::UniqueAny</text>
 </a>

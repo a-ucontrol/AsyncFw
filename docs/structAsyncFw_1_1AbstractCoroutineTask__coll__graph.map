@@ -6,7 +6,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="165,252,166,289,161,287,162,257"/>
 <area shape="rect" id="Node000004" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="83,120,244,163"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="164,176,166,212,161,211,163,181"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1UniqueAny.html" title="A move&#45;only type&#45;erased value container managing an AbstractUniqueAny instance, supporting both copya..." alt="" coords="5,13,154,40"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1UniqueAny.html" title="A move&#45;only type&#45;erased value container supporting both copyable and move&#45;only types." alt="" coords="5,13,154,40"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="98,50,151,119,146,120,98,55"/>
 <area shape="rect" id="Node000006" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ..." alt="" coords="178,5,320,48"/>
 <area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="223,63,181,121,177,118,226,58"/>

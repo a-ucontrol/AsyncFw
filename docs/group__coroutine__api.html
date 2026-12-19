@@ -104,6 +104,14 @@ $(function(){initNavTree('group__coroutine__api.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:gabb68468414ed14c92f108e5dc3443516" id="r_gabb68468414ed14c92f108e5dc3443516"><td class="memTemplParams" colspan="2"><a id="gabb68468414ed14c92f108e5dc3443516" name="gabb68468414ed14c92f108e5dc3443516"></a>
+template&lt;typename F, typename... Args&gt; </td></tr>
+<tr class="memitem:gabb68468414ed14c92f108e5dc3443516 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><b>AsyncFw::AbstractCoroutineTask::deferred</b> (F &amp;&amp;f, Args &amp;&amp;...args)</td></tr>
+<tr class="memdesc:gabb68468414ed14c92f108e5dc3443516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a coroutine callable and its decayed arguments into a <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html" title="Move-only wrapper for a coroutine whose invocation is deferred until start(), wait(),...">Deferred</a> wrapper for later execution. <br /></td></tr>
+<tr class="memitem:ga1df043e456b3647d8b7ae6acb5e76ad2" id="r_ga1df043e456b3647d8b7ae6acb5e76ad2"><td class="memTemplParams" colspan="2"><a id="ga1df043e456b3647d8b7ae6acb5e76ad2" name="ga1df043e456b3647d8b7ae6acb5e76ad2"></a>
+template&lt;typename M, typename O, typename... Args&gt; </td></tr>
+<tr class="memitem:ga1df043e456b3647d8b7ae6acb5e76ad2 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><b>AsyncFw::AbstractCoroutineTask::deferred</b> (M m, O *o, Args &amp;&amp;...args)</td></tr>
+<tr class="memdesc:ga1df043e456b3647d8b7ae6acb5e76ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a member coroutine function and its decayed arguments into a <a class="el" href="structAsyncFw_1_1AbstractCoroutineTask_1_1Deferred.html" title="Move-only wrapper for a coroutine whose invocation is deferred until start(), wait(),...">Deferred</a> wrapper for later execution. <br /></td></tr>
 <tr class="memitem:ga0005f3892c4f008098e0ee2634481d5a" id="r_ga0005f3892c4f008098e0ee2634481d5a"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Args&gt; </td></tr>
 <tr class="memitem:ga0005f3892c4f008098e0ee2634481d5a template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ga0005f3892c4f008098e0ee2634481d5a">AsyncFw::coInvoke</a> (F &amp;&amp;f, Args &amp;&amp;...args)</td></tr>
 <tr class="memdesc:ga0005f3892c4f008098e0ee2634481d5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offloads a callable function/lambda to the global <a class="el" href="classAsyncFw_1_1ThreadPool.html" title="Manages a set of reusable worker threads for concurrent task execution, eliminating the need to spawn...">ThreadPool</a> and awaits its completion.  <br /></td></tr>
@@ -305,7 +313,7 @@ template&lt;typename T = AbstractThread, typename M, typename O, typename... Arg
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="structAsyncFw_1_1CoroutineAwait.html" title="Generic awaiter for wrapping asynchronous triggers or callback-based APIs into co_await.">CoroutineAwait</a> object to be used with co_await.</dd></dl>
 <p>Helper function to pause the current coroutine execution on the spot without creating or managing an explicit <a class="el" href="classAsyncFw_1_1Timer.html" title="The Timer class.">AsyncFw::Timer</a> object instance.</p>
 <dl class="section user"><dt>Example @code co_await AsyncFw::coTimeout(500); // Sleep for 500 milliseconds without a Timer object \endcode </dt><dd></dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="CoroutineTask_2main_8cpp-example.html#_a1">CoroutineTask/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="CoroutineDeferredTask_2main_8cpp-example.html#_a1">CoroutineDeferredTask/main.cpp</a>, and <a class="el" href="CoroutineTask_2main_8cpp-example.html#_a1">CoroutineTask/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
