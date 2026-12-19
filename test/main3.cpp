@@ -1854,6 +1854,262 @@ void test_http_pipelining_rejected() {
   server.close();
 }
 
+// ============================================================================
+// 18. CoroutineTask move semantics & CoroutineTask<T>::Deferred
+// ============================================================================
+void test_coroutine_move_and_deferred() {
+  lsNotice() << "=== CoroutineTask move semantics & CoroutineTask<T>::Deferred ===";
+
+  Instance<ThreadPool>::create("Main3DeferredPool", 3);
+
+  Thread driver("co-deferred-driver");
+  driver.start();
+
+  int eagerVectorSum = 0;
+  int deferredParallelSum = 0;
+  int deferredAutoStartSum = 0;
+  int memberDeferredSum = 0;
+  bool voidDeferredRan = false;
+  bool unusedDestroyedWithoutRunning = true;
+  bool caughtDeferredException = false;
+  std::string caughtDeferredMsg;
+  std::string uniqueAnyResult;
+  int uniquePtrValue = 0;
+
+  driver.invoke([&]() {
+    // 1. Move semantics of CoroutineTask<T>: storage in std::vector and reallocation on growth
+    {
+      auto makeStep = [](int id, int delayMs) -> CoroutineTask<int> {
+        int v = co_await coInvoke([id, delayMs]() {
+          std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+          return id * 10;
+        });
+        co_return v;
+      };
+
+      std::vector<CoroutineTask<int>> running;
+      // Intentionally omit reserve() to force vector reallocation while coroutines are running
+      for (int i = 1; i <= 4; ++i) { running.push_back(makeStep(i, 10)); }
+
+      auto collect = [&]() -> CoroutineTask<int> {
+        int total = 0;
+        for (auto &t : running) total += co_await t;
+        co_return total;
+      };
+      eagerVectorSum = collect().wait();
+    }
+
+    // 2. CoroutineTask<>::deferred: lazy start, parallel launch via start(),
+    //    auto-start via co_await, and safe prvalue argument forwarding
+    {
+      std::atomic<int> startedCount {0};
+
+      auto step = [&startedCount](int id, std::string tag) -> CoroutineTask<int> {
+        startedCount.fetch_add(1, std::memory_order_relaxed);
+        co_await coTimeout(5);
+        co_return id + static_cast<int>(tag.size());
+      };
+
+      std::vector<CoroutineTask<int>::Deferred> batch;
+      batch.push_back(CoroutineTask<>::deferred(step, 10, std::string("alpha")));
+      batch.push_back(CoroutineTask<>::deferred(step, 20, std::string("beta")));
+      batch.push_back(CoroutineTask<>::deferred(step, 30, std::string("gamma")));
+
+      EXPECT_MSG(startedCount.load() == 0, "deferred tasks must not start before start()/co_await/wait()");
+      for (const auto &t : batch) EXPECT(!t.started());
+
+      // Start all deferred tasks in the container in parallel
+      for (auto &t : batch) t.start();
+      for (const auto &t : batch) EXPECT(t.started());
+      EXPECT_MSG(startedCount.load() == 3, "all 3 deferred tasks must have started");
+
+      // Repeated start() calls must be idempotent
+      batch[0].start();
+      EXPECT_MSG(startedCount.load() == 3, "second start() must be a no-op");
+
+      auto awaitAll = [&]() -> CoroutineTask<int> {
+        int sum = 0;
+        for (auto &t : batch) sum += co_await t;
+        co_return sum;
+      };
+      deferredParallelSum = awaitAll().wait();
+
+      // Auto-start on direct co_await without an explicit start() call
+      auto d1 = CoroutineTask<>::deferred(step, 100, std::string("x"));
+      auto d2 = CoroutineTask<>::deferred(step, 200, std::string("yz"));
+      auto awaitAuto = [&]() -> CoroutineTask<int> {
+        int a = co_await d1;
+        int b = co_await d2;
+        co_return a + b;
+      };
+      deferredAutoStartSum = awaitAuto().wait();
+      EXPECT(d1.started() && d2.started());
+    }
+
+    // 3. Destruction of an unstarted Deferred task without side effects or leaks
+    {
+      std::vector<CoroutineTask<int>::Deferred> abandoned;
+      for (int i = 0; i < 3; ++i) {
+        abandoned.push_back(CoroutineTask<>::deferred([&unusedDestroyedWithoutRunning]() -> CoroutineTask<int> {
+          unusedDestroyedWithoutRunning = false;
+          co_return 1;
+        }));
+      }
+      // abandoned is destroyed here without calling start()
+    }
+
+    // 4. Member functions (with and without arguments)
+    {
+      struct Service {
+        int base = 50;
+        CoroutineTask<int> noArgs() {
+          co_await coTimeout(5);
+          co_return base;
+        }
+        CoroutineTask<int> withArgs(int a, int b) {
+          co_await coTimeout(5);
+          co_return base + a + b;
+        }
+      };
+
+      Service svc;
+      auto dNoArgs = CoroutineTask<>::deferred(&Service::noArgs, &svc);
+      auto dWithArgs = CoroutineTask<>::deferred(&Service::withArgs, &svc, 10, 15);
+      memberDeferredSum = dNoArgs.wait() + dWithArgs.wait();
+    }
+
+    // 5. Void tasks and exception propagation from a deferred coroutine
+    {
+      auto voidCoro = [&voidDeferredRan]() -> CoroutineTask<> {
+        co_await coTimeout(5);
+        voidDeferredRan = true;
+      };
+      auto dVoid = CoroutineTask<>::deferred(voidCoro);
+      dVoid.wait();
+
+      auto throwingCoro = []() -> CoroutineTask<int> {
+        co_await coTimeout(5);
+        throw std::runtime_error("deferred-boom");
+        co_return 0;
+      };
+      auto dThrow = CoroutineTask<>::deferred(throwingCoro);
+      try {
+        (void)dThrow.wait();
+      } catch (const std::runtime_error &e) {
+        caughtDeferredException = true;
+        caughtDeferredMsg = e.what();
+      }
+    }
+
+    // 6. Storing heterogeneous tasks and move-only arguments (std::unique_ptr) in UniqueAny
+    {
+      auto makeStr = [](std::string s) -> CoroutineTask<std::string> {
+        co_await coTimeout(5);
+        co_return s + "-ok";
+      };
+      auto consumePtr = [](std::unique_ptr<int> p) -> CoroutineTask<int> {
+        co_await coTimeout(5);
+        co_return *p + 7;
+      };
+
+      std::vector<UniqueAny> mixed;
+      mixed.emplace_back(CoroutineTask<>::deferred(makeStr, std::string("any")));
+      mixed.emplace_back(CoroutineTask<>::deferred(consumePtr, std::make_unique<int>(35)));
+
+      uniqueAnyResult = mixed[0].cast<CoroutineTask<std::string>::Deferred>().wait();
+      uniquePtrValue = mixed[1].cast<CoroutineTask<int>::Deferred>().wait();
+    }
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
+
+  EXPECT_MSG(eagerVectorSum == 100, "unexpected eagerVectorSum=" + std::to_string(eagerVectorSum));
+  EXPECT_MSG(deferredParallelSum == 74, "unexpected deferredParallelSum=" + std::to_string(deferredParallelSum) + " (expected 74)");
+  EXPECT_MSG(deferredAutoStartSum == 303, "unexpected deferredAutoStartSum=" + std::to_string(deferredAutoStartSum) + " (expected 303)");
+  EXPECT_MSG(unusedDestroyedWithoutRunning, "abandoned Deferred task must not execute on destruction");
+  EXPECT_MSG(memberDeferredSum == 125, "unexpected memberDeferredSum=" + std::to_string(memberDeferredSum) + " (expected 125)");
+  EXPECT_MSG(voidDeferredRan, "void Deferred task did not run");
+  EXPECT_MSG(caughtDeferredException && caughtDeferredMsg == "deferred-boom", "deferred exception not propagated: '" + caughtDeferredMsg + "'");
+  EXPECT_MSG(uniqueAnyResult == "any-ok", "unexpected uniqueAnyResult='" + uniqueAnyResult + "'");
+  EXPECT_MSG(uniquePtrValue == 42, "unexpected uniquePtrValue=" + std::to_string(uniquePtrValue));
+}
+
+// ============================================================================
+// 19. Cross-thread coroutine completion (resume_queued from worker) vs move / dtor
+// ============================================================================
+void test_coroutine_cross_thread_finish_and_move() {
+  lsNotice() << "=== Coroutine cross-thread finish vs move / destroy ===";
+
+  Thread driver("co-xthread-driver");
+  driver.start();
+
+  Thread worker("co-xthread-worker");
+  worker.start();
+
+  constexpr int kIterations = 200;
+  std::atomic<int> completedCount {0};
+  std::atomic<int> sum {0};
+
+  driver.invoke([&]() {
+    auto finishFromWorker = [&worker, &completedCount](int val) -> CoroutineTask<int> {
+      co_await CoroutineAwait<void>([&worker](CoroutineHandle h) {
+        // Schedule coroutine continuation on the owner thread from the background worker
+        worker.invoke([h]() { h.promise().resume_queued(); });
+      });
+      completedCount.fetch_add(1, std::memory_order_relaxed);
+      co_return val * 2;
+    };
+
+    for (int i = 0; i < kIterations; ++i) {
+      // 1. Move construction racing with worker completion + wait()
+      CoroutineTask<int> t1 = finishFromWorker(i);
+      std::this_thread::yield();
+      CoroutineTask<int> t2 = std::move(t1);
+      sum.fetch_add(t2.wait(), std::memory_order_relaxed);
+
+      // 2. Move assignment racing with worker completion
+      CoroutineTask<int> t3 = finishFromWorker(1);
+      CoroutineTask<int> t4 = finishFromWorker(2);
+      std::this_thread::yield();
+      t3 = std::move(t4);
+      sum.fetch_add(t3.wait(), std::memory_order_relaxed);
+
+      // 3. Detached destruction of CoroutineTask racing with worker completion
+      {
+        CoroutineTask<int> detached = finishFromWorker(i);
+        std::this_thread::yield();
+        (void)detached;
+      }
+
+      // 4. Nested co_await on a coroutine completed via worker
+      auto outer = [&]() -> CoroutineTask<int> {
+        int v = co_await finishFromWorker(3);
+        co_return v + 1;
+      };
+      sum.fetch_add(outer().wait(), std::memory_order_relaxed);
+    }
+  }, true);
+
+  // Barrier: wait for all background tasks and deferred frame destruction tasks on driver
+  worker.invoke([]() {}, true);
+  driver.invoke([]() {}, true);
+
+  worker.quit();
+  worker.waitFinished();
+  driver.quit();
+  driver.waitFinished();
+
+  // Expected sum per iteration: (i * 2) + (2 * 2) + (3 * 2 + 1) = 2*i + 11
+  const int expectedSum = kIterations * (kIterations - 1) + kIterations * 11;
+  // 5 coroutines are launched per iteration (t1, t3, t4, detached, inner)
+  const int expectedCompleted = kIterations * 5;
+
+  EXPECT_MSG(completedCount.load() == expectedCompleted, "completedCount=" + std::to_string(completedCount.load()) + " (expected " + std::to_string(expectedCompleted) + ")");
+  EXPECT_MSG(sum.load() == expectedSum, "sum=" + std::to_string(sum.load()) + " (expected " + std::to_string(expectedSum) + ")");
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -1876,6 +2132,8 @@ int main(int, char **) {
     test_cache();
     test_http_chunked_split_and_keepalive();
     test_http_pipelining_rejected();
+    test_coroutine_move_and_deferred();
+    test_coroutine_cross_thread_finish_and_move();
     tstThread.quit();
   });
   tstThread.start();
