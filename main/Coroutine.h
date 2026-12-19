@@ -8,7 +8,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #pragma once
 
 /** @file Coroutine.h @brief The CoroutineTask, CoroutineAwait, CoroutineInvokeAwait structs. */
-/** @example Coroutine/main.cpp Coroutine example @example CoroutineTaskWait/main.cpp CoroutineTaskWait example @example CoroutineWait/main.cpp CoroutineWait example @example CoroutineInvoke/main.cpp CoroutineInvoke example */
+/** @example Coroutine/main.cpp Coroutine example @example CoroutineTask/main.cpp CoroutineTask example @example CoroutineDeferredTask/main.cpp CoroutineDeferredTask example @example CoroutineWait/main.cpp CoroutineWait example @example CoroutineInvoke/main.cpp CoroutineInvoke example */
 
 #include <coroutine>
 #include "../core/AnyData.h"
@@ -43,7 +43,9 @@ struct AbstractCoroutineTask {
     struct Private;
     Private &private_;
   };
-  /** @struct Deferred Coroutine.h <AsyncFw/Coroutine> @brief Move-only wrapper for a coroutine whose invocation is deferred until start(), wait(), or co_await. */
+  /** @struct Deferred Coroutine.h <AsyncFw/Coroutine> @brief Move-only wrapper for a coroutine whose invocation is deferred until start(), wait(), or co_await.
+  @par Example
+  @snippet CoroutineDeferredTask/main.cpp snippet */
   template <typename T = void>
   struct Deferred {
     template <typename F>
@@ -128,7 +130,7 @@ protected:
   promise_type *promise;
 };
 
-/** @struct CoroutineHandle Coroutine.h <AsyncFw/Coroutine> @brief Type-erased coroutine handle carrying both the raw frame handle and the base promise pointer. */
+/** @struct CoroutineHandle Coroutine.h <AsyncFw/Coroutine> @brief Type-erased coroutine handle carrying both the raw frame handle and the base promise pointer.*/
 struct CoroutineHandle {
   CoroutineHandle(std::coroutine_handle<> h = nullptr) noexcept : handle_(h) {}
   template <typename P>
@@ -156,7 +158,9 @@ struct CoroutineTaskPromise<void> : AbstractCoroutineTask::promise_type {
 };
 }  // namespace internal
 
-/** @struct CoroutineTask Coroutine.h <AsyncFw/Coroutine> @brief A class representing a coroutine task that can be suspended and resumed, optionally returning a value of type T. */
+/** @struct CoroutineTask Coroutine.h <AsyncFw/Coroutine> @brief A class representing a coroutine task that can be suspended and resumed, optionally returning a value of type T.
+@par Example
+@snippet CoroutineTask/main.cpp snippet */
 template <typename T = void>
 struct CoroutineTask : public AbstractCoroutineTask {
   using value_type = T;

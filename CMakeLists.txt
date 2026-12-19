@@ -56,7 +56,7 @@ project(${AsyncFw_PROJECT_NAME} VERSION ${VERSION_STRING} LANGUAGES C CXX)
 message(STATUS "CMAKE_SYSTEM_PROCESSOR: ${CMAKE_SYSTEM_PROCESSOR}")
 
 if(WIN32)
-#need for run examples in wine : export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+#need for run examples in wine : "export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
   if(NOT WIN32_INCLUDE_DIR OR NOT WIN32_LIB_DIR)
     message(FATAL_ERROR "WIN32_INCLUDE_DIR OR WIN32_LIB_DIR not set")
   endif()
@@ -327,6 +327,7 @@ if(NOT AsyncFw_DISABLE_BUILD_EXAMPLES)
   add_subdirectory(example/ContainerTask)
   add_subdirectory(example/Coroutine)
   add_subdirectory(example/CoroutineTask)
+  add_subdirectory(example/CoroutineDeferredTask)
   add_subdirectory(example/CoroutineInvoke)
   add_subdirectory(example/CoroutineWait)
   add_subdirectory(example/MulticastDns)

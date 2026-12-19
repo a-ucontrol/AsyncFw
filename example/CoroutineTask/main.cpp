@@ -6,7 +6,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 */
 
 //! [snippet]
-#include <AsyncFw/MainThread> // initializes main thread context
+#include <AsyncFw/MainThread>
 #include <AsyncFw/Coroutine>
 #include <AsyncFw/Timer>
 #include <AsyncFw/LogStream>
@@ -47,8 +47,12 @@ CoroutineTask<int> run() {
 
 int main(int, char **) {
   logNotice() << "Start Application";
-  auto t = run();
-  int ret = t.wait();
+  auto task = []() -> CoroutineTask<> {
+    int ret = co_await run();
+    MainThread::exit(ret);
+  };
+  task();
+  int ret = MainThread::exec();
   logNotice() << "End Application" << ret;
   return ret;
 }

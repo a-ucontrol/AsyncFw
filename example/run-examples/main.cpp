@@ -46,6 +46,10 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
+  app = EXAMPLES_PATH "CoroutineDeferredTaskExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
   app = EXAMPLES_PATH "CoroutineInvokeExample";
   logInfo() << "Start:" << app;
   process.start(app);
