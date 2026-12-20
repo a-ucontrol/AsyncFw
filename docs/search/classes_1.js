@@ -6,5 +6,6 @@ var searchData=
   ['coroutinehandle_3',['CoroutineHandle',['../structAsyncFw_1_1CoroutineHandle.html',1,'AsyncFw']]],
   ['coroutineinvokeawait_4',['CoroutineInvokeAwait',['../structAsyncFw_1_1CoroutineInvokeAwait.html',1,'AsyncFw']]],
   ['coroutinetask_5',['CoroutineTask',['../structAsyncFw_1_1CoroutineTask.html',1,'AsyncFw']]],
-  ['cryptor_6',['Cryptor',['../classAsyncFw_1_1Cryptor.html',1,'AsyncFw']]]
+  ['coroutinetask_3c_20void_20_3e_6',['CoroutineTask&lt; void &gt;',['../structAsyncFw_1_1CoroutineTask.html',1,'AsyncFw']]],
+  ['cryptor_7',['Cryptor',['../classAsyncFw_1_1Cryptor.html',1,'AsyncFw']]]
 ];

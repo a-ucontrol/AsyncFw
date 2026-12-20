@@ -11,7 +11,6 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 /** @example Coroutine/main.cpp Coroutine example @example CoroutineTask/main.cpp CoroutineTask example @example CoroutineDeferredTask/main.cpp CoroutineDeferredTask example @example CoroutineWait/main.cpp CoroutineWait example @example CoroutineInvoke/main.cpp CoroutineInvoke example */
 
 #include <coroutine>
-#include <optional>
 #include "../core/AnyData.h"
 #include "ThreadPool.h"
 
@@ -52,46 +51,38 @@ struct AbstractCoroutineTask {
     template <typename F>
     requires(!std::same_as<std::decay_t<F>, Deferred> && std::invocable<std::decay_t<F>> && std::same_as<std::invoke_result_t<std::decay_t<F>>, CoroutineTask<T>>) Deferred(F &&f) : f_(new typename Invocable<CoroutineTask<T>()>::template Function<std::decay_t<F>>(std::decay_t<F>(std::forward<F>(f)))) {}
     Deferred(const Deferred &) = delete;
-    Deferred(Deferred &&other) noexcept : f_(other.f_), task_(std::move(other.task_)) {
-      other.f_ = nullptr;
-      other.task_.reset();
-    }
-    ~Deferred() {
-      task_.reset();
-      delete f_;
-    }
+    Deferred(Deferred &&other) noexcept : f_(other.f_), task_(std::move(other.task_)) { other.f_ = nullptr; }
+    ~Deferred() { delete f_; }
     Deferred &operator=(const Deferred &) = delete;
     Deferred &operator=(Deferred &&other) noexcept {
       if (this != &other) {
-        task_.reset();
         delete f_;
         f_ = other.f_;
         task_ = std::move(other.task_);
         other.f_ = nullptr;
-        other.task_.reset();
       }
       return *this;
     }
     /** @brief Starts the coroutine (if needed) and returns its awaitable object. */
     CoroutineAwait<T> operator co_await() {
       start();
-      return task_->operator co_await();
+      return task_.operator co_await();
     }
     /** @brief Starts the coroutine (if needed) and blocks in a nested event loop until completion. */
     T wait() {
       start();
-      return task_->wait();
+      return task_.wait();
     }
     /** @brief Returns true if the underlying coroutine has been started. */
-    bool started() const noexcept { return task_.has_value(); }
+    bool started() const noexcept { return task_.promise != nullptr; }
     /** @brief Starts the deferred coroutine if it has not been started yet. */
     void start() {
-      if (!task_ && f_) task_.emplace((*f_)());
+      if (!task_.promise && f_) task_ = (*f_)();
     }
 
   private:
     typename Invocable<CoroutineTask<T>()>::Abstract *f_ = nullptr;
-    std::optional<CoroutineTask<T>> task_;
+    CoroutineTask<T> task_ {nullptr, nullptr};
   };
   /** @brief Wraps a coroutine callable and its decayed arguments into a Deferred wrapper for later execution. @ingroup coroutine_api */
   template <typename F, typename... Args>

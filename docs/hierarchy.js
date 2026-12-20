@@ -1,6 +1,7 @@
 var hierarchy =
 [
     [ "AsyncFw::AbstractCoroutineTask", "structAsyncFw_1_1AbstractCoroutineTask.html", [
+      [ "AsyncFw::CoroutineTask< void >", "structAsyncFw_1_1CoroutineTask.html", null ],
       [ "AsyncFw::CoroutineTask< T >", "structAsyncFw_1_1CoroutineTask.html", null ]
     ] ],
     [ "AsyncFw::AbstractFunctionConnector", "classAsyncFw_1_1AbstractFunctionConnector.html", null ],

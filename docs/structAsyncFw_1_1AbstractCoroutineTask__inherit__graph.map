@@ -1,5 +1,8 @@
 <map id="AsyncFw::AbstractCoroutineTask" name="AsyncFw::AbstractCoroutineTask">
 <area shape="rect" id="Node000001" title="Base class representing a coroutine task that can be suspended and resumed." alt="" coords="5,5,223,32"/>
-<area shape="rect" id="Node000002" href="$structAsyncFw_1_1CoroutineTask.html" title="A class representing a coroutine task that can be suspended and resumed, optionally returning a value..." alt="" coords="14,80,214,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,46,116,81,112,78,112,50"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1CoroutineTask.html" title=" " alt="" coords="8,180,177,223"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,44,99,82,95,135,94,180,89,179,89,134,94,81,104,49"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1CoroutineTask.html" title="A class representing a coroutine task that can be suspended and resumed, optionally returning a value..." alt="" coords="108,81,309,108"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="142,39,195,80,190,82,141,44"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="186,118,117,182,114,177,181,119"/>
 </map>

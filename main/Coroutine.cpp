@@ -25,8 +25,10 @@ struct AbstractCoroutineTask::promise_type::Private {
 };
 
 AbstractCoroutineTask::AbstractCoroutineTask(promise_type *p, std::coroutine_handle<> h) : promise(p) {
-  p->private_.task = this;
-  p->private_.handle = h;
+  if (p) {
+    p->private_.task = this;
+    p->private_.handle = h;
+  }
   lsTrace();
 }
 
