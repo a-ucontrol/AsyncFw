@@ -87,7 +87,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classAsyncFw_1_1DataArray.html#a0b5fda91a6e880cd563466981ce43ed5" target="_top" xlink:title="Constructs a single&#45;byte array containing the provided character.">
+<g id="a_Node000005"><a xlink:href="classAsyncFw_1_1DataArray.html#a0b5fda91a6e880cd563466981ce43ed5" target="_top" xlink:title="Constructs a single&#45;byte array containing the provided character or byte.">
 <polygon fill="white" stroke="#666666" points="546.25,-32 438.75,-32 438.75,0 546.25,0 546.25,-32"/>
 <text xml:space="preserve" text-anchor="start" x="446.75" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::DataArray</text>
 <text xml:space="preserve" text-anchor="middle" x="492.5" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::DataArray</text>

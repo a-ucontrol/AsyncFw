@@ -7,6 +7,6 @@
 <area shape="rect" id="Node000004" href="$classAsyncFw_1_1DataArray.html#a10279d86624995c981d2786aa43e6803" title="Compresses the provided data view using the framework&#39;s default compression algorithm." alt="" coords="394,96,537,139"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="341,86,381,97,376,97,340,91"/>
 <area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,94,426,86,432,77,445,71,465,69,486,72,501,81,495,80,485,77,465,75,447,77,436,81,431,87,432,97"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1DataArray.html#a0b5fda91a6e880cd563466981ce43ed5" title="Constructs a single&#45;byte array containing the provided character." alt="" coords="590,96,734,139"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1DataArray.html#a0b5fda91a6e880cd563466981ce43ed5" title="Constructs a single&#45;byte array containing the provided character or byte." alt="" coords="590,96,734,139"/>
 <area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="537,115,577,117,572,117,537,120"/>
 </map>

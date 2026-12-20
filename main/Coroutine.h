@@ -11,6 +11,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 /** @example Coroutine/main.cpp Coroutine example @example CoroutineTask/main.cpp CoroutineTask example @example CoroutineDeferredTask/main.cpp CoroutineDeferredTask example @example CoroutineWait/main.cpp CoroutineWait example @example CoroutineInvoke/main.cpp CoroutineInvoke example */
 
 #include <coroutine>
+#include <optional>
 #include "../core/AnyData.h"
 #include "ThreadPool.h"
 
@@ -180,7 +181,7 @@ struct CoroutineTask : public AbstractCoroutineTask {
 };
 
 /** @struct CoroutineAwait Coroutine.h <AsyncFw/Coroutine> @brief Generic awaiter for wrapping asynchronous triggers or callback-based APIs into co_await. @tparam R The return type yielded by co_await */
-template <typename R>
+template <typename R = void>
 struct CoroutineAwait {
   friend struct AbstractCoroutineTask;
   template <typename T>

@@ -11,7 +11,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include <AsyncFw/LogStream>
 
 AsyncFw::CoroutineTask<> task() {
-  AsyncFw::CoroutineAwait<void> await([](AsyncFw::CoroutineHandle h) {
+  AsyncFw::CoroutineAwait<> await([](AsyncFw::CoroutineHandle h) {
     AsyncFw::ThreadPool::async([]() {
       logInfo() << "task: run in thread" << AsyncFw::AbstractThread::current()->name();
       std::this_thread::sleep_for(std::chrono::milliseconds(10));
@@ -30,7 +30,7 @@ int main(int, char **) {
   task();
 
   auto coro_task([]() -> AsyncFw::CoroutineTask<> {
-    AsyncFw::CoroutineAwait<void> await([](AsyncFw::CoroutineHandle h) {
+    AsyncFw::CoroutineAwait<> await([](AsyncFw::CoroutineHandle h) {
       AsyncFw::ThreadPool::async([]() {
         logInfo() << "coro_task: run in thread" << AsyncFw::AbstractThread::current()->name();
         std::this_thread::sleep_for(std::chrono::milliseconds(15));

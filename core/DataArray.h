@@ -28,9 +28,9 @@ public:
   /** @brief Uncompresses the provided compressed data view back to its original raw form. @param v The compressed binary data view. @return A new decompressed DataArray container. */
   static DataArray uncompress(const DataArrayView &);
   using std::vector<uint8_t>::vector;
-  /** @brief Constructs a single-byte array containing the provided character. */
+  /** @brief Constructs a single-byte array containing the provided character or byte. */
   template <typename T>
-  requires std::same_as<std::remove_cvref_t<T>, char> DataArray(T c) : std::vector<uint8_t>(1, static_cast<uint8_t>(c)) {}
+  requires(std::same_as<std::remove_cvref_t<T>, char> || std::same_as<std::remove_cvref_t<T>, unsigned char>) DataArray(T c) : std::vector<uint8_t>(1, static_cast<uint8_t>(c)) {}
   /** @brief Constructs a byte array from a standard string instance. */
   DataArray(const std::string &);
   /** @brief Constructs a byte array from a null-terminated C-style string. */
