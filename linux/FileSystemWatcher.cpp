@@ -9,6 +9,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include <sys/inotify.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <algorithm>
 #include "core/AbstractThread.h"
 #include "core/LogStream.h"
 

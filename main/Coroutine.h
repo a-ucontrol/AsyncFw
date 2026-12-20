@@ -11,6 +11,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 /** @example Coroutine/main.cpp Coroutine example @example CoroutineTask/main.cpp CoroutineTask example @example CoroutineDeferredTask/main.cpp CoroutineDeferredTask example @example CoroutineWait/main.cpp CoroutineWait example @example CoroutineInvoke/main.cpp CoroutineInvoke example */
 
 #include <coroutine>
+#include <exception>
 #include "../core/AnyData.h"
 #include "ThreadPool.h"
 

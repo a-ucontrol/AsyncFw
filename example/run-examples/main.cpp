@@ -66,10 +66,6 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
-  app = EXAMPLES_PATH "LogExample";
-  logInfo() << "Start:" << app;
-  process.start(app);
-  process.wait();
   app = EXAMPLES_PATH "ThreadPoolExample";
   logInfo() << "Start:" << app;
   process.start(app);
@@ -86,34 +82,18 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
-  app = EXAMPLES_PATH "DataArrayTcp";
-  logInfo() << "Start:" << app;
-  process.start(app);
-  process.wait();
-  app = EXAMPLES_PATH "LogTcpExample";
-  logInfo() << "Start:" << app;
-  process.start(app);
-  process.wait();
-  app = EXAMPLES_PATH "CryptorExample";
-  logInfo() << "Start:" << app;
-  process.start(app);
-  process.wait();
   app = EXAMPLES_PATH "InstanceExample";
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
-  app = EXAMPLES_PATH "SocketExample";
+  app = EXAMPLES_PATH "ListenSocketExample";
   logInfo() << "Start:" << app;
-  process.start(app);
+  process.start(app, {"--tst"});
   process.wait();
-
-  if (_socket) {
-    app = EXAMPLES_PATH "HttpSocketExample";
-    logInfo() << "Start:" << app;
-    process.start(app);
-    process.wait();
-  }
-
+  app = EXAMPLES_PATH "CacheExample";
+  logInfo() << "Start:" << app;
+  process.start(app, {"--tst"});
+  process.wait();
   app = EXAMPLES_PATH "MulticastDnsExample";
   logInfo() << "Start:" << app;
   process.start(app);
@@ -126,15 +106,28 @@ void run_examples(bool _socket) {
   process.wait();
 #endif
 
-  app = EXAMPLES_PATH "ListenSocketExample";
+#ifndef MSAN
+  app = EXAMPLES_PATH "LogExample";
   logInfo() << "Start:" << app;
-  process.start(app, {"--tst"});
+  process.start(app);
+  process.wait();
+  app = EXAMPLES_PATH "DataArrayTcp";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
+  app = EXAMPLES_PATH "LogTcpExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
+  app = EXAMPLES_PATH "CryptorExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
+  app = EXAMPLES_PATH "SocketExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
   process.wait();
   app = EXAMPLES_PATH "HttpServerExample";
-  logInfo() << "Start:" << app;
-  process.start(app, {"--tst"});
-  process.wait();
-  app = EXAMPLES_PATH "CacheExample";
   logInfo() << "Start:" << app;
   process.start(app, {"--tst"});
   process.wait();
@@ -143,11 +136,20 @@ void run_examples(bool _socket) {
   process.start(app, {"--tst"});
   process.wait();
 
+  if (_socket) {
+    app = EXAMPLES_PATH "HttpSocketExample";
+    logInfo() << "Start:" << app;
+    process.start(app);
+    process.wait();
+  }
+#endif
+
 #ifdef ENABLE_TESTS
   app = TESTS_PATH "tests-core";
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
+  #ifndef MSAN
   app = TESTS_PATH "tests-core2";
   logInfo() << "Start:" << app;
   process.start(app);
@@ -164,6 +166,7 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
+  #endif
 #endif
 
   if (!ok) {

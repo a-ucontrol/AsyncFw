@@ -5,8 +5,8 @@ This file is part of the AsyncFw project. Licensed under the MIT License.
 See {Link: LICENSE file https://mit-license.org} in the project root for full license information.
 */
 
+#include <cstdio>
 #include <iostream>
-#include <syncstream>
 #include <chrono>
 #include "init_priority.hpp"
 #include "AbstractThread.h"
@@ -20,6 +20,12 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 using namespace AsyncFw;
 
 InitPriority(LogStream::Data, LogStream::data, 0);
+
+namespace {
+struct Init {
+  ~Init() { LogStream::setTimeOffset(0); }
+} _init;
+}  // namespace
 
 void LogStream::console_output(const Message &message, uint8_t flags) {
   std::string _message = message.string;
@@ -51,10 +57,20 @@ void LogStream::console_output(const Message &message, uint8_t flags) {
   }
   if (flags & LOG_STREAM_CONSOLE_COLOR) str += "\x1b[0m";
 
-  std::ostream *out = (i != Info && i != Notice) ? &std::cerr : &std::cout;
+  str.push_back('\n');
 
-  std::osyncstream(*out) << str << std::endl;
-  if (flags & 0x80) std::osyncstream(*out).flush();
+  FILE *out = (i != Info && i != Notice) ? stderr : stdout;
+#ifndef _WIN32
+  flockfile(out);
+  std::fwrite(str.data(), 1, str.size(), out);
+  if (flags & LOG_STREAM_FLUSH) std::fflush(out);
+  funlockfile(out);
+#else
+  _lock_file(out);
+  std::fwrite(str.data(), 1, str.size(), out);
+  if (flags & LOG_STREAM_FLUSH) std::fflush(out);
+  _unlock_file(out);
+#endif
 }
 
 LogStream::Message::Message(uint8_t type, const std::string &name, const std::string &string, const std::string &note) : type(type), name(name), string(string), note(note) { time = LOG_STREAM_CURRENT_TIME; }

@@ -45,8 +45,11 @@ struct AddressResolver::Private {
       if (!tracked) {
         p->events[s] = e;
         p->thread->appendPollTask(s, e, [fd = s, ch = static_cast<Private *>(data)->channel](int _e) {
-          lsDebug("poll event: {}, fd: {}", _e, fd) << ((_e != AbstractThread::PollOut) ? fd : 0);
-          const ares_fd_events_t _ae = {fd, (_e == AbstractThread::PollOut) ? ARES_FD_EVENT_WRITE : ARES_FD_EVENT_READ};
+          lsDebug("poll event: {}, fd: {}", _e, fd);
+          unsigned int _v = 0;
+          if (_e & AbstractThread::PollIn) _v |= ARES_FD_EVENT_READ;
+          if (_e & AbstractThread::PollOut) _v |= ARES_FD_EVENT_WRITE;
+          const ares_fd_events_t _ae = {fd, _v};
           ares_process_fds(ch, &_ae, 1, 0);
         });
         lsTrace() << "append poll descriptor" << s;

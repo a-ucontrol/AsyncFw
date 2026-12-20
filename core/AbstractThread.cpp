@@ -209,7 +209,7 @@ struct AbstractThread::Private {
   std::queue<AbstractTask *> process_tasks_;
   std::queue<ProcessTimerTask> process_timer_tasks_;
   std::queue<ProcessPollTask> process_poll_tasks_;
-  int nested;
+  int nested = 0;
 
   struct Compare {
     bool operator()(const AbstractThread *, const AbstractThread *) const;
