@@ -10,22 +10,38 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include <chrono>
 #include "init_priority.hpp"
 #include "AbstractThread.h"
-#ifdef EXTEND_LOGSTREAM_TRACE
-  #include "console_msg.hpp"
-#endif
 #include "LogStream.h"
+
+#ifdef EXTEND_LOGSTREAM_TRACE
+  #define ENABLE_EXTEND_TRACE
+#endif
+#include "extend_trace.hpp"
 
 #define LOG_STREAM_CURRENT_TIME (std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count())
 
 using namespace AsyncFw;
 
-InitPriority(LogStream::Data, LogStream::data, 0);
-
 namespace {
+struct Data {
+  Data() { trace() << "(LogStream)"; }
+  ~Data() { trace() << "(LogStream)"; }
+  int timeOffset = std::numeric_limits<int>::max();
+  LogStream::TimeFormat timeFormat {LOG_STREAM_DEFAULT_TIME_FORMAT, false};
+  void (*completed)(const LogStream::Message &, uint8_t) = &LogStream::console_output;
+  std::vector<std::string> functionPrefixIgnoreList_;
+  std::string senderPrefix_;
+};
+InitPriority(Data, data, 0);
 struct Init {
-  ~Init() { LogStream::setTimeOffset(0); }
+  Init() { trace() << "(LogStream)"; }
+  ~Init() {
+    trace() << "(LogStream)";
+    if (data.timeOffset == std::numeric_limits<int>::max()) LogStream::setTimeOffset(std::chrono::current_zone()->get_info(std::chrono::system_clock::now()).offset.count());
+  }
 } _init;
 }  // namespace
+
+void LogStream::message(const Message &m, uint8_t f) { data.completed(m, f); }
 
 void LogStream::console_output(const Message &message, uint8_t flags) {
   std::string _message = message.string;
@@ -94,6 +110,10 @@ void LogStream::setTimeFormat(const std::string &_string, bool _show_ms) {
 void LogStream::setTimeOffset(int seconds) { data.timeOffset = seconds * 1000; }
 
 void LogStream::setCompleted(void (*completed)(const Message &, uint8_t)) { data.completed = completed; }
+
+void LogStream::setFunctionPrefixIgnoreList(const std::vector<std::string> &list) { data.functionPrefixIgnoreList_ = list; }
+
+void LogStream::setSenderPrefix(const std::string &prefix) { data.senderPrefix_ = prefix; }
 
 std::string LogStream::sender(const char *function) {
   if (!function) return "Unknown";
@@ -266,15 +286,3 @@ void LogStream::before() {
 }
 
 void LogStream::after() { flags |= 0xC000; }
-
-LogStream::Data::Data() {
-#ifdef EXTEND_LOGSTREAM_TRACE
-  console_msg_(__PRETTY_FUNCTION__);
-#endif
-}
-
-LogStream::Data::~Data() {
-#ifdef EXTEND_LOGSTREAM_TRACE
-  console_msg_(__PRETTY_FUNCTION__);
-#endif
-}

@@ -1,40 +1,42 @@
 <map id="main/Timer.h" name="main/Timer.h">
-<area shape="rect" id="Node000001" title="The Timer class." alt="" coords="5,5,102,32"/>
-<area shape="rect" id="Node000002" href="$FunctionConnector_8h.html" title="The AbstractFunctionConnector, FunctionConnector, FunctionConnectorProtected, FunctionConnectionGuard..." alt="" coords="66,304,249,331"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="49,35,44,61,36,98,34,139,41,181,58,214,80,245,130,293,125,295,76,249,53,217,36,182,29,140,31,97,38,59,49,30"/>
-<area shape="rect" id="Node000011" href="$Coroutine_8h.html" title="The CoroutineTask, CoroutineAwait, CoroutineInvokeAwait structs." alt="" coords="109,80,198,107"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="70,30,126,69,121,72,72,35"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="70,379,130,405"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="146,333,122,368,117,365,149,329"/>
-<area shape="rect" id="Node000004" href="$AbstractThread_8h.html" title="The AbstractThread class." alt="" coords="154,379,276,405"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="168,329,198,366,193,367,167,334"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="24,453,81,480"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="185,408,96,449,93,444,188,404"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="105,453,162,480"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="203,404,160,445,157,441,199,408"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="186,453,244,480"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="216,404,217,439,212,437,213,408"/>
-<area shape="rect" id="Node000008" href="$LockData_8h.html" title="The LockData class." alt="" coords="268,453,356,480"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="232,403,286,444,281,444,231,408"/>
-<area shape="rect" id="Node000010" href="$invocable_8hpp_source.html" title=" " alt="" coords="380,453,482,480"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="253,403,381,447,376,449,252,409"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="260,528,364,555"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="314,479,314,514,310,511,310,482"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="51,155,125,181"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="141,110,112,145,107,142,143,105"/>
-<area shape="rect" id="Node000013" href="$AnyData_8h.html" title="The AnyData class." alt="" coords="150,155,274,181"/>
-<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="164,105,195,142,190,143,164,110"/>
-<area shape="rect" id="Node000016" href="$ThreadPool_8h.html" title="The AbstractThreadPool and ThreadPool classes." alt="" coords="299,155,397,181"/>
-<area shape="poly" id="edge15_Node000011_Node000016" title=" " alt="" coords="187,105,302,147,297,150,188,110"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="108,229,151,256"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="196,184,157,221,153,217,199,180"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="175,229,249,256"/>
-<area shape="poly" id="edge14_Node000013_Node000015" title=" " alt="" coords="213,179,215,214,210,213,211,184"/>
-<area shape="rect" id="Node000017" href="$Thread_8h.html" title="The Thread class." alt="" coords="273,229,386,256"/>
-<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="346,180,339,215,334,213,344,184"/>
-<area shape="rect" id="Node000018" href="$Instance_8h.html" title="The AbstractInstance and Instance classes." alt="" coords="410,229,492,256"/>
-<area shape="poly" id="edge18_Node000016_Node000018" title=" " alt="" coords="366,179,423,219,418,220,366,185"/>
-<area shape="poly" id="edge17_Node000017_Node000002" title=" " alt="" coords="298,258,203,300,200,295,301,255"/>
-<area shape="rect" id="Node000019" title=" " alt="" coords="417,304,484,331"/>
-<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="452,254,453,290,448,287,449,259"/>
+<area shape="rect" id="Node000001" title="The Timer class." alt="" coords="26,5,122,32"/>
+<area shape="rect" id="Node000002" href="$FunctionConnector_8h.html" title="The AbstractFunctionConnector, FunctionConnector, FunctionConnectorProtected, FunctionConnectionGuard..." alt="" coords="91,304,273,331"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,35,43,61,21,98,9,140,9,160,15,180,40,217,72,249,108,275,142,295,137,298,105,279,69,253,36,221,10,182,4,161,3,139,16,96,39,58,63,30"/>
+<area shape="rect" id="Node000011" href="$Coroutine_8h.html" title="The CoroutineTask, CoroutineAwait, CoroutineInvokeAwait structs." alt="" coords="118,80,206,107"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="89,30,138,69,133,71,90,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="95,379,155,405"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="170,333,146,368,142,365,174,329"/>
+<area shape="rect" id="Node000004" href="$AbstractThread_8h.html" title="The AbstractThread class." alt="" coords="179,379,300,405"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="192,329,223,366,217,367,192,334"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="48,453,105,480"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="209,408,120,449,118,444,213,404"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="129,453,187,480"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="227,404,185,445,182,441,223,407"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="211,453,268,480"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="241,404,242,439,237,437,238,408"/>
+<area shape="rect" id="Node000008" href="$LockData_8h.html" title="The LockData class." alt="" coords="293,453,381,480"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="257,403,311,444,305,444,256,408"/>
+<area shape="rect" id="Node000010" href="$invocable_8hpp_source.html" title=" " alt="" coords="405,453,506,480"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="277,403,406,447,401,449,277,409"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="285,528,388,555"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="339,479,339,514,335,511,335,482"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="25,155,99,181"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="143,110,94,147,90,144,146,105"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="123,155,201,181"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="163,105,165,139,159,139,161,110"/>
+<area shape="rect" id="Node000014" href="$AnyData_8h.html" title="The AnyData class." alt="" coords="225,155,350,181"/>
+<area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="183,105,255,146,250,148,184,110"/>
+<area shape="rect" id="Node000017" href="$ThreadPool_8h.html" title="The AbstractThreadPool and ThreadPool classes." alt="" coords="374,155,473,181"/>
+<area shape="poly" id="edge16_Node000011_Node000017" title=" " alt="" coords="206,104,365,149,361,152,207,110"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="184,229,226,256"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="271,184,232,221,228,217,275,180"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="250,229,325,256"/>
+<area shape="poly" id="edge15_Node000014_Node000016" title=" " alt="" coords="288,179,290,214,285,213,286,184"/>
+<area shape="rect" id="Node000018" href="$Thread_8h.html" title="The Thread class." alt="" coords="348,229,461,256"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="422,180,414,215,409,213,419,184"/>
+<area shape="rect" id="Node000019" href="$Instance_8h.html" title="The AbstractInstance and Instance classes." alt="" coords="485,229,567,256"/>
+<area shape="poly" id="edge19_Node000017_Node000019" title=" " alt="" coords="441,179,498,220,493,220,441,185"/>
+<area shape="poly" id="edge18_Node000018_Node000002" title=" " alt="" coords="364,258,236,301,234,296,368,255"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="492,304,560,331"/>
+<area shape="poly" id="edge20_Node000019_Node000020" title=" " alt="" coords="527,254,528,290,524,287,525,259"/>
 </map>

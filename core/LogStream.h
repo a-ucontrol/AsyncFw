@@ -112,7 +112,7 @@ public:
   };
 
   /** @brief Programmatically forwards a raw pre-built Message structure to the active logging router. */
-  static void message(const Message &m, uint8_t f = LOG_STREAM_CONSOLE_COLOR | LOG_STREAM_CONSOLE_EXTEND) { data.completed(m, f); }
+  static void message(const Message &m, uint8_t f = LOG_STREAM_CONSOLE_COLOR | LOG_STREAM_CONSOLE_EXTEND);
   static void console_output(const Message &, uint8_t = LOG_STREAM_CONSOLE_COLOR | LOG_STREAM_CONSOLE_EXTEND);
   static std::string levelName(uint8_t);
   static std::string colorString(Color);
@@ -128,8 +128,8 @@ public:
   static void setTimeOffset(int);
   /** @brief Intercepts completed log messages to route them to a custom sink (e.g. file, database, syslog). */
   static void setCompleted(void (*completed)(const Message &, uint8_t));
-  static void setFunctionPrefixIgnoreList(const std::vector<std::string> &list) { data.functionPrefixIgnoreList_ = list; }
-  static void setSenderPrefix(const std::string &prefix) { data.senderPrefix_ = prefix; }
+  static void setFunctionPrefixIgnoreList(const std::vector<std::string> &list);
+  static void setSenderPrefix(const std::string &prefix);
 
   LogStream(uint8_t, const char *, const char *, int, uint8_t = 0);
   LogStream() = default;
@@ -173,19 +173,6 @@ public:
   LogStream &flush();    ///< Dispatches the current contents to the log output immediately.
 
 private:
-  static class Data {
-    friend LogStream;
-
-  private:
-    Data();
-    ~Data();
-    int timeOffset = std::numeric_limits<int>::max();
-    TimeFormat timeFormat {LOG_STREAM_DEFAULT_TIME_FORMAT, false};
-    void (*completed)(const Message &, uint8_t) = &console_output;
-    std::vector<std::string> functionPrefixIgnoreList_;
-    std::string senderPrefix_;
-  } data;
-
   void before();
   void after();
   std::string name;
