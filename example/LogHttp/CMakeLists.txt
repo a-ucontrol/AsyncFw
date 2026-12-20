@@ -12,7 +12,7 @@ if(USE_QAPPLICATION)
 endif()
 
 set(PROJECT_SOURCES
-  main.cpp
+  main.cpp LogHttp.cpp LogHttp.h
 )
 
 add_executable(${TARGET} ${PROJECT_SOURCES})
