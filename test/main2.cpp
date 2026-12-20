@@ -1404,6 +1404,9 @@ public:
   }
 
   void stop() {
+  #ifdef IO_URING_ASYNC_CANCEL
+    bool hadFds = udp_fd_ >= 0 || tcp_fd_ >= 0;
+  #endif
     udp_notifier_.reset();
     tcp_notifier_.reset();
     if (udp_fd_ >= 0) {
@@ -1414,6 +1417,17 @@ public:
       ::close(tcp_fd_);
       tcp_fd_ = -1;
     }
+  #ifdef IO_URING_ASYNC_CANCEL
+    // With IO_URING_ASYNC_CANCEL, removePollDescriptor() queues an asynchronous
+    // io_uring_prep_cancel; spin the event loop briefly so the kernel submits
+    // and completes the cancellation and releases the port before the next bind().
+    if (hadFds) {
+      lsWarning() << LogStream::Color::Red << "ENABLED IO_URING_ASYNC_CANCEL";
+      AbstractThread::Waiter waiter;
+      AbstractThread::current()->invoke([&waiter]() { waiter.complete(); });
+      waiter.wait();
+    }
+  #endif
   }
 
 private:

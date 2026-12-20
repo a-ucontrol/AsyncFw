@@ -577,12 +577,6 @@ void AbstractThread::exec() {
         continue;
       }
 
-      if (private_.state & Private::WaitFinished) break;
-      if (private_.state == Private::WaitInterrupted) {
-        private_.state = Private::Interrupted;
-        private_.condition_variable.notify_all();
-      }
-
 #ifdef IO_URING_WAIT
       for (; !private_.update_polls.empty();) {
         Private::PollTask *_d = private_.update_polls.front();
@@ -602,6 +596,12 @@ void AbstractThread::exec() {
       }
       if (io_uring_sq_ready(&private_.ring)) io_uring_submit(&private_.ring);
 #endif
+
+      if (private_.state & Private::WaitFinished) break;
+      if (private_.state == Private::WaitInterrupted) {
+        private_.state = Private::Interrupted;
+        private_.condition_variable.notify_all();
+      }
 
       std::chrono::time_point now = std::chrono::steady_clock::now();
 
