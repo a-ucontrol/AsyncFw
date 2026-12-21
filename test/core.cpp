@@ -1384,6 +1384,35 @@ void test_thread_waits_for_running_task() {
   EXPECT(taskFinished.load());
 }
 
+void test_thread_invoke_copy_move_counts() {
+  TSTMeter meter;
+  {
+    Thread worker("invoke-probe");
+    worker.start();
+
+    TST cap {30};
+    auto lvalLambda = [cap]() { (void)cap.val; };
+
+    const int c0 = TST::copies_.load();
+    const int m0 = TST::moves_.load();
+    worker.invoke(lvalLambda);
+    worker.invoke([]() {}, true);
+    EXPECT_MSG(TST::copies_.load() - c0 == 1, "invoke(lvalue) copies=" + std::to_string(TST::copies_.load() - c0) + " (expected 1)");
+    EXPECT_MSG(TST::moves_.load() - m0 == 0, "invoke(lvalue) moves=" + std::to_string(TST::moves_.load() - m0) + " (expected 0)");
+
+    const int c1 = TST::copies_.load();
+    const int m1 = TST::moves_.load();
+    worker.invoke([cap = TST {40}]() { (void)cap.val; });
+    worker.invoke([]() {}, true);
+    EXPECT_MSG(TST::copies_.load() - c1 == 0, "invoke(rvalue) copies=" + std::to_string(TST::copies_.load() - c1) + " (expected 0)");
+    EXPECT_MSG(TST::moves_.load() - m1 == 1, "invoke(rvalue) moves=" + std::to_string(TST::moves_.load() - m1) + " (expected 1)");
+
+    worker.quit();
+    worker.waitFinished();
+  }
+  EXPECT(meter.liveDelta() == 0);
+}
+
 // ============================================================================
 // Group B'. AbstractThread timer & destructor edge cases
 // ============================================================================
@@ -2164,6 +2193,7 @@ int main(int, char **) {
 
     // --- Group B: AbstractThread ----------------------------------------
     test_thread_waits_for_running_task();
+    test_thread_invoke_copy_move_counts();
     // --- Group B: AbstractThread timer & destructor edge cases ---------
     test_timer_remove_from_own_task();
     test_timer_remove_after_finished();

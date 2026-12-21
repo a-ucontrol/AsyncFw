@@ -1050,62 +1050,142 @@ void test_coroutine_return_copy_move_counts() {
   driver.start();
 
   driver.invoke([&]() {
-    // 1. Non-local lvalue: exactly 1 copy (into return_value parameter), 0 extra copies
+    // 1. Non-local lvalue: 1 copy (directly into UniqueAny), 1 move (takeData)
     {
       RetProbe external {10};
       const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
       auto coro = [&external]() -> CoroutineTask<RetProbe> { co_return external; };
       RetProbe res = coro().wait();
       EXPECT_MSG(res.val == 10, "unexpected res.val=" + std::to_string(res.val));
       EXPECT_MSG(external.val == 10, "external lvalue must not be moved-from");
       EXPECT_MSG(RetProbe::copies.load() - c0 == 1, "lvalue co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 1)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 1, "lvalue co_return moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 1)");
     }
 
-    // 2. Xvalue (std::move): 0 copies
+    // 2. Xvalue (std::move): 0 copies, 2 moves (into UniqueAny + takeData)
     {
       RetProbe local {20};
       const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
       auto coro = [&local]() -> CoroutineTask<RetProbe> { co_return std::move(local); };
       RetProbe res = coro().wait();
       EXPECT_MSG(res.val == 20, "unexpected res.val=" + std::to_string(res.val));
       EXPECT_MSG(local.val == -1, "xvalue source must be moved-from");
       EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "xvalue co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 2, "xvalue co_return moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 2)");
     }
 
-    // 3. Prvalue: 0 copies (guaranteed copy elision into parameter)
+    // 3. Prvalue: 0 copies, 2 moves (materialized prvalue -> UniqueAny + takeData)
     {
       const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
       auto coro = []() -> CoroutineTask<RetProbe> { co_return RetProbe {30}; };
       RetProbe res = coro().wait();
       EXPECT_MSG(res.val == 30, "unexpected res.val=" + std::to_string(res.val));
       EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "prvalue co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 2, "prvalue co_return moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 2)");
     }
 
-    // 4. Implicit conversion from int: 0 copies (direct construction of parameter)
+    // 4. Implicit conversion from int: 0 copies, 1 move (constructed directly in UniqueAny + takeData)
     {
       const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
       auto coro = []() -> CoroutineTask<RetProbe> { co_return 40; };
       RetProbe res = coro().wait();
       EXPECT_MSG(res.val == 40, "unexpected res.val=" + std::to_string(res.val));
       EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "implicit conversion co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 1, "implicit conversion co_return moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 1)");
     }
 
-    // 5. Nested co_await propagation: 0 copies across await boundary
+    // 5. Nested co_await propagation: 0 copies, 4 moves
     {
       auto child = []() -> CoroutineTask<RetProbe> {
         co_await coTimeout(5);
         co_return RetProbe {50};
       };
       const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
       auto parent = [&]() -> CoroutineTask<RetProbe> { co_return co_await child(); };
       RetProbe res = parent().wait();
       EXPECT_MSG(res.val == 50, "unexpected res.val=" + std::to_string(res.val));
       EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "nested co_await co_return copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 4, "nested co_await co_return moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 4)");
     }
   }, true);
 
   driver.quit();
   driver.waitFinished();
+
+  EXPECT_MSG(RetProbe::live.load() == 0, "RetProbe leak: live=" + std::to_string(RetProbe::live.load()));
+}
+
+void test_deferred_and_threadpool_copy_move_counts() {
+  lsNotice() << "=== CoroutineTask::deferred & ThreadPool::async copy/move counts ===";
+
+  Instance<ThreadPool>::create("Main3ProbePool");
+
+  Thread driver("co-deferred-probe-driver");
+  driver.start();
+
+  driver.invoke([]() {
+    // 1. CoroutineTask<>::deferred with lvalue argument:
+    //    creation: 1 copy (into tuple), 1 move (tuple into Function)
+    //    total after wait(): 1 copy, 3 moves
+    {
+      auto makeTask = [](RetProbe p) -> CoroutineTask<int> { co_return p.val; };
+      RetProbe arg {10};
+
+      const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
+      auto d = CoroutineTask<>::deferred(makeTask, arg);
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 1, "deferred(lvalue) create copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 1)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 1, "deferred(lvalue) create moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 1)");
+
+      int r = d.wait();
+      EXPECT(r == 10);
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 1, "deferred(lvalue) total copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 1)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 3, "deferred(lvalue) total moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 3)");
+    }
+
+    // 2. CoroutineTask<>::deferred with rvalue argument:
+    //    creation: 0 copies, 2 moves (into tuple + tuple into Function)
+    //    total after wait(): 0 copies, 4 moves
+    {
+      auto makeTask = [](RetProbe p) -> CoroutineTask<int> { co_return p.val; };
+
+      const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
+      auto d = CoroutineTask<>::deferred(makeTask, RetProbe {20});
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "deferred(rvalue) create copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 2, "deferred(rvalue) create moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 2)");
+
+      int r = d.wait();
+      EXPECT(r == 20);
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "deferred(rvalue) total copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 4, "deferred(rvalue) total moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 4)");
+    }
+
+    // 3. ThreadPool::async(f, r) with move-only/non-copy-counted captures and RetProbe return:
+    //    0 copies, 8 moves
+    {
+      AbstractThread::Waiter waiter;
+      const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
+      ThreadPool::async([in = RetProbe {50}]() -> RetProbe { return RetProbe {in.val + 1}; }, [&waiter, tag = RetProbe {60}](RetProbe out) {
+        EXPECT(tag.val == 60);
+        EXPECT(out.val == 51);
+        waiter.complete();
+      });
+      waiter.wait();
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "ThreadPool::async(f, r) copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 8, "ThreadPool::async(f, r) moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 8)");
+    }
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+  Instance<ThreadPool>::destroy();
 
   EXPECT_MSG(RetProbe::live.load() == 0, "RetProbe leak: live=" + std::to_string(RetProbe::live.load()));
 }
@@ -2126,6 +2206,7 @@ int main(int, char **) {
     test_coroutine_custom_offset_promise();
     test_coroutine_return_value_categories();
     test_coroutine_return_copy_move_counts();
+    test_deferred_and_threadpool_copy_move_counts();
     test_coroutine_move_only_unique_ptr();
     test_task();
     test_websocket_frames_and_ping_pong();

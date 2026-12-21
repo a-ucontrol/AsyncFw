@@ -75,38 +75,38 @@ public:
 
   /** @brief Synchronously invokes a function in the given thread's event loop (blocks the caller). */
   template <typename F>
-  static bool sync(AbstractThread *_t, F f) {
-    return _t->invoke(f, true);
+  static bool sync(AbstractThread *_t, F &&f) {
+    return _t->invoke(std::forward<F>(f), true);
   }
   /** @brief Asynchronously invokes a function in the given thread's event loop. */
   template <typename F>
-  static bool async(AbstractThread *_t, F f) {
-    return _t->invoke(f);
+  static bool async(AbstractThread *_t, F &&f) {
+    return _t->invoke(std::forward<F>(f));
   }
   /** @brief Asynchronously invokes a function in the global/default thread pool. */
   template <typename F>
-  static bool async(F f) {
-    return instance_.value->getThread()->invoke(f);
+  static bool async(F &&f) {
+    return instance_.value->getThread()->invoke(std::forward<F>(f));
   }
   /** @brief Asynchronously invokes a void function in the target thread, and executes a result callback in the caller's thread upon completion. */
-  template <typename F, typename R, typename T = std::invoke_result<F>::type>
-  static typename std::enable_if<std::is_void<T>::value, bool>::type async(AbstractThread *thread, F function, R result) {
+  template <typename F, typename R, typename T = std::invoke_result_t<F>>
+  static typename std::enable_if<std::is_void<T>::value, bool>::type async(AbstractThread *thread, F &&function, R &&result) {
     AbstractThread *_t = AbstractThread::current();
-    return thread->invoke([_t, function, result]() {
+    return thread->invoke([_t, function = std::forward<F>(function), result = std::forward<R>(result)]() mutable {
       function();
-      _t->invoke([result]() { result(); });
+      _t->invoke([result = std::move(result)]() mutable { result(); });
     });
   }
   /** @brief Asynchronously invokes a non-void function in the target thread, and forwards its return value to a result callback in the caller's thread upon completion. */
-  template <typename F, typename R, typename T = std::invoke_result<F>::type>
-  static typename std::enable_if<!std::is_void<T>::value, bool>::type async(AbstractThread *thread, F function, R result) {
+  template <typename F, typename R, typename T = std::invoke_result_t<F>>
+  static typename std::enable_if<!std::is_void<T>::value, bool>::type async(AbstractThread *thread, F &&function, R &&result) {
     AbstractThread *_t = AbstractThread::current();
-    return thread->invoke([_t, function, result]() { _t->invoke([v = std::move(function()), result]() { result(v); }); });
+    return thread->invoke([_t, function = std::forward<F>(function), result = std::forward<R>(result)]() mutable { _t->invoke([v = function(), result = std::move(result)]() mutable { result(std::move(v)); }); });
   }
   /** @brief Asynchronously invokes a function in the global pool, returning the result to a callback in the caller's thread. */
   template <typename F, typename R>
-  static bool async(F f, R r) {
-    return async(instance_.value->getThread(), f, r);
+  static bool async(F &&f, R &&r) {
+    return async(instance_.value->getThread(), std::forward<F>(f), std::forward<R>(r));
   }
 
   /** @brief Returns the instance of the global ThreadPool. */

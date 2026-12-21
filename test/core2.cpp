@@ -648,21 +648,27 @@ void test_unique_any_and_any_data_take() {
     EXPECT(threwEmptyTake);
   }
 
-  // 2. UniqueAnyData::takeData<T>() destroys held node immediately on extraction
+  // 2. UniqueAnyData::setData & takeData<T>() copy/move counts and lifetime
   {
     std::atomic<int> alive {0};
+    std::atomic<int> moves {0};
     struct Probe {
       std::atomic<int> *alive;
+      std::atomic<int> *moves;
       int v;
-      Probe(std::atomic<int> *a, int val) : alive(a), v(val) { ++(*alive); }
+      Probe(std::atomic<int> *a, std::atomic<int> *m, int val) : alive(a), moves(m), v(val) { ++(*alive); }
       Probe(const Probe &) = delete;
-      Probe(Probe &&o) noexcept : alive(o.alive), v(o.v) { ++(*alive); }
+      Probe(Probe &&o) noexcept : alive(o.alive), moves(o.moves), v(o.v) {
+        ++(*alive);
+        ++(*moves);
+      }
       ~Probe() { --(*alive); }
     };
 
     UniqueAnyData ud;
-    ud.setData(Probe {&alive, 99});
+    ud.setData(Probe {&alive, &moves, 99});
     EXPECT(alive.load() == 1);
+    EXPECT_MSG(moves.load() == 1, "UniqueAnyData::setData(prvalue) expected 1 move, got " + std::to_string(moves.load()));
     EXPECT(!ud.empty());
 
     {
@@ -670,12 +676,55 @@ void test_unique_any_and_any_data_take() {
       EXPECT(extracted.v == 99);
       EXPECT(ud.empty());
       EXPECT(alive.load() == 1);  // inner node already destroyed
+      EXPECT_MSG(moves.load() == 2, "UniqueAnyData::takeData expected +1 move, got " + std::to_string(moves.load()));
     }
     EXPECT(alive.load() == 0);
   }
 
-  // 3. AnyData::takeData<T>() (std::any storage)
+  // 3. AnyData::setData & takeData<T>() (std::any storage) copy/move counts
   {
+    std::atomic<int> alive {0};
+    std::atomic<int> copies {0};
+    std::atomic<int> moves {0};
+    struct CopyMoveProbe {
+      std::atomic<int> *alive;
+      std::atomic<int> *copies;
+      std::atomic<int> *moves;
+      int v;
+      CopyMoveProbe(std::atomic<int> *a, std::atomic<int> *c, std::atomic<int> *m, int val) : alive(a), copies(c), moves(m), v(val) { ++(*alive); }
+      CopyMoveProbe(const CopyMoveProbe &o) : alive(o.alive), copies(o.copies), moves(o.moves), v(o.v) {
+        ++(*alive);
+        ++(*copies);
+      }
+      CopyMoveProbe(CopyMoveProbe &&o) noexcept : alive(o.alive), copies(o.copies), moves(o.moves), v(o.v) {
+        ++(*alive);
+        ++(*moves);
+      }
+      ~CopyMoveProbe() { --(*alive); }
+    };
+
+    {
+      AnyData ad;
+      // Direct prvalue construction into std::any (1 move, 0 copies)
+      ad.setData(CopyMoveProbe {&alive, &copies, &moves, 77});
+      EXPECT(alive.load() == 1);
+      EXPECT_MSG(copies.load() == 0, "AnyData::setData(prvalue) expected 0 copies, got " + std::to_string(copies.load()));
+      EXPECT_MSG(moves.load() == 1, "AnyData::setData(prvalue) expected 1 move, got " + std::to_string(moves.load()));
+
+      // Direct lvalue copy into std::any (1 copy, 0 extra moves)
+      CopyMoveProbe lv {&alive, &copies, &moves, 88};
+      copies = 0;
+      moves = 0;
+      ad.setData(lv);
+      EXPECT_MSG(copies.load() == 1, "AnyData::setData(lvalue) expected 1 copy, got " + std::to_string(copies.load()));
+      EXPECT_MSG(moves.load() == 0, "AnyData::setData(lvalue) expected 0 moves, got " + std::to_string(moves.load()));
+
+      CopyMoveProbe out = ad.takeData<CopyMoveProbe>();
+      EXPECT(out.v == 88);
+      EXPECT(ad.empty());
+    }
+    EXPECT(alive.load() == 0);
+
     AnyData ad(std::string("hello"));
     EXPECT(!ad.empty());
 

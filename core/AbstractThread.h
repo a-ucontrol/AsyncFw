@@ -68,9 +68,9 @@ public:
 
   /** @brief Runs a function in a managed thread. @param function The function to be executed. @param sync Blocking wait if true. @return True if the function is added to the queue. */
   template <typename F>
-  requires std::is_void_v<std::invoke_result_t<F>> bool invoke(F function, bool sync = false) const {
+  requires std::is_void_v<std::invoke_result_t<F>> bool invoke(F &&function, bool sync = false) const {
     if (!sync) {
-      AbstractTask *_t = new Invocable<void()>::Function(std::forward<F>(function));
+      AbstractTask *_t = new Invocable<void()>::Function<std::decay_t<F>>(std::forward<F>(function));
       if (!invokeTask(_t)) {
         delete _t;
         return false;
@@ -79,12 +79,12 @@ public:
     }
     if (current() == this) {
       processTasks();
-      function();
+      std::forward<F>(function)();
       return true;
     }
     std::atomic_flag finished;
     AbstractTask *_t = new Invocable<void()>::Function([&function, &finished]() {
-      function();
+      std::forward<F>(function)();
       finished.test_and_set();
       finished.notify_one();
     });
@@ -100,13 +100,13 @@ public:
   }
   /** @brief Append poll task. @param fd The file descriptor to poll. @param events Watch events. @param function The poll task function. @return True if the task added. */
   template <typename F>
-  bool appendPollTask(int fd, PollEvents events, F function) {
-    return appendPollDescriptor(fd, events, new Invocable<void(PollEvents)>::Function(std::forward<F>(function)));
+  bool appendPollTask(int fd, PollEvents events, F &&function) {
+    return appendPollDescriptor(fd, events, new Invocable<void(PollEvents)>::Function<std::decay_t<F>>(std::forward<F>(function)));
   }
   /** @brief Append timer task. @param ms Timeout in milliseconds. @param function The timer task function. @return timer id if the task added or value less than zero. */
   template <typename F>
-  int appendTimerTask(int ms, F function) {
-    return appendTimer(ms, new Invocable<void()>::Function(std::forward<F>(function)));
+  int appendTimerTask(int ms, F &&function) {
+    return appendTimer(ms, new Invocable<void()>::Function<std::decay_t<F>>(std::forward<F>(function)));
   }
 
   /** @brief Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread. */

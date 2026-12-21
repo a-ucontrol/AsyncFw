@@ -40,12 +40,15 @@ struct Invocable<R(Args...)> {
   */
   template <typename F>
   struct Function final : public Abstract {
-    Function(F &&f) : f_(std::forward<F>(f)) {}
+    template <typename T>
+    requires(!std::same_as<std::decay_t<T>, Function>) Function(T &&f) : f_(std::forward<T>(f)) {}
     R operator()(Args... args) override { return f_(args...); }
 
   protected:
     F f_;
   };
+  template <typename T>
+  Function(T) -> Function<T>;
   template <typename M, typename O>
   struct MemberFunction final : public Abstract {
     MemberFunction(M m, O *o) : m_(m), o_(o) {}

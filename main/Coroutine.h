@@ -50,7 +50,7 @@ struct AbstractCoroutineTask {
   template <typename T = void>
   struct Deferred {
     template <typename F>
-    requires(!std::same_as<std::decay_t<F>, Deferred> && std::invocable<std::decay_t<F>> && std::same_as<std::invoke_result_t<std::decay_t<F>>, CoroutineTask<T>>) Deferred(F &&f) : f_(new typename Invocable<CoroutineTask<T>()>::template Function<std::decay_t<F>>(std::decay_t<F>(std::forward<F>(f)))) {}
+    requires(!std::same_as<std::decay_t<F>, Deferred> && std::invocable<std::decay_t<F>> && std::same_as<std::invoke_result_t<std::decay_t<F>>, CoroutineTask<T>>) Deferred(F &&f) : f_(new typename Invocable<CoroutineTask<T>()>::template Function<std::decay_t<F>>(std::forward<F>(f))) {}
     Deferred(const Deferred &) = delete;
     Deferred(Deferred &&other) noexcept : f_(other.f_), task_(std::move(other.task_)) { other.f_ = nullptr; }
     ~Deferred() { delete f_; }
@@ -143,7 +143,10 @@ private:
 namespace internal {
 template <typename T>
 struct CoroutineTaskPromise : AbstractCoroutineTask::promise_type {
-  void return_value(T v) { this->setData(std::move(v)); }
+  template <typename V = T>
+  void return_value(V &&v) {
+    this->data_.template emplace<T>(std::forward<V>(v));
+  }
 };
 template <>
 struct CoroutineTaskPromise<void> : AbstractCoroutineTask::promise_type {

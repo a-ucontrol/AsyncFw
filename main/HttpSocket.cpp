@@ -294,9 +294,14 @@ struct HttpSocket::Response::Private {
   std::string statusMessage;
 };
 
-void HttpSocket::HttpData::setContent(const DataArray &ba) {
-  content_ = ba;
-  contentLength_ = ba.size();
+void HttpSocket::HttpData::setContent(const DataArray &da) {
+  content_ = da;
+  contentLength_ = da.size();
+}
+
+void HttpSocket::HttpData::setContent(DataArray &&da) {
+  contentLength_ = da.size();
+  content_ = std::move(da);
 }
 
 std::string HttpSocket::HttpData::headerItemValue(const std::string &name) const {

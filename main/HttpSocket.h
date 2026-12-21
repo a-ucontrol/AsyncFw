@@ -41,6 +41,7 @@ public:
     const DataArray &content() const { return content_; }
     /** @brief Sets the payload content from a raw DataArray. */
     void setContent(const AsyncFw::DataArray &);
+    void setContent(AsyncFw::DataArray &&);
     /** @brief Evaluates whether the request parser flagged any structural formatting errors. */
     bool fail() const { return fail_; }
 
