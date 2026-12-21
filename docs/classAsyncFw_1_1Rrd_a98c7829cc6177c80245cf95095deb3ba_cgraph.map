@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Constructs an in&#45;memory anonymous circular database without file serialization." alt="" coords="5,68,140,95"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1" title="Constructs a persistent circular archive database with physical disk backing." alt="" coords="188,43,322,69"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,69,175,67,170,68,141,75"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1Rrd.html#a330145de892c6f5e916d7dda15aeedfc" title="Returns the absolute maximum capability size (total slots) configured for this circular ring buffer l..." alt="" coords="388,93,525,120"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1Rrd.html#af1dbad1e56995c05364f4ee992a73a32" title="Returns the absolute maximum capability size (total slots) configured for this circular ring buffer l..." alt="" coords="388,93,525,120"/>
 <area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="140,83,373,99,371,104,140,88"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a" title="Returns a pointer to the AsyncFw::Thread that manages the currently executing thread." alt="" coords="370,43,542,69"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,53,357,56,352,56,323,59"/>

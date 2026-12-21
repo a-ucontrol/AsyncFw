@@ -44,7 +44,7 @@ public:
   @return The unique timestamp boundary configuration of the last successfully extracted record item. */
   uint64_t read(DataArrayList *, uint64_t = 1, uint32_t = 0, uint64_t * = nullptr);
   /** @brief Returns the absolute maximum capability size (total slots) configured for this circular ring buffer layout. */
-  uint32_t size() { return dbSize; }
+  uint32_t size() const { return dbSize; }
   /** @brief Returns the total number of valid data items currently populated inside the database allocation framework. */
   uint32_t count() const;
   /** @brief Ingests and commits a new item layout entry directly into the tail of the circular timeline framework tracking stack. */

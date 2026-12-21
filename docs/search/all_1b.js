@@ -58,7 +58,7 @@ var searchData=
   ['signrequest_55',['signRequest',['../classAsyncFw_1_1TlsContext.html#afa0f66d0eb5f4a0e5b6e3f0017488bd6',1,'AsyncFw::TlsContext']]],
   ['single_56',['single',['../classAsyncFw_1_1Timer.html#aa879e090fd8f8936416964cdd5301bbc',1,'AsyncFw::Timer']]],
   ['singleguard_57',['SingleGuard',['../classAsyncFw_1_1Timer_1_1SingleGuard.html',1,'AsyncFw::Timer']]],
-  ['size_58',['size',['../classAsyncFw_1_1File.html#a323b73d81fb30959156620539480ae1d',1,'AsyncFw::File::size()'],['../classAsyncFw_1_1Rrd.html#a330145de892c6f5e916d7dda15aeedfc',1,'AsyncFw::Rrd::size()']]],
+  ['size_58',['size',['../classAsyncFw_1_1File.html#a323b73d81fb30959156620539480ae1d',1,'AsyncFw::File::size()'],['../classAsyncFw_1_1Rrd.html#af1dbad1e56995c05364f4ee992a73a32',1,'AsyncFw::Rrd::size()']]],
   ['socket_59',['socket',['../classAsyncFw_1_1HttpServer_1_1Response.html#ad33ca9292a0e375b907458eed9e70a67',1,'AsyncFw::HttpServer::Response']]],
   ['socketdata_60',['socketData',['../classAsyncFw_1_1HttpServer_1_1Request.html#a80a8403dbddf8e7b6bd5f9f687f5e543',1,'AsyncFw::HttpServer::Request']]],
   ['socketlimit_61',['socketLimit',['../classAsyncFw_1_1DataArrayTcpClient.html#a568d86a72be68556d29cb76855dd8029',1,'AsyncFw::DataArrayTcpClient']]],
