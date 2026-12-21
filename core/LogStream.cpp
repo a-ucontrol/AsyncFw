@@ -5,8 +5,8 @@ This file is part of the AsyncFw project. Licensed under the MIT License.
 See {Link: LICENSE file https://mit-license.org} in the project root for full license information.
 */
 
-#include <cstdio>
 #include <iostream>
+#include <syncstream>
 #include <chrono>
 #include "init_priority.hpp"
 #include "AbstractThread.h"
@@ -24,11 +24,16 @@ using namespace AsyncFw;
 namespace {
 struct LogStreamData {
   LogStreamData() {
-    // for init tzdb
+    /*
+    Force early initialization of standard streams, osyncstream mutex registry,
+    and chrono tzdb so they outlive LogStreamData and all higher-priority statics.
+    */
+    (void)std::osyncstream(std::cout);
+    (void)std::osyncstream(std::cerr);
     (void)std::chrono::get_tzdb();
     trace();
   }
-  ~LogStreamData() { trace() << "(LogStream)"; }
+  ~LogStreamData() { trace(); }
   int timeOffset = std::numeric_limits<int>::max();
   LogStream::TimeFormat timeFormat {LOG_STREAM_DEFAULT_TIME_FORMAT, false};
   void (*completed)(const LogStream::Message &, uint8_t) = &LogStream::console_output;
@@ -70,20 +75,10 @@ void LogStream::console_output(const Message &message, uint8_t flags) {
   }
   if (flags & LOG_STREAM_CONSOLE_COLOR) str += "\x1b[0m";
 
-  str.push_back('\n');
+  std::ostream *out = (i != Info && i != Notice) ? &std::cerr : &std::cout;
 
-  FILE *out = (i != Info && i != Notice) ? stderr : stdout;
-#ifndef _WIN32
-  flockfile(out);
-  std::fwrite(str.data(), 1, str.size(), out);
-  if (flags & LOG_STREAM_FLUSH) std::fflush(out);
-  funlockfile(out);
-#else
-  _lock_file(out);
-  std::fwrite(str.data(), 1, str.size(), out);
-  if (flags & LOG_STREAM_FLUSH) std::fflush(out);
-  _unlock_file(out);
-#endif
+  std::osyncstream(*out) << str << std::endl;
+  if (flags & 0x80) std::osyncstream(*out).flush();
 }
 
 LogStream::Message::Message(uint8_t type, const std::string &name, const std::string &string, const std::string &note) : type(type), name(name), string(string), note(note) { time = LOG_STREAM_CURRENT_TIME; }
