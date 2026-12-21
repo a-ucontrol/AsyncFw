@@ -93,7 +93,7 @@ void DataArrayAbstractTcp::Thread::destroySocket(DataArraySocket *socket) {
   socket->close();
   socket->removeTimer();
   socket->removeFromThread();
-  if (!pool->thread()->invoke([socket]() { socket->destroy(); })) socket->destroy();
+  if (!pool->thread()->invoke([socket]() { delete socket; })) delete socket;
   lsTrace() << LogStream::Color::Green << '(' + name() + ')' << LogStream::Color::Magenta << sockets_.size();
 }
 

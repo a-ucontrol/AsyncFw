@@ -99,12 +99,10 @@ AbstractSocket::AbstractSocket(int family, int type, int protocol, OutputBufferM
 
 AbstractSocket::~AbstractSocket() {
   lsTrace() << thread_ << address() + ':' + std::to_string(port()) + '/' + peerAddress() + ':' + std::to_string(peerPort());
-  if (state_ != Destroy) {
-    trace() << this << "not destroy state:" << static_cast<int>(state_);
-    if (thread_) {
-      if (fd_ >= 0) thread_->removePollDescriptor(fd_);
-      removeFromThread();
-    }
+  if (state_ != Destroy && thread_) {
+    trace() << this << "thread is not nullptr and not destroy state" << static_cast<int>(state_);
+    if (fd_ >= 0) thread_->removePollDescriptor(fd_);
+    removeFromThread();
   }
   if (fd_ >= 0) close_fd(fd_);
   delete &private_;
@@ -556,12 +554,13 @@ void AbstractSocket::destroy() {
     lsDebug() << LogStream::Color::Red << "already destroy state";
     return;
   }
-  close();
-  state_ = State::Destroy;
   if (!thread_) {
-    Thread::current()->invoke([_p = this]() { delete _p; });
+    lsWarning() << "thread is nullptr";
+    delete this;
     return;
   }
+  close();
+  state_ = State::Destroy;
   thread_->invoke([_p = this]() {
     _p->removeFromThread();
     _p->stateEvent();
