@@ -311,7 +311,7 @@ void&#160;</td><td class="memItemRight"><b>stopTimer</b> (int *)</td></tr>
 <div class="line">  logThread.<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#afdaccb5da7d4bee5e9ff687f761bd21f">start</a>();</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// 2. Instantiate the logger engine inside the background thread to isolate file I/O operations</span></div>
-<div class="line">  logThread.<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6">invoke</a>([]() { <a class="code hl_function" href="classAsyncFw_1_1Instance.html#a8000597f0e7ee4bd6669491a5b502beb">AsyncFw::Instance&lt;AsyncFw::Log&gt;::create</a>(1000, <span class="stringliteral">&quot;log-file-name&quot;</span>); }, <span class="keyword">true</span>);</div>
+<div class="line">  logThread.<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a3e0def4a4ea6fd76879abb698dbab020">invoke</a>([]() { <a class="code hl_function" href="classAsyncFw_1_1Instance.html#a8000597f0e7ee4bd6669491a5b502beb">AsyncFw::Instance&lt;AsyncFw::Log&gt;::create</a>(1000, <span class="stringliteral">&quot;log-file-name&quot;</span>); }, <span class="keyword">true</span>);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// 3. Force colorized terminal outputs for better log readability</span></div>
 <div class="line">  <a class="code hl_function" href="#a00e9a20e7303e9a24403046af176b6b2">AsyncFw::Log::instance</a>()-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractLog.html#ad3d69f8e4e65e11f777961ff199cc305">setColorOut</a>(<span class="keyword">true</span>);</div>
@@ -342,7 +342,7 @@ void&#160;</td><td class="memItemRight"><b>stopTimer</b> (int *)</td></tr>
 <div class="line">  <span class="comment">//logEmergency() &lt;&lt; &quot;Emergency&quot;;</span></div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// 7. Request graceful application loop shutdown via the current thread context</span></div>
-<div class="line">  <a class="code hl_function" href="classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a">AsyncFw::Thread::current</a>()-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6">invoke</a>([]() { <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a>(); });</div>
+<div class="line">  <a class="code hl_function" href="classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a">AsyncFw::Thread::current</a>()-&gt;<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a3e0def4a4ea6fd76879abb698dbab020">invoke</a>([]() { <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#a76fed3a2c1cfdbdb67f2b209e6457657">AsyncFw::MainThread::exit</a>(); });</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// 8. Start the master application execution framework loop</span></div>
 <div class="line">  <span class="keywordtype">int</span> ret = <a class="code hl_function" href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">AsyncFw::MainThread::exec</a>();</div>

@@ -139,15 +139,15 @@ using&#160;</td><td class="memItemRight"><b>AbstractPollTask</b> = Invocable&lt;
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af1382b21117f049a9ab7063017d7fae6" id="r_af1382b21117f049a9ab7063017d7fae6"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
-<tr class="memitem:af1382b21117f049a9ab7063017d7fae6 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af1382b21117f049a9ab7063017d7fae6">invoke</a> (F function, bool sync=false) const</td></tr>
-<tr class="memdesc:af1382b21117f049a9ab7063017d7fae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a function in a managed thread.  <br /></td></tr>
-<tr class="memitem:a7e5b6e93c0e2afca24874900b8aec919" id="r_a7e5b6e93c0e2afca24874900b8aec919"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
-<tr class="memitem:a7e5b6e93c0e2afca24874900b8aec919 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7e5b6e93c0e2afca24874900b8aec919">appendPollTask</a> (int fd, <a class="el" href="#a654efa5f41b38ff679e48211e8904a59">PollEvents</a> events, F function)</td></tr>
-<tr class="memdesc:a7e5b6e93c0e2afca24874900b8aec919"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append poll task.  <br /></td></tr>
-<tr class="memitem:aca9b6529df5d0faa3bd33174ba643aa1" id="r_aca9b6529df5d0faa3bd33174ba643aa1"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
-<tr class="memitem:aca9b6529df5d0faa3bd33174ba643aa1 template"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aca9b6529df5d0faa3bd33174ba643aa1">appendTimerTask</a> (int ms, F function)</td></tr>
-<tr class="memdesc:aca9b6529df5d0faa3bd33174ba643aa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append timer task.  <br /></td></tr>
+<tr class="memitem:a3e0def4a4ea6fd76879abb698dbab020" id="r_a3e0def4a4ea6fd76879abb698dbab020"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:a3e0def4a4ea6fd76879abb698dbab020 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3e0def4a4ea6fd76879abb698dbab020">invoke</a> (F &amp;&amp;function, bool sync=false) const</td></tr>
+<tr class="memdesc:a3e0def4a4ea6fd76879abb698dbab020"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a function in a managed thread.  <br /></td></tr>
+<tr class="memitem:a555c1d2887fb7cf8f9c1d0b05ced53c5" id="r_a555c1d2887fb7cf8f9c1d0b05ced53c5"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:a555c1d2887fb7cf8f9c1d0b05ced53c5 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a555c1d2887fb7cf8f9c1d0b05ced53c5">appendPollTask</a> (int fd, <a class="el" href="#a654efa5f41b38ff679e48211e8904a59">PollEvents</a> events, F &amp;&amp;function)</td></tr>
+<tr class="memdesc:a555c1d2887fb7cf8f9c1d0b05ced53c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append poll task.  <br /></td></tr>
+<tr class="memitem:a4e0bfa86bdbed694e5804f0e55119843" id="r_a4e0bfa86bdbed694e5804f0e55119843"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:a4e0bfa86bdbed694e5804f0e55119843 template"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4e0bfa86bdbed694e5804f0e55119843">appendTimerTask</a> (int ms, F &amp;&amp;function)</td></tr>
+<tr class="memdesc:a4e0bfa86bdbed694e5804f0e55119843"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append timer task.  <br /></td></tr>
 <tr class="memitem:a9b9db94ad8c90eafe1ef34a076af8498" id="r_a9b9db94ad8c90eafe1ef34a076af8498"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a9b9db94ad8c90eafe1ef34a076af8498">startedEvent</a> ()</td></tr>
 <tr class="memdesc:a9b9db94ad8c90eafe1ef34a076af8498"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is called from the thread when it starts executing.  <br /></td></tr>
 <tr class="memitem:ad43b7b79e541bd1d6cce20f0231cc64d" id="r_ad43b7b79e541bd1d6cce20f0231cc64d"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ad43b7b79e541bd1d6cce20f0231cc64d">finishedEvent</a> ()</td></tr>
@@ -279,8 +279,8 @@ class&#160;</td><td class="memItemRight"><b>Thread</b></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="af1382b21117f049a9ab7063017d7fae6" name="af1382b21117f049a9ab7063017d7fae6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af1382b21117f049a9ab7063017d7fae6">&#9670;&#160;</a></span>invoke()</h2>
+<a id="a3e0def4a4ea6fd76879abb698dbab020" name="a3e0def4a4ea6fd76879abb698dbab020"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e0def4a4ea6fd76879abb698dbab020">&#9670;&#160;</a></span>invoke()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -293,7 +293,7 @@ template&lt;typename F&gt; </div>
         <tr>
           <td class="memname">bool AsyncFw::AbstractThread::invoke </td>
           <td>(</td>
-          <td class="paramtype">F</td>          <td class="paramname"><span class="paramname"><em>function</em></span>, </td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>function</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -323,19 +323,19 @@ template&lt;typename F&gt; </div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_af1382b21117f049a9ab7063017d7fae6_cgraph.svg" width="848" height="120"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a3e0def4a4ea6fd76879abb698dbab020_cgraph.svg" width="848" height="120"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-4-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_af1382b21117f049a9ab7063017d7fae6_icgraph.svg" width="675" height="728"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a3e0def4a4ea6fd76879abb698dbab020_icgraph.svg" width="675" height="728"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a7e5b6e93c0e2afca24874900b8aec919" name="a7e5b6e93c0e2afca24874900b8aec919"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e5b6e93c0e2afca24874900b8aec919">&#9670;&#160;</a></span>appendPollTask()</h2>
+<a id="a555c1d2887fb7cf8f9c1d0b05ced53c5" name="a555c1d2887fb7cf8f9c1d0b05ced53c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a555c1d2887fb7cf8f9c1d0b05ced53c5">&#9670;&#160;</a></span>appendPollTask()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -358,7 +358,7 @@ template&lt;typename F&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">F</td>          <td class="paramname"><span class="paramname"><em>function</em></span>&#160;)</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>function</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -382,13 +382,13 @@ template&lt;typename F&gt; </div>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-5-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a7e5b6e93c0e2afca24874900b8aec919_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a555c1d2887fb7cf8f9c1d0b05ced53c5_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="aca9b6529df5d0faa3bd33174ba643aa1" name="aca9b6529df5d0faa3bd33174ba643aa1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca9b6529df5d0faa3bd33174ba643aa1">&#9670;&#160;</a></span>appendTimerTask()</h2>
+<a id="a4e0bfa86bdbed694e5804f0e55119843" name="a4e0bfa86bdbed694e5804f0e55119843"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e0bfa86bdbed694e5804f0e55119843">&#9670;&#160;</a></span>appendTimerTask()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -406,7 +406,7 @@ template&lt;typename F&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">F</td>          <td class="paramname"><span class="paramname"><em>function</em></span>&#160;)</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>function</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -429,7 +429,7 @@ template&lt;typename F&gt; </div>
 <div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-6-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_aca9b6529df5d0faa3bd33174ba643aa1_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractThread_a4e0bfa86bdbed694e5804f0e55119843_cgraph.svg" width="406" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

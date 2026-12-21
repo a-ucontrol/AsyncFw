@@ -1,6 +1,6 @@
 <map id="AsyncFw::HttpSocket::create" name="AsyncFw::HttpSocket::create">
 <area shape="rect" id="Node000001" title="Creates a new HttpSocket instance bound to the specified thread." alt="" coords="5,39,156,81"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="204,39,377,81"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractThread.html#a3e0def4a4ea6fd76879abb698dbab020" title="Runs a function in a managed thread." alt="" coords="204,39,377,81"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,57,191,59,186,61,156,63"/>
 <area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="425,5,598,48"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,44,412,42,407,42,378,50"/>

@@ -140,23 +140,26 @@ $(function(){initNavTree('invocable_8hpp_source.html','',''); });
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">  */</span></div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="keyword">struct </span>Function final : <span class="keyword">public</span> Abstract {</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    Function(F &amp;&amp;f) : f_(std::forward&lt;F&gt;(f)) {}</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    R operator()(Args... args)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> f_(args...); }</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    F f_;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  };</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> M, <span class="keyword">typename</span> O&gt;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">struct </span>MemberFunction final : <span class="keyword">public</span> Abstract {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    MemberFunction(M m, O *o) : m_(m), o_(o) {}</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    R operator()(Args... args)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> (o_-&gt;*m_)(args...); }</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    M m_;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    O *o_;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  };</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>};</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>}  <span class="comment">// namespace AsyncFw</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">requires</span>(!std::same_as&lt;std::decay_t&lt;T&gt;, Function&gt;) Function(T &amp;&amp;f) : f_(std::forward&lt;T&gt;(f)) {}</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    R operator()(Args... args)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> f_(args...); }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    F f_;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  };</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  Function(T) -&gt; Function&lt;T&gt;;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> M, <span class="keyword">typename</span> O&gt;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keyword">struct </span>MemberFunction final : <span class="keyword">public</span> Abstract {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    MemberFunction(M m, O *o) : m_(m), o_(o) {}</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    R operator()(Args... args)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> (o_-&gt;*m_)(args...); }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    M m_;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    O *o_;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  };</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>};</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}  <span class="comment">// namespace AsyncFw</span></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

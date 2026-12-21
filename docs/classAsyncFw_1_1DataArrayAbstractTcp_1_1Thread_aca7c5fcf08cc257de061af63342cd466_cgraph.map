@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Configures timeouts, buffer sizes, and signal bounds for a new socket context." alt="" coords="5,223,198,265"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1FunctionConnector.html#ae1f65144956b3b1247d58614e4080f63" title="Establishes a connection to a callable target." alt="" coords="268,5,462,48"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,221,132,185,161,141,199,96,244,58,256,53,252,57,247,62,203,100,166,144,136,188,116,223"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="278,72,452,115"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractThread.html#a3e0def4a4ea6fd76879abb698dbab020" title="Runs a function in a managed thread." alt="" coords="278,72,452,115"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="124,220,177,176,244,131,275,119,271,122,247,136,180,180,128,224"/>
 <area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="975,101,1148,144"/>
 <area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="138,220,188,195,245,175,306,163,386,153,581,137,787,128,961,124,956,126,787,133,582,143,387,158,307,168,246,180,190,200,141,224"/>

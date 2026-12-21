@@ -6,7 +6,7 @@
 <area shape="poly" id="edge40_Node000001_Node000035" title=" " alt="" coords="1230,681,1173,738,1095,804,1005,874,907,936,882,947,880,942,904,931,1002,870,1092,800,1169,734,1225,683"/>
 <area shape="rect" id="Node000036" href="$classAsyncFw_1_1Thread.html#afc5e422090767dd84020381fb9a4d490" title="Constructs a thread." alt="" coords="954,460,1126,487"/>
 <area shape="poly" id="edge38_Node000001_Node000036" title=" " alt="" coords="1219,618,1058,490,1059,484,1224,618"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1ThreadPool.html#a9919894e586310a7ea5b780845376e17" title="Asynchronously invokes a void function in the target thread, and executes a result callback in the ca..." alt="" coords="485,132,635,175"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1ThreadPool.html#a040e70fddeb8daebf1bbdabca14364ea" title="Asynchronously invokes a void function in the target thread, and executes a result callback in the ca..." alt="" coords="485,132,635,175"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1018,614,972,549,941,514,904,485,877,472,851,466,801,466,777,467,753,463,729,453,705,434,684,403,675,372,675,341,679,310,684,280,684,249,677,219,657,188,636,172,635,166,661,185,682,217,690,249,689,280,685,311,681,341,681,371,689,401,709,430,732,449,755,458,778,461,801,461,851,461,879,467,907,480,944,510,976,545,1023,615"/>
 <area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractThread_1_1Waiter.html#af91079f02392dbcccd1ef5f99acb53f7" title="Signals task completion and initiates a safe exit sequence from the sub&#45;loop." alt="" coords="720,628,893,671"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="936,650,894,652,893,647,941,649"/>
@@ -16,7 +16,7 @@
 <area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="946,676,881,698,880,693,951,674"/>
 <area shape="rect" id="Node000016" href="$classAsyncFw_1_1FileSystemWatcher.html#acd061a60fbaea1bb3c7d020e0da99039" title="Constructs a FileSystemWatcher and optionally starts monitoring given paths." alt="" coords="707,761,906,804"/>
 <area shape="poly" id="edge15_Node000002_Node000016" title=" " alt="" coords="1006,679,960,718,907,752,881,763,880,758,904,747,957,714,1001,682"/>
-<area shape="rect" id="Node000018" href="$classAsyncFw_1_1AbstractThread.html#af1382b21117f049a9ab7063017d7fae6" title="Runs a function in a managed thread." alt="" coords="720,495,893,537"/>
+<area shape="rect" id="Node000018" href="$classAsyncFw_1_1AbstractThread.html#a3e0def4a4ea6fd76879abb698dbab020" title="Runs a function in a managed thread." alt="" coords="720,495,893,537"/>
 <area shape="poly" id="edge17_Node000002_Node000018" title=" " alt="" coords="1001,618,957,585,904,552,881,541,880,535,907,547,960,580,1006,618"/>
 <area shape="rect" id="Node000030" href="$classAsyncFw_1_1MulticastDns.html#ab9bfb41e98cd4ecf1cc63f8acd023afd" title="Initializes the mDNS node with a specific target service type (e.g., &quot;_http._tcp&quot;)." alt="" coords="726,828,887,871"/>
 <area shape="poly" id="edge32_Node000002_Node000030" title=" " alt="" coords="1022,682,975,752,943,788,907,818,887,830,885,825,904,814,940,784,971,749,1017,685"/>
@@ -48,7 +48,7 @@
 <area shape="rect" id="Node000017" href="$classAsyncFw_1_1FileSystemWatcher.html#a16b4210d215a3b340c98f650d2071114" title="Retrieves the global instance pointer of the active FileSystemWatcher." alt="" coords="461,940,659,983"/>
 <area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="713,812,709,818,698,831,691,845,686,872,681,901,673,916,661,930,645,942,643,937,658,926,669,913,675,899,681,872,686,843,693,828,705,814,708,815"/>
 <area shape="poly" id="edge20_Node000018_Node000003" title=" " alt="" coords="714,485,705,478,683,439,675,402,676,366,682,330,687,295,688,260,680,224,657,188,636,171,636,166,661,185,685,222,694,259,693,295,687,331,681,366,680,402,688,437,709,474,719,486"/>
-<area shape="rect" id="Node000019" href="$classAsyncFw_1_1ThreadPool.html#a0a35c4070964e69b187842b69b04d325" title="Asynchronously invokes a function in the given thread&#39;s event loop." alt="" coords="485,465,635,508"/>
+<area shape="rect" id="Node000019" href="$classAsyncFw_1_1ThreadPool.html#a095ea6287a7944a4b05870ffea9349e8" title="Asynchronously invokes a function in the given thread&#39;s event loop." alt="" coords="485,465,635,508"/>
 <area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="702,505,636,498,635,493,707,503"/>
 <area shape="rect" id="Node000021" href="$classAsyncFw_1_1DataArrayTcpClient.html#a9e4fb42a4804ad479c78123fb4a7a1f0" title="Initiates a connection using a pre&#45;configured socket&#39;s internal host settings." alt="" coords="216,569,413,612"/>
 <area shape="poly" id="edge21_Node000018_Node000021" title=" " alt="" coords="702,533,414,578,413,573,706,530"/>
@@ -64,11 +64,11 @@
 <area shape="poly" id="edge28_Node000018_Node000026" title=" " alt="" coords="715,486,705,478,687,448,679,419,679,391,682,364,684,336,683,310,676,283,657,255,646,244,646,239,661,252,680,280,689,309,690,337,687,364,684,391,685,419,692,446,709,474,720,486"/>
 <area shape="rect" id="Node000027" href="$classAsyncFw_1_1DataArrayAbstractTcp_1_1Thread.html#aca7c5fcf08cc257de061af63342cd466" title="Configures timeouts, buffer sizes, and signal bounds for a new socket context." alt="" coords="464,265,656,308"/>
 <area shape="poly" id="edge29_Node000018_Node000027" title=" " alt="" coords="716,486,705,478,691,457,684,437,681,398,679,359,672,341,657,322,645,311,645,306,661,318,676,338,684,358,687,397,689,436,696,455,709,474,721,486"/>
-<area shape="rect" id="Node000028" href="$classAsyncFw_1_1ThreadPool.html#add8ee85dd7581acb117a805ff5a8c18a" title="Synchronously invokes a function in the given thread&#39;s event loop (blocks the caller)." alt="" coords="485,332,635,375"/>
+<area shape="rect" id="Node000028" href="$classAsyncFw_1_1ThreadPool.html#aa0ce3b893c647f007858e43a7b6182b1" title="Synchronously invokes a function in the given thread&#39;s event loop (blocks the caller)." alt="" coords="485,332,635,375"/>
 <area shape="poly" id="edge30_Node000018_Node000028" title=" " alt="" coords="718,486,705,478,688,455,681,432,674,410,658,389,636,374,636,369,661,385,679,407,686,430,693,452,709,474,724,486"/>
 <area shape="rect" id="Node000029" href="$classAsyncFw_1_1DataArraySocket.html#a0e2b04ec565fdc9bdac3f1c12967c326" title="Asynchronously transmits a data array through the socket." alt="" coords="468,399,652,441"/>
 <area shape="poly" id="edge31_Node000018_Node000029" title=" " alt="" coords="733,489,706,478,658,456,630,445,629,439,660,451,708,474,739,488"/>
-<area shape="rect" id="Node000020" href="$classAsyncFw_1_1ThreadPool.html#a5af6a927b72eec19abb94ee2477d00b5" title="Asynchronously invokes a function in the global pool, returning the result to a callback in the calle..." alt="" coords="239,465,390,508"/>
+<area shape="rect" id="Node000020" href="$classAsyncFw_1_1ThreadPool.html#ae128f7fa868082f8ab7a1ed97db376ab" title="Asynchronously invokes a function in the global pool, returning the result to a callback in the calle..." alt="" coords="239,465,390,508"/>
 <area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="467,488,391,489,389,484,472,485"/>
 <area shape="poly" id="edge23_Node000022_Node000021" title=" " alt="" coords="444,612,414,608,413,603,449,610"/>
 <area shape="poly" id="edge24_Node000022_Node000022" title=" " alt="" coords="599,591,585,588,560,585,537,587,523,592,517,598,519,607,514,605,512,597,520,588,536,582,560,580,586,582,604,591"/>

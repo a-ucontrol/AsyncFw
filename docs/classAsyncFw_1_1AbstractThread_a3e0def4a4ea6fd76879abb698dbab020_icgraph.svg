@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1ThreadPool.html#a0a35c4070964e69b187842b69b04d325" target="_top" xlink:title="Asynchronously invokes a function in the given thread&#39;s event loop.">
+<g id="a_Node000002"><a xlink:href="classAsyncFw_1_1ThreadPool.html#a095ea6287a7944a4b05870ffea9349e8" target="_top" xlink:title="Asynchronously invokes a function in the given thread&#39;s event loop.">
 <polygon fill="white" stroke="#666666" points="314.38,-538 201.62,-538 201.62,-506 314.38,-506 314.38,-538"/>
 <text xml:space="preserve" text-anchor="start" x="209.62" y="-524.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::ThreadPool</text>
 <text xml:space="preserve" text-anchor="middle" x="258" y="-512.5" font-family="Helvetica,sans-Serif" font-size="10.00">::async</text>
@@ -40,7 +40,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1ThreadPool.html#a9919894e586310a7ea5b780845376e17" target="_top" xlink:title="Asynchronously invokes a void function in the target thread, and executes a result callback in the ca...">
+<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1ThreadPool.html#a040e70fddeb8daebf1bbdabca14364ea" target="_top" xlink:title="Asynchronously invokes a void function in the target thread, and executes a result callback in the ca...">
 <polygon fill="white" stroke="#666666" points="314.38,-488 201.62,-488 201.62,-456 314.38,-456 314.38,-488"/>
 <text xml:space="preserve" text-anchor="start" x="209.62" y="-474.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::ThreadPool</text>
 <text xml:space="preserve" text-anchor="middle" x="258" y="-462.5" font-family="Helvetica,sans-Serif" font-size="10.00">::async</text>
@@ -192,7 +192,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classAsyncFw_1_1ThreadPool.html#add8ee85dd7581acb117a805ff5a8c18a" target="_top" xlink:title="Synchronously invokes a function in the given thread&#39;s event loop (blocks the caller).">
+<g id="a_Node000012"><a xlink:href="classAsyncFw_1_1ThreadPool.html#aa0ce3b893c647f007858e43a7b6182b1" target="_top" xlink:title="Synchronously invokes a function in the given thread&#39;s event loop (blocks the caller).">
 <polygon fill="white" stroke="#666666" points="314.38,-82 201.62,-82 201.62,-50 314.38,-50 314.38,-82"/>
 <text xml:space="preserve" text-anchor="start" x="209.62" y="-68.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::ThreadPool</text>
 <text xml:space="preserve" text-anchor="middle" x="258" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00">::sync</text>
@@ -230,7 +230,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1ThreadPool.html#a5af6a927b72eec19abb94ee2477d00b5" target="_top" xlink:title="Asynchronously invokes a function in the global pool, returning the result to a callback in the calle...">
+<g id="a_Node000003"><a xlink:href="classAsyncFw_1_1ThreadPool.html#ae128f7fa868082f8ab7a1ed97db376ab" target="_top" xlink:title="Asynchronously invokes a function in the global pool, returning the result to a callback in the calle...">
 <polygon fill="white" stroke="#666666" points="130.38,-538 17.62,-538 17.62,-506 130.38,-506 130.38,-538"/>
 <text xml:space="preserve" text-anchor="start" x="25.62" y="-524.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::ThreadPool</text>
 <text xml:space="preserve" text-anchor="middle" x="74" y="-512.5" font-family="Helvetica,sans-Serif" font-size="10.00">::async</text>
