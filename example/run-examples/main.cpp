@@ -99,19 +99,7 @@ void run_examples(bool _socket) {
   process.start(app);
   process.wait();
 
-#if defined __linux__ || defined USE_QAPPLICATION
-  app = EXAMPLES_PATH "FileSystemWatcherExample";
-  logInfo() << "Start:" << app;
-  process.start(app);
-  process.wait();
-#endif
-
-#ifndef MSAN
   app = EXAMPLES_PATH "LogExample";
-  logInfo() << "Start:" << app;
-  process.start(app);
-  process.wait();
-  app = EXAMPLES_PATH "DataArrayTcp";
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
@@ -119,7 +107,12 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
+
   app = EXAMPLES_PATH "CryptorExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
+  app = EXAMPLES_PATH "DataArrayTcp";
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
@@ -142,6 +135,12 @@ void run_examples(bool _socket) {
     process.start(app);
     process.wait();
   }
+
+#if defined __linux__ || defined USE_QAPPLICATION
+  app = EXAMPLES_PATH "FileSystemWatcherExample";
+  logInfo() << "Start:" << app;
+  process.start(app);
+  process.wait();
 #endif
 
 #ifdef ENABLE_TESTS
@@ -149,7 +148,6 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
-  #ifndef MSAN
   app = TESTS_PATH "tests-core2";
   logInfo() << "Start:" << app;
   process.start(app);
@@ -166,7 +164,6 @@ void run_examples(bool _socket) {
   logInfo() << "Start:" << app;
   process.start(app);
   process.wait();
-  #endif
 #endif
 
   if (!ok) {
