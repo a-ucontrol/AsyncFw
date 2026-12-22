@@ -1064,6 +1064,59 @@ void test_tst_concurrent_emit_and_connect_stress() {
   EXPECT(meter.liveDelta() == 0);
 }
 
+// Regression guard for Tuple ref-counting in FunctionConnector::operator():
+// The emitter loop MUST hold its own reference to Tuple (ref initialized to 1
+// and released after the loop). If ref starts at 0 and the emitter does not
+// hold a reference, a fast Queued worker can finish and delete Tuple while
+// operator() is still iterating over subsequent Queued/Sync slots -> UAF.
+void test_tst_queued_tuple_lifetime_race() {
+  constexpr int kIterations = 300;
+  TSTMeter meter;
+  {
+    Thread w1("tuple-race-w1");
+    Thread w2("tuple-race-w2");
+    w1.start();
+    w2.start();
+
+    FunctionConnector<TST> fc;
+    std::atomic<int> hits {0};
+    std::atomic<int> badValues {0};
+
+    w1.invoke([&]() {
+      fc.connect<Conn::Queued>([&](TST t) {
+        if (t.val != 42) ++badValues;
+        hits.fetch_add(1, std::memory_order_relaxed);
+      });
+    }, true);
+
+    // Direct slot in the middle widens the window for w1 to finish and destroy
+    // its QueuedTask before operator() reaches w2's QueuedTask.
+    fc.connect<Conn::Direct>([&](TST t) {
+      if (t.val != 42) ++badValues;
+      std::this_thread::yield();
+    });
+
+    w2.invoke([&]() {
+      fc.connect<Conn::Queued>([&](TST t) {
+        if (t.val != 42) ++badValues;
+        hits.fetch_add(1, std::memory_order_relaxed);
+      });
+    }, true);
+
+    for (int i = 0; i < kIterations; ++i) {
+      TST arg {42};
+      fc(arg);
+    }
+
+    EXPECT(wait_for([&] { return hits.load() == kIterations * 2; }, 5000));
+    w1.invoke([]() {}, true);
+    w2.invoke([]() {}, true);
+
+    EXPECT_MSG(badValues.load() == 0, "corrupted Tuple read in Queued slot: badValues=" + std::to_string(badValues.load()));
+  }
+  EXPECT(meter.liveDelta() == 0);
+}
+
 void test_policy_direct_only() {
   FunctionConnector<int>::Policy<AbstractFunctionConnector::DirectOnly> fc;
   auto caller_id = std::this_thread::get_id();
@@ -2246,6 +2299,7 @@ int main(int, char **) {
     // TST — Concurrency stress
     test_tst_concurrent_emit_direct_stress();
     test_tst_concurrent_emit_and_connect_stress();
+    test_tst_queued_tuple_lifetime_race();
 
     test_policy_direct_only();
     test_queued_cross_thread();

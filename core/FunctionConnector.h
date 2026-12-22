@@ -112,38 +112,15 @@ public:
     return *new Connection(m, o, list, type != static_cast<Connection::Type>(0x80) ? type : static_cast<Connection::Type>(connectionPolicy & ~0x10));
 #endif
   }
-#if 0
-  /*
-  This implementation: holds the mutex across all invokes and relies.
-  Deadlocks on reentrant emission from a slot and when a
-  connection is destroyed from own thread mid-emit.
-  */
-  void operator()(Args... args) const {
-    std::lock_guard<mutex_t> lock(list->mutex);
-    for (const AbstractFunctionConnector::Connection *c : *list) {
-      if (c->type_ == Connection::Direct || (c->type_ != Connection::Queued && AbstractThread::current() == c->thread_)) {
-        (static_cast<const Connection *>(c)->f_)->invoke(args...);
-        continue;
-      }
-      if (c->type_ != Connection::Sync) {
-        static_cast<const Connection *>(c)->f_->ref_++;
-        AbstractThread::AbstractTask *_t = new QueuedTask(static_cast<const Connection *>(c)->f_, args...);
-        if (!c->thread_->invokeTask(_t)) delete _t;
-      } else {
-        c->thread_->invoke([c, &args...]() { (static_cast<const Connection *>(c)->f_)->invoke(args...); }, true);
-      }
-    }
-  }
-#else
-  template <typename... UArgs>
-  requires(sizeof...(UArgs) == sizeof...(Args) && (std::convertible_to<UArgs, Args> && ...)) void operator()(UArgs &&...uargs) const {
+  template <typename... A>
+  void operator()(A &&...args) const {
     struct Invoke {
       AbstractThread *thread;
       AbstractFunction *f;
       AbstractFunctionConnector::Connection::Type t;
     };
     std::vector<Invoke> _il;
-    int queued = 0;
+    bool _q = false;
     {  //lock scope
       std::lock_guard<mutex_t> lock(list->mutex);
       if (list->empty()) return;
@@ -151,77 +128,61 @@ public:
       for (const AbstractFunctionConnector::Connection *c : *list) {
         static_cast<const Connection *>(c)->f_->ref_.fetch_add(1, std::memory_order_relaxed);
         AbstractFunctionConnector::Connection::Type t = static_cast<const Connection *>(c)->type_;
-        if (t == Connection::Queued || (t == Connection::Auto && AbstractThread::current() != static_cast<const Connection *>(c)->thread_)) ++queued;
+        if (!_q && (t == Connection::Queued || (t == Connection::Auto && AbstractThread::current() != static_cast<const Connection *>(c)->thread_))) _q = true;
         _il.push_back({static_cast<const Connection *>(c)->thread_, static_cast<const Connection *>(c)->f_, t});
       }
     }
-
-    if (!queued) {
-      if constexpr ((std::same_as<std::decay_t<UArgs>, std::decay_t<Args>> && ...)) {
+    if (!_q) {
+      if constexpr ((std::same_as<std::decay_t<A>, std::decay_t<Args>> && ...)) {
         for (const Invoke &i : _il) {
           if (i.t == Connection::Direct || (i.t != Connection::Queued && AbstractThread::current() == i.thread)) {
-            i.f->invoke(uargs...);
+            (*i.f)(args...);
           } else {
-            i.thread->invoke([_f = i.f, &uargs...]() { _f->invoke(uargs...); }, true);
+            i.thread->invoke([_f = i.f, &args...]() { (*_f)(args...); }, true);
           }
           if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
         }
         return;
       }
     }
-
-    Tuple *args = new Tuple(std::forward<UArgs>(uargs)...);
+    Tuple *_args = new Tuple(std::forward<A>(args)...);
     for (const Invoke &i : _il) {
       if (i.t == Connection::Direct || (i.t != Connection::Queued && AbstractThread::current() == i.thread)) {
-        std::apply([&](Args &...a) { i.f->invoke(a...); }, args->data);
+        std::apply(*i.f, _args->data);
         if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
         continue;
       }
       if (i.t != Connection::Sync) {
-        args->ref.fetch_add(1, std::memory_order_relaxed);
-        AbstractThread::AbstractTask *_t = new QueuedTask(i.f, args);
+        AbstractThread::AbstractTask *_t = new QueuedTask(i.f, _args);
         if (!i.thread->invokeTask(_t)) delete _t;
         continue;
       }
-      i.thread->invoke([_f = i.f, args]() { std::apply([&](Args &...a) { _f->invoke(a...); }, args->data); }, true);
+      i.thread->invoke([_f = i.f, _args]() { std::apply(*_f, _args->data); }, true);
       if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
     }
-    if (args->ref.fetch_sub(1, std::memory_order_acq_rel) == 1) delete args;
+    if (_args->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete _args;
   }
 
-#endif
 protected:
   struct AbstractFunction : Invocable<void(Args &...)>::Abstract {
-    /*
-    Invokes the target callable, guaranteeing COPY semantics for arguments.
-    This method is explicitly used during immediate signal dispatching (Direct/Sync) within the loop.
-    It passes arguments as plain lvalues, forcing the compiler to generate independent copies for each distinct receiver slot.
-    The default operator() cannot be used for this purpose because it uses std::forward, which casts lvalues to rvalues (triggering move semantics).
-    If operator() were called in a loop, the very first receiver would empty out (steal resources from) the arguments, leaving subsequent subscribers with moved-from, empty objects.
-    */
-    virtual void invoke(Args &...args) = 0;
     std::atomic_int ref_ {1};
   };
   struct Tuple {
-    template <typename... TArgs>
-    Tuple(TArgs &&...targs) : data(std::forward<TArgs>(targs)...) {}
+    template <typename... A>
+    Tuple(A &&...args) : data(std::forward<A>(args)...) {}
     std::tuple<std::decay_t<Args>...> data;
-    std::atomic_int ref {1};
+    std::atomic_int ref_ {1};
   };
   struct QueuedTask : public AbstractThread::AbstractTask {
   public:
-    QueuedTask(AbstractFunction *f, Tuple *args) : f_(f), args_(args) {}
+    QueuedTask(AbstractFunction *f, Tuple *t) : f_(f), t_(t) { t->ref_.fetch_add(1, std::memory_order_relaxed); }
     ~QueuedTask() {
       if (f_->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete f_;
-      if (args_->ref.fetch_sub(1, std::memory_order_acq_rel) == 1) delete args_;
+      if (t_->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete t_;
     }
-    void operator()() override {
-      //if (args_->ref.load(std::memory_order_acquire) == 1) std::apply(*f_, args_->data);
-      //else
-      std::apply([&](Args &...a) { f_->invoke(a...); }, args_->data);
-    }
+    void operator()() override { std::apply(*f_, t_->data); }
     AbstractFunction *f_;
-    Tuple *args_;
+    Tuple *t_;
   };
 
   class Connection : public AbstractFunctionConnector::Connection {
@@ -238,15 +199,13 @@ protected:
     struct Function final : AbstractFunction {
       template <typename T>
       Function(T &&f) : f_(std::forward<T>(f)) {}
-      void operator()(Args &...args) override { return f_(std::forward<Args>(args)...); }
-      void invoke(Args &...args) override { this->f_(args...); }
+      void operator()(Args &...args) override { this->f_(args...); }
       F f_;
     };
     template <typename M, typename O>
     struct MemberFunction final : AbstractFunction {
       MemberFunction(M m, O *o) : m_(m), o_(o) {}
-      void operator()(Args &...args) override { return (o_->*m_)(std::forward<Args>(args)...); }
-      void invoke(Args &...args) override { (this->o_->*this->m_)(args...); }
+      void operator()(Args &...args) override { (this->o_->*this->m_)(args...); }
       M m_;
       O *o_;
     };
