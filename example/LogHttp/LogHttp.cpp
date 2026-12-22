@@ -315,7 +315,7 @@ LogHttp::LogHttp(HttpServer *server, Log *log, const std::string &basePath) : pr
     if (history.empty()) return;
 
     uint64_t first = readLast - history.size() + 1;
-    private_.server->webSocketSend(socket, DataArray(batchToJson(private_.log, history, first, reset)), false);
+    private_.server->webSocketSend(socket, batchToJson(private_.log, history, first, reset), false);
   });
 
   private_.logGuard = private_.log->updated.connect<AbstractFunctionConnector::Connection::Queued>([this]() {
@@ -328,7 +328,7 @@ LogHttp::LogHttp(HttpServer *server, Log *log, const std::string &basePath) : pr
 
     uint64_t first = readLast - items.size() + 1;
     private_.sentIndex = readLast + 1;
-    private_.server->sendToWebSockets(LogWsClientTag {this}, DataArray(batchToJson(private_.log, items, first, false)), false);
+    private_.server->sendToWebSockets(LogWsClientTag {this}, batchToJson(private_.log, items, first, false), false);
   });
 }
 

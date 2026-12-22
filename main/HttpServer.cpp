@@ -383,11 +383,6 @@ HttpServer::HttpRule::~HttpRule() {
   if (exec) delete exec;
 }
 
-HttpServer::HttpRule::HttpRule(HttpRule &&r) noexcept : method(r.method) {
-  exec = r.exec;
-  r.exec = nullptr;
-}
-
 Instance<HttpServer> HttpServer::instance_;
 
 HttpServer::HttpServer(const std::string &httpPath) : private_(*new Private()) {
@@ -447,7 +442,7 @@ void HttpServer::disconnectFromHost(TcpSocket *socket) {
   socket->disconnect();
 }
 
-bool HttpServer::webSocketSend(const HttpSocket *socket, const DataArray &data, bool bin) { return const_cast<HttpSocket *>(socket)->webSocketSend(data, bin); }
+bool HttpServer::webSocketSend(const HttpSocket *socket, const DataArrayView &data, bool bin) { return const_cast<HttpSocket *>(socket)->webSocketSend(data, bin); }
 
 int HttpServer::sendToWebSockets(const std::string &data, bool bin) {
   AsyncFw::DataArray _f;

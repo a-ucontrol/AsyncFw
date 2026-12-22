@@ -103,11 +103,10 @@ private:
   public:
     const Request::Method method;
     ~HttpRule();
-    HttpRule(HttpRule &&) noexcept;
 
   private:
     template <typename T>
-    HttpRule(const Request::Method method, T &f) : method(method), exec(new Invocable<void(const Request &)>::Function(std::forward<T>(f))) {}
+    HttpRule(const Request::Method method, T &&f) : method(method), exec(new Invocable<void(const Request &)>::Function<std::decay_t<T>>(std::forward<T>(f))) {}
     HttpRule(HttpRule &) = delete;
     Invocable<void(const Request &)>::Abstract *exec = nullptr;
   };
@@ -121,11 +120,11 @@ public:
    @n Automatically generates a fallback handler for OPTIONS requests (CORS handling) unless it has already been explicitly declared for the target path. @tparam A Callable function wrapper type matching void(const Request&). @param url The endpoint URI pattern (e.g., "/api/v1/status"). @param method The target HTTP execution method. @param action The user function invoked when the endpoint is matched. @param data Optional context variable evaluated by the global peek filter. */
   template <typename A>
   void addRoute(const std::string &url, Request::Method method, A action, const std::any &data = {}) {
-    addRule(url, method, [this, action, data](const Request &request) {
+    addRule(url, method, [this, action = std::move(action), data](const Request &request) {
       if (!peek || (*peek)(request, data)) action(request);
     });
     if (findRule(url, Request::Method::Options) != rules.end()) return;
-    addRule(url, Request::Method::Options, [this, data](const Request &request) {
+    addRule(url, Request::Method::Options, [this](const Request &request) {
       if (cors_request_enabled) request.response()->setStatusCode(Response::StatusCode::Ok);
       else { request.response()->setStatusCode(Response::StatusCode::Forbidden); }
       request.response()->send();
@@ -171,7 +170,7 @@ public:
   /** @brief Forcefully terminates all active socket connections currently retained by the server. */
   void clearConnections();
   /** @brief Sends a WebSocket frame through the specified socket. @param socket Target HttpSocket with an active WebSocket connection. @param data Payload to send. @param bin If true, sends as binary; otherwise as text. @return True if the frame was queued successfully. */
-  bool webSocketSend(const HttpSocket *, const DataArray &, bool = false);
+  bool webSocketSend(const HttpSocket *, const DataArrayView &, bool = false);
   /** @brief Broadcasts a raw string text frame across all active WebSocket communication channels. */
   int sendToWebSockets(const std::string &, bool = false);
   /** @brief Disconnects a specific client socket and clears it from the internally managed pool. */
@@ -209,9 +208,9 @@ protected:
 
 private:
   template <typename T>
-  void addRule(const std::string &url, const Request::Method method, T exec) {
+  void addRule(const std::string &url, const Request::Method method, T &&exec) {
     if (findRule(url, method) != rules.end()) return;
-    HttpServer::rules.emplace(url, std::make_unique<HttpRule>(HttpServer::HttpRule(method, exec)));
+    HttpServer::rules.emplace(url, std::unique_ptr<HttpRule>(new HttpRule(method, std::forward<T>(exec))));
   }
   void received(TcpSocket *, const std::string_view &);
   RulesMap::iterator findRule(const std::string &, const Request::Method);

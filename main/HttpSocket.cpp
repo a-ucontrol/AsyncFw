@@ -870,9 +870,9 @@ void HttpSocket::setIdleTimeout(int timeout) { private_.idleTimeout = timeout; }
 
 void HttpSocket::setMaxReadSize(std::size_t size) { private_.maxReadSize = size; }
 
-int HttpSocket::makeWebSocketFrame(const DataArray &data, DataArray *out, bool bin, bool mask) {
+int HttpSocket::makeWebSocketFrame(const DataArrayView &data, DataArray *out, bool bin, bool mask) {
   auto op = bin ? Private::Opcode::Binary : Private::Opcode::Text;
-  return Private::makeFrame(op, data.data(), data.size(), out, mask);
+  return Private::makeFrame(op, reinterpret_cast<const uint8_t *>(data.data()), data.size(), out, mask);
 }
 
 bool HttpSocket::ws() const { return private_.wsMode_ == Private::WsMode::Server || private_.wsMode_ == Private::WsMode::Client; }
@@ -895,7 +895,7 @@ bool HttpSocket::switchingProtocols(const std::string_view &request) {
   return true;
 }
 
-bool HttpSocket::webSocketSend(const DataArray &data, bool bin) {
+bool HttpSocket::webSocketSend(const DataArrayView &data, bool bin) {
   if (!ws() || state_ != Active) return false;
   DataArray _out;
   if (HttpSocket::makeWebSocketFrame(data, &_out, bin, private_.wsMode_ == Private::WsMode::Client) <= 0) return false;

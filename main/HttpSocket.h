@@ -181,7 +181,7 @@ public:
   /** @brief Creates a new HttpSocket instance bound to the specified thread. @param _t Target execution thread. If nullptr, binds to the current thread. @return Pointer to the newly allocated HttpSocket instance. */
   static HttpSocket *create(AsyncFw::Thread *_t = nullptr);
   /** @brief Creates a WebSocket frame from a payload. @param data Source payload to wrap. @param out Destination buffer for the framed output. @param bin If true, creates a BINARY_FRAME, otherwise a TEXT_FRAME. @param mask If true, applies a random 4-byte mask to the payload (required for client-to-server frames per RFC 6455). @return The size of the constructed frame in bytes, or <= 0 on error. */
-  static int makeWebSocketFrame(const DataArray &, DataArray *, bool, bool = false);
+  static int makeWebSocketFrame(const DataArrayView &, DataArray *, bool, bool = false);
 
   /** @brief Handles socket state transitions and manages read timeout lifecycle. */
   void stateEvent() override;
@@ -225,7 +225,7 @@ public:
   /** @brief Returns true if a WebSocket protocol upgrade has been completed on this socket. */
   bool ws() const;
   /** @brief Formats and sends a WebSocket frame to this socket. @param data The payload to wrap in a WebSocket frame. @param bin If true, sends a binary frame; otherwise sends a text frame (default). @return True if the frame was successfully queued for writing. */
-  bool webSocketSend(const DataArray &, bool = false);
+  bool webSocketSend(const DataArrayView &, bool = false);
 
   /** @brief Emitted whenever the underlying socket connection state changes. */
   FunctionConnector<const AbstractSocket::State>::Protected<HttpSocket> stateChanged;
