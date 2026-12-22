@@ -668,6 +668,49 @@ void test_tst_queued_cross_thread_xvalue() {
   EXPECT(meter.liveDelta() == 0);
 }
 
+void test_tst_mixed_direct_queued_xvalue() {
+  TSTMeter meter;
+  {
+    Thread target("tst-mixed-xv");
+    target.start();
+
+    FunctionConnector<TST> fc;
+    int directVal = -1;
+    std::atomic<int> queuedVal {-1};
+    std::atomic<bool> done {false};
+
+    // 1. Direct slot registered first
+    fc.connect<Conn::Direct>([&](TST t) { directVal = t.val; });
+
+    // 2. Queued slot registered second
+    target.invoke([&]() {
+      fc.connect<Conn::Queued>([&](TST t) {
+        queuedVal = t.val;
+        done = true;
+      });
+    }, true);
+
+    // 3. Direct slot registered after Queued (must read from shared Tuple, not moved-from original)
+    int directAfterVal = -1;
+    fc.connect<Conn::Direct>([&](TST t) { directAfterVal = t.val; });
+
+    TST original {77};
+    int c0 = TST::copies_.load();
+    int m0 = TST::moves_.load();
+    fc(std::move(original));
+
+    EXPECT(wait_for([&] { return done.load(); }));
+    EXPECT(directVal == 77);
+    EXPECT(queuedVal.load() == 77);
+    EXPECT(directAfterVal == 77);
+    EXPECT(isMovedFrom(original));
+    // 1 move into shared Tuple + 3 value-param copies (2 Direct + 1 Queued)
+    EXPECT_MSG(TST::copies_.load() - c0 == 3, "copies delta=" + std::to_string(TST::copies_.load() - c0) + " (expected 3)");
+    EXPECT_MSG(TST::moves_.load() - m0 == 1, "moves delta=" + std::to_string(TST::moves_.load() - m0) + " (expected 1)");
+  }
+  EXPECT(meter.liveDelta() == 0);
+}
+
 // ---------------------------------------------------------------------------
 // TST — Sync path semantics
 // ---------------------------------------------------------------------------
@@ -2383,6 +2426,7 @@ int main(int, char **) {
     // TST — Queued path
     test_tst_queued_cross_thread_per_task_move();
     test_tst_queued_cross_thread_xvalue();
+    test_tst_mixed_direct_queued_xvalue();
 
     // TST — Sync path
     test_tst_sync_cross_thread_no_move();
