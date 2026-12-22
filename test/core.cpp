@@ -322,6 +322,111 @@ void test_auto_same_thread() {
   EXPECT(got == 11);
 }
 
+void test_braced_init_list_and_ref_emit() {
+  struct Pair {
+    int a;
+    std::string b;
+  };
+
+  // 1. Single argument by value: FunctionConnector<Pair>
+  {
+    FunctionConnector<Pair> fc;
+    int gotA = 0;
+    std::string gotB;
+    fc.connect<Conn::Direct>([&](const Pair &p) {
+      gotA = p.a;
+      gotB = p.b;
+    });
+
+    fc({42, "hello"});
+    EXPECT(gotA == 42);
+    EXPECT(gotB == "hello");
+  }
+
+  // 2. Const reference parameter: FunctionConnector<const Pair &> (ApplicationNotifier pattern)
+  {
+    FunctionConnector<const Pair &> fc;
+    int gotA = 0;
+    std::string gotB;
+    fc.connect<Conn::Direct>([&](const Pair &p) {
+      gotA = p.a;
+      gotB = p.b;
+    });
+
+    fc({7, "const-ref"});
+    EXPECT(gotA == 7);
+    EXPECT(gotB == "const-ref");
+  }
+
+  // 3. Multiple arguments: braced-init-list mixed with lvalue & Queued delivery
+  {
+    Thread target("braced-init-queued");
+    target.start();
+
+    FunctionConnector<Pair, int> fc;
+    std::atomic<int> sum {0};
+    std::atomic<bool> done {false};
+
+    target.invoke([&]() {
+      fc.connect<Conn::Queued>([&](Pair p, int extra) {
+        sum = p.a + static_cast<int>(p.b.size()) + extra;
+        done = true;
+      });
+    }, true);
+
+    int extraVal = 100;
+    fc({10, "abc"}, extraVal);
+
+    EXPECT(wait_for([&] { return done.load(); }));
+    EXPECT(sum.load() == 113);
+  }
+
+  // 4. Non-const lvalue reference parameter: FunctionConnector<int &>
+  {
+    FunctionConnector<int &> fc;
+    fc.connect<Conn::Direct>([](int &v) { v += 15; });
+
+    int value = 27;
+    fc(value);
+    EXPECT(value == 42);
+  }
+
+  // 5. Implicit type conversion on emit: const char* -> std::string / const std::string & (Direct & Queued)
+  {
+    FunctionConnector<std::string> fcDirect;
+    std::string directGot;
+    fcDirect.connect<Conn::Direct>([&](const std::string &s) { directGot = s; });
+
+    fcDirect("literal-direct");
+    EXPECT(directGot == "literal-direct");
+
+    FunctionConnector<const std::string &> fcConstRef;
+    std::string constRefGot;
+    fcConstRef.connect<Conn::Direct>([&](const std::string &s) { constRefGot = s; });
+
+    fcConstRef("literal-const-ref");
+    EXPECT(constRefGot == "literal-const-ref");
+
+    Thread target("implicit-conv-queued");
+    target.start();
+
+    FunctionConnector<std::string> fcQueued;
+    std::string queuedGot;
+    std::atomic<bool> done {false};
+
+    target.invoke([&]() {
+      fcQueued.connect<Conn::Queued>([&](std::string s) {
+        queuedGot = std::move(s);
+        done = true;
+      });
+    }, true);
+
+    fcQueued("literal-queued");
+    EXPECT(wait_for([&] { return done.load(); }));
+    EXPECT(queuedGot == "literal-queued");
+  }
+}
+
 // ---------------------------------------------------------------------------
 // TST — Direct path semantics
 // ---------------------------------------------------------------------------
@@ -2265,6 +2370,7 @@ int main(int, char **) {
     test_guard_move();
     test_guard_list();
     test_auto_same_thread();
+    test_braced_init_list_and_ref_emit();
 
     // TST — Direct path
     test_tst_direct_single_subscriber_no_move();

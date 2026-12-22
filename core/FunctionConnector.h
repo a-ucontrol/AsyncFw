@@ -114,54 +114,9 @@ public:
   }
   template <typename... A>
   void operator()(A &&...args) const {
-    struct Invoke {
-      AbstractThread *thread;
-      AbstractFunction *f;
-      AbstractFunctionConnector::Connection::Type t;
-    };
-    std::vector<Invoke> _il;
-    bool _q = false;
-    {  //lock scope
-      std::lock_guard<mutex_t> lock(list->mutex);
-      if (list->empty()) return;
-      _il.reserve(list->size());
-      for (const AbstractFunctionConnector::Connection *c : *list) {
-        static_cast<const Connection *>(c)->f_->ref_.fetch_add(1, std::memory_order_relaxed);
-        AbstractFunctionConnector::Connection::Type t = static_cast<const Connection *>(c)->type_;
-        if (!_q && (t == Connection::Queued || (t == Connection::Auto && AbstractThread::current() != static_cast<const Connection *>(c)->thread_))) _q = true;
-        _il.push_back({static_cast<const Connection *>(c)->thread_, static_cast<const Connection *>(c)->f_, t});
-      }
-    }
-    if (!_q) {
-      if constexpr ((std::same_as<std::decay_t<A>, std::decay_t<Args>> && ...)) {
-        for (const Invoke &i : _il) {
-          if (i.t == Connection::Direct || (i.t != Connection::Queued && AbstractThread::current() == i.thread)) {
-            (*i.f)(args...);
-          } else {
-            i.thread->invoke([_f = i.f, &args...]() { (*_f)(args...); }, true);
-          }
-          if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
-        }
-        return;
-      }
-    }
-    Tuple *_args = new Tuple(std::forward<A>(args)...);
-    for (const Invoke &i : _il) {
-      if (i.t == Connection::Direct || (i.t != Connection::Queued && AbstractThread::current() == i.thread)) {
-        std::apply(*i.f, _args->data);
-        if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
-        continue;
-      }
-      if (i.t != Connection::Sync) {
-        AbstractThread::AbstractTask *_t = new QueuedTask(i.f, _args);
-        if (!i.thread->invokeTask(_t)) delete _t;
-        continue;
-      }
-      i.thread->invoke([_f = i.f, _args]() { std::apply(*_f, _args->data); }, true);
-      if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
-    }
-    if (_args->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete _args;
+    send(std::forward<A>(args)...);
   }
+  void operator()(const Args &...args) const { send(static_cast<Args>(args)...); }
 
 protected:
   struct AbstractFunction : Invocable<void(Args &...)>::Abstract {
@@ -214,6 +169,58 @@ protected:
     }
     AbstractFunction *f_;
   };
+
+private:
+  template <typename... A>
+  void send(A &&...args) const {
+    struct Invoke {
+      AbstractThread *thread;
+      AbstractFunction *f;
+      AbstractFunctionConnector::Connection::Type t;
+    };
+    std::vector<Invoke> _il;
+    bool _q = false;
+    {  //lock scope
+      std::lock_guard<mutex_t> lock(list->mutex);
+      if (list->empty()) return;
+      _il.reserve(list->size());
+      for (const AbstractFunctionConnector::Connection *c : *list) {
+        static_cast<const Connection *>(c)->f_->ref_.fetch_add(1, std::memory_order_relaxed);
+        AbstractFunctionConnector::Connection::Type t = static_cast<const Connection *>(c)->type_;
+        if (!_q && (t == Connection::Queued || (t == Connection::Auto && AbstractThread::current() != static_cast<const Connection *>(c)->thread_))) _q = true;
+        _il.push_back({static_cast<const Connection *>(c)->thread_, static_cast<const Connection *>(c)->f_, t});
+      }
+    }
+    if (!_q) {
+      if constexpr ((std::same_as<std::decay_t<A>, std::decay_t<Args>> && ...)) {
+        for (const Invoke &i : _il) {
+          if (i.t == Connection::Direct || (i.t != Connection::Queued && AbstractThread::current() == i.thread)) {
+            (*i.f)(args...);
+          } else {
+            i.thread->invoke([_f = i.f, &args...]() { (*_f)(args...); }, true);
+          }
+          if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
+        }
+        return;
+      }
+    }
+    Tuple *_args = new Tuple(std::forward<A>(args)...);
+    for (const Invoke &i : _il) {
+      if (i.t == Connection::Direct || (i.t != Connection::Queued && AbstractThread::current() == i.thread)) {
+        std::apply(*i.f, _args->data);
+        if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
+        continue;
+      }
+      if (i.t != Connection::Sync) {
+        AbstractThread::AbstractTask *_t = new QueuedTask(i.f, _args);
+        if (!i.thread->invokeTask(_t)) delete _t;
+        continue;
+      }
+      i.thread->invoke([_f = i.f, _args]() { std::apply(*_f, _args->data); }, true);
+      if (i.f->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete i.f;
+    }
+    if (_args->ref_.fetch_sub(1, std::memory_order_acq_rel) == 1) delete _args;
+  }
 };
 // A protected connector where only a single designated sender can emit messages.
 template <AbstractFunctionConnector::ConnectionPolicy P, typename T, typename... Args>
