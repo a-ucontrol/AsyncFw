@@ -902,6 +902,72 @@ void test_tst_queued_lambda_capture_read_inside_subscriber() {
   EXPECT(meter.liveDelta() == 0);
 }
 
+void test_tst_direct_and_sync_lambda_capture_counts() {
+  TSTMeter meter;
+  {
+    Thread target("tst-cap-sync");
+    target.start();
+
+    FunctionConnector<int> fcDirect;
+    FunctionConnector<int> fcSync;
+
+    TST capLv {100};
+    auto lvalLambda = [capLv](int) { (void)capLv.val; };
+
+    // 1. Direct connect: lvalue lambda -> 1 copy, 0 moves; rvalue lambda -> 0 copies, 1 move
+    {
+      const int c0 = TST::copies_.load();
+      const int m0 = TST::moves_.load();
+      FunctionConnectionGuard g1 = fcDirect.connect<Conn::Direct>(lvalLambda);
+      EXPECT_MSG(TST::copies_.load() - c0 == 1, "Direct connect(lvalue) copies=" + std::to_string(TST::copies_.load() - c0) + " (expected 1)");
+      EXPECT_MSG(TST::moves_.load() - m0 == 0, "Direct connect(lvalue) moves=" + std::to_string(TST::moves_.load() - m0) + " (expected 0)");
+
+      const int c1 = TST::copies_.load();
+      const int m1 = TST::moves_.load();
+      FunctionConnectionGuard g2 = fcDirect.connect<Conn::Direct>([cap = TST {200}](int) { (void)cap.val; });
+      EXPECT_MSG(TST::copies_.load() - c1 == 0, "Direct connect(rvalue) copies=" + std::to_string(TST::copies_.load() - c1) + " (expected 0)");
+      EXPECT_MSG(TST::moves_.load() - m1 == 1, "Direct connect(rvalue) moves=" + std::to_string(TST::moves_.load() - m1) + " (expected 1)");
+
+      const int c2 = TST::copies_.load();
+      const int m2 = TST::moves_.load();
+      fcDirect(1);
+      EXPECT_MSG(TST::copies_.load() - c2 == 0, "Direct emit copies=" + std::to_string(TST::copies_.load() - c2) + " (expected 0)");
+      EXPECT_MSG(TST::moves_.load() - m2 == 0, "Direct emit moves=" + std::to_string(TST::moves_.load() - m2) + " (expected 0)");
+    }
+
+    // 2. Sync connect & emit: captures must not be copied/moved during emit
+    {
+      FunctionConnectionGuard g1;
+      FunctionConnectionGuard g2;
+      target.invoke([&]() {
+        const int c0 = TST::copies_.load();
+        const int m0 = TST::moves_.load();
+        g1 = fcSync.connect<Conn::Sync>(lvalLambda);
+        EXPECT_MSG(TST::copies_.load() - c0 == 1, "Sync connect(lvalue) copies=" + std::to_string(TST::copies_.load() - c0) + " (expected 1)");
+        EXPECT_MSG(TST::moves_.load() - m0 == 0, "Sync connect(lvalue) moves=" + std::to_string(TST::moves_.load() - m0) + " (expected 0)");
+
+        const int c1 = TST::copies_.load();
+        const int m1 = TST::moves_.load();
+        g2 = fcSync.connect<Conn::Sync>([cap = TST {300}](int) { (void)cap.val; });
+        EXPECT_MSG(TST::copies_.load() - c1 == 0, "Sync connect(rvalue) copies=" + std::to_string(TST::copies_.load() - c1) + " (expected 0)");
+        EXPECT_MSG(TST::moves_.load() - m1 == 1, "Sync connect(rvalue) moves=" + std::to_string(TST::moves_.load() - m1) + " (expected 1)");
+      }, true);
+
+      const int c2 = TST::copies_.load();
+      const int m2 = TST::moves_.load();
+      fcSync(1);
+      EXPECT_MSG(TST::copies_.load() - c2 == 0, "Sync emit copies=" + std::to_string(TST::copies_.load() - c2) + " (expected 0)");
+      EXPECT_MSG(TST::moves_.load() - m2 == 0, "Sync emit moves=" + std::to_string(TST::moves_.load() - m2) + " (expected 0)");
+
+      target.invoke([&]() {
+        g1 = {};
+        g2 = {};
+      }, true);
+    }
+  }
+  EXPECT(meter.liveDelta() == 0);
+}
+
 // ---------------------------------------------------------------------------
 // TST — Concurrency stress
 // ---------------------------------------------------------------------------
@@ -1406,6 +1472,13 @@ void test_thread_invoke_copy_move_counts() {
     worker.invoke([]() {}, true);
     EXPECT_MSG(TST::copies_.load() - c1 == 0, "invoke(rvalue) copies=" + std::to_string(TST::copies_.load() - c1) + " (expected 0)");
     EXPECT_MSG(TST::moves_.load() - m1 == 1, "invoke(rvalue) moves=" + std::to_string(TST::moves_.load() - m1) + " (expected 1)");
+
+    // Sync invoke(f, true): must perform 0 copies and 0 moves (invoked in-place on target thread)
+    const int c2 = TST::copies_.load();
+    const int m2 = TST::moves_.load();
+    worker.invoke(lvalLambda, true);
+    EXPECT_MSG(TST::copies_.load() - c2 == 0, "invoke(lvalue, sync=true) copies=" + std::to_string(TST::copies_.load() - c2) + " (expected 0)");
+    EXPECT_MSG(TST::moves_.load() - m2 == 0, "invoke(lvalue, sync=true) moves=" + std::to_string(TST::moves_.load() - m2) + " (expected 0)");
 
     worker.quit();
     worker.waitFinished();
@@ -2169,6 +2242,7 @@ int main(int, char **) {
 
     // TST — Lambda capture under Queued
     test_tst_queued_lambda_capture_read_inside_subscriber();
+    test_tst_direct_and_sync_lambda_capture_counts();
 
     // TST — Concurrency stress
     test_tst_concurrent_emit_direct_stress();

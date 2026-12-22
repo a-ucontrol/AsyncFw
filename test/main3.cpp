@@ -1181,6 +1181,109 @@ void test_deferred_and_threadpool_copy_move_counts() {
       EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "ThreadPool::async(f, r) copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
       EXPECT_MSG(RetProbe::moves.load() - m0 == 8, "ThreadPool::async(f, r) moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 8)");
     }
+
+    // 4. ThreadPool::async(f) single-argument overloads (lvalue & rvalue lambda captures)
+    {
+      AbstractThread *caller = AbstractThread::current();
+      AbstractThread::Waiter waiter;
+      RetProbe cap {70};
+      auto lvalTask = [cap, caller, &waiter]() {
+        EXPECT(cap.val == 70);
+        caller->invoke([&waiter]() { waiter.complete(); });
+      };
+
+      const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
+      ThreadPool::async(lvalTask);
+      waiter.wait();
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 1, "ThreadPool::async(lvalue) copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 1)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 0, "ThreadPool::async(lvalue) moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 0)");
+      EXPECT(cap.val == 70);
+
+      AbstractThread::Waiter waiter2;
+      const int c1 = RetProbe::copies.load();
+      const int m1 = RetProbe::moves.load();
+      ThreadPool::async([cap = RetProbe {80}, caller, &waiter2]() {
+        EXPECT(cap.val == 80);
+        caller->invoke([&waiter2]() { waiter2.complete(); });
+      });
+      waiter2.wait();
+      EXPECT_MSG(RetProbe::copies.load() - c1 == 0, "ThreadPool::async(rvalue) copies=" + std::to_string(RetProbe::copies.load() - c1) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m1 == 1, "ThreadPool::async(rvalue) moves=" + std::to_string(RetProbe::moves.load() - m1) + " (expected 1)");
+    }
+
+    // 5. ThreadPool::async(f, r) with lvalue lambdas & void return
+    {
+      AbstractThread::Waiter waiter;
+      RetProbe capF {90};
+      RetProbe capR {95};
+      auto lvalF = [capF]() { EXPECT(capF.val == 90); };
+      auto lvalR = [capR, &waiter]() {
+        EXPECT(capR.val == 95);
+        waiter.complete();
+      };
+
+      const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
+      ThreadPool::async(lvalF, lvalR);
+      waiter.wait();
+      // 2 copies (lvalF + lvalR into outer lambda) + 4 moves (outer lambda -> Function, result -> inner lambda -> Function)
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 2, "ThreadPool::async(lvalF, lvalR) copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 2)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 4, "ThreadPool::async(lvalF, lvalR) moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 4)");
+      EXPECT(capF.val == 90 && capR.val == 95);
+    }
+
+    // 6. coInvoke with prvalue argument & lvalue/rvalue lambda captures
+    {
+      auto coro = []() -> CoroutineTask<> {
+        // 6a. Prvalue argument: 0 copies, 1 move (directly into callable value-param)
+        const int c0 = RetProbe::copies.load();
+        const int m0 = RetProbe::moves.load();
+        int v = co_await coInvoke([](RetProbe p) { return p.val; }, RetProbe {110});
+        EXPECT(v == 110);
+        EXPECT_MSG(RetProbe::copies.load() - c0 == 0, "coInvoke(prvalue arg) copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 0)");
+        EXPECT_MSG(RetProbe::moves.load() - m0 == 1, "coInvoke(prvalue arg) moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 1)");
+
+        // 6b. Lvalue lambda capture: 0 copies, 0 moves (CoroutineInvokeAwait stores F = Lambda& reference across co_await)
+        RetProbe cap {120};
+        auto lvalFn = [cap]() { return cap.val; };
+        const int c1 = RetProbe::copies.load();
+        const int m1 = RetProbe::moves.load();
+        int v1 = co_await coInvoke(lvalFn);
+        EXPECT(v1 == 120);
+        EXPECT_MSG(RetProbe::copies.load() - c1 == 0, "coInvoke(lval lambda) copies=" + std::to_string(RetProbe::copies.load() - c1) + " (expected 0)");
+        EXPECT_MSG(RetProbe::moves.load() - m1 == 0, "coInvoke(lval lambda) moves=" + std::to_string(RetProbe::moves.load() - m1) + " (expected 0)");
+
+        // 6c. Rvalue lambda capture: 0 copies, 1 move
+        const int c2 = RetProbe::copies.load();
+        const int m2 = RetProbe::moves.load();
+        int v2 = co_await coInvoke([cap = RetProbe {130}]() { return cap.val; });
+        EXPECT(v2 == 130);
+        EXPECT_MSG(RetProbe::copies.load() - c2 == 0, "coInvoke(rval lambda) copies=" + std::to_string(RetProbe::copies.load() - c2) + " (expected 0)");
+        EXPECT_MSG(RetProbe::moves.load() - m2 == 1, "coInvoke(rval lambda) moves=" + std::to_string(RetProbe::moves.load() - m2) + " (expected 1)");
+      };
+      coro().wait();
+    }
+
+    // 7. CoroutineTask<>::deferred with lvalue & rvalue lambda captures (no args)
+    {
+      RetProbe cap {140};
+      auto lvalCoro = [cap]() -> CoroutineTask<int> { co_return cap.val; };
+
+      const int c0 = RetProbe::copies.load();
+      const int m0 = RetProbe::moves.load();
+      auto d1 = CoroutineTask<>::deferred(lvalCoro);
+      EXPECT_MSG(RetProbe::copies.load() - c0 == 1, "deferred(lval lambda) copies=" + std::to_string(RetProbe::copies.load() - c0) + " (expected 1)");
+      EXPECT_MSG(RetProbe::moves.load() - m0 == 0, "deferred(lval lambda) moves=" + std::to_string(RetProbe::moves.load() - m0) + " (expected 0)");
+      EXPECT(d1.wait() == 140);
+
+      const int c1 = RetProbe::copies.load();
+      const int m1 = RetProbe::moves.load();
+      auto d2 = CoroutineTask<>::deferred([cap = RetProbe {150}]() -> CoroutineTask<int> { co_return cap.val; });
+      EXPECT_MSG(RetProbe::copies.load() - c1 == 0, "deferred(rval lambda) copies=" + std::to_string(RetProbe::copies.load() - c1) + " (expected 0)");
+      EXPECT_MSG(RetProbe::moves.load() - m1 == 1, "deferred(rval lambda) moves=" + std::to_string(RetProbe::moves.load() - m1) + " (expected 1)");
+      EXPECT(d2.wait() == 150);
+    }
   }, true);
 
   driver.quit();
