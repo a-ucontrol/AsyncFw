@@ -425,6 +425,26 @@ void test_braced_init_list_and_ref_emit() {
     EXPECT(wait_for([&] { return done.load(); }));
     EXPECT(queuedGot == "literal-queued");
   }
+
+  // 6. SFINAE / requires check with generic dispatch
+  {
+    FunctionConnector<int> fc;
+    int got = 0;
+    fc.connect<Conn::Direct>([&](int v) { got = v; });
+
+    auto tryEmit = [](auto &connector, auto &&val) -> bool {
+      if constexpr (requires { connector(std::forward<decltype(val)>(val)); }) {
+        connector(std::forward<decltype(val)>(val));
+        return true;
+      } else {
+        return false;
+      }
+    };
+
+    EXPECT(tryEmit(fc, 42));
+    EXPECT(got == 42);
+    EXPECT(!tryEmit(fc, std::string("incompatible")));
+  }
 }
 
 // ---------------------------------------------------------------------------

@@ -113,8 +113,11 @@ public:
 #endif
   }
   template <typename... A>
-  requires(sizeof...(A) == sizeof...(Args)) void operator()(A &&...args) const {
-    send(adapt<Args>(std::forward<A>(args))...);
+  requires(std::constructible_from<Args, A> && ...) void operator()(A &&...args) const {
+    send([]<typename T>(T &&a) -> decltype(auto) {
+      if constexpr (std::convertible_to<T &, Args &>) return std::forward<T>(a);
+      else return static_cast<std::decay_t<Args>>(std::forward<T>(a));
+    }(std::forward<A>(args))...);
   }
   void operator()(const Args &...args) const { send(static_cast<Args>(args)...); }
 
@@ -171,20 +174,6 @@ protected:
   };
 
 private:
-  /*
-  Adapts an emitted argument A to match AbstractFunction's expected parameter type T&
-  without unnecessary copies or heap Tuple allocations on the fast path (!queued):
-  - If T& can bind directly to A& (exact type match or compatible qualifiers), forwards A
-    with its original value category (zero copies/moves).
-  - Otherwise (implicit conversions like const char* -> std::string, or const-qualified
-    arguments bound to non-const value slot parameters), materializes a temporary prvalue
-    of type std::decay_t<T> on the caller's stack for the duration of send().
-  */
-  template <typename T, typename A>
-  static decltype(auto) adapt(A &&a) {
-    if constexpr (std::is_constructible_v<T &, A &>) return std::forward<A>(a);
-    else return static_cast<std::decay_t<T>>(std::forward<A>(a));
-  }
   template <typename... A>
   void send(A &&...args) const {
     struct Invoke {
