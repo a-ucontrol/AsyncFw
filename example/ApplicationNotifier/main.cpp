@@ -24,12 +24,16 @@ int main(int, char **) {
     else if (_val.type == TestThreadFinished) { AsyncFw::MainThread::exit(); }
   });
 
-  _test.started.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({TestThreadStarted, 100}); });
-  _test.finished.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({TestThreadFinished, 200}); });
+  //_test.started.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({TestThreadStarted, 100}); });
+  //_test.finished.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({TestThreadFinished, 200}); });
+    _test.started.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify(AsyncFw::ApplicationNotifier::Value {TestThreadStarted, 100}); });
+    _test.finished.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify(AsyncFw::ApplicationNotifier::Value {TestThreadFinished, 200}); });
   _test.start();
 
-  AsyncFw::Thread::current()->started.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({MainThreadStarted}); });
-  AsyncFw::Thread::current()->finished.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({MainThreadFinished}); });
+  //AsyncFw::Thread::current()->started.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({MainThreadStarted}); });
+  //AsyncFw::Thread::current()->finished.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify({MainThreadFinished}); });
+    AsyncFw::Thread::current()->started.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify(AsyncFw::ApplicationNotifier::Value {MainThreadStarted}); });
+    AsyncFw::Thread::current()->finished.connect([]() { AsyncFw::ApplicationNotifier::instance()->notify(AsyncFw::ApplicationNotifier::Value {MainThreadFinished}); });
 
   lsNotice() << "Start Application";
   int ret = AsyncFw::MainThread::exec();

@@ -419,7 +419,7 @@ void test_tst_direct_exact_copy_count_lvalue() {
     int m0 = TST::moves_.load();
     fc(original);
     EXPECT(hits == 3);
-    EXPECT(TST::copies_.load() - c0 == 4);  // 1 (param) + 3 (subscribers)
+    EXPECT(TST::copies_.load() - c0 == 3);  // 3 (subscribers), 0 intermediate copy
     EXPECT(TST::moves_.load() - m0 == 0);
   }
   EXPECT(meter.liveDelta() == 0);
@@ -460,8 +460,8 @@ void test_tst_direct_exact_count_xvalue() {
     fc(std::move(original));  // xvalue → move-init into param
     EXPECT(hits == 1);
     EXPECT(TST::copies_.load() - c0 == 1);  // subscriber
-    EXPECT(TST::moves_.load() - m0 == 1);   // param init from xvalue
-    EXPECT(isMovedFrom(original));          // sender's object moved-from
+    EXPECT(TST::moves_.load() - m0 == 0);
+    EXPECT(!isMovedFrom(original));
   }
   EXPECT(meter.liveDelta() == 0);
 }
@@ -519,9 +519,9 @@ void test_tst_queued_cross_thread_per_task_move() {
     EXPECT(v2.load() == 7);
     EXPECT(!isMovedFrom(original));
     EXPECT(original.val == 7);
-    // lvalue emit: 1 param copy + 2 tuple copies + 2 subscriber moves.
-    EXPECT_MSG(TST::copies_.load() - c0 == 3, "copies delta=" + std::to_string(TST::copies_.load() - c0) + " (expected 3: 1 param + 2 tuple)");
-    EXPECT_MSG(TST::moves_.load() - m0 == 2, "moves delta=" + std::to_string(TST::moves_.load() - m0) + " (expected 2: per-task tuple→subscriber moves)");
+    // lvalue emit: 1 shared Tuple copy + 2 subscriber copies.
+    EXPECT_MSG(TST::copies_.load() - c0 == 3, "copies delta=" + std::to_string(TST::copies_.load() - c0) + " (expected 3: 1 shared tuple + 2 subscribers)");
+    EXPECT_MSG(TST::moves_.load() - m0 == 0, "moves delta=" + std::to_string(TST::moves_.load() - m0) + " (expected 0)");
   }
   EXPECT(meter.liveDelta() == 0);
 }
@@ -556,9 +556,9 @@ void test_tst_queued_cross_thread_xvalue() {
     EXPECT(v1.load() == 7);
     EXPECT(v2.load() == 7);
     EXPECT(isMovedFrom(original));
-    // xvalue emit: 1 param move + 2 tuple copies + 2 subscriber moves.
-    EXPECT_MSG(TST::copies_.load() - c0 == 2, "copies delta=" + std::to_string(TST::copies_.load() - c0) + " (expected 2: tuple only)");
-    EXPECT_MSG(TST::moves_.load() - m0 == 3, "moves delta=" + std::to_string(TST::moves_.load() - m0) + " (expected 3: 1 param + 2 per-task)");
+    // xvalue emit: 1 move into shared Tuple + 2 subscriber copies.
+    EXPECT_MSG(TST::copies_.load() - c0 == 2, "copies delta=" + std::to_string(TST::copies_.load() - c0) + " (expected 2: subscribers only)");
+    EXPECT_MSG(TST::moves_.load() - m0 == 1, "moves delta=" + std::to_string(TST::moves_.load() - m0) + " (expected 1: shared tuple init)");
   }
   EXPECT(meter.liveDelta() == 0);
 }
@@ -633,9 +633,9 @@ void test_tst_sync_cross_thread_xvalue() {
     EXPECT(hits.load() == 2);
     EXPECT(v1.load() == 7);
     EXPECT(v2.load() == 7);
-    EXPECT(isMovedFrom(original));
+    EXPECT(!isMovedFrom(original));
     // Only the param init from xvalue; invoke() is copy.
-    EXPECT(TST::moves_.load() - m0 == 1);
+    EXPECT(TST::moves_.load() - m0 == 0);
   }
   EXPECT(meter.liveDelta() == 0);
 }
@@ -885,10 +885,9 @@ void test_tst_queued_lambda_capture_read_inside_subscriber() {
 
     int c_emit = TST::copies_.load() - c_before_emit;
     int m_emit = TST::moves_.load() - m_before_emit;
-    // lvalue emit with 2 Queued subscribers:
-    //   1 param copy + 2 tuple copies + 2 apply→subscriber moves.
-    EXPECT_MSG(c_emit == 3, "c_emit=" + std::to_string(c_emit) + " m_emit=" + std::to_string(m_emit) + " (expected 3 copies / 2 moves)");
-    EXPECT_MSG(m_emit == 2, "m_emit=" + std::to_string(m_emit) + " (expected 2: per-task)");
+    // lvalue emit with 2 Queued subscribers: 1 shared Tuple copy + 2 subscriber copies.
+    EXPECT_MSG(c_emit == 3, "c_emit=" + std::to_string(c_emit) + " m_emit=" + std::to_string(m_emit) + " (expected 3 copies / 0 moves)");
+    EXPECT_MSG(m_emit == 0, "m_emit=" + std::to_string(m_emit) + " (expected 0)");
 
     EXPECT(captureBad.load() == 0);
     EXPECT(captureOk.load() == 2);
