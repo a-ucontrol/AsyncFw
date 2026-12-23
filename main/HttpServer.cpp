@@ -497,18 +497,24 @@ void HttpServer::close() {
 }
 
 bool HttpServer::execRule(const Request &req) {
-  RulesMap::iterator rule;
-  std::string path = req.path();
-  rule = findRule(path, req.method());
+  const std::string &path = req.path();
+  RulesMap::iterator rule = findRule(path, req.method());
   if (rule == rules.end()) {
-    for (size_t i = path.find_last_of('/'); i && i != std::string::npos;) {
-      int j = path.find_last_of('/', i - 1);
-      if ((rule = findRule(std::string(path).replace(j + 1, i - j - 1, "<arg>"), req.method())) != rules.end()) break;
-      if ((rule = findRule((path.substr(0, i) + "/<arg>"), req.method())) != rules.end()) break;
+    std::string candidate;
+    for (std::size_t i = path.find_last_of('/'); i && i != std::string::npos;) {
+      std::size_t j = path.find_last_of('/', i - 1);
+      candidate.assign(path, 0, j + 1);
+      candidate.append("<arg>");
+      candidate.append(path, i, std::string::npos);
+      if ((rule = findRule(candidate, req.method())) != rules.end()) break;
+
+      candidate.assign(path, 0, i);
+      candidate.append("/<arg>");
+      if ((rule = findRule(candidate, req.method())) != rules.end()) break;
       i = j;
     }
     if (rule == rules.end() && (rule = findRule("/<arg>", req.method())) == rules.end()) {
-      lsWarning() << "Rule not found:" << req.path() << "method:" << req.methodName();
+      lsWarning() << "Rule not found:" << path << "method:" << req.methodName();
       return false;
     }
   }
@@ -543,8 +549,8 @@ void HttpServer::received(TcpSocket *socket, const std::string_view &ba) {
   }
 }
 
-HttpServer::RulesMap::iterator HttpServer::findRule(const std::string &path, const Request::Method method) {
-  trace() << path + " " + std::to_string(static_cast<int>(method));
+HttpServer::RulesMap::iterator HttpServer::findRule(const std::string_view &path, const Request::Method method) {
+  trace() << path << std::to_string(static_cast<int>(method));
   std::pair<std::map<std::string, std::unique_ptr<HttpRule>>::iterator, std::map<std::string, std::unique_ptr<HttpRule>>::iterator> p = rules.equal_range(path);
   if ((p.first == rules.end() || p.first->first != path) && (p.second == rules.end() || p.second->first != path)) { return rules.end(); }
   for (std::map<std::string, std::unique_ptr<HttpRule>>::iterator &it = p.first; it != p.second; ++it) {
@@ -639,7 +645,7 @@ HttpServer::Request::Request(const std::string_view &str) : HttpSocket::Request(
 
 HttpServer::Request::~Request() { delete &private_; }
 
-std::string HttpServer::Request::path() const { return private_.uri.path; }
+const std::string &HttpServer::Request::path() const { return private_.uri.path; }
 
 std::string HttpServer::Request::queryItemValue(const std::string &name) const {
   auto it = private_.uri.query.find(name);

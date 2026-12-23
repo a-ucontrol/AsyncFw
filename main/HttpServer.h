@@ -76,7 +76,7 @@ public:
     virtual ~Request();
 
     /** @brief Returns the absolute path requested by the client (e.g., "/index.html"). */
-    std::string path() const;
+    const std::string &path() const;
     /** @brief Extracts a specific key's value from the URL query string. @param name Query parameter name. @return Parameter value or an empty string. */
     std::string queryItemValue(const std::string &) const;
     /** @brief Returns the client remote IP address. */
@@ -112,7 +112,7 @@ private:
   };
 
 public:
-  using RulesMap = std::multimap<std::string, std::unique_ptr<HttpRule>>;
+  using RulesMap = std::multimap<std::string, std::unique_ptr<HttpRule>, std::less<>>;
   /** @brief Constructs the HTTP server instance. @param httpPath Optional base path for serving static assets. */
   HttpServer(const std::string & = {});
   virtual ~HttpServer();
@@ -213,7 +213,7 @@ private:
     HttpServer::rules.emplace(url, std::unique_ptr<HttpRule>(new HttpRule(method, std::forward<T>(exec))));
   }
   void received(TcpSocket *, const std::string_view &);
-  RulesMap::iterator findRule(const std::string &, const Request::Method);
+  RulesMap::iterator findRule(const std::string_view &, const Request::Method);
   std::vector<TcpSocket *> sockets;
   bool cors_request_enabled = true;
   AsyncFw_INSTANCE<HttpServer> instance_;

@@ -2293,6 +2293,89 @@ void test_coroutine_cross_thread_finish_and_move() {
   EXPECT_MSG(sum.load() == expectedSum, "sum=" + std::to_string(sum.load()) + " (expected " + std::to_string(expectedSum) + ")");
 }
 
+// ============================================================================
+// 20. HttpServer::execRule routing (<arg> mid-path, trailing, fallback) & setPeek
+// ============================================================================
+void test_http_server_routing_and_peek() {
+  lsNotice() << "=== HttpServer::execRule routing & setPeek ===";
+
+  struct ProbeHttpServer : public HttpServer {
+    using HttpServer::execRule;
+    using HttpServer::HttpServer;
+  };
+
+  ProbeHttpServer server;
+  std::string matchedRoute;
+  std::string matchedPath;
+
+  // 1. Exact route
+  server.addRoute("/api/v1/status", HttpServer::Request::Method::Get, [&](const HttpServer::Request &req) {
+    matchedRoute = "exact";
+    matchedPath = req.path();
+  });
+
+  // 2. Trailing <arg>: /api/v1/users/<arg>
+  server.addRoute("/api/v1/users/<arg>", HttpServer::Request::Method::Get, [&](const HttpServer::Request &req) {
+    matchedRoute = "users-trailing";
+    matchedPath = req.path();
+  });
+
+  // 3. Mid-path <arg>: /api/v1/users/<arg>/profile
+  server.addRoute("/api/v1/users/<arg>/profile", HttpServer::Request::Method::Get, [&](const HttpServer::Request &req) {
+    matchedRoute = "users-mid";
+    matchedPath = req.path();
+  });
+
+  // 4. POST route only (to verify method mismatch returns false when no /<arg> POST fallback exists)
+  server.addRoute("/api/v1/submit", HttpServer::Request::Method::Post, [&](const HttpServer::Request &req) {
+    matchedRoute = "submit-post";
+    matchedPath = req.path();
+  });
+
+  // Verify setPeek with lvalue functor (0 moves, 1 copy)
+  int peekCalls = 0;
+  auto peekFn = [&peekCalls](const HttpServer::Request &req, std::any) -> bool {
+    ++peekCalls;
+    return req.headerItemValue("X-Block") != "1";
+  };
+  server.setPeek(peekFn);
+
+  auto dispatch = [&](const std::string &rawReq) -> bool {
+    matchedRoute.clear();
+    matchedPath.clear();
+    HttpServer::Request req(rawReq);
+    EXPECT(!req.fail());
+    return server.execRule(req);
+  };
+
+  // Exact match
+  EXPECT(dispatch("GET /api/v1/status HTTP/1.1\r\nHost: localhost\r\n\r\n"));
+  EXPECT_MSG(matchedRoute == "exact" && matchedPath == "/api/v1/status", "exact route failed: " + matchedRoute);
+
+  // Trailing <arg> match
+  EXPECT(dispatch("GET /api/v1/users/42 HTTP/1.1\r\nHost: localhost\r\n\r\n"));
+  EXPECT_MSG(matchedRoute == "users-trailing" && matchedPath == "/api/v1/users/42", "trailing <arg> failed: " + matchedRoute);
+
+  // Mid-path <arg> match
+  EXPECT(dispatch("GET /api/v1/users/42/profile HTTP/1.1\r\nHost: localhost\r\n\r\n"));
+  EXPECT_MSG(matchedRoute == "users-mid" && matchedPath == "/api/v1/users/42/profile", "mid-path <arg> failed: " + matchedRoute);
+
+  // Unmatched GET path (when httpPath is empty, default "/<arg>" GET rule exists and handles 400 BadRequest,
+  // whereas unmatched POST path has no "/<arg>" POST rule and must return false)
+  EXPECT(!dispatch("POST /api/v1/unknown/path HTTP/1.1\r\nHost: localhost\r\n\r\n"));
+  EXPECT(matchedRoute.empty());
+
+  // Method mismatch on existing path
+  EXPECT(!dispatch("DELETE /api/v1/submit HTTP/1.1\r\nHost: localhost\r\n\r\n"));
+  EXPECT(matchedRoute.empty());
+
+  // setPeek blocking request
+  const int callsBeforeBlock = peekCalls;
+  EXPECT(dispatch("GET /api/v1/status HTTP/1.1\r\nHost: localhost\r\nX-Block: 1\r\n\r\n"));
+  EXPECT_MSG(peekCalls == callsBeforeBlock + 1, "setPeek was not invoked");
+  EXPECT_MSG(matchedRoute.empty(), "route handler must not execute when setPeek returns false");
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -2318,6 +2401,7 @@ int main(int, char **) {
     test_http_pipelining_rejected();
     test_coroutine_move_and_deferred();
     test_coroutine_cross_thread_finish_and_move();
+    test_http_server_routing_and_peek();
     tstThread.quit();
   });
   tstThread.start();

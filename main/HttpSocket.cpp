@@ -405,7 +405,7 @@ std::string HttpSocket::Request::methodName() const {
   return {};
 }
 
-std::string HttpSocket::Request::uri() const { return private_.path; }
+const std::string &HttpSocket::Request::uri() const { return private_.path; }
 
 void HttpSocket::Request::send(HttpSocket *socket) {
   DataArray _da = methodName();

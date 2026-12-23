@@ -81,7 +81,7 @@ public:
     /** @brief Returns the string representation of the HTTP method (e.g., "GET", "POST"). */
     std::string methodName() const;
 
-    std::string uri() const;
+    const std::string &uri() const;
 
     void send(HttpSocket *);
 
@@ -201,10 +201,6 @@ public:
   /** @brief Schedules deferred asynchronous destruction of the socket on its owning thread. */
   void destroy() override;
 
-  /** @brief Returns a non-owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF). @return DataArrayView pointing to the raw HTTP headers. */
-  //DataArrayView header();
-  /** @brief Returns a non-owning view of the assembled HTTP message body. @return DataArrayView pointing to the payload bytes. */
-  //DataArrayView content();
   /** @brief Opens a local file and streams its contents asynchronously over the socket.
   @details Emits progress() updates as chunks are written and automatically disconnects if connectionClose is set or a read error occurs.
   @param fn Path to the regular file to transmit. */
