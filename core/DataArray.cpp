@@ -87,9 +87,11 @@ DataArray DataArray::uncompress(const DataArrayView &v) {
   return _u;
 }
 
-DataArray::DataArray(const std::string &string) : std::vector<uint8_t>(string.begin(), string.end()) {}
+DataArray::DataArray(const std::string &s) : DataArray(DataArrayView(s)) {}
 
-DataArray::DataArray(const char *string) : DataArray(std::string(string)) {}
+DataArray::DataArray(const char *s) : DataArray(DataArrayView(s)) {}
+
+DataArray::DataArray(const DataArrayView &v) : std::vector<uint8_t>(v.begin(), v.end()) {}
 
 DataArray::DataArray(const std::vector<char> &v) : std::vector<uint8_t>(v.begin(), v.end()) {}
 

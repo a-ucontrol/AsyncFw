@@ -17,6 +17,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 namespace AsyncFw {
 class Thread;
 class DataArray;
+class DataArrayView;
 class LogStream;
 
 /** @class AbstractSocket AbstractSocket.h <AsyncFw/AbstractSocket> @brief Abstract base class providing core network socket functionality and OS descriptor abstraction.
@@ -79,8 +80,8 @@ public:
   DataArray read(int = std::numeric_limits<int>::max());
   /** @brief Writes raw binary bytes out to the network socket layer. @param data Source raw memory buffer pointer containing data to transmit. @param size The number of bytes to transmit from the data buffer. @return Number of bytes successfully dispatched to the socket queue, or a negative value on error. */
   int write(const uint8_t *, int);
-  /** @brief Transmits a structural DataArray package out to the network layer. @param da Reference to the DataArray containing the payload to write. @return Number of bytes successfully dispatched to the socket queue, or a negative value on error. */
-  int write(const DataArray &);
+  /** @brief Transmits a structural DataArray package out to the network layer. @param da Reference to the DataArrayView containing the payload to write. @return Number of bytes successfully dispatched to the socket queue, or a negative value on error. */
+  int write(const DataArrayView &);
   /** @brief Fetches the most recent runtime error category flag assigned to this socket. @return An Error enum value. */
   Error error() const;
   /** @brief Returns a human-readable text string describing the last runtime socket error. @return The error message string. */

@@ -35,6 +35,8 @@ public:
   DataArray(const std::string &);
   /** @brief Constructs a byte array from a null-terminated C-style string. */
   DataArray(const char *);
+  /** @brief Constructs a byte array by copying raw bytes from a DataArrayView (including string literals, std::string, and std::string_view). */
+  DataArray(const DataArrayView &);
   /** @brief Constructs a byte array by copying raw values from a signed character vector. */
   DataArray(const std::vector<char> &);
   /** @brief Constructs a byte array by copying raw values from an unsigned character vector. */
@@ -58,9 +60,10 @@ public:
 @snippet DataArray/main.cpp snippet */
 class DataArrayView : public std::string_view {
 public:
+  using std::string_view::string_view;
   /** @brief Universal perfect-forwarding constructor proxying arguments directly to the underlying std::string_view. */
   template <typename... Args>
-  DataArrayView(Args... args) : std::string_view(args...) {}
+  requires(std::constructible_from<std::string_view, Args...>) DataArrayView(Args &&...args) : std::string_view(std::forward<Args>(args)...) {}
   /** @brief Constructs a data view pointing to an explicit raw memory address with a specific size. */
   DataArrayView(const uint8_t *, std::size_t);
   /** @brief Constructs a data view mapping the entire memory buffer of an existing DataArray. */

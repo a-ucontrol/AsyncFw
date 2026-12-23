@@ -442,7 +442,7 @@ int AbstractSocket::write(const uint8_t *data, int size) {
   return _r;
 }
 
-int AbstractSocket::write(const DataArray &da) { return write(da.data(), da.size()); }
+int AbstractSocket::write(const DataArrayView &da) { return write(reinterpret_cast<const uint8_t *>(da.data()), da.size()); }
 
 void AbstractSocket::close() {
   if (fd_ == -1) return;
