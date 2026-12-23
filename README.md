@@ -130,7 +130,7 @@ int heavyCalculation(int input) {
   return input * 42;
 }
 
-AsyncFw::CoroutineTask runApplicationLogic() {
+AsyncFw::CoroutineTask<> runApplicationLogic() {
   lsNotice() << "Starting application flow on Main thread...";
   int computationResult = co_await AsyncFw::coInvoke(heavyCalculation, 10);
   lsNotice() << "Computation returned:" << computationResult;
@@ -156,7 +156,7 @@ Waiting on a timer:
 #include <AsyncFw/Timer>
 #include <AsyncFw/LogStream>
 
-AsyncFw::CoroutineTask task(AsyncFw::Timer *timer) {
+AsyncFw::CoroutineTask<> task(AsyncFw::Timer *timer) {
   lsDebug() << "coro task" << std::chrono::system_clock::now();
   co_await timer->coTimeout(10);
   lsDebug() << "coro task" << std::chrono::system_clock::now();
