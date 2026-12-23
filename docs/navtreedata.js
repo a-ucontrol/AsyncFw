@@ -34,7 +34,10 @@ var NAVTREE =
       [ "6. Task Distribution: <span class=\"tt\">ThreadPool</span>", "index.html#autotoc_md8", null ],
       [ "7. Logging: <span class=\"tt\">LogStream</span>", "index.html#autotoc_md9", null ],
       [ "8. Application Master: <span class=\"tt\">MainThread</span>", "index.html#autotoc_md10", null ],
-      [ "9. mDNS / DNS-SD: <span class=\"tt\">MulticastDns</span>", "index.html#autotoc_md11", null ]
+      [ "9. mDNS / DNS-SD: <span class=\"tt\">MulticastDns</span>", "index.html#autotoc_md11", null ],
+      [ "10. HTTP &amp; WebSocket: <span class=\"tt\">HttpServer</span> and <span class=\"tt\">HttpSocket</span>", "index.html#autotoc_md12", null ],
+      [ "11. Multi-Threaded Framed TCP: <span class=\"tt\">DataArrayTcpServer</span> and <span class=\"tt\">DataArrayTcpClient</span>", "index.html#autotoc_md13", null ],
+      [ "12. Stale-While-Revalidate Cache: <span class=\"tt\">Cache&lt;T&gt;</span>", "index.html#autotoc_md14", null ]
     ] ],
     [ "Topics", "topics.html", "topics" ],
     [ "Classes", "annotated.html", [
@@ -62,7 +65,7 @@ var NAVTREEINDEX =
 "AbstractSocket_8h.html",
 "classAsyncFw_1_1AbstractTlsSocket.html#a46dbd8e4895445214a4f46ee46433d6c",
 "classAsyncFw_1_1Instance.html#a6f25472f8b38f5cd6fa3d681919bf50a",
-"index.html#autotoc_md7"
+"index.html#autotoc_md4"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

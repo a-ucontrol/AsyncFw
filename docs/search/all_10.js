@@ -11,8 +11,10 @@ var searchData=
   ['hostport_8',['hostPort',['../classAsyncFw_1_1DataArraySocket.html#ac6538838fecb36204afd45f47b53a657',1,'AsyncFw::DataArraySocket']]],
   ['hostremoved_9',['hostRemoved',['../classAsyncFw_1_1MulticastDns.html#a86f3cda5153f7230800f7022510bc6e8',1,'AsyncFw::MulticastDns']]],
   ['hosts_10',['hosts',['../classAsyncFw_1_1MulticastDns.html#a1aae9d9612ba077da938bb80a8c3330d',1,'AsyncFw::MulticastDns']]],
-  ['httpserver_11',['HttpServer',['../classAsyncFw_1_1HttpServer.html',1,'AsyncFw::HttpServer'],['../classAsyncFw_1_1HttpServer.html#a522928fa8bf3b13b706ac997d4f100dd',1,'AsyncFw::HttpServer::HttpServer()']]],
-  ['httpserver_2eh_12',['HttpServer.h',['../HttpServer_8h.html',1,'']]],
-  ['httpsocket_13',['HttpSocket',['../classAsyncFw_1_1HttpSocket.html',1,'AsyncFw']]],
-  ['httpsocket_2eh_14',['HttpSocket.h',['../HttpSocket_8h.html',1,'']]]
+  ['http_20websocket_3a_20httpserver_20and_20httpsocket_11',['10. HTTP &amp;amp; WebSocket: &lt;span class=&quot;tt&quot;&gt;HttpServer&lt;/span&gt; and &lt;span class=&quot;tt&quot;&gt;HttpSocket&lt;/span&gt;',['../index.html#autotoc_md12',1,'']]],
+  ['httpserver_12',['HttpServer',['../classAsyncFw_1_1HttpServer.html',1,'AsyncFw::HttpServer'],['../classAsyncFw_1_1HttpServer.html#a522928fa8bf3b13b706ac997d4f100dd',1,'AsyncFw::HttpServer::HttpServer()']]],
+  ['httpserver_20and_20httpsocket_13',['10. HTTP &amp;amp; WebSocket: &lt;span class=&quot;tt&quot;&gt;HttpServer&lt;/span&gt; and &lt;span class=&quot;tt&quot;&gt;HttpSocket&lt;/span&gt;',['../index.html#autotoc_md12',1,'']]],
+  ['httpserver_2eh_14',['HttpServer.h',['../HttpServer_8h.html',1,'']]],
+  ['httpsocket_15',['HttpSocket',['../index.html#autotoc_md12',1,'10. HTTP &amp;amp; WebSocket: &lt;span class=&quot;tt&quot;&gt;HttpServer&lt;/span&gt; and &lt;span class=&quot;tt&quot;&gt;HttpSocket&lt;/span&gt;'],['../classAsyncFw_1_1HttpSocket.html',1,'AsyncFw::HttpSocket']]],
+  ['httpsocket_2eh_16',['HttpSocket.h',['../HttpSocket_8h.html',1,'']]]
 ];

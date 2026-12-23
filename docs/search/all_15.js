@@ -19,9 +19,10 @@ var searchData=
   ['misc_16',['misc',['../structAsyncFw_1_1MulticastDns_1_1Host.html#a987597239d178d34f2bea34880e11cd8',1,'AsyncFw::MulticastDns::Host']]],
   ['modifypolldescriptor_17',['modifyPollDescriptor',['../classAsyncFw_1_1AbstractThread.html#af295f768757d3c7d6cf32e5248cbc2e0',1,'AsyncFw::AbstractThread']]],
   ['modifytimer_18',['modifyTimer',['../classAsyncFw_1_1AbstractThread.html#a4e367b49b300c1b93d2275b5840bb20b',1,'AsyncFw::AbstractThread']]],
-  ['multicast_19',['Multicast',['../classAsyncFw_1_1MulticastDns.html#a4db656bae572e9b28e1ebef4b6f05465a846f46532ca6212d12ee0d1024f6de98',1,'AsyncFw::MulticastDns']]],
-  ['multicastdns_20',['MulticastDns',['../index.html#autotoc_md11',1,'9. mDNS / DNS-SD: &lt;span class=&quot;tt&quot;&gt;MulticastDns&lt;/span&gt;'],['../classAsyncFw_1_1MulticastDns.html',1,'AsyncFw::MulticastDns'],['../classAsyncFw_1_1MulticastDns.html#ab9bfb41e98cd4ecf1cc63f8acd023afd',1,'AsyncFw::MulticastDns::MulticastDns()']]],
-  ['multicastdns_2eh_21',['MulticastDns.h',['../MulticastDns_8h.html',1,'']]],
-  ['mutex_22',['Mutex',['../LockData_8h.html#ab8bc20e4f7d757a564b0c386069ca560a648c65b85d6dae62ee3d0130b0da2f01',1,'AsyncFw::Mode']]],
-  ['mutex_5f_23',['mutex_',['../structAsyncFw_1_1LockData.html#a9fef00e8cf10bee6cf0ce71d683d26d4',1,'AsyncFw::LockData::mutex_'],['../classAsyncFw_1_1Cache.html#af328b6acdf2b3b36531e1e94ac3d44e9',1,'AsyncFw::Cache::mutex_']]]
+  ['multi_20threaded_20framed_20tcp_3a_20dataarraytcpserver_20and_20dataarraytcpclient_19',['11. Multi-Threaded Framed TCP: &lt;span class=&quot;tt&quot;&gt;DataArrayTcpServer&lt;/span&gt; and &lt;span class=&quot;tt&quot;&gt;DataArrayTcpClient&lt;/span&gt;',['../index.html#autotoc_md13',1,'']]],
+  ['multicast_20',['Multicast',['../classAsyncFw_1_1MulticastDns.html#a4db656bae572e9b28e1ebef4b6f05465a846f46532ca6212d12ee0d1024f6de98',1,'AsyncFw::MulticastDns']]],
+  ['multicastdns_21',['MulticastDns',['../index.html#autotoc_md11',1,'9. mDNS / DNS-SD: &lt;span class=&quot;tt&quot;&gt;MulticastDns&lt;/span&gt;'],['../classAsyncFw_1_1MulticastDns.html',1,'AsyncFw::MulticastDns'],['../classAsyncFw_1_1MulticastDns.html#ab9bfb41e98cd4ecf1cc63f8acd023afd',1,'AsyncFw::MulticastDns::MulticastDns()']]],
+  ['multicastdns_2eh_22',['MulticastDns.h',['../MulticastDns_8h.html',1,'']]],
+  ['mutex_23',['Mutex',['../LockData_8h.html#ab8bc20e4f7d757a564b0c386069ca560a648c65b85d6dae62ee3d0130b0da2f01',1,'AsyncFw::Mode']]],
+  ['mutex_5f_24',['mutex_',['../structAsyncFw_1_1LockData.html#a9fef00e8cf10bee6cf0ce71d683d26d4',1,'AsyncFw::LockData::mutex_'],['../classAsyncFw_1_1Cache.html#af328b6acdf2b3b36531e1e94ac3d44e9',1,'AsyncFw::Cache::mutex_']]]
 ];

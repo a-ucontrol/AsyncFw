@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rpc_20style_20dispatch_3a_20coinvoke_0',['3. Coroutines and RPC-Style Dispatch: &lt;span class=&quot;tt&quot;&gt;coInvoke&lt;/span&gt;',['../index.html#autotoc_md5',1,'']]]
+  ['network_20worker_20thread_3a_20thread_20and_20sockets_0',['4. Network Worker Thread: &lt;span class=&quot;tt&quot;&gt;Thread&lt;/span&gt; and Sockets',['../index.html#autotoc_md6',1,'']]]
 ];

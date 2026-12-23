@@ -99,7 +99,7 @@ $(function(){initNavTree('index.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_README"></a></p>
-<p>Async Framework is a lightweight C++23 runtime for asynchronous programming. It provides timers, poll notifiers, thread-safe signals/slots, asynchronous sockets, and native C++23 coroutines on top of a custom event loop, so long-running work can be offloaded to worker threads without blocking the main loop.</p>
+<p>Async Framework is a self-contained C++23 runtime for asynchronous programming. It provides timers, poll notifiers, thread-safe signals/slots, asynchronous sockets, and native C++23 coroutines on top of a custom event loop, so long-running work can be offloaded to worker threads without blocking the main loop.</p>
 <p>See the <a href="https://github.com/a-ucontrol/AsyncFw">GitHub repository</a>, <a href="https://a-ucontrol.github.io/AsyncFw">documentation</a>, and <a href="https://a-ucontrol.github.io/AsyncFw/examples.html">examples</a> for details.</p>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
@@ -114,7 +114,7 @@ Core Architecture &amp; Components</h1>
 <li><b><span class="tt">poll()</span></b> elsewhere (including <span class="tt">WSAPoll</span> on Windows).</li>
 </ul>
 </li>
-<li><b>Inter-thread wakeup</b>: when another thread posts a task via <span class="tt">invoke()</span>, the task is added to a synchronized queue and the target thread's blocking wait is interrupted. The wake mechanism is build-time selectable: <span class="tt">eventfd</span> on Linux, <span class="tt">pipe2</span> on generic POSIX, a connected UDP <span class="tt">socketpair</span> on Windows, or a self-close socket in the debug configuration.</li>
+<li><b>Inter-thread wakeup</b>: when another thread posts a task via <span class="tt">invoke()</span>, the task is added to a synchronized queue and the target thread's blocking wait is interrupted. The wake mechanism is build-time selectable: <span class="tt">eventfd</span> on Linux, <span class="tt">pipe2</span> on generic POSIX, a loopback UDP socket pair on Windows, or a self-close socket in the debug configuration.</li>
 <li><b>Nested exec()</b>: <span class="tt">exec()</span> may be re-entered. The framework tracks the nesting level, drains pending tasks first, and yields to timers/poll events instead of blocking.</li>
 <li><b>Graceful shutdown</b>: <span class="tt">requestInterrupt()</span> and <span class="tt">waitInterrupted()</span> move the thread through a defined state sequence (<span class="tt">WaitStarted → Running → WaitInterrupted → Interrupted → WaitFinished → Finished</span>), ensuring queued work is flushed before resources are released.</li>
 </ul>
@@ -217,7 +217,7 @@ Core Architecture &amp; Components</h1>
 <p>The coroutine layer (<span class="tt">CoroutineTask</span>, <span class="tt">CoroutineAwait</span>, <span class="tt">CoroutineInvokeAwait</span>) ties C++23 coroutines into the cross-thread infrastructure.</p>
 <ul>
 <li><b>Suspension and thread marshalling</b>: <span class="tt">CoroutineAwait</span> suspends a coroutine until an asynchronous callback resumes its handle (such as <span class="tt">Timer::coTimeout()</span>), while <span class="tt">CoroutineInvokeAwait</span> (via <span class="tt">coInvoke</span>) dispatches a callable to a target thread or thread pool. When the work completes, <span class="tt">promise_type::resume_queued()</span> schedules the continuation back onto the thread where the coroutine was created.</li>
-<li><b>State transport</b>: the <span class="tt">promise_type</span> inherits from <span class="tt">AnyData</span>, so a background task can store its result in the coroutine frame and <span class="tt">await_resume</span> can retrieve it.</li>
+<li><b>State transport</b>: the <span class="tt">promise_type</span> inherits from <span class="tt">UniqueAnyData</span>, so a background task can store its result (including move-only types such as <span class="tt">std::unique_ptr</span>) in the coroutine frame and <span class="tt">await_resume</span> can retrieve it via <span class="tt">takeData()</span>.</li>
 <li><b><span class="tt">coInvoke</span></b>: awaitable helper for calling free functions, lambdas, or member methods and getting the return value back. Without an explicit target thread the call is scheduled onto the global <span class="tt">ThreadPool</span> instance, which must have been created during bootstrap.</li>
 </ul>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;AsyncFw/MainThread&gt;</span></div>
@@ -229,7 +229,7 @@ Core Architecture &amp; Components</h1>
 <div class="line">  <span class="keywordflow">return</span> input * 42;</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask</a> runApplicationLogic() {</div>
+<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask&lt;&gt;</a> runApplicationLogic() {</div>
 <div class="line">  lsNotice() &lt;&lt; <span class="stringliteral">&quot;Starting application flow on Main thread...&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">int</span> computationResult = <span class="keyword">co_await</span> <a class="code hl_function" href="group__coroutine__api.html#ga0005f3892c4f008098e0ee2634481d5a">AsyncFw::coInvoke</a>(heavyCalculation, 10);</div>
 <div class="line">  lsNotice() &lt;&lt; <span class="stringliteral">&quot;Computation returned:&quot;</span> &lt;&lt; computationResult;</div>
@@ -254,7 +254,7 @@ Core Architecture &amp; Components</h1>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/Timer&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/LogStream&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask</a> task(<a class="code hl_class" href="classAsyncFw_1_1Timer.html">AsyncFw::Timer</a> *timer) {</div>
+<div class="line"><a class="code hl_struct" href="structAsyncFw_1_1CoroutineTask.html">AsyncFw::CoroutineTask&lt;&gt;</a> task(<a class="code hl_class" href="classAsyncFw_1_1Timer.html">AsyncFw::Timer</a> *timer) {</div>
 <div class="line">  lsDebug() &lt;&lt; <span class="stringliteral">&quot;coro task&quot;</span> &lt;&lt; std::chrono::system_clock::now();</div>
 <div class="line">  <span class="keyword">co_await</span> timer-&gt;<a class="code hl_function" href="classAsyncFw_1_1Timer.html#aad1874fc8c5f41c278e4e4de81609e54">coTimeout</a>(10);</div>
 <div class="line">  lsDebug() &lt;&lt; <span class="stringliteral">&quot;coro task&quot;</span> &lt;&lt; std::chrono::system_clock::now();</div>
@@ -294,7 +294,7 @@ Core Architecture &amp; Components</h1>
 5. TLS Configuration: <span class="tt">TlsContext</span></h2>
 <p><span class="tt">TlsContext</span> wraps <span class="tt">SSL_CTX</span> and separates TLS configuration from network I/O.</p>
 <ul>
-<li><b>Reference-counted lifetime</b>: the underlying OpenSSL context is shared between <span class="tt">TlsContext</span> copies and released once the last copy is destroyed.</li>
+<li><b>Reference-counted lifetime</b>: <span class="tt">TlsContext</span> is copy-only (move operations are deleted); the underlying OpenSSL context is shared across copies and released once the last copy is destroyed.</li>
 <li><b>PKI helpers</b>: <span class="tt">generateKey</span> supports RSA (<span class="tt">EVP_RSA_gen</span>), ECDSA curves (e.g., <span class="tt">prime256v1</span>, <span class="tt">secp384r1</span>), and EdDSA (<span class="tt">ED25519</span>, <span class="tt">ED448</span>); <span class="tt">generateCertificate</span>, <span class="tt">generateRequest</span> (CSR), and <span class="tt">signRequest</span> (X.509 signing) handle certificate issuance; <span class="tt">appendTrusted</span> and <span class="tt">setDefaultVerifyPaths</span> configure the trust store.</li>
 <li><b>Peer verification</b>: <span class="tt">setVerifyPeer</span>, <span class="tt">setVerifyName</span> (hostname / SAN / IP check), and <span class="tt">setIgnoreErrors</span> (<span class="tt">IgnoreErrors::TimeValidity</span>) control validation during the handshake.</li>
 <li><b>Immutability</b>: the class is not thread-safe for modification. Configure it fully before assigning it to a socket.</li>
@@ -318,7 +318,7 @@ Core Architecture &amp; Components</h1>
 8. Application Master: <span class="tt">MainThread</span></h2>
 <p><span class="tt">MainThread</span> privately inherits from <span class="tt">Thread</span> and exposes a static control interface for the primary application event loop.</p>
 <ul>
-<li><b><span class="tt">MainThread::exec()</span></b>: starts the event loop on the current thread. <span class="tt">MainThread::exit()</span> and <span class="tt">MainThread::exit(code)</span> request shutdown from any thread (and, when <span class="tt">EXIT_ON_UNIX_SIGNAL</span> is active, from a POSIX signal handler via a self-pipe / <span class="tt">eventfd</span>).</li>
+<li><b><span class="tt">MainThread::exec()</span></b>: starts the event loop on the current thread. <span class="tt">MainThread::exit()</span> and <span class="tt">MainThread::exit(code)</span> request graceful shutdown (running the configured exit task) from any thread or, when <span class="tt">EXIT_ON_UNIX_SIGNAL</span> is active, from a POSIX signal handler via a self-pipe / <span class="tt">eventfd</span>. <span class="tt">MainThread::quit()</span> exits immediately without running the exit task and is not signal-safe.</li>
 <li><b>Qt integration (<span class="tt">USE_QAPPLICATION</span>)</b>: <span class="tt">MainThread::exec()</span> delegates to <span class="tt">qApp-&gt;exec()</span>. Framework primitives are mapped to Qt equivalents — timers via <span class="tt">QObject::startTimer</span>, queued tasks via <span class="tt">QMetaObject::invokeMethod</span>, and descriptor readiness via <span class="tt">QSocketNotifier</span>.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
@@ -328,7 +328,30 @@ Core Architecture &amp; Components</h1>
 <li><b>Event-loop integration</b>: descriptor readiness for mDNS sockets is registered with the owning <span class="tt">AbstractThread</span>, so no extra thread is required.</li>
 <li><b>Multiple instances</b>: each <span class="tt">MulticastDns</span> instance owns its own sockets and buffers, so different instances can browse or publish independent service types concurrently.</li>
 <li><b>Thread safety</b>: the internal host list is guarded by a <span class="tt">std::mutex</span>; sockets and buffers are released on destruction.</li>
-<li><b>Signals</b>: <span class="tt">hostAdded</span>, <span class="tt">hostChanged</span>, and <span class="tt">hostRemoved</span> are <span class="tt">FunctionConnector</span>s. A goodbye packet (TTL=0) is reported through <span class="tt">hostChanged</span> with <span class="tt">port == 0</span>; removal (expiry or explicit deletion) is reported through <span class="tt">hostRemoved</span>. </li>
+<li><b>Signals</b>: <span class="tt">hostAdded</span>, <span class="tt">hostChanged</span>, and <span class="tt">hostRemoved</span> are <span class="tt">FunctionConnector</span>s. A goodbye packet (TTL=0) is reported through <span class="tt">hostChanged</span> with <span class="tt">port == 0</span>; removal (expiry or explicit deletion) is reported through <span class="tt">hostRemoved</span>.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+10. HTTP &amp; WebSocket: <span class="tt">HttpServer</span> and <span class="tt">HttpSocket</span></h2>
+<p><span class="tt">HttpSocket</span> and <span class="tt">HttpServer</span> provide asynchronous HTTP/1.1 and RFC 6455 WebSocket communication over <span class="tt">AbstractTlsSocket</span>.</p>
+<ul>
+<li><b>HTTP/1.1 framing</b>: supports <span class="tt">Content-Length</span> bodies, <span class="tt">Transfer-Encoding: chunked</span>, persistent keep-alive connections, and chunked static file streaming (<span class="tt">HttpSocket::sendFile()</span>) with upload progress reporting.</li>
+<li><b>Routing &amp; middleware</b>: <span class="tt">HttpServer::addRoute()</span> matches exact URIs and <span class="tt">&lt;arg&gt;</span> path segments, generates automatic CORS <span class="tt">OPTIONS</span> responses when enabled, and evaluates a global <span class="tt">setPeek()</span> interceptor hook before dispatching handlers.</li>
+<li><b>WebSocket upgrade</b>: <span class="tt">HttpServer::Request::switchingProtocols()</span> and <span class="tt">HttpSocket::webSocketUpgrade()</span> perform the HTTP <span class="tt">101 Switching Protocols</span> handshake and transition the socket to text/binary WebSocket frame I/O (<span class="tt">webSocketSend()</span>, <span class="tt">webSocketReceived</span>, <span class="tt">sendToWebSockets()</span>).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+11. Multi-Threaded Framed TCP: <span class="tt">DataArrayTcpServer</span> and <span class="tt">DataArrayTcpClient</span></h2>
+<p><span class="tt">DataArrayTcpServer</span> and <span class="tt">DataArrayTcpClient</span> build on <span class="tt">AbstractThreadPool</span> and <span class="tt">DataArraySocket</span> to manage pools of length-prefixed binary packet connections.</p>
+<ul>
+<li><b>Worker pool distribution</b>: incoming and outgoing <span class="tt">DataArraySocket</span> instances are distributed across worker threads up to <span class="tt">maxThreads</span>, with per-socket read/write buffer limits, idle timeouts, keep-alive probes, and automatic reconnection (<span class="tt">DataArrayTcpClient</span>).</li>
+<li><b>Selective TLS</b>: TLS encryption can be enabled globally via <span class="tt">setTlsContext()</span> and exempted per host address via <span class="tt">setEncryptionDisabled()</span>.</li>
+<li><b>Safe cross-thread inspection</b>: <span class="tt">sockets(visitor)</span> runs the visitor on each worker's own thread to inspect live sockets without data races.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+12. Stale-While-Revalidate Cache: <span class="tt">Cache&lt;T&gt;</span></h2>
+<p><span class="tt">Cache&lt;T&gt;</span> is a thread-safe TTL cache implementing the Stale-While-Revalidate pattern.</p>
+<ul>
+<li><b>Non-blocking readers</b>: <span class="tt">acquire&lt;Mode::Lock::Shared&gt;()</span> returns a <span class="tt">LockData</span> guard over a <span class="tt">std::shared_mutex</span>, allowing concurrent readers to access the cached value without blocking each other.</li>
+<li><b>Single-winner refresh</b>: when the TTL expires (or <span class="tt">refresh()</span> is called), the first caller atomically claims the update slot and emits <span class="tt">update()</span>, while concurrent readers continue receiving the stale value until <span class="tt">touch()</span> or <span class="tt">store()</span> commits the refreshed state. </li>
 </ul>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
