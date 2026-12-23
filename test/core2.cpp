@@ -812,6 +812,78 @@ void test_log_stream_zero_copy() {
   g_captured = nullptr;
 }
 
+// ============================================================================
+// Group G. DataArray operator+= & operator+ (lvalue / rvalue / zero-copy)
+// ============================================================================
+void test_data_array_concat_and_move() {
+  lsNotice() << "=== Group G: DataArray operator+= & operator+ (lvalue / rvalue / zero-copy) ===";
+  // 1. operator+=(DataArray &&): moving into empty DataArray transfers buffer pointer (zero-copy)
+  {
+    DataArray dst;
+    DataArray src("0123456789abcdef0123456789abcdef");
+    const uint8_t *srcPtr = src.data();
+
+    dst += std::move(src);
+    EXPECT_MSG(dst.data() == srcPtr, "empty dst += rvalue must adopt buffer pointer without reallocation");
+    EXPECT(dst == DataArray("0123456789abcdef0123456789abcdef"));
+  }
+
+  // 2. operator+=(DataArray &&): moving empty rvalue into non-empty dst preserves dst capacity/pointer
+  {
+    DataArray dst;
+    dst.reserve(64);
+    dst += "hello";
+    const uint8_t *dstPtr = dst.data();
+    const std::size_t dstCap = dst.capacity();
+
+    DataArray emptySrc;
+    dst += std::move(emptySrc);
+    EXPECT(dst.data() == dstPtr);
+    EXPECT(dst.capacity() == dstCap);
+    EXPECT(dst == DataArray("hello"));
+  }
+
+  // 3. operator+=(DataArray &&) & operator+=(DataArrayView) & implicit conversions (no overload ambiguity)
+  {
+    DataArray dst("head:");
+    DataArray tail("tail");
+    dst += std::move(tail);
+    dst += DataArrayView("-view");
+    dst += "-cstr";
+    dst += std::string("-str");
+    dst += '!';
+    EXPECT(dst == DataArray("head:tail-view-cstr-str!"));
+  }
+
+  // 4. operator+ ref-qualified overloads: rvalue left operand reuses buffer in-place
+  {
+    DataArray a;
+    a.reserve(128);
+    a += "start";
+    const uint8_t *aPtr = a.data();
+
+    DataArray b("0123456789abcdef0123456789abcdef");
+    const uint8_t *bPtr = b.data();
+
+    // rvalue + view + char + rvalue
+    DataArray res = std::move(a) + DataArrayView("-mid-") + 'X' + DataArray("-end");
+    EXPECT_MSG(res.data() == aPtr, "rvalue chain must reuse pre-allocated left buffer");
+    EXPECT(res == DataArray("start-mid-X-end"));
+
+    // empty lvalue + rvalue adopts rvalue buffer
+    DataArray emptyLeft;
+    DataArray adopted = emptyLeft + std::move(b);
+    EXPECT_MSG(adopted.data() == bPtr, "empty lvalue + rvalue must adopt right buffer");
+    EXPECT(adopted == DataArray("0123456789abcdef0123456789abcdef"));
+
+    // non-empty lvalue + rvalue keeps lvalue intact
+    DataArray left("L:");
+    DataArray combined = left + DataArray("R");
+    EXPECT(left == DataArray("L:"));
+    EXPECT(combined == DataArray("L:R"));
+  }
+}
+
 }  // namespace
 // ============================================================================
 // main
@@ -829,6 +901,7 @@ int main(int, char **) {
     tst_thread.quit();
   });
   test_log_stream_zero_copy();
+  test_data_array_concat_and_move();
   tst_thread.start();
   tst_thread.waitFinished();
   if (g_failed.load()) {

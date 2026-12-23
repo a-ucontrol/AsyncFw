@@ -111,10 +111,13 @@ DataArray &DataArray::operator+=(const DataArrayView &v) {
   return *this;
 }
 
-DataArray DataArray::operator+(const DataArrayView &v) const {
-  DataArray _da(*this);
-  _da.insert(_da.end(), v.begin(), v.end());
-  return _da;
+DataArray DataArray::operator+(const DataArrayView &v) const & {
+  return DataArray(*this) + v;
+}
+
+DataArray DataArray::operator+(const DataArrayView &v) && {
+  *this += v;
+  return std::move(*this);
 }
 
 DataArray &DataArray::operator+=(const char v) {
@@ -122,10 +125,13 @@ DataArray &DataArray::operator+=(const char v) {
   return *this;
 }
 
-DataArray DataArray::operator+(const char v) const {
-  DataArray _da(*this);
-  _da.insert(_da.end(), v);
-  return _da;
+DataArray DataArray::operator+(const char v) const & {
+  return DataArray(*this) + v;
+}
+
+DataArray DataArray::operator+(const char v) && {
+  *this += v;
+  return std::move(*this);
 }
 
 DataArrayView::DataArrayView(const uint8_t *data, std::size_t size) : std::string_view(reinterpret_cast<const char *>(data), size) {}

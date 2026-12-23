@@ -589,11 +589,19 @@ void HttpSocket::readEvent() {
   trace();
   if (private_.full) clearReceived();
 
+  AsyncFw::DataArray &_da = peek();
+  const std::size_t _s = (ws() ? private_.wsBuffer_.size() : private_.received.size()) + _da.size();
+  if (_s > private_.maxReadSize) {
+    lsWarning() << "read size limit exceeded:" << _s << ">" << private_.maxReadSize;
+    setErrorString("Read size limit exceeded");
+    disconnect();
+    return;
+  }
+
   if (ws()) {
     if (private_.tid != -1) thread_->modifyTimer(private_.tid, private_.idleTimeout);
-    DataArray _da = read();
     if (_da.empty()) return;
-    private_.wsBuffer_ += _da;
+    private_.wsBuffer_ += read();
     const bool isServer = (private_.wsMode_ == Private::WsMode::Server);
     while (!private_.wsBuffer_.empty()) {
       auto res = private_.parseFrame(private_.wsBuffer_.view(), isServer, private_.maxReadSize);
@@ -612,14 +620,6 @@ void HttpSocket::readEvent() {
         if (state_ != Active) return;
       }
     }
-    return;
-  }
-
-  AsyncFw::DataArray &_da = peek();
-  if (private_.received.size() + _da.size() > private_.maxReadSize) {
-    lsWarning() << "read size limit exceeded:" << private_.received.size() + _da.size() << ">" << private_.maxReadSize;
-    setErrorString("Read size limit exceeded");
-    disconnect();
     return;
   }
 

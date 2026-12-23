@@ -45,14 +45,37 @@ public:
   DataArray(std::vector<uint8_t> &&) noexcept;
   /** @brief Creates a lightweight, non-allocating view slicing a sub-region of this byte array. @param i The starting index of the slice. Defaults to 0. @param j The length of the slice. If 0, captures everything up to the end of the array. @return A read-only DataArrayView mapping the selected range. */
   const DataArrayView view(std::size_t = 0, std::size_t = 0) const;
+  /** @brief Appends the contents of an rvalue DataArray to this array. */
+  template <typename T>
+  requires std::same_as<T, DataArray> DataArray &operator+=(T &&v) {
+    if (empty() && !v.empty()) *this = std::move(v);
+    else insert(end(), v.begin(), v.end());
+    return *this;
+  }
+  /** @brief Concatenates this lvalue array and an rvalue DataArray, reusing the rvalue buffer if this array is empty. */
+  template <typename T>
+  requires std::same_as<T, DataArray> DataArray operator+(T &&v) const & {
+    if (empty()) return std::move(v);
+    return *this + v.view();
+  }
+  /** @brief Concatenates this rvalue array and an rvalue DataArray in place without extra allocations. */
+  template <typename T>
+  requires std::same_as<T, DataArray> DataArray operator+(T &&v) && {
+    *this += std::move(v);
+    return std::move(*this);
+  }
   /** @brief Appends the contents of a data view directly to the end of this array. */
   DataArray &operator+=(const DataArrayView &);
   /** @brief Concatenates this array and a data view, returning a combined copy. */
-  DataArray operator+(const DataArrayView &) const;
+  DataArray operator+(const DataArrayView &) const &;
+  /** @brief Concatenates this rvalue array and a data view in place. */
+  DataArray operator+(const DataArrayView &) &&;
   /** @brief Appends a single character/byte to the end of this array. */
   DataArray &operator+=(const char);
   /** @brief Concatenates this array and a single character/byte, returning a combined copy. */
-  DataArray operator+(const char) const;
+  DataArray operator+(const char) const &;
+  /** @brief Concatenates this rvalue array and a single character/byte in place. */
+  DataArray operator+(const char) &&;
 };
 /** @class DataArrayView DataArray.h <AsyncFw/DataArray> @brief A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.
 @details Inherits from std::string_view. Used to pass references to chunks of external memory safely without triggering expensive deep copies.
