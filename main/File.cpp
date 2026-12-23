@@ -68,7 +68,10 @@ void File::remove() {
 
 std::size_t File::size() const { return private_.fs; }
 
-bool File::exists() const { return std::filesystem::exists(private_.fn); }
+bool File::exists() const {
+  std::error_code ec;
+  return std::filesystem::exists(private_.fn, ec);
+}
 
 DataArray File::read(std::size_t s) {
   if (private_.f.fail() || !private_.f.is_open()) return {};
