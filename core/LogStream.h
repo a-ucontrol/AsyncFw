@@ -14,10 +14,6 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include <format>
 #include <cstdint>
 
-//#include <cxxabi.h>
-
-//#define LOG_STREAM_CONSOLE_LEVEL 7
-
 #define LOG_STREAM_CONSOLE_SENDER 0x01
 #define LOG_STREAM_CONSOLE_SPACE 0x02
 #define LOG_STREAM_CONSOLE_COLOR 0x04
@@ -136,22 +132,22 @@ public:
   ~LogStream();
   /** @brief Generic stream insertion operator for appending variables and primitives. */
   template <typename T>
-  inline LogStream &operator<<(T val) {
-    typedef const typename std::remove_reference<T>::type type;
-    before();
-    if constexpr (std::is_same<type, const std::string>::value || std::is_same<type, const std::string_view>::value) {
-      if (val.empty()) {
-        stream << "\"\"";
-        after();
-        return *this;
+  inline LogStream &operator<<(const T &val) {
+    if constexpr (std::is_array_v<T> && std::is_same_v<std::remove_extent_t<T>, char>) {
+      return operator<<(static_cast<const char *>(val));
+    } else {
+      before();
+      if constexpr (std::is_same_v<T, std::string> || std::is_same_v<T, std::string_view>) {
+        if (val.empty()) {
+          stream << "\"\"";
+          after();
+          return *this;
+        }
       }
+      stream << val;
+      after();
+      return *this;
     }
-    //int status;
-    //char *name = abi::__cxa_demangle(typeid(T).name(), NULL, NULL, &status);
-    //*stream << '-' << name << '-';
-    stream << std::forward<T>(val);
-    after();
-    return *this;
   }
   LogStream &operator<<(decltype(std::endl<char, std::char_traits<char>>) &);
   LogStream &operator<<(const Color);

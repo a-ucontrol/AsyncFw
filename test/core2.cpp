@@ -741,6 +741,77 @@ void test_unique_any_and_any_data_take() {
   }
 }
 
+// ============================================================================
+// Group F. LogStream::operator<< — zero-copy & overload resolution
+// ============================================================================
+struct LogCopyProbe {
+  static inline int copies = 0;
+  static inline int moves = 0;
+  int value = 0;
+
+  explicit LogCopyProbe(int v) : value(v) {}
+  LogCopyProbe(const LogCopyProbe &o) : value(o.value) { ++copies; }
+  LogCopyProbe(LogCopyProbe &&o) noexcept : value(o.value) { ++moves; }
+  LogCopyProbe &operator=(const LogCopyProbe &) = default;
+  LogCopyProbe &operator=(LogCopyProbe &&) = default;
+};
+
+[[maybe_unused]] std::ostream &operator<<(std::ostream &os, const LogCopyProbe &p) { return os << "Probe(" << p.value << ')'; }
+
+void test_log_stream_zero_copy() {
+  lsNotice() << "=== Group F: LogStream::operator<< zero-copy ===";
+
+  std::string captured;
+  static std::string *g_captured = nullptr;
+  g_captured = &captured;
+
+  auto prevSink = [](const LogStream::Message &m, uint8_t) {
+    if (g_captured) *g_captured = m.string;
+  };
+  LogStream::setCompleted(prevSink);
+
+  // 1. Lvalue and const lvalue must not copy
+  {
+    LogCopyProbe::copies = 0;
+    LogCopyProbe::moves = 0;
+
+    LogCopyProbe p {42};
+    const LogCopyProbe cp {77};
+
+    lsInfo() << p << cp;
+
+    EXPECT_MSG(LogCopyProbe::copies == 0, "LogStream::operator<< copied object " + std::to_string(LogCopyProbe::copies) + " time(s) (expected 0)");
+    EXPECT_MSG(LogCopyProbe::moves == 0, "LogStream::operator<< moved object " + std::to_string(LogCopyProbe::moves) + " time(s) (expected 0)");
+    EXPECT_MSG(captured == "Probe(42) Probe(77)", "unexpected formatted output: '" + captured + "'");
+  }
+
+  // 2. Rvalue temporary must not copy or move
+  {
+    LogCopyProbe::copies = 0;
+    LogCopyProbe::moves = 0;
+
+    lsInfo() << LogCopyProbe {99};
+
+    EXPECT_MSG(LogCopyProbe::copies == 0, "LogStream::operator<<(rvalue) copies=" + std::to_string(LogCopyProbe::copies) + " (expected 0)");
+    EXPECT_MSG(LogCopyProbe::moves == 0, "LogStream::operator<<(rvalue) moves=" + std::to_string(LogCopyProbe::moves) + " (expected 0)");
+    EXPECT_MSG(captured == "Probe(99)", "unexpected formatted output: '" + captured + "'");
+  }
+
+  // 3. Regression check: string literals (including empty ""), std::string, and uint8_t/int8_t
+  {
+    uint8_t u8 = 65;  // Must print "65", NOT 'A'
+    int8_t i8 = -5;
+    std::string emptyStr;
+    const char buf[] = "arr";
+
+    lsInfo() << "" << emptyStr << "lit" << buf << u8 << i8;
+    EXPECT_MSG(captured == "\"\" \"\" lit arr 65 -5", "overload resolution regression in LogStream::operator<<: got '" + captured + "'");
+  }
+
+  LogStream::setCompleted(&log_output);
+  g_captured = nullptr;
+}
+
 }  // namespace
 // ============================================================================
 // main
@@ -757,6 +828,7 @@ int main(int, char **) {
     test_unique_any_and_any_data_take();
     tst_thread.quit();
   });
+  test_log_stream_zero_copy();
   tst_thread.start();
   tst_thread.waitFinished();
   if (g_failed.load()) {
