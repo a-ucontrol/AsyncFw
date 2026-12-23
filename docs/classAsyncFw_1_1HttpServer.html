@@ -118,8 +118,8 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a70f0d64b6f19cde294ea3cb3105aeb88" id="r_a70f0d64b6f19cde294ea3cb3105aeb88"><td class="memItemLeft"><a id="a70f0d64b6f19cde294ea3cb3105aeb88" name="a70f0d64b6f19cde294ea3cb3105aeb88"></a>
-using&#160;</td><td class="memItemRight"><b>RulesMap</b> = std::multimap&lt;std::string, std::unique_ptr&lt;HttpRule&gt;&gt;</td></tr>
+<tr class="memitem:a00e179723dc91cff8a362894c18acd1c" id="r_a00e179723dc91cff8a362894c18acd1c"><td class="memItemLeft"><a id="a00e179723dc91cff8a362894c18acd1c" name="a00e179723dc91cff8a362894c18acd1c"></a>
+using&#160;</td><td class="memItemRight"><b>RulesMap</b> = std::multimap&lt;std::string, std::unique_ptr&lt;HttpRule&gt;, std::less&lt;&gt;&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -136,9 +136,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a83a871b19a72e15a5e29b568d3edf7e3 template"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a83a871b19a72e15a5e29b568d3edf7e3">sendToWebSockets</a> (const T &amp;data, const <a class="el" href="classAsyncFw_1_1DataArray.html">AsyncFw::DataArray</a> &amp;da, bool bin=false)</td></tr>
 <tr class="memdesc:a83a871b19a72e15a5e29b568d3edf7e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcasts a binary array payload to active WebSocket connections matching a specific filter criteria. <br  />
  Iterates through connected channels, matching their internal socketData against the provided key.  <br /></td></tr>
-<tr class="memitem:ad0bb08fb4a0ef0fd28961e29a8275bd0" id="r_ad0bb08fb4a0ef0fd28961e29a8275bd0"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ad0bb08fb4a0ef0fd28961e29a8275bd0 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad0bb08fb4a0ef0fd28961e29a8275bd0">setPeek</a> (T f)</td></tr>
-<tr class="memdesc:ad0bb08fb4a0ef0fd28961e29a8275bd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns a global interceptor/validation hook (Peek) evaluated prior to any route action execution. <br  />
+<tr class="memitem:a3d56462f65efde85cd95bd9b2f8ad572" id="r_a3d56462f65efde85cd95bd9b2f8ad572"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a3d56462f65efde85cd95bd9b2f8ad572 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3d56462f65efde85cd95bd9b2f8ad572">setPeek</a> (T &amp;&amp;f)</td></tr>
+<tr class="memdesc:a3d56462f65efde85cd95bd9b2f8ad572"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns a global interceptor/validation hook (Peek) evaluated prior to any route action execution. <br  />
  If this predicate hook evaluates to false, the underlying endpoint handler action execution is aborted.  <br /></td></tr>
 <tr class="memitem:ab3eeb1643d4482345afcd9f971c020ac" id="r_ab3eeb1643d4482345afcd9f971c020ac"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ab3eeb1643d4482345afcd9f971c020ac template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab3eeb1643d4482345afcd9f971c020ac">clearConnections</a> (const T &amp;data)</td></tr>
@@ -146,8 +146,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad3761260dfd18899afc22c6f4bc0c556" id="r_ad3761260dfd18899afc22c6f4bc0c556"><td class="memItemLeft"><a id="ad3761260dfd18899afc22c6f4bc0c556" name="ad3761260dfd18899afc22c6f4bc0c556"></a>
 void&#160;</td><td class="memItemRight"><b>clearConnections</b> ()</td></tr>
 <tr class="memdesc:ad3761260dfd18899afc22c6f4bc0c556"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forcefully terminates all active socket connections currently retained by the server. <br /></td></tr>
-<tr class="memitem:accdc701b67370e6db7ad7308bb061e99" id="r_accdc701b67370e6db7ad7308bb061e99"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#accdc701b67370e6db7ad7308bb061e99">webSocketSend</a> (const <a class="el" href="classAsyncFw_1_1HttpSocket.html">HttpSocket</a> *, const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;, bool=false)</td></tr>
-<tr class="memdesc:accdc701b67370e6db7ad7308bb061e99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a WebSocket frame through the specified socket.  <br /></td></tr>
+<tr class="memitem:a1010b58a8a8be38af84fa0287ffe93c3" id="r_a1010b58a8a8be38af84fa0287ffe93c3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1010b58a8a8be38af84fa0287ffe93c3">webSocketSend</a> (const <a class="el" href="classAsyncFw_1_1HttpSocket.html">HttpSocket</a> *, const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;, bool=false)</td></tr>
+<tr class="memdesc:a1010b58a8a8be38af84fa0287ffe93c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a WebSocket frame through the specified socket.  <br /></td></tr>
 <tr class="memitem:a9c27cb283ee4306f0fa7563c93d50178" id="r_a9c27cb283ee4306f0fa7563c93d50178"><td class="memItemLeft"><a id="a9c27cb283ee4306f0fa7563c93d50178" name="a9c27cb283ee4306f0fa7563c93d50178"></a>
 int&#160;</td><td class="memItemRight"><b>sendToWebSockets</b> (const std::string &amp;, bool=false)</td></tr>
 <tr class="memdesc:a9c27cb283ee4306f0fa7563c93d50178"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcasts a raw string text frame across all active WebSocket communication channels. <br /></td></tr>
@@ -222,8 +222,8 @@ Friends</h2></td></tr>
 <div class="line">  <span class="keywordtype">bool</span> _tst = argc == 2 &amp;&amp; std::string(argv[1]) == <span class="stringliteral">&quot;--tst&quot;</span>;</div>
 <div class="line">  <a class="code hl_class" href="classAsyncFw_1_1HttpServer.html">HttpServer</a> _http {HTTP_SERVER_HOME};</div>
 <div class="line"> </div>
-<div class="line">  _http.<a class="code hl_function" href="#ad0bb08fb4a0ef0fd28961e29a8275bd0">setPeek</a>([](<span class="keyword">const</span> <a class="code hl_class" href="classAsyncFw_1_1HttpServer_1_1Request.html">HttpServer::Request</a> &amp;request, std::any) {</div>
-<div class="line">    lsTrace() &lt;&lt; request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#afa488a05d879b6cbdca0853401352d19">path</a>() &lt;&lt; request.headerItemValue(<span class="stringliteral">&quot;ID&quot;</span>);</div>
+<div class="line">  _http.<a class="code hl_function" href="#a3d56462f65efde85cd95bd9b2f8ad572">setPeek</a>([](<span class="keyword">const</span> <a class="code hl_class" href="classAsyncFw_1_1HttpServer_1_1Request.html">HttpServer::Request</a> &amp;request, std::any) {</div>
+<div class="line">    lsTrace() &lt;&lt; request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#adba1bb71520366974097aec5fe594b6b">path</a>() &lt;&lt; request.headerItemValue(<span class="stringliteral">&quot;ID&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">if</span> (request.headerItemValue(<span class="stringliteral">&quot;ID&quot;</span>) == <span class="stringliteral">&quot;A1&quot;</span>) {</div>
 <div class="line">      request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>()-&gt;<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#a3bd5303884754553c8dcf33c3b98da3c">setStatusCode</a>(HttpServer::Response::StatusCode::Forbidden);</div>
 <div class="line">      request.<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Request.html#a6183c383629786f1f45cc58a7cdba48c">response</a>()-&gt;<a class="code hl_function" href="classAsyncFw_1_1HttpServer_1_1Response.html#a65a034a79ecd24e9e40a364575f03fd8">send</a>();</div>
@@ -531,8 +531,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="ad0bb08fb4a0ef0fd28961e29a8275bd0" name="ad0bb08fb4a0ef0fd28961e29a8275bd0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad0bb08fb4a0ef0fd28961e29a8275bd0">&#9670;&#160;</a></span>setPeek()</h2>
+<a id="a3d56462f65efde85cd95bd9b2f8ad572" name="a3d56462f65efde85cd95bd9b2f8ad572"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d56462f65efde85cd95bd9b2f8ad572">&#9670;&#160;</a></span>setPeek()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -545,7 +545,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname">void AsyncFw::HttpServer::setPeek </td>
           <td>(</td>
-          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -622,8 +622,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="accdc701b67370e6db7ad7308bb061e99" name="accdc701b67370e6db7ad7308bb061e99"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#accdc701b67370e6db7ad7308bb061e99">&#9670;&#160;</a></span>webSocketSend()</h2>
+<a id="a1010b58a8a8be38af84fa0287ffe93c3" name="a1010b58a8a8be38af84fa0287ffe93c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1010b58a8a8be38af84fa0287ffe93c3">&#9670;&#160;</a></span>webSocketSend()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -636,7 +636,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArray.html">DataArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -660,13 +660,13 @@ template&lt;typename T&gt; </div>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-5-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpServer_accdc701b67370e6db7ad7308bb061e99_cgraph.svg" width="159" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpServer_a1010b58a8a8be38af84fa0287ffe93c3_cgraph.svg" width="159" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-6-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpServer_accdc701b67370e6db7ad7308bb061e99_icgraph.svg" width="159" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1HttpServer_a1010b58a8a8be38af84fa0287ffe93c3_icgraph.svg" width="159" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

@@ -3,7 +3,7 @@ var searchData=
   ['mainthread_0',['MainThread',['../index.html#autotoc_md10',1,'8. Application Master: &lt;span class=&quot;tt&quot;&gt;MainThread&lt;/span&gt;'],['../classAsyncFw_1_1MainThread.html',1,'AsyncFw::MainThread']]],
   ['mainthread_2eh_1',['MainThread.h',['../MainThread_8h.html',1,'']]],
   ['makecurrent_2',['makeCurrent',['../classAsyncFw_1_1AbstractThread.html#a3ebe9d32e469108c64f6df947206481c',1,'AsyncFw::AbstractThread']]],
-  ['makewebsocketframe_3',['makeWebSocketFrame',['../classAsyncFw_1_1HttpSocket.html#a033c3739dd36d349877a8628809882c6',1,'AsyncFw::HttpSocket']]],
+  ['makewebsocketframe_3',['makeWebSocketFrame',['../classAsyncFw_1_1HttpSocket.html#a2d65da267a112def66cb4e175b6b089d',1,'AsyncFw::HttpSocket']]],
   ['master_3a_20mainthread_4',['8. Application Master: &lt;span class=&quot;tt&quot;&gt;MainThread&lt;/span&gt;',['../index.html#autotoc_md10',1,'']]],
   ['maxreadbuffers_5',['maxReadBuffers',['../classAsyncFw_1_1DataArrayAbstractTcp.html#a8bc546c3135e674fcf13e2ee8228fbab',1,'AsyncFw::DataArrayAbstractTcp']]],
   ['maxreadsize_6',['maxReadSize',['../classAsyncFw_1_1DataArrayAbstractTcp.html#ad1cfe0836b7e9e184d3be17942b0dc4e',1,'AsyncFw::DataArrayAbstractTcp']]],

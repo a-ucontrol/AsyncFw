@@ -116,6 +116,9 @@ template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a80e9cc4ecd584fae8211c51838db9ba1" id="r_a80e9cc4ecd584fae8211c51838db9ba1"><td class="memItemLeft"><a id="a80e9cc4ecd584fae8211c51838db9ba1" name="a80e9cc4ecd584fae8211c51838db9ba1"></a>
 &#160;</td><td class="memItemRight"><b>DataArray</b> (const char *)</td></tr>
 <tr class="memdesc:a80e9cc4ecd584fae8211c51838db9ba1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a byte array from a null-terminated C-style string. <br /></td></tr>
+<tr class="memitem:a4e8ebe84317829c588a18f19799e104e" id="r_a4e8ebe84317829c588a18f19799e104e"><td class="memItemLeft"><a id="a4e8ebe84317829c588a18f19799e104e" name="a4e8ebe84317829c588a18f19799e104e"></a>
+&#160;</td><td class="memItemRight"><b>DataArray</b> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;)</td></tr>
+<tr class="memdesc:a4e8ebe84317829c588a18f19799e104e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a byte array by copying raw bytes from a <a class="el" href="classAsyncFw_1_1DataArrayView.html" title="A lightweight, non-allocating string-like descriptor pointing to a contiguous block of binary data.">DataArrayView</a> (including string literals, std::string, and std::string_view). <br /></td></tr>
 <tr class="memitem:ad3f202b6a0817e784de6018dcd2792c7" id="r_ad3f202b6a0817e784de6018dcd2792c7"><td class="memItemLeft"><a id="ad3f202b6a0817e784de6018dcd2792c7" name="ad3f202b6a0817e784de6018dcd2792c7"></a>
 &#160;</td><td class="memItemRight"><b>DataArray</b> (const std::vector&lt; char &gt; &amp;)</td></tr>
 <tr class="memdesc:ad3f202b6a0817e784de6018dcd2792c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a byte array by copying raw values from a signed character vector. <br /></td></tr>
@@ -127,18 +130,36 @@ template&lt;typename T&gt; </td></tr>
 <tr class="memdesc:a87dd0fb4a18e35fac42992345a989d78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a byte array by moving raw values from an unsigned character vector. <br /></td></tr>
 <tr class="memitem:a5406261e5730adfa64e4d0bbd0083e31" id="r_a5406261e5730adfa64e4d0bbd0083e31"><td class="memItemLeft">const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5406261e5730adfa64e4d0bbd0083e31">view</a> (std::size_t=0, std::size_t=0) const</td></tr>
 <tr class="memdesc:a5406261e5730adfa64e4d0bbd0083e31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a lightweight, non-allocating view slicing a sub-region of this byte array.  <br /></td></tr>
+<tr class="memitem:aabb378c8e7be60dbc70956ed5988427f" id="r_aabb378c8e7be60dbc70956ed5988427f"><td class="memTemplParams" colspan="2"><a id="aabb378c8e7be60dbc70956ed5988427f" name="aabb378c8e7be60dbc70956ed5988427f"></a>
+template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aabb378c8e7be60dbc70956ed5988427f template"><td class="memItemLeft"><a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a> &amp;&#160;</td><td class="memItemRight"><b>operator+=</b> (T &amp;&amp;v)</td></tr>
+<tr class="memdesc:aabb378c8e7be60dbc70956ed5988427f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the contents of an rvalue <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> to this array. <br /></td></tr>
+<tr class="memitem:a02b5dafbaf19b8c63f458e2353f767c4" id="r_a02b5dafbaf19b8c63f458e2353f767c4"><td class="memTemplParams" colspan="2"><a id="a02b5dafbaf19b8c63f458e2353f767c4" name="a02b5dafbaf19b8c63f458e2353f767c4"></a>
+template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a02b5dafbaf19b8c63f458e2353f767c4 template"><td class="memItemLeft"><a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (T &amp;&amp;v) const &amp;</td></tr>
+<tr class="memdesc:a02b5dafbaf19b8c63f458e2353f767c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this lvalue array and an rvalue <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a>, reusing the rvalue buffer if this array is empty. <br /></td></tr>
+<tr class="memitem:a932a7a6bd184327cd45d5d9b546c5352" id="r_a932a7a6bd184327cd45d5d9b546c5352"><td class="memTemplParams" colspan="2"><a id="a932a7a6bd184327cd45d5d9b546c5352" name="a932a7a6bd184327cd45d5d9b546c5352"></a>
+template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a932a7a6bd184327cd45d5d9b546c5352 template"><td class="memItemLeft"><a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (T &amp;&amp;v) &amp;&amp;</td></tr>
+<tr class="memdesc:a932a7a6bd184327cd45d5d9b546c5352"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this rvalue array and an rvalue <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> in place without extra allocations. <br /></td></tr>
 <tr class="memitem:a3702a8fce4c65f1305c1900290c31dc1" id="r_a3702a8fce4c65f1305c1900290c31dc1"><td class="memItemLeft"><a id="a3702a8fce4c65f1305c1900290c31dc1" name="a3702a8fce4c65f1305c1900290c31dc1"></a>
 <a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a> &amp;&#160;</td><td class="memItemRight"><b>operator+=</b> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;)</td></tr>
 <tr class="memdesc:a3702a8fce4c65f1305c1900290c31dc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the contents of a data view directly to the end of this array. <br /></td></tr>
-<tr class="memitem:a87207cbf28d5f5bf0ee089cfdd5a67bd" id="r_a87207cbf28d5f5bf0ee089cfdd5a67bd"><td class="memItemLeft"><a id="a87207cbf28d5f5bf0ee089cfdd5a67bd" name="a87207cbf28d5f5bf0ee089cfdd5a67bd"></a>
-<a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;) const</td></tr>
-<tr class="memdesc:a87207cbf28d5f5bf0ee089cfdd5a67bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this array and a data view, returning a combined copy. <br /></td></tr>
+<tr class="memitem:accfc0dba23990c1ebb895b269c90ad18" id="r_accfc0dba23990c1ebb895b269c90ad18"><td class="memItemLeft"><a id="accfc0dba23990c1ebb895b269c90ad18" name="accfc0dba23990c1ebb895b269c90ad18"></a>
+<a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;) const &amp;</td></tr>
+<tr class="memdesc:accfc0dba23990c1ebb895b269c90ad18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this array and a data view, returning a combined copy. <br /></td></tr>
+<tr class="memitem:ad1fcc230b863f2293e1cfd7bf4985ba3" id="r_ad1fcc230b863f2293e1cfd7bf4985ba3"><td class="memItemLeft"><a id="ad1fcc230b863f2293e1cfd7bf4985ba3" name="ad1fcc230b863f2293e1cfd7bf4985ba3"></a>
+<a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;) &amp;&amp;</td></tr>
+<tr class="memdesc:ad1fcc230b863f2293e1cfd7bf4985ba3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this rvalue array and a data view in place. <br /></td></tr>
 <tr class="memitem:a45a99afaa074d531133fa7c8883aafa8" id="r_a45a99afaa074d531133fa7c8883aafa8"><td class="memItemLeft"><a id="a45a99afaa074d531133fa7c8883aafa8" name="a45a99afaa074d531133fa7c8883aafa8"></a>
 <a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a> &amp;&#160;</td><td class="memItemRight"><b>operator+=</b> (const char)</td></tr>
 <tr class="memdesc:a45a99afaa074d531133fa7c8883aafa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a single character/byte to the end of this array. <br /></td></tr>
-<tr class="memitem:ae992eb46e72a30820b7e376145bfc9d3" id="r_ae992eb46e72a30820b7e376145bfc9d3"><td class="memItemLeft"><a id="ae992eb46e72a30820b7e376145bfc9d3" name="ae992eb46e72a30820b7e376145bfc9d3"></a>
-<a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (const char) const</td></tr>
-<tr class="memdesc:ae992eb46e72a30820b7e376145bfc9d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this array and a single character/byte, returning a combined copy. <br /></td></tr>
+<tr class="memitem:a25112e0adae8420f6481d0e5bb838959" id="r_a25112e0adae8420f6481d0e5bb838959"><td class="memItemLeft"><a id="a25112e0adae8420f6481d0e5bb838959" name="a25112e0adae8420f6481d0e5bb838959"></a>
+<a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (const char) const &amp;</td></tr>
+<tr class="memdesc:a25112e0adae8420f6481d0e5bb838959"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this array and a single character/byte, returning a combined copy. <br /></td></tr>
+<tr class="memitem:a8c7cef0369109c1946286e586f3aff6e" id="r_a8c7cef0369109c1946286e586f3aff6e"><td class="memItemLeft"><a id="a8c7cef0369109c1946286e586f3aff6e" name="a8c7cef0369109c1946286e586f3aff6e"></a>
+<a class="el" href="#a0b5fda91a6e880cd563466981ce43ed5">DataArray</a>&#160;</td><td class="memItemRight"><b>operator+</b> (const char) &amp;&amp;</td></tr>
+<tr class="memdesc:a8c7cef0369109c1946286e586f3aff6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates this rvalue array and a single character/byte in place. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>

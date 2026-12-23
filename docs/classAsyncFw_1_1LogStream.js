@@ -12,7 +12,7 @@ var classAsyncFw_1_1LogStream =
       [ "Trace", "classAsyncFw_1_1LogStream.html#afa2f6c5311ced6b973d39d6e5ced5731ab9e4aeca51d007c66abb1ad6b93c3c37", null ]
     ] ],
     [ "Color", "classAsyncFw_1_1LogStream.html#a17519bc7bb8b2108963175a62d990931", null ],
-    [ "operator<<", "classAsyncFw_1_1LogStream.html#a9803fa0aa3fed41eb72f4b63314579a6", null ],
+    [ "operator<<", "classAsyncFw_1_1LogStream.html#a2ea21421de42c283c08b77840741f6da", null ],
     [ "space", "classAsyncFw_1_1LogStream.html#abaece5fcf0e6a72bc5cc468d851cd02e", null ],
     [ "nospace", "classAsyncFw_1_1LogStream.html#ae131a8f28831e608f08a311eaac8ccc5", null ],
     [ "flush", "classAsyncFw_1_1LogStream.html#a1c31d56a7729253b17bb8cff44d06dda", null ]

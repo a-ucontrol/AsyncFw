@@ -5,7 +5,7 @@ var classAsyncFw_1_1Rrd =
     [ "Rrd", "classAsyncFw_1_1Rrd.html#aaea6a63444ab427f801be34f26d930d5", null ],
     [ "Rrd", "classAsyncFw_1_1Rrd.html#aa54ae298c96e9efe88b644931b12f734", null ],
     [ "~Rrd", "classAsyncFw_1_1Rrd.html#a56d6e047fa884528c91286f552f8a239", null ],
-    [ "setAverage", "classAsyncFw_1_1Rrd.html#ac1e21d6150414b6d7632aff22f8f13c7", null ],
+    [ "setAverage", "classAsyncFw_1_1Rrd.html#af3407f31b0a74a90d6f17132cb9bda93", null ],
     [ "read", "classAsyncFw_1_1Rrd.html#a95bfb5ab301e74e2a0b3d59e4d815b8d", null ],
     [ "size", "classAsyncFw_1_1Rrd.html#af1dbad1e56995c05364f4ee992a73a32", null ],
     [ "count", "classAsyncFw_1_1Rrd.html#a69b5af14958a7141a63754765c479879", null ],

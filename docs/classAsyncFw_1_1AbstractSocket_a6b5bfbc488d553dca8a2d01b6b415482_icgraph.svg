@@ -59,7 +59,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1HttpSocket.html#a1dd9fd612d1461baa852e6ef8fb45090" target="_top" xlink:title="Formats and sends a WebSocket frame to this socket.">
+<g id="a_Node000004"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac2d82475d15372552c6b45fa6a67075a" target="_top" xlink:title="Formats and sends a WebSocket frame to this socket.">
 <polygon fill="white" stroke="#666666" points="945.75,-132 833,-132 833,-100 945.75,-100 945.75,-132"/>
 <text xml:space="preserve" text-anchor="start" x="841" y="-118.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="889.38" y="-106.5" font-family="Helvetica,sans-Serif" font-size="10.00">::webSocketSend</text>
@@ -97,7 +97,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#a4ad7bcd91ec7a91270d83bf583d62be1" target="_top" xlink:title="Transmits a structural DataArray package out to the network layer.">
+<g id="a_Node000006"><a xlink:href="classAsyncFw_1_1AbstractSocket.html#a4ae332d69998915b5518868ecebdf775" target="_top" xlink:title="Transmits a structural DataArray package out to the network layer.">
 <polygon fill="white" stroke="#666666" points="954.75,-32 824,-32 824,0 954.75,0 954.75,-32"/>
 <text xml:space="preserve" text-anchor="start" x="832" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::AbstractSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="889.38" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::write</text>
@@ -418,7 +418,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" target="_top" xlink:title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF).">
+<g id="a_Node000020"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" target="_top" xlink:title="Opens a local file and streams its contents asynchronously over the socket.">
 <polygon fill="white" stroke="#666666" points="259.25,-229 146.5,-229 146.5,-197 259.25,-197 259.25,-229"/>
 <text xml:space="preserve" text-anchor="start" x="154.5" y="-215.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="202.88" y="-203.5" font-family="Helvetica,sans-Serif" font-size="10.00">::sendFile</text>

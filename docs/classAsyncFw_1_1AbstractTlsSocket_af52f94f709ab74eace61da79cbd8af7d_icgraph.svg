@@ -220,7 +220,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" target="_top" xlink:title="Returns a non&#45;owning view of the parsed HTTP header section (excluding the trailing CRLFCRLF).">
+<g id="a_Node000012"><a xlink:href="classAsyncFw_1_1HttpSocket.html#ac49e78ee422aef25202cc4a05f610786" target="_top" xlink:title="Opens a local file and streams its contents asynchronously over the socket.">
 <polygon fill="white" stroke="#666666" points="259.25,-32 146.5,-32 146.5,0 259.25,0 259.25,-32"/>
 <text xml:space="preserve" text-anchor="start" x="154.5" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::HttpSocket</text>
 <text xml:space="preserve" text-anchor="middle" x="202.88" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">::sendFile</text>

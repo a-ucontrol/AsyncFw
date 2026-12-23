@@ -14,7 +14,7 @@ var classAsyncFw_1_1HttpSocket =
     [ "switchingProtocols", "classAsyncFw_1_1HttpSocket.html#ab8c131a526669bdc6510821bfe66cae3", null ],
     [ "webSocketUpgrade", "classAsyncFw_1_1HttpSocket.html#ae245b3f1caa760a52b19c87f8d90ad41", null ],
     [ "ws", "classAsyncFw_1_1HttpSocket.html#a9bd820db87ef06049f3cb54fe11ab3af", null ],
-    [ "webSocketSend", "classAsyncFw_1_1HttpSocket.html#a1dd9fd612d1461baa852e6ef8fb45090", null ],
+    [ "webSocketSend", "classAsyncFw_1_1HttpSocket.html#ac2d82475d15372552c6b45fa6a67075a", null ],
     [ "sendReceived", "classAsyncFw_1_1HttpSocket.html#a1b01e99ecc2d7fbfa8c0019493ffb6ef", null ],
     [ "clearReceived", "classAsyncFw_1_1HttpSocket.html#a850500f019ae1a39cee8b52cf50ea548", null ],
     [ "stateChanged", "classAsyncFw_1_1HttpSocket.html#a09d35e89ccc80c6bf61e6a26a8b13677", null ],
