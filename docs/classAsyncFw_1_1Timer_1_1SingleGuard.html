@@ -103,6 +103,16 @@ $(function(){initNavTree('classAsyncFw_1_1Timer_1_1SingleGuard.html','','classAs
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Timer_8h_source.html">AsyncFw/Timer</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0a36d4f522a00fabf3bbf4f60cfaa825" id="r_a0a36d4f522a00fabf3bbf4f60cfaa825"><td class="memItemLeft"><a id="a0a36d4f522a00fabf3bbf4f60cfaa825" name="a0a36d4f522a00fabf3bbf4f60cfaa825"></a>
+&#160;</td><td class="memItemRight"><b>SingleGuard</b> (Single &amp;&amp;other) noexcept</td></tr>
+<tr class="memitem:ab82f7f68b2d137d8da6022a414918565" id="r_ab82f7f68b2d137d8da6022a414918565"><td class="memItemLeft"><a id="ab82f7f68b2d137d8da6022a414918565" name="ab82f7f68b2d137d8da6022a414918565"></a>
+&#160;</td><td class="memItemRight"><b>SingleGuard</b> (SingleGuard &amp;&amp;) noexcept=default</td></tr>
+<tr class="memitem:a1d1f53b91b48848e3c38b030f0bfa812" id="r_a1d1f53b91b48848e3c38b030f0bfa812"><td class="memItemLeft"><a id="a1d1f53b91b48848e3c38b030f0bfa812" name="a1d1f53b91b48848e3c38b030f0bfa812"></a>
+SingleGuard &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (SingleGuard &amp;&amp;) noexcept=default</td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>An RAII guard that automatically cancels a single-shot timer when destroyed or reassigned. </p>
 <dl class="section warning"><dt>Warning</dt><dd>Not thread-safe. Must be owned and manipulated only by the thread that created the timer. </dd></dl>

@@ -2376,6 +2376,80 @@ void test_http_server_routing_and_peek() {
   EXPECT_MSG(matchedRoute.empty(), "route handler must not execute when setPeek returns false");
 }
 
+// ============================================================================
+// 21. Timer::SingleGuard direct init as coroutine watchdog timeout
+// ============================================================================
+void test_coroutine_single_guard_watchdog() {
+  lsNotice() << "=== Coroutine Timer::SingleGuard watchdog ===";
+
+  struct MockOperation {
+    CoroutineHandle handle;
+    bool cancelled = false;
+
+    CoroutineAwait<std::string> run(int workMs) {
+      return CoroutineAwait<std::string>([this, workMs](CoroutineHandle h) {
+        handle = h;
+        Timer::single(workMs, [this]() {
+          if (cancelled || !handle) return;
+          CoroutineHandle h = handle;
+          handle = {};
+          h.promise().setData(std::string("completed"));
+          h.promise().resume_queued();
+        });
+      });
+    }
+
+    void abort() {
+      if (cancelled || !handle) return;
+      cancelled = true;
+      CoroutineHandle h = handle;
+      handle = {};
+      h.promise().setData(std::string("timed-out"));
+      h.promise().resume_queued();
+    }
+  };
+
+  Thread driver("co-watchdog-driver");
+  driver.start();
+
+  std::atomic<int> watchdogFires {0};
+  bool fastWatchdogStillActive = false;
+  bool slowWatchdogConsumed = false;
+  std::string fastResult;
+  std::string slowResult;
+
+  driver.invoke([&]() {
+    auto executeWithTimeout = [&watchdogFires](int workMs, int timeoutMs, bool *activeBeforeReturn) -> CoroutineTask<std::string> {
+      MockOperation op;
+      Timer::SingleGuard watchdog = Timer::single(timeoutMs, [&op, &watchdogFires]() {
+        watchdogFires.fetch_add(1, std::memory_order_relaxed);
+        op.abort();
+      });
+      std::string res = co_await op.run(workMs);
+      *activeBeforeReturn = static_cast<bool>(watchdog);
+      co_return res;
+    };
+
+    auto runner = [&]() -> CoroutineTask<> {
+      fastResult = co_await executeWithTimeout(15, 100, &fastWatchdogStillActive);
+      slowResult = co_await executeWithTimeout(200, 20, &slowWatchdogConsumed);
+      // Wait past the cancelled 100ms timer from the fast call to ensure it never fires
+      co_await coTimeout(110);
+    };
+
+    runner().wait();
+  }, true);
+
+  driver.quit();
+  driver.waitFinished();
+
+  EXPECT_MSG(fastResult == "completed", "expected fast operation to complete, got '" + fastResult + "'");
+  EXPECT_MSG(fastWatchdogStillActive, "watchdog must still be active before fast coroutine returns");
+  EXPECT_MSG(slowResult == "timed-out", "expected slow operation to time out, got '" + slowResult + "'");
+  EXPECT_MSG(!slowWatchdogConsumed, "watchdog must be inactive after firing");
+  EXPECT_MSG(watchdogFires.load() == 1, "expected exactly 1 watchdog fire, got " + std::to_string(watchdogFires.load()));
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -2402,6 +2476,7 @@ int main(int, char **) {
     test_coroutine_move_and_deferred();
     test_coroutine_cross_thread_finish_and_move();
     test_http_server_routing_and_peek();
+    test_coroutine_single_guard_watchdog();
     tstThread.quit();
   });
   tstThread.start();

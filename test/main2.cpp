@@ -1923,10 +1923,10 @@ void test_timer_single_and_guard() {
       waiter.complete();
     });
 
-    // 5. Прямая инициализация SingleGuard (если добавлен конструктор SingleGuard(Single &&))
-    // {
-    //   Timer::SingleGuard st4 = Timer::single(25, [&]() { ++firedDirectInitGuard; });
-    // }
+    // 5. Прямая инициализация SingleGuard
+    {
+      Timer::SingleGuard st4 = Timer::single(25, [&]() { ++firedDirectInitGuard; });
+    }
 
     waiter.wait();
     // После срабатывания st3 должен автоматически сброситься в false

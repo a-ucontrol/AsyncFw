@@ -71,9 +71,12 @@ public:
   public:
     using Single::cancel;
     using Single::operator bool;
-    using Single::operator=;
+
     SingleGuard() = default;
+    SingleGuard(Single &&other) noexcept : Single(std::move(other)) {}
     ~SingleGuard() { cancel(); }
+    SingleGuard(SingleGuard &&) noexcept = default;
+    SingleGuard &operator=(SingleGuard &&) noexcept = default;
   };
   /** @brief Starts a single-shot timer with the specified timeout. @param ms Timeout interval in milliseconds. @param f Callable executed when the timer expires. @return A Single handle that can be used to cancel the timer or assigned to a SingleGuard. */
   template <typename T>
