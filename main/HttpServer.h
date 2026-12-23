@@ -157,7 +157,7 @@ public:
 public:
   /** @brief Assigns a global interceptor/validation hook (Peek) evaluated prior to any route action execution. @n If this predicate hook evaluates to false, the underlying endpoint handler action execution is aborted. @tparam T Callable interceptor function wrapper type matching bool(const Request&, std::any). @param f Predicate logic function. */
   template <typename T>
-  void setPeek(T f) {
+  void setPeek(T &&f) {
     peek = new Invocable<bool(const Request &, std::any)>::Function(std::forward<T>(f));
   }
   /** @brief Explicitly severs connections with active sockets holding custom user metadata matching data. @tparam T Type identifier matching the socket data context block. @param data Target match signature identifying channels to be dropped. */

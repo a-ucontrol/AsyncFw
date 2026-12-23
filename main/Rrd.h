@@ -23,7 +23,7 @@ public:
   /** @brief Sets up an automated callback to compute averaged metrics inside a specified interval fraction.
   @warning This is a strict configuration method. It must be called only once during initialization. */
   template <typename F>
-  void setAverage(int interval, F f, int offset = 0) {
+  void setAverage(int interval, F &&f, int offset = 0) {
     average = new Invocable<void(const ItemList &)>::Function(std::forward<F>(f));
     aInterval = interval / interval_;
     aOffset = offset;

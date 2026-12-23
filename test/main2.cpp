@@ -1954,6 +1954,58 @@ void test_timer_single_and_guard() {
   EXPECT_MSG(firedGuardReassignedOld.load() == 0, "reassigned SingleGuard must cancel previous timer");
   EXPECT_MSG(firedGuardReassignedNew.load() == 1, "reassigned SingleGuard must fire new timer");
   EXPECT_MSG(firedDirectInitGuard.load() == 0, "direct-initialized SingleGuard must cancel on scope exit");
+
+  // 7. Lvalue & rvalue functor copy/move counts and lifetime safety
+  {
+    struct CaptureProbe {
+      std::atomic<int> *copies;
+      std::atomic<int> *moves;
+      int val = 0;
+
+      CaptureProbe(std::atomic<int> *c, std::atomic<int> *m, int v) : copies(c), moves(m), val(v) {}
+      CaptureProbe(const CaptureProbe &o) : copies(o.copies), moves(o.moves), val(o.val) { copies->fetch_add(1, std::memory_order_relaxed); }
+      CaptureProbe(CaptureProbe &&o) noexcept : copies(o.copies), moves(o.moves), val(o.val) {
+        o.val = -1;
+        moves->fetch_add(1, std::memory_order_relaxed);
+      }
+      CaptureProbe &operator=(const CaptureProbe &) = delete;
+      CaptureProbe &operator=(CaptureProbe &&) = delete;
+    };
+
+    std::atomic<int> copies {0};
+    std::atomic<int> moves {0};
+    std::atomic<int> lvalObserved {0};
+    std::atomic<int> rvalObserved {0};
+
+    t.invoke([&]() {
+      AbstractThread::Waiter waiter;
+
+      // 7a. Lvalue lambda destroyed immediately after Timer::single() returns
+      copies.store(0, std::memory_order_relaxed);
+      moves.store(0, std::memory_order_relaxed);
+      {
+        auto lvalFn = [cap = CaptureProbe {&copies, &moves, 123}, &lvalObserved]() { lvalObserved.store(cap.val, std::memory_order_relaxed); };
+        Timer::single(15, lvalFn);
+      }  // lvalFn and its local CaptureProbe are destroyed here, before timer fires
+      EXPECT_MSG(copies.load(std::memory_order_relaxed) == 1, "Timer::single(lvalue) copies=" + std::to_string(copies.load()) + " (expected 1)");
+      EXPECT_MSG(moves.load(std::memory_order_relaxed) == 0, "Timer::single(lvalue) moves=" + std::to_string(moves.load()) + " (expected 0)");
+
+      // 7b. Rvalue lambda: 0 copies, 1 move
+      copies.store(0, std::memory_order_relaxed);
+      moves.store(0, std::memory_order_relaxed);
+      Timer::single(25, [cap = CaptureProbe {&copies, &moves, 456}, &rvalObserved, &waiter]() {
+        rvalObserved.store(cap.val, std::memory_order_relaxed);
+        waiter.complete();
+      });
+      EXPECT_MSG(copies.load(std::memory_order_relaxed) == 0, "Timer::single(rvalue) copies=" + std::to_string(copies.load()) + " (expected 0)");
+      EXPECT_MSG(moves.load(std::memory_order_relaxed) == 1, "Timer::single(rvalue) moves=" + std::to_string(moves.load()) + " (expected 1)");
+
+      waiter.wait();
+    }, true);
+
+    EXPECT_MSG(lvalObserved.load(std::memory_order_relaxed) == 123, "Timer::single(lvalue) observed corrupted value: " + std::to_string(lvalObserved.load()));
+    EXPECT_MSG(rvalObserved.load(std::memory_order_relaxed) == 456, "Timer::single(rvalue) observed corrupted value: " + std::to_string(rvalObserved.load()));
+  }
 }
 
 // ============================================================================

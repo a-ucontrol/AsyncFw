@@ -20,7 +20,7 @@ class Timer {
   class Single {
   public:
     template <typename T>
-    Single(int ms, T f) : t_(new SingleTask<T>(this, ms, std::move(f))) {}
+    Single(int ms, T &&f) : t_(new SingleTask<std::decay_t<T>>(this, ms, std::forward<T>(f))) {}
     Single() = default;
     Single(const Single &) = delete;
     Single &operator=(const Single &) = delete;
@@ -42,7 +42,8 @@ class Timer {
     template <typename T>
     class SingleTask : public AbstractSingleTask {
     public:
-      SingleTask(Single *st, int ms, T f) : f_(std::move(f)) {
+      template <typename F>
+      SingleTask(Single *st, int ms, F &&f) : f_(std::forward<F>(f)) {
         thread_ = AbstractThread::current();
         st_ = st;
         id_ = thread_->appendTimer(ms, this);
@@ -74,10 +75,10 @@ public:
     SingleGuard() = default;
     ~SingleGuard() { cancel(); }
   };
-  /** @brief Starts a single-shot timer with the specified timeout. @param ms Timeout interval in milliseconds. @param function Callable executed when the timer expires. @return A Single handle that can be used to cancel the timer or assigned to a SingleGuard. */
+  /** @brief Starts a single-shot timer with the specified timeout. @param ms Timeout interval in milliseconds. @param f Callable executed when the timer expires. @return A Single handle that can be used to cancel the timer or assigned to a SingleGuard. */
   template <typename T>
-  static Single single(int ms, T function) {
-    return Single(ms, std::move(function));
+  static Single single(int ms, T &&f) {
+    return Single(ms, std::forward<T>(f));
   }
   Timer();
   ~Timer();
