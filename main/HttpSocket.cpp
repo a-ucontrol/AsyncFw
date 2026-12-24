@@ -586,9 +586,13 @@ void HttpSocket::activateEvent() {
 }
 
 void HttpSocket::readEvent() {
+  if (state_ != State::Active) {
+    lsDebug() << "not active state";
+    return;
+  }
   trace();
   if (private_.full) clearReceived();
-
+READ:
   AsyncFw::DataArray &_da = peek();
   const std::size_t _s = (ws() ? private_.wsBuffer_.size() : private_.received.size()) + _da.size();
   if (_s > private_.maxReadSize) {
@@ -646,7 +650,7 @@ void HttpSocket::readEvent() {
       clearReceived();
       webSocketConnected();
       // If the server sent the first frame in the same TCP packet as the 101 response:
-      if (state_ == Active && pendingRead() > 0) readEvent();
+      if (state_ == Active && pendingRead() > 0) goto READ;
       return;
     }
 
@@ -727,7 +731,6 @@ void HttpSocket::readEvent() {
     if (_l > private_.contentLength) {
       lsWarning() << "unexpected data after body:" << _l << "bytes, expected" << private_.contentLength << "(" << peerAddress() << ":" << peerPort() << ")";
       private_.contentLength = std::string::npos;
-      clearReceived();
       disconnect();
       return;
     }
@@ -742,7 +745,6 @@ void HttpSocket::readEvent() {
     if (_s == std::string::npos) {
       if (_da.size() > 64) {
         lsWarning("chunk header too long");
-        clearReceived();
         disconnect();
       }
       return;
@@ -756,7 +758,6 @@ void HttpSocket::readEvent() {
 
     if (_stream.fail() || _n < 0) {
       lsWarning("error chunk size");
-      clearReceived();
       disconnect();
       return;
     }
@@ -770,7 +771,6 @@ void HttpSocket::readEvent() {
         if (end == std::string_view::npos) {
           if (_da.size() > private_.maxReadSize) {
             lsWarning("chunk trailer too long");
-            clearReceived();
             disconnect();
           }
           return;
@@ -779,7 +779,6 @@ void HttpSocket::readEvent() {
       }
       if (!_da.empty()) {
         lsWarning() << "unexpected data after chunked body:" << _da.size() << "bytes (" << peerAddress() << ":" << peerPort() << ")";
-        clearReceived();
         disconnect();
         return;
       }
@@ -833,16 +832,16 @@ void HttpSocket::disconnect() {
 }
 
 void HttpSocket::close() {
-  thread_->invoke([this]() { AbstractTlsSocket::close(); });
+  thread_->invoke([this]() {
+    private_.wsBuffer_.clear();
+    clearReceived();
+    AbstractTlsSocket::close();
+  });
 }
 
 void HttpSocket::destroy() {
   thread_->invoke([this]() { AbstractTlsSocket::destroy(); });
 }
-
-//DataArrayView HttpSocket::header() { return private_.received.view(0, private_.headerSize); }
-
-//DataArrayView HttpSocket::content() { return private_.received.view(private_.headerSize + 4); }
 
 void HttpSocket::clearReceived() {
   private_.received.clear();

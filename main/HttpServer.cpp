@@ -487,7 +487,7 @@ bool HttpServer::listen(uint16_t port) {
 
 void HttpServer::close() {
   if (!private_.listener.port()) {
-    lsError() << "not listen";
+    lsDebug() << "not listen";
     return;
   }
   lsDebug() << LogStream::Color::Blue << "Tcp server close, port: " + std::to_string(private_.listener.port());
