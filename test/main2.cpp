@@ -2180,6 +2180,83 @@ void test_rrd_client_server_sync(AbstractThread *poolOwner) {
   }, true);
 }
 
+// ============================================================================
+// Concurrent transmit() overflow & errorString() thread-safety + reconnect clear
+// ============================================================================
+void test_da_transmit_error_string_concurrency(AbstractThread *poolOwner) {
+  lsNotice() << "=== transmit() overflow & errorString() concurrency ===";
+  constexpr uint16_t kPort = 18995;
+
+  DataArrayTcpServer *server = nullptr;
+  bool listenOk = false;
+  poolOwner->invoke([&]() {
+    server = new DataArrayTcpServer("TransmitErrServer");
+    listenOk = server->listen("127.0.0.1", kPort);
+  }, true);
+  EXPECT_MSG(server && listenOk, "TransmitErrServer listen failed");
+  if (!server || !listenOk) {
+    if (server) poolOwner->invoke([&]() { delete server; }, true);
+    return;
+  }
+
+  DataArrayTcpClient *client = nullptr;
+  poolOwner->invoke([&]() {
+    client = new DataArrayTcpClient("TransmitErrClient");
+    client->init(30000, 0, 10000, 1, 8, 16, 1024, 16, 1024);  // maxWriteSize = 1024
+    client->setReconnectTimeout(0);
+  }, true);
+
+  DataArraySocket *socket = client->createSocket();
+  std::atomic<bool> active {false};
+  std::atomic<int> unconnCount {0};
+  std::atomic<bool> stopReader {false};
+
+  FunctionConnectionGuard guard;
+  poolOwner->invoke([&]() {
+    guard = client->connectionStateChanged.connect([&](const DataArraySocket *s) {
+      if (s != socket) return;
+      if (s->state() == AbstractSocket::State::Active) active.store(true, std::memory_order_release);
+      else if (s->state() == AbstractSocket::State::Unconnected) unconnCount.fetch_add(1, std::memory_order_release);
+    });
+  }, true);
+
+  client->connectToHost(socket, "127.0.0.1", kPort);
+  EXPECT_MSG(wait_for([&] { return active.load(std::memory_order_acquire); }, 2000), "socket did not reach Active");
+
+  // Фоновый поток непрерывно читает errorString(), пока другой поток провоцирует ошибку transmit()
+  std::thread reader([&]() {
+    while (!stopReader.load(std::memory_order_acquire)) {
+      volatile auto err = socket->errorString();
+      (void)err;
+      std::this_thread::yield();
+    }
+  });
+
+  DataArray big(2048, 'x');
+  const bool txOk = socket->transmit(big, 1);
+  const std::string errImmediatelyAfter = socket->errorString();
+
+  EXPECT_MSG(!txOk, "transmit() exceeding maxWriteSize must return false");
+  EXPECT_MSG(errImmediatelyAfter.find("Big transmit size: 2048") != std::string::npos, "expected immediate Big transmit size error, got: '" + errImmediatelyAfter + "'");
+  EXPECT_MSG(waitForUnconnectedFires(unconnCount, 0, 2000), "socket did not disconnect after big transmit");
+
+  stopReader.store(true, std::memory_order_release);
+  reader.join();
+
+  // Проверяем, что при повторном подключении старая ошибка очищается
+  active.store(false, std::memory_order_release);
+  client->connectToHost(socket, "127.0.0.1", kPort);
+  EXPECT_MSG(wait_for([&] { return active.load(std::memory_order_acquire); }, 2000), "socket did not reconnect");
+  EXPECT_MSG(socket->errorString().empty(), "errorString() must be cleared after reconnect, got: '" + socket->errorString() + "'");
+
+  poolOwner->invoke([&]() { guard = {}; }, true);
+  client->destroySocket(socket);
+  poolOwner->invoke([&]() {
+    delete client;
+    delete server;
+  }, true);
+}
+
 }  // namespace
 
 int main(int, char **) {
@@ -2217,6 +2294,7 @@ int main(int, char **) {
     test_da_no_reconnect_with_zero_timeout(*dac);
     test_tcp_server_roundtrip(&poolOwner, *dac);
     test_rrd_client_server_sync(&poolOwner);
+    test_da_transmit_error_string_concurrency(&poolOwner);
 
     poolOwner.invoke([&dac]() {
       delete dac;

@@ -33,7 +33,7 @@ DataArrayAbstractTcp::Thread *DataArrayAbstractTcp::findMinimalSocketsThread() {
   return static_cast<Thread *>(t);
 }
 
-bool DataArrayAbstractTcp::transmit(const DataArraySocket *socket, const DataArray &ba, uint32_t pi) { return const_cast<DataArraySocket *>(socket)->transmit(ba, pi); }
+bool DataArrayAbstractTcp::transmit(const DataArraySocket *socket, const DataArrayView &ba, uint32_t pi) { return const_cast<DataArraySocket *>(socket)->transmit(ba, pi); }
 
 void DataArrayAbstractTcp::disconnectFromHost(const DataArraySocket *socket) {
   socket->thread()->invoke([socket]() { const_cast<DataArraySocket *>(socket)->disconnect(); }, true);

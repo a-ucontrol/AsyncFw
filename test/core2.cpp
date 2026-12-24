@@ -86,8 +86,8 @@ protected:
       activated();
     } else if (state_ == Unconnected) {
       reachedUnconnected = true;
-      lastError = error();
-      lastErrorString = errorString();
+      lastError = error_;
+      lastErrorString = errorString_;
       disconnected();
     }
   }

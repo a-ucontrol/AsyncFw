@@ -5,13 +5,13 @@ This file is part of the AsyncFw project. Licensed under the MIT License.
 See {Link: LICENSE file https://mit-license.org} in the project root for full license information.
 */
 
-#include <deque>
 #include "core/endian.hpp"
 #include "core/DataArray.h"
 #include "core/TlsContext.h"
 #include "core/LogStream.h"
 #include "core/Thread.h"
 #include "DataArraySocket.h"
+#include <cstring>
 
 #if defined CHECK_EXECUTION_THREAD
   #define checkCurrentThread() \
@@ -55,7 +55,9 @@ struct DataArraySocket::Private {
   uint16_t port = 0;
   std::string address;
 
-  std::deque<DataArray> transmitList;
+  std::string errorString;
+
+  int writeBuffers = 0;
   int tid = -1;
 
   struct ReceiveStats {
@@ -109,6 +111,7 @@ void DataArraySocket::stateEvent() {
       if (private_.reconnectTimeout > 0) startTimer(private_.reconnectTimeout);
       else if (private_.readTimeout > 0) { removeTimer(); }
     }
+    private_.writeBuffers = 0;
     private_.readSize = 0;
     if (private_.receiveByteArray) {
       delete private_.receiveByteArray;
@@ -116,7 +119,10 @@ void DataArraySocket::stateEvent() {
       lsWarning("disconnected while receive");
     }
     lsTrace() << LogStream::Blue << "socket unconnected (" + peerString() + ')';
-  } else if (state_ == AbstractSocket::State::Connecting) return;
+  } else if (state_ == AbstractSocket::State::Connecting) {
+    private_.errorString.clear();
+    return;
+  }
 
   stateChanged(state_);
 }
@@ -249,72 +255,72 @@ void DataArraySocket::disconnect() {
   AbstractTlsSocket::disconnect();
 }
 
-void DataArraySocket::writeSocket() {
-  for (;;) {
-    if (state_ != AbstractSocket::State::Active) {
-      private_.transmitList = {};
-      lsWarning("tried write to unconnected socket");
-      return;
-    }
-    if (private_.transmitList.empty()) break;
-    write(private_.transmitList.front());
-    private_.transmitList.pop_front();
-  }
-  if (pendingWrite() > private_.maxWriteSize) {
-    setErrorString("Write buffer overflow (" + peerString() + ')');
-    disconnect();
-  }
+std::string DataArraySocket::errorString() const {
+  std::string _e;
+  if (Thread *_t = thread_) _t->invoke([this, &_e]() { _e = !private_.errorString.empty() ? private_.errorString : errorString_; }, true);
+  return _e;
 }
 
-bool DataArraySocket::transmit(const DataArray &ba, uint32_t pi) const {
+void DataArraySocket::writeEvent() {
+  if (pendingWrite() == 0) private_.writeBuffers = 0;
+}
+
+void DataArraySocket::setErrorString(const std::string &string) {
+  if (thread_) thread_->invoke([this, string]() { private_.errorString = string; }, true);
+}
+
+bool DataArraySocket::transmit(const DataArrayView &ba, uint32_t pi) const {
   Thread *_t = thread();
   if (!_t) {
     lsError("thread is nullptr") << static_cast<int>(state_);
     return false;
   }
-  bool _r = false;
-  _t->invoke([this, &_r, &ba, pi]() {
+  if (state() != AbstractSocket::State::Active) {
+    lsWarning("tried transmit to inactive socket");
+    return false;
+  }
+  const std::size_t size = ba.size();
+  if (size > static_cast<std::size_t>(private_.maxWriteSize)) {
+    _t->invoke([this, size]() {
+      private_.errorString = "Big transmit size: " + std::to_string(size) + " (" + peerString() + ')';
+      const_cast<DataArraySocket *>(this)->disconnect();
+    }, true);
+    return false;
+  }
+
+  uint64_t _v = endian::to_le((static_cast<uint64_t>(pi) << 32) | static_cast<uint32_t>(size));
+  DataArray _da(sizeof(_v) + size);
+  std::memcpy(_da.data(), &_v, sizeof(_v));
+  if (size > 0) std::memcpy(_da.data() + sizeof(_v), ba.data(), size);
+
+  auto fn = [this, _da = std::move(_da), size]() {
     if (state_ != AbstractSocket::State::Active) {
       lsWarning("tried transmit to inactive socket");
       return;
     }
-    warning_if(ba.empty()) << "transmit array empty (" + peerString() + ')';
-    if (static_cast<int>(ba.size()) > private_.maxWriteSize) {
-      setErrorString("Big transmit size: " + std::to_string(ba.size()) + " (" + peerString() + ')');
+    warning_if(size == 0) << "transmit array empty (" + peerString() + ')';
+    const int pending = pendingWrite();
+    if (pending == 0) private_.writeBuffers = 0;
+    if (private_.writeBuffers >= private_.maxWriteBuffers) {
+      private_.errorString = "Many transmit buffers (" + peerString() + ')';
       const_cast<DataArraySocket *>(this)->disconnect();
       return;
     }
-    int buffers = static_cast<int>(private_.transmitList.size());
-    if (buffers >= private_.maxWriteBuffers) {
-      setErrorString("Many transmit buffers (" + peerString() + ')');
+    if (pending + size > static_cast<std::size_t>(private_.maxWriteSize)) {
+      private_.errorString = "Transmit overflow (" + peerString() + ')';
       const_cast<DataArraySocket *>(this)->disconnect();
       return;
     }
-    std::size_t queuedSize = 0;
-    for (const DataArray &t : private_.transmitList) {
-      queuedSize += t.size() - 8;
-      if (queuedSize + ba.size() > static_cast<std::size_t>(private_.maxWriteSize)) {
-        setErrorString("Transmit overflow (" + peerString() + ')');
-        const_cast<DataArraySocket *>(this)->disconnect();
-        return;
-      }
-    }
 
-    uint64_t _v = (static_cast<uint64_t>(pi) << 32) | static_cast<uint32_t>(ba.size());
-    _v = endian::to_le(_v);
+    ++private_.writeBuffers;
+    const_cast<DataArraySocket *>(this)->write(_da);
+  };
 
-    DataArray _da;
-    _da.reserve(sizeof(_v) + ba.size());
-    const auto *hdr = reinterpret_cast<const uint8_t *>(&_v);
-    _da.insert(_da.end(), hdr, hdr + sizeof(_v));
-    _da.insert(_da.end(), ba.begin(), ba.end());
-
-    private_.transmitList.push_back(std::move(_da));
-    _r = true;
-
-    if (buffers == 0) const_cast<DataArraySocket *>(this)->writeSocket();
-  }, true);
-  return _r;
+  if (AbstractThread::current() == _t) {
+    fn();
+    return true;
+  }
+  return _t->invoke(std::move(fn));
 }
 
 void DataArraySocket::setConnectTimeout(int timeout) { private_.waitForConnectTimeout = timeout; }

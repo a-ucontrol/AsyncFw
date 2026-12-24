@@ -82,10 +82,6 @@ public:
   int write(const uint8_t *, int);
   /** @brief Transmits a structural DataArray package out to the network layer. @param da Reference to the DataArrayView containing the payload to write. @return Number of bytes successfully dispatched to the socket queue, or a negative value on error. */
   int write(const DataArrayView &);
-  /** @brief Fetches the most recent runtime error category flag assigned to this socket. @return An Error enum value. */
-  Error error() const;
-  /** @brief Returns a human-readable text string describing the last runtime socket error. @return The error message string. */
-  std::string errorString() const;
   /** @brief Return Thread that manages the socket. */
   Thread *thread() const { return thread_; }
   /** @brief Return local address bound to this socket interface. */
@@ -140,6 +136,8 @@ protected:
   Thread *thread_;                    ///< Pointer to the execution thread managing this socket.
   int fd_ = -1;                       ///< Native operating system socket file descriptor.
   State state_ = State::Unconnected;  ///< Current tracking state of this socket.
+  Error error_ = None;                ///<The most recent runtime error category flag assigned to this socket..
+  std::string errorString_;           ///<Human-readable text string describing the last runtime socket error.
 
 private:
   AbstractSocket(const AbstractSocket &) = delete;

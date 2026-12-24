@@ -2059,8 +2059,8 @@ public:
   int fd() const { return fd_; }
   State st() const { return state_; }
   void stateEvent() override {
-    trace.record(state_, error(), errorString());
-    lsDebug() << LogStream::Color::Cyan << "state=" << static_cast<int>(state_) << "error=" << static_cast<int>(error()) << "msg=" << errorString();
+    trace.record(state_, error_, errorString_);
+    lsDebug() << LogStream::Color::Cyan << "state=" << static_cast<int>(state_) << "error=" << static_cast<int>(error_) << "msg=" << errorString_;
   }
 };
 #ifndef _WIN32

@@ -47,7 +47,7 @@ public:
     this->maxWriteSize = maxWriteSize;
   }
   /** @brief Asynchronously transmits a DataArray packet through a given socket context. @param socket Pointer to the target DataArraySocket. @param data Reference to the DataArray containing payload data. @param id Packet identification tag. @return True on success. */
-  bool transmit(const DataArraySocket *, const DataArray &, uint32_t);
+  bool transmit(const DataArraySocket *, const DataArrayView &, uint32_t);
   /** @brief Signals a specific managed socket to disconnect from its remote peer. @param socket Pointer to the DataArraySocket instance to be disconnected. */
   void disconnectFromHost(const DataArraySocket *);
   /** @brief Sets a strict list of remote IP addresses where TLS encryption must be bypassed. @param list Vector of IP addresses as strings. */

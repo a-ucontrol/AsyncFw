@@ -26,7 +26,7 @@ class DataArraySocket : public AbstractTlsSocket {
 public:
   using ReceivedData = std::shared_ptr<const DataArray>;
   /** @brief Asynchronously transmits a data array through the socket. @param da Reference to the DataArray being sent. @param id The packet identifier. @return True if the data was successfully queued for transmission. */
-  bool transmit(const DataArray &, uint32_t) const;
+  bool transmit(const DataArrayView &, uint32_t) const;
   /** @brief Sets the timeout interval for connection establishment. @param timeout Timeout interval in milliseconds. */
   void setConnectTimeout(int timeout);
   /** @brief Sets the timeout interval for automatic reconnection upon disconnection. @param timeout Timeout interval in milliseconds. */
@@ -58,6 +58,8 @@ public:
   /** @brief Disconnects the socket from the remote peer. */
   void disconnect() override;
 
+  std::string errorString() const;
+
 protected:
   /** @brief Signal / Connector triggered when the socket state changes. */
   FunctionConnector<AbstractSocket::State>::Policy<AbstractFunctionConnector::Direct>::Protected<DataArraySocket> stateChanged;
@@ -69,12 +71,15 @@ protected:
   ~DataArraySocket() override;
   void stateEvent() override;
   void readEvent() override;
+  void writeEvent() override;
+
+  void setErrorString(const std::string &);
+
   using AbstractTlsSocket::connect;
 
 private:
   bool connectToHost();
   void sendKeepAlive(bool);
-  void writeSocket();
   void startTimer(int);
   void removeTimer();
   void timerEvent();

@@ -65,8 +65,6 @@ struct AbstractSocket::Private {
   sockaddr_storage pa = {};
   DataArray rda;
   DataArray wda;
-  Error error = None;
-  std::string errorString;
   int type;
   int protocol;
   int rs = 0;
@@ -165,8 +163,8 @@ bool AbstractSocket::listen(const std::string &address, uint16_t port) {
     return false;
   }
 
-  private_.error = None;
-  private_.errorString.clear();
+  error_ = None;
+  errorString_.clear();
   state_ = State::Listening;
   changeDescriptor(_fd);
   thread_->appendPollTask(_fd, AbstractThread::PollIn, [this](AbstractThread::PollEvents _e) { pollEvent(_e); });
@@ -312,8 +310,8 @@ bool AbstractSocket::connect(const std::string &address, uint16_t port) {
 
   lsTrace() << _fd << LogStream::Color::DarkGreen << "local:" << this->address() + ':' + std::to_string(this->port()) << "peer:" << peerAddress() + ':' + std::to_string(peerPort());
 
-  private_.error = None;
-  private_.errorString.clear();
+  error_ = None;
+  errorString_.clear();
   state_ = State::Connecting;
   changeDescriptor(_fd);
   thread_->appendPollTask(_fd, AbstractThread::PollOut, [this](AbstractThread::PollEvents _e) { pollEvent(_e); });
@@ -351,9 +349,9 @@ void AbstractSocket::read_fd(DataArray &da) {
     da.resize(da.size() + private_.rs);
     int r = read_fd(da.data() + da.size() - private_.rs, private_.rs);
     if (r != private_.rs) {
-      private_.errorString = "Read error";
-      private_.error = Read;
-      lsDebug() << LogStream::Color::Red << private_.errorString << r << private_.rs << errno;
+      errorString_ = "Read error";
+      error_ = Read;
+      lsDebug() << LogStream::Color::Red << errorString_ << r << private_.rs << errno;
       close();
       return;
     }
@@ -458,17 +456,6 @@ void AbstractSocket::close() {
   private_.flags &= ~0x80;
   stateEvent();
 }
-
-void AbstractSocket::setError(Error code) { private_.error = code; }
-
-AbstractSocket::Error AbstractSocket::error() const { return private_.error; }
-
-void AbstractSocket::setErrorString(const std::string &string) const {
-  lsDebug() << LogStream::Color::DarkRed << string;
-  private_.errorString = string;
-}
-
-std::string AbstractSocket::errorString() const { return private_.errorString; }
 
 int AbstractSocket::pendingRead() const {
   checkCurrentThread();
@@ -586,15 +573,15 @@ void AbstractSocket::pollEvent(int _e) {
   }
   if (_e & (AbstractThread::PollHup | AbstractThread::PollErr)) {
     if (state_ == State::Connecting) {
-      private_.errorString = "Connection refused";
-      private_.error = Refused;
-      lsDebug() << LogStream::Color::Red << private_.errorString << "(connecting)" << static_cast<int>(_e);
+      errorString_ = "Connection refused";
+      error_ = Refused;
+      lsDebug() << LogStream::Color::Red << errorString_ << "(connecting)" << static_cast<int>(_e);
       close();
       return;
     } else if (state_ == State::Connected) {
-      private_.errorString = "Connection closed";
-      private_.error = Closed;
-      lsDebug() << LogStream::Color::Red << private_.errorString << "(connected)" << static_cast<int>(_e);
+      errorString_ = "Connection closed";
+      error_ = Closed;
+      lsDebug() << LogStream::Color::Red << errorString_ << "(connected)" << static_cast<int>(_e);
       close();
       return;
     }
@@ -609,9 +596,9 @@ void AbstractSocket::pollEvent(int _e) {
 #if defined EPOLL_EDGE_TRIGGERED || defined IO_URING_WAIT
         if (!((int)_e & 0x2000)) return;
 #endif
-        private_.errorString = "Connection closed";
-        private_.error = Closed;
-        lsTrace() << LogStream::Color::DarkRed << private_.errorString << "(not active)";
+        errorString_ = "Connection closed";
+        error_ = Closed;
+        lsTrace() << LogStream::Color::DarkRed << errorString_ << "(not active)";
         close();
         return;
       }
@@ -640,13 +627,13 @@ void AbstractSocket::pollEvent(int _e) {
 #if defined EPOLL_EDGE_TRIGGERED || defined IO_URING_WAIT
         if (!((int)_e & 0x2000)) return;
 #endif
-        private_.errorString = "Connection closed";
-        private_.error = Closed;
+        errorString_ = "Connection closed";
+        error_ = Closed;
       } else {
-        private_.errorString = "Read error";
-        private_.error = Read;
+        errorString_ = "Read error";
+        error_ = Read;
       }
-      lsDebug() << ((private_.error == Closed) ? LogStream::Color::DarkGreen : LogStream::Color::Red) << private_.errorString << "(check available)" << fd_ << private_.rs;
+      lsDebug() << ((error_ == Closed) ? LogStream::Color::DarkGreen : LogStream::Color::Red) << errorString_ << "(check available)" << fd_ << private_.rs;
       close();
       return;
     }
@@ -657,9 +644,9 @@ void AbstractSocket::pollEvent(int _e) {
             | 0x2000
 #endif
             )) {
-    private_.errorString = "Connection closed";
-    private_.error = Closed;
-    lsDebug() << LogStream::Color::Red << private_.errorString << "(hup/error)" << static_cast<int>(_e);
+    errorString_ = "Connection closed";
+    error_ = Closed;
+    lsDebug() << LogStream::Color::Red << errorString_ << "(hup/error)" << static_cast<int>(_e);
     close();
     return;
   }
@@ -693,9 +680,9 @@ void AbstractSocket::pollEvent(int _e) {
         lsDebug() << LogStream::Color::Red << "try again" << private_.wda.size();
         return;
       }
-      private_.errorString = "Write error";
-      private_.error = Write;
-      lsWarning() << LogStream::Color::Red << private_.errorString << r;
+      errorString_ = "Write error";
+      error_ = Write;
+      lsWarning() << LogStream::Color::Red << errorString_ << r;
       close();
     }
   }

@@ -118,8 +118,8 @@ void AbstractTlsSocket::activateEvent() {
   if (!private_.ssl) {
     private_.ssl = SSL_new(private_.ctx.opensslCtx());
     if (!private_.ssl) {
-      setError(AbstractSocket::Activate);
-      setErrorString("TLS context is empty or SSL creation failed");
+      error_ = AbstractSocket::Activate;
+      errorString_ = "TLS context is empty or SSL creation failed";
       close();
       return;
     }
@@ -151,8 +151,8 @@ void AbstractTlsSocket::activateEvent() {
       r = SSL_set1_host(private_.ssl, private_.ctx.verifyName().c_str());
 #endif
       if (!r) {
-        setError(AbstractSocket::Activate);
-        setErrorString("Cannot configure hostname verification");
+        error_ = AbstractSocket::Activate;
+        errorString_ = "Cannot configure hostname verification";
         close();
         return;
       }
@@ -165,8 +165,8 @@ void AbstractTlsSocket::activateEvent() {
     private_.input_buffer.resize(_v + _size);
     if (AbstractSocket::read_fd(private_.input_buffer.data() + _v, _size) != _size) {
       lsError() << fd_ << "error read";
-      setError(AbstractSocket::Activate);
-      setErrorString("Accept/Connect TLS error");
+      error_ = AbstractSocket::Activate;
+      errorString_ = "Accept/Connect TLS error";
       close();
       return;
     }
@@ -199,8 +199,8 @@ void AbstractTlsSocket::activateEvent() {
       lsDebug() << LogStream::Color::Red << "want write";
       return;
     }
-    setError(AbstractSocket::Activate);
-    setErrorString("Accept/Connect TLS error");
+    error_ = AbstractSocket::Activate;
+    errorString_ = "Accept/Connect TLS error";
     close();
     return;
   }

@@ -201,6 +201,10 @@ public:
   /** @brief Schedules deferred asynchronous destruction of the socket on its owning thread. */
   void destroy() override;
 
+  Error error() const { return error_; }
+  void setErrorString(const std::string &string) { errorString_ = string; }
+  std::string errorString() const { return errorString_; }
+
   /** @brief Opens a local file and streams its contents asynchronously over the socket.
   @details Emits progress() updates as chunks are written and automatically disconnects if connectionClose is set or a read error occurs.
   @param fn Path to the regular file to transmit. */

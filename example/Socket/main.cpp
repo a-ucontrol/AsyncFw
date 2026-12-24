@@ -45,6 +45,9 @@ public:
     });
   }
 
+  Error error() const { return error_; }
+  std::string errorString() const { return errorString_; }
+
 protected:
   void stateEvent() override {
     logDebug() << (server_ ? "Server" : "Client") << "state:" << static_cast<int>(state_);
