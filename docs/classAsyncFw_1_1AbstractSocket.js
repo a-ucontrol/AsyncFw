@@ -36,8 +36,6 @@ var classAsyncFw_1_1AbstractSocket =
     [ "read", "classAsyncFw_1_1AbstractSocket.html#a1896d02632e8ad50648e81b19f06743c", null ],
     [ "write", "classAsyncFw_1_1AbstractSocket.html#a6b5bfbc488d553dca8a2d01b6b415482", null ],
     [ "write", "classAsyncFw_1_1AbstractSocket.html#a4ae332d69998915b5518868ecebdf775", null ],
-    [ "error", "classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52", null ],
-    [ "errorString", "classAsyncFw_1_1AbstractSocket.html#a7dec1397dbd20b891e20aeb14a253779", null ],
     [ "thread", "classAsyncFw_1_1AbstractSocket.html#ac1b9b68ae7fe6c9312d9d713a7b444a9", null ],
     [ "address", "classAsyncFw_1_1AbstractSocket.html#a3dd69e137ca3cf50f90607c17bbdc312", null ],
     [ "port", "classAsyncFw_1_1AbstractSocket.html#aa29d033332c09e341d159b2189c774e9", null ],
@@ -53,9 +51,11 @@ var classAsyncFw_1_1AbstractSocket =
     [ "write_fd", "classAsyncFw_1_1AbstractSocket.html#a4659df5988d2af771d4feee9edec55d8", null ],
     [ "pendingRead", "classAsyncFw_1_1AbstractSocket.html#a75415b9f0ecc82b703e49ad8abf1f3a8", null ],
     [ "pendingWrite", "classAsyncFw_1_1AbstractSocket.html#a5cc266f87cd4666f10b85a2c52b762bb", null ],
-    [ "setError", "classAsyncFw_1_1AbstractSocket.html#adf2d96f44c3abf205e637f3809bc614d", null ],
-    [ "setErrorString", "classAsyncFw_1_1AbstractSocket.html#aee9d948ab5f79cb9c0c45da1709c1159", null ],
+    [ "setError", "classAsyncFw_1_1AbstractSocket.html#a92c6220699f27573e0572e7df4c83e60", null ],
+    [ "setErrorString", "classAsyncFw_1_1AbstractSocket.html#a3fa8d75228d86c7027b4806cdc7c9e26", null ],
     [ "thread_", "classAsyncFw_1_1AbstractSocket.html#a49a607ef9c268469124164ab86971787", null ],
     [ "fd_", "classAsyncFw_1_1AbstractSocket.html#a1380ccdb23066b7084eca638b4232761", null ],
-    [ "state_", "classAsyncFw_1_1AbstractSocket.html#aa4b74ce0259d4424ef41b2d10290351c", null ]
+    [ "state_", "classAsyncFw_1_1AbstractSocket.html#aa4b74ce0259d4424ef41b2d10290351c", null ],
+    [ "error_", "classAsyncFw_1_1AbstractSocket.html#ac9eb110582766f627b200f4f3225b815", null ],
+    [ "errorString_", "classAsyncFw_1_1AbstractSocket.html#add778d242ec84f3e17a4c60b2570798d", null ]
 ];

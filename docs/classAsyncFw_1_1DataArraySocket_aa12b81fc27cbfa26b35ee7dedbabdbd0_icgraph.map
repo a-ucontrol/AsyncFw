@@ -1,0 +1,5 @@
+<map id="AsyncFw::DataArraySocket::state" name="AsyncFw::DataArraySocket::state">
+<area shape="rect" id="Node000001" title="Gets the current internal state of the socket." alt="" coords="238,5,422,48"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1DataArraySocket.html#aaaf6bdb7daa4042368d6a0727c3ec21b" title="Asynchronously transmits a data array through the socket." alt="" coords="5,5,190,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,27,190,29,190,24,224,26"/>
+</map>

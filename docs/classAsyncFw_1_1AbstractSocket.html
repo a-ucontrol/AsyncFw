@@ -172,10 +172,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6b5bfbc488d553dca8a2d01b6b415482"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes raw binary bytes out to the network socket layer.  <br /></td></tr>
 <tr class="memitem:a4ae332d69998915b5518868ecebdf775" id="r_a4ae332d69998915b5518868ecebdf775"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4ae332d69998915b5518868ecebdf775">write</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;)</td></tr>
 <tr class="memdesc:a4ae332d69998915b5518868ecebdf775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmits a structural <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> package out to the network layer.  <br /></td></tr>
-<tr class="memitem:ab10c09c1cadc705e99866b527fc6cc52" id="r_ab10c09c1cadc705e99866b527fc6cc52"><td class="memItemLeft"><a class="el" href="#a940a10b5f063e970cb7e46a61cab2415">Error</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab10c09c1cadc705e99866b527fc6cc52">error</a> () const</td></tr>
-<tr class="memdesc:ab10c09c1cadc705e99866b527fc6cc52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches the most recent runtime error category flag assigned to this socket.  <br /></td></tr>
-<tr class="memitem:a7dec1397dbd20b891e20aeb14a253779" id="r_a7dec1397dbd20b891e20aeb14a253779"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a7dec1397dbd20b891e20aeb14a253779">errorString</a> () const</td></tr>
-<tr class="memdesc:a7dec1397dbd20b891e20aeb14a253779"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a human-readable text string describing the last runtime socket error.  <br /></td></tr>
 <tr class="memitem:ac1b9b68ae7fe6c9312d9d713a7b444a9" id="r_ac1b9b68ae7fe6c9312d9d713a7b444a9"><td class="memItemLeft"><a id="ac1b9b68ae7fe6c9312d9d713a7b444a9" name="ac1b9b68ae7fe6c9312d9d713a7b444a9"></a>
 Thread *&#160;</td><td class="memItemRight"><b>thread</b> () const</td></tr>
 <tr class="memdesc:ac1b9b68ae7fe6c9312d9d713a7b444a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return <a class="el" href="classAsyncFw_1_1Thread.html" title="AsyncFw::Thread thread with sockets.">Thread</a> that manages the socket. <br /></td></tr>
@@ -237,10 +233,10 @@ int&#160;</td><td class="memItemRight"><b>pendingRead</b> () const</td></tr>
 <tr class="memitem:a5cc266f87cd4666f10b85a2c52b762bb" id="r_a5cc266f87cd4666f10b85a2c52b762bb"><td class="memItemLeft"><a id="a5cc266f87cd4666f10b85a2c52b762bb" name="a5cc266f87cd4666f10b85a2c52b762bb"></a>
 int&#160;</td><td class="memItemRight"><b>pendingWrite</b> () const</td></tr>
 <tr class="memdesc:a5cc266f87cd4666f10b85a2c52b762bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of bytes of data pending to be write. <br /></td></tr>
-<tr class="memitem:adf2d96f44c3abf205e637f3809bc614d" id="r_adf2d96f44c3abf205e637f3809bc614d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adf2d96f44c3abf205e637f3809bc614d">setError</a> (<a class="el" href="#a940a10b5f063e970cb7e46a61cab2415">Error</a>)</td></tr>
-<tr class="memdesc:adf2d96f44c3abf205e637f3809bc614d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures or overrides the internal error code.  <br /></td></tr>
-<tr class="memitem:aee9d948ab5f79cb9c0c45da1709c1159" id="r_aee9d948ab5f79cb9c0c45da1709c1159"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee9d948ab5f79cb9c0c45da1709c1159">setErrorString</a> (const std::string &amp;) const</td></tr>
-<tr class="memdesc:aee9d948ab5f79cb9c0c45da1709c1159"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the human-readable error description buffer string.  <br /></td></tr>
+<tr class="memitem:a92c6220699f27573e0572e7df4c83e60" id="r_a92c6220699f27573e0572e7df4c83e60"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a92c6220699f27573e0572e7df4c83e60">setError</a> (<a class="el" href="#a940a10b5f063e970cb7e46a61cab2415">Error</a>)</td></tr>
+<tr class="memdesc:a92c6220699f27573e0572e7df4c83e60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures or overrides the internal error code.  <br /></td></tr>
+<tr class="memitem:a3fa8d75228d86c7027b4806cdc7c9e26" id="r_a3fa8d75228d86c7027b4806cdc7c9e26"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3fa8d75228d86c7027b4806cdc7c9e26">setErrorString</a> (const std::string &amp;) const</td></tr>
+<tr class="memdesc:a3fa8d75228d86c7027b4806cdc7c9e26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the human-readable error description buffer string.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -253,6 +249,12 @@ int&#160;</td><td class="memItemRight"><b>fd_</b> = -1</td></tr>
 <tr class="memitem:aa4b74ce0259d4424ef41b2d10290351c" id="r_aa4b74ce0259d4424ef41b2d10290351c"><td class="memItemLeft"><a id="aa4b74ce0259d4424ef41b2d10290351c" name="aa4b74ce0259d4424ef41b2d10290351c"></a>
 <a class="el" href="#a6fc3dae51b6b38d67f1c3861dcbb23bd">State</a>&#160;</td><td class="memItemRight"><b>state_</b> = <a class="el" href="#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">State::Unconnected</a></td></tr>
 <tr class="memdesc:aa4b74ce0259d4424ef41b2d10290351c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current tracking state of this socket. <br /></td></tr>
+<tr class="memitem:ac9eb110582766f627b200f4f3225b815" id="r_ac9eb110582766f627b200f4f3225b815"><td class="memItemLeft"><a id="ac9eb110582766f627b200f4f3225b815" name="ac9eb110582766f627b200f4f3225b815"></a>
+<a class="el" href="#a940a10b5f063e970cb7e46a61cab2415">Error</a>&#160;</td><td class="memItemRight"><b>error_</b> = <a class="el" href="#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">None</a></td></tr>
+<tr class="memdesc:ac9eb110582766f627b200f4f3225b815"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most recent runtime error category flag assigned to this socket.. <br /></td></tr>
+<tr class="memitem:add778d242ec84f3e17a4c60b2570798d" id="r_add778d242ec84f3e17a4c60b2570798d"><td class="memItemLeft"><a id="add778d242ec84f3e17a4c60b2570798d" name="add778d242ec84f3e17a4c60b2570798d"></a>
+std::string&#160;</td><td class="memItemRight"><b>errorString_</b></td></tr>
+<tr class="memdesc:add778d242ec84f3e17a4c60b2570798d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Human-readable text string describing the last runtime socket error. <br /></td></tr>
 <tr class="inherit_header pro_attribs_structAsyncFw_1_1internal_1_1AnyData"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_structAsyncFw_1_1internal_1_1AnyData')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="structAsyncFw_1_1internal_1_1AnyData.html">AsyncFw::internal::AnyData&lt; std::any &gt;</a></td></tr>
 <tr class="memitem:ab81fa76cba33c2975899b78902444997 inherit pro_attribs_structAsyncFw_1_1internal_1_1AnyData" id="r_ab81fa76cba33c2975899b78902444997"><td class="memItemLeft">
 std::any&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
@@ -304,6 +306,9 @@ Friends</h2></td></tr>
 <div class="line">    });</div>
 <div class="line">  }</div>
 <div class="line"> </div>
+<div class="line">  Error error()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> error_; }</div>
+<div class="line">  std::string errorString()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> errorString_; }</div>
+<div class="line"> </div>
 <div class="line"><span class="keyword">protected</span>:</div>
 <div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="#a5db12267a6d2241e81f570463f2d7ef5">stateEvent</a>()<span class="keyword"> override </span>{</div>
 <div class="line">    logDebug() &lt;&lt; (server_ ? <span class="stringliteral">&quot;Server&quot;</span> : <span class="stringliteral">&quot;Client&quot;</span>) &lt;&lt; <span class="stringliteral">&quot;state:&quot;</span> &lt;&lt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(state_);</div>
@@ -313,7 +318,7 @@ Friends</h2></td></tr>
 <div class="line">        h_ = {};</div>
 <div class="line">      }</div>
 <div class="line">    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (state_ == Unconnected) {</div>
-<div class="line">      <span class="keywordflow">if</span> (<a class="code hl_function" href="#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != None &amp;&amp; <a class="code hl_function" href="#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != Closed) logError() &lt;&lt; <a class="code hl_function" href="#a7dec1397dbd20b891e20aeb14a253779">errorString</a>();</div>
+<div class="line">      <span class="keywordflow">if</span> (error() != None &amp;&amp; error() != Closed) logError() &lt;&lt; errorString();</div>
 <div class="line">      <span class="keywordflow">if</span> (h_) {</div>
 <div class="line">        h_.promise().resume_queued();</div>
 <div class="line">        h_ = {};</div>
@@ -805,7 +810,7 @@ Friends</h2></td></tr>
 <p>Schedules the socket for deferred asynchronous destruction. </p>
 
 <p>Reimplemented in <a class="el" href="classAsyncFw_1_1HttpSocket.html#a8268467d3581a4d393e9ccd288de32ff">AsyncFw::HttpSocket</a>, and <a class="el" href="classAsyncFw_1_1ListenSocket.html#a73a200f0008dbf9f820bdb2b8a0054cf">AsyncFw::ListenSocket</a>.</p>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Socket_2main_8cpp-example.html#a12">Socket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Socket_2main_8cpp-example.html#a10">Socket/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-12" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary" style="display:block;">
@@ -951,7 +956,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of bytes successfully read, or a negative value on error. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ListenSocket_2main_8cpp-example.html#a3">ListenSocket/main.cpp</a>, and <a class="el" href="Socket_2main_8cpp-example.html#a14">Socket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ListenSocket_2main_8cpp-example.html#a3">ListenSocket/main.cpp</a>, and <a class="el" href="Socket_2main_8cpp-example.html#a12">Socket/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-19" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-19-summary" class="dynsummary" style="display:block;">
@@ -1028,7 +1033,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of bytes successfully dispatched to the socket queue, or a negative value on error. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Socket_2main_8cpp-example.html#a15">Socket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="Socket_2main_8cpp-example.html#a13">Socket/main.cpp</a>.</dd>
 </dl>
 <div id="dynsection-22" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary" style="display:block;">
@@ -1040,7 +1045,7 @@ Friends</h2></td></tr>
 <div id="dynsection-23-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-23-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a6b5bfbc488d553dca8a2d01b6b415482_icgraph.svg" width="1507" height="540"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a6b5bfbc488d553dca8a2d01b6b415482_icgraph.svg" width="1507" height="538"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1077,62 +1082,6 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="ab10c09c1cadc705e99866b527fc6cc52" name="ab10c09c1cadc705e99866b527fc6cc52"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab10c09c1cadc705e99866b527fc6cc52">&#9670;&#160;</a></span>error()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a940a10b5f063e970cb7e46a61cab2415">AbstractSocket::Error</a> AbstractSocket::error </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Fetches the most recent runtime error category flag assigned to this socket. </p>
-<dl class="section return"><dt>Returns</dt><dd>An <a class="el" href="#a940a10b5f063e970cb7e46a61cab2415" title="Runtime error categories for network and I/O operations.">Error</a> enum value. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a23">HttpSocket/main.cpp</a>, and <a class="el" href="Socket_2main_8cpp-example.html#a9">Socket/main.cpp</a>.</dd>
-</dl>
-<div id="dynsection-25" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-25-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-25-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_ab10c09c1cadc705e99866b527fc6cc52_icgraph.svg" width="394" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a7dec1397dbd20b891e20aeb14a253779" name="a7dec1397dbd20b891e20aeb14a253779"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7dec1397dbd20b891e20aeb14a253779">&#9670;&#160;</a></span>errorString()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string AbstractSocket::errorString </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Returns a human-readable text string describing the last runtime socket error. </p>
-<dl class="section return"><dt>Returns</dt><dd>The error message string. </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="HttpSocket_2main_8cpp-example.html#a25">HttpSocket/main.cpp</a>, and <a class="el" href="Socket_2main_8cpp-example.html#a10">Socket/main.cpp</a>.</dd>
-</dl>
-<div id="dynsection-26" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-26-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-26-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a7dec1397dbd20b891e20aeb14a253779_icgraph.svg" width="394" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
 <a id="aac7ad6c4f9815d9b8b0817d38864d06d" name="aac7ad6c4f9815d9b8b0817d38864d06d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aac7ad6c4f9815d9b8b0817d38864d06d">&#9670;&#160;</a></span>activateEvent()</h2>
 
@@ -1160,16 +1109,16 @@ Friends</h2></td></tr>
 <p>This method handles the internal non-blocking state machinery, managing background handshake operations before data transfer begins. </p>
 
 <p>Reimplemented in <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a57ac6daff9926cf631abcd1e19073cc8">AsyncFw::AbstractTlsSocket</a>, and <a class="el" href="classAsyncFw_1_1HttpSocket.html#ad51bb1bf5880c3037c7ad70231c0767d">AsyncFw::HttpSocket</a>.</p>
-<div id="dynsection-27" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-27-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-25" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-25-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-27-content" class="dyncontent" style="display:none;">
+<div id="dynsection-25-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_aac7ad6c4f9815d9b8b0817d38864d06d_cgraph.svg" width="408" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-28" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-28-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-26" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-26-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-28-content" class="dyncontent" style="display:none;">
+<div id="dynsection-26-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_aac7ad6c4f9815d9b8b0817d38864d06d_icgraph.svg" width="864" height="83"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1204,10 +1153,10 @@ Friends</h2></td></tr>
 <p>Reimplemented in <a class="el" href="classAsyncFw_1_1DataArraySocket.html#afae26d6d937eddd4b7c64f48933c0984">AsyncFw::DataArraySocket</a>, and <a class="el" href="classAsyncFw_1_1HttpSocket.html#ab3ee95c329a5f5c7ea659fe7809cc37e">AsyncFw::HttpSocket</a>.</p>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ListenSocket_2main_8cpp-example.html#a1">ListenSocket/main.cpp</a>, and <a class="el" href="Socket_2main_8cpp-example.html#a8">Socket/main.cpp</a>.</dd>
 </dl>
-<div id="dynsection-29" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-29-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-27" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-27-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-29-content" class="dyncontent" style="display:none;">
+<div id="dynsection-27-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a5db12267a6d2241e81f570463f2d7ef5_icgraph.svg" width="1747" height="548"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1239,7 +1188,7 @@ Friends</h2></td></tr>
 <p>Called when there is data to read. </p>
 
 <p>Reimplemented in <a class="el" href="classAsyncFw_1_1DataArraySocket.html#a1a1f3404abcb93af27de1d7bc0a958b1">AsyncFw::DataArraySocket</a>, and <a class="el" href="classAsyncFw_1_1HttpSocket.html#a7163448458d68f433dbdb214a6175be3">AsyncFw::HttpSocket</a>.</p>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ListenSocket_2main_8cpp-example.html#a2">ListenSocket/main.cpp</a>, and <a class="el" href="Socket_2main_8cpp-example.html#a13">Socket/main.cpp</a>.</dd>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="ListenSocket_2main_8cpp-example.html#a2">ListenSocket/main.cpp</a>, and <a class="el" href="Socket_2main_8cpp-example.html#a11">Socket/main.cpp</a>.</dd>
 </dl>
 
 </div>
@@ -1269,12 +1218,12 @@ Friends</h2></td></tr>
 
 <p>Called when writing to the socket is possible. </p>
 
-<p>Reimplemented in <a class="el" href="classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b">AsyncFw::HttpSocket</a>.</p>
-<div id="dynsection-30" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-30-summary" class="dynsummary" style="display:block;">
+<p>Reimplemented in <a class="el" href="classAsyncFw_1_1DataArraySocket.html#a84955bbe784eca395e5082864d7dde2e">AsyncFw::DataArraySocket</a>, and <a class="el" href="classAsyncFw_1_1HttpSocket.html#ac276bcd3a5e86289eb37ea7fd062559b">AsyncFw::HttpSocket</a>.</p>
+<div id="dynsection-28" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-28-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-30-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_af8141e7714603e6c83c0640a2d74ec90_icgraph.svg" width="1728" height="540"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-28-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_af8141e7714603e6c83c0640a2d74ec90_icgraph.svg" width="1728" height="538"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1335,10 +1284,10 @@ Friends</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Number of raw bytes pending in the OS network buffer queue. </dd></dl>
 
 <p>Reimplemented in <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a7244e3b461e0012dab1d9c3b1c0db78e">AsyncFw::AbstractTlsSocket</a>.</p>
-<div id="dynsection-31" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-31-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-29" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-29-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-31-content" class="dyncontent" style="display:none;">
+<div id="dynsection-29-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a64ec81f99806967d9244337b88ae03ba_icgraph.svg" width="658" height="254"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1382,16 +1331,16 @@ Friends</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Number of raw bytes read from the descriptor, or error status codes. </dd></dl>
 
 <p>Reimplemented in <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a292ef97002bfefde576959435ed2ee25">AsyncFw::AbstractTlsSocket</a>.</p>
-<div id="dynsection-32" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-32-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-30" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-30-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-32-content" class="dyncontent" style="display:none;">
+<div id="dynsection-30-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_acb6850773f2a617d9beb1bac6f0bf2f0_cgraph.svg" width="410" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-33" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-33-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-31" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-31-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-33-content" class="dyncontent" style="display:none;">
+<div id="dynsection-31-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_acb6850773f2a617d9beb1bac6f0bf2f0_icgraph.svg" width="658" height="304"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1435,23 +1384,23 @@ Friends</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Number of raw bytes written out to the descriptor, or error status codes. </dd></dl>
 
 <p>Reimplemented in <a class="el" href="classAsyncFw_1_1AbstractTlsSocket.html#a84a79c1f921e96efd6b4f47cd7cd91e0">AsyncFw::AbstractTlsSocket</a>.</p>
-<div id="dynsection-34" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-34-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-32" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-32-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-34-content" class="dyncontent" style="display:none;">
+<div id="dynsection-32-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a4659df5988d2af771d4feee9edec55d8_cgraph.svg" width="632" height="120"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-35" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-35-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-33" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-33-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-35-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a4659df5988d2af771d4feee9edec55d8_icgraph.svg" width="1284" height="555"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-33-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_a4659df5988d2af771d4feee9edec55d8_icgraph.svg" width="1284" height="587"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="adf2d96f44c3abf205e637f3809bc614d" name="adf2d96f44c3abf205e637f3809bc614d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adf2d96f44c3abf205e637f3809bc614d">&#9670;&#160;</a></span>setError()</h2>
+<a id="a92c6220699f27573e0572e7df4c83e60" name="a92c6220699f27573e0572e7df4c83e60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92c6220699f27573e0572e7df4c83e60">&#9670;&#160;</a></span>setError()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1460,9 +1409,9 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void AbstractSocket::setError </td>
+          <td class="memname">void AsyncFw::AbstractSocket::setError </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a940a10b5f063e970cb7e46a61cab2415">Error</a></td>          <td class="paramname"><span class="paramname"><em>code</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a940a10b5f063e970cb7e46a61cab2415">Error</a></td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1480,17 +1429,11 @@ Friends</h2></td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-36" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-36-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-36-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_adf2d96f44c3abf205e637f3809bc614d_icgraph.svg" width="624" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 
 </div>
 </div>
-<a id="aee9d948ab5f79cb9c0c45da1709c1159" name="aee9d948ab5f79cb9c0c45da1709c1159"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aee9d948ab5f79cb9c0c45da1709c1159">&#9670;&#160;</a></span>setErrorString()</h2>
+<a id="a3fa8d75228d86c7027b4806cdc7c9e26" name="a3fa8d75228d86c7027b4806cdc7c9e26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fa8d75228d86c7027b4806cdc7c9e26">&#9670;&#160;</a></span>setErrorString()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1499,9 +1442,9 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void AbstractSocket::setErrorString </td>
+          <td class="memname">void AsyncFw::AbstractSocket::setErrorString </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>string</em></span></td><td>)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -1519,12 +1462,6 @@ Friends</h2></td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-37" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-37-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-37-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractSocket_aee9d948ab5f79cb9c0c45da1709c1159_icgraph.svg" width="624" height="254"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 
 </div>
 </div>

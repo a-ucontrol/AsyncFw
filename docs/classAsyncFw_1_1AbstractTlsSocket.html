@@ -147,10 +147,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6b5bfbc488d553dca8a2d01b6b415482 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes raw binary bytes out to the network socket layer.  <br /></td></tr>
 <tr class="memitem:a4ae332d69998915b5518868ecebdf775 inherit pub_methods_classAsyncFw_1_1AbstractSocket" id="r_a4ae332d69998915b5518868ecebdf775"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a4ae332d69998915b5518868ecebdf775">write</a> (const <a class="el" href="classAsyncFw_1_1DataArrayView.html">DataArrayView</a> &amp;)</td></tr>
 <tr class="memdesc:a4ae332d69998915b5518868ecebdf775 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmits a structural <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> package out to the network layer.  <br /></td></tr>
-<tr class="memitem:ab10c09c1cadc705e99866b527fc6cc52 inherit pub_methods_classAsyncFw_1_1AbstractSocket" id="r_ab10c09c1cadc705e99866b527fc6cc52"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">Error</a>&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a> () const</td></tr>
-<tr class="memdesc:ab10c09c1cadc705e99866b527fc6cc52 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches the most recent runtime error category flag assigned to this socket.  <br /></td></tr>
-<tr class="memitem:a7dec1397dbd20b891e20aeb14a253779 inherit pub_methods_classAsyncFw_1_1AbstractSocket" id="r_a7dec1397dbd20b891e20aeb14a253779"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a7dec1397dbd20b891e20aeb14a253779">errorString</a> () const</td></tr>
-<tr class="memdesc:a7dec1397dbd20b891e20aeb14a253779 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a human-readable text string describing the last runtime socket error.  <br /></td></tr>
 <tr class="memitem:ac1b9b68ae7fe6c9312d9d713a7b444a9 inherit pub_methods_classAsyncFw_1_1AbstractSocket" id="r_ac1b9b68ae7fe6c9312d9d713a7b444a9"><td class="memItemLeft">
 Thread *&#160;</td><td class="memItemRight"><b>thread</b> () const</td></tr>
 <tr class="memdesc:ac1b9b68ae7fe6c9312d9d713a7b444a9 inherit pub_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return <a class="el" href="classAsyncFw_1_1Thread.html" title="AsyncFw::Thread thread with sockets.">Thread</a> that manages the socket. <br /></td></tr>
@@ -221,10 +217,10 @@ int&#160;</td><td class="memItemRight"><b>pendingRead</b> () const</td></tr>
 <tr class="memitem:a5cc266f87cd4666f10b85a2c52b762bb inherit pro_methods_classAsyncFw_1_1AbstractSocket" id="r_a5cc266f87cd4666f10b85a2c52b762bb"><td class="memItemLeft">
 int&#160;</td><td class="memItemRight"><b>pendingWrite</b> () const</td></tr>
 <tr class="memdesc:a5cc266f87cd4666f10b85a2c52b762bb inherit pro_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of bytes of data pending to be write. <br /></td></tr>
-<tr class="memitem:adf2d96f44c3abf205e637f3809bc614d inherit pro_methods_classAsyncFw_1_1AbstractSocket" id="r_adf2d96f44c3abf205e637f3809bc614d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#adf2d96f44c3abf205e637f3809bc614d">setError</a> (<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">Error</a>)</td></tr>
-<tr class="memdesc:adf2d96f44c3abf205e637f3809bc614d inherit pro_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures or overrides the internal error code.  <br /></td></tr>
-<tr class="memitem:aee9d948ab5f79cb9c0c45da1709c1159 inherit pro_methods_classAsyncFw_1_1AbstractSocket" id="r_aee9d948ab5f79cb9c0c45da1709c1159"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#aee9d948ab5f79cb9c0c45da1709c1159">setErrorString</a> (const std::string &amp;) const</td></tr>
-<tr class="memdesc:aee9d948ab5f79cb9c0c45da1709c1159 inherit pro_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the human-readable error description buffer string.  <br /></td></tr>
+<tr class="memitem:a92c6220699f27573e0572e7df4c83e60 inherit pro_methods_classAsyncFw_1_1AbstractSocket" id="r_a92c6220699f27573e0572e7df4c83e60"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a92c6220699f27573e0572e7df4c83e60">setError</a> (<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">Error</a>)</td></tr>
+<tr class="memdesc:a92c6220699f27573e0572e7df4c83e60 inherit pro_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures or overrides the internal error code.  <br /></td></tr>
+<tr class="memitem:a3fa8d75228d86c7027b4806cdc7c9e26 inherit pro_methods_classAsyncFw_1_1AbstractSocket" id="r_a3fa8d75228d86c7027b4806cdc7c9e26"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classAsyncFw_1_1AbstractSocket.html#a3fa8d75228d86c7027b4806cdc7c9e26">setErrorString</a> (const std::string &amp;) const</td></tr>
+<tr class="memdesc:a3fa8d75228d86c7027b4806cdc7c9e26 inherit pro_methods_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the human-readable error description buffer string.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -271,6 +267,12 @@ int&#160;</td><td class="memItemRight"><b>fd_</b> = -1</td></tr>
 <tr class="memitem:aa4b74ce0259d4424ef41b2d10290351c inherit pro_attribs_classAsyncFw_1_1AbstractSocket" id="r_aa4b74ce0259d4424ef41b2d10290351c"><td class="memItemLeft">
 <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bd">State</a>&#160;</td><td class="memItemRight"><b>state_</b> = <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a6fc3dae51b6b38d67f1c3861dcbb23bda65e37b7a6b547c0da9a63972db5dfd49">State::Unconnected</a></td></tr>
 <tr class="memdesc:aa4b74ce0259d4424ef41b2d10290351c inherit pro_attribs_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current tracking state of this socket. <br /></td></tr>
+<tr class="memitem:ac9eb110582766f627b200f4f3225b815 inherit pro_attribs_classAsyncFw_1_1AbstractSocket" id="r_ac9eb110582766f627b200f4f3225b815"><td class="memItemLeft">
+<a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">Error</a>&#160;</td><td class="memItemRight"><b>error_</b> = <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">None</a></td></tr>
+<tr class="memdesc:ac9eb110582766f627b200f4f3225b815 inherit pro_attribs_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most recent runtime error category flag assigned to this socket.. <br /></td></tr>
+<tr class="memitem:add778d242ec84f3e17a4c60b2570798d inherit pro_attribs_classAsyncFw_1_1AbstractSocket" id="r_add778d242ec84f3e17a4c60b2570798d"><td class="memItemLeft">
+std::string&#160;</td><td class="memItemRight"><b>errorString_</b></td></tr>
+<tr class="memdesc:add778d242ec84f3e17a4c60b2570798d inherit pro_attribs_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Human-readable text string describing the last runtime socket error. <br /></td></tr>
 <tr class="inherit_header pro_attribs_structAsyncFw_1_1internal_1_1AnyData"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_structAsyncFw_1_1internal_1_1AnyData')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="structAsyncFw_1_1internal_1_1AnyData.html">AsyncFw::internal::AnyData&lt; std::any &gt;</a></td></tr>
 <tr class="memitem:ab81fa76cba33c2975899b78902444997 inherit pro_attribs_structAsyncFw_1_1internal_1_1AnyData" id="r_ab81fa76cba33c2975899b78902444997"><td class="memItemLeft">
 std::any&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
@@ -317,6 +319,9 @@ std::any&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
 <div class="line">    });</div>
 <div class="line">  }</div>
 <div class="line"> </div>
+<div class="line">  Error error()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> error_; }</div>
+<div class="line">  std::string errorString()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> errorString_; }</div>
+<div class="line"> </div>
 <div class="line"><span class="keyword">protected</span>:</div>
 <div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a5db12267a6d2241e81f570463f2d7ef5">stateEvent</a>()<span class="keyword"> override </span>{</div>
 <div class="line">    logDebug() &lt;&lt; (server_ ? <span class="stringliteral">&quot;Server&quot;</span> : <span class="stringliteral">&quot;Client&quot;</span>) &lt;&lt; <span class="stringliteral">&quot;state:&quot;</span> &lt;&lt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(state_);</div>
@@ -326,7 +331,7 @@ std::any&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
 <div class="line">        h_ = {};</div>
 <div class="line">      }</div>
 <div class="line">    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (state_ == Unconnected) {</div>
-<div class="line">      <span class="keywordflow">if</span> (<a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != None &amp;&amp; <a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#ab10c09c1cadc705e99866b527fc6cc52">error</a>() != Closed) logError() &lt;&lt; <a class="code hl_function" href="classAsyncFw_1_1AbstractSocket.html#a7dec1397dbd20b891e20aeb14a253779">errorString</a>();</div>
+<div class="line">      <span class="keywordflow">if</span> (error() != None &amp;&amp; error() != Closed) logError() &lt;&lt; errorString();</div>
 <div class="line">      <span class="keywordflow">if</span> (h_) {</div>
 <div class="line">        h_.promise().resume_queued();</div>
 <div class="line">        h_ = {};</div>
@@ -756,7 +761,7 @@ std::any&#160;</td><td class="memItemRight"><b>data_</b></td></tr>
 <div id="dynsection-15-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-15-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractTlsSocket_a57ac6daff9926cf631abcd1e19073cc8_cgraph.svg" width="891" height="571"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1AbstractTlsSocket_a57ac6daff9926cf631abcd1e19073cc8_cgraph.svg" width="891" height="478"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-16" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-16-summary" class="dynsummary" style="display:block;">

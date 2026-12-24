@@ -193,6 +193,7 @@ void AbstractSocket::changeDescriptor(int _fd) {
 }
 
 int AbstractSocket::read_available_fd() const {
+  checkCurrentThread();
   if (private_.flags & 0x20) return private_.rs;
 #ifdef _WIN32
   u_long r;
@@ -220,19 +221,6 @@ void AbstractSocket::setDescriptor(int fd) {
   ioctlsocket(fd, FIONBIO, &_nb);
 #endif
   socklen_t _l;
-  /*
-  int _val = 1;
-  if (setsockopt(_fd, SOL_TCP, TCP_NODELAY, &_val, sizeof _val) < 0) lsError("set TCP_NODELAY");
-  _val = 8192;  //!!! need test
-  if (setsockopt(_fd, SOL_SOCKET, SO_SNDBUF, &_val, sizeof _val) < 0) lsError("set SO_SNDBUF");
-  _val = 16384;
-  if (setsockopt(_fd, SOL_SOCKET, SO_RCVBUF, &_val, sizeof _val) < 0) lsError("set SO_RCVBUF");
-  _l = sizeof _val;
-  if (getsockopt(_fd, SOL_SOCKET, SO_SNDBUF, &_val, &_l) < 0) lsError("SO_SNDBUF");
-  else { lsDebug() << "SO_SNDBUF" << LogStream::Color::Red << _val; }
-  if (getsockopt(_fd, SOL_SOCKET, SO_RCVBUF, &_val, &_l) < 0) lsError("SO_RCVBUF");
-  else { lsDebug() << "SO_RCVBUF" << LogStream::Color::Red << _val; }
-*/
   _l = sizeof(private_.la);
   if (getsockname(fd, reinterpret_cast<struct sockaddr *>(&private_.la), &_l) < 0) lsError() << "error socket address";
   _l = sizeof(private_.pa);
@@ -247,6 +235,7 @@ void AbstractSocket::setDescriptor(int fd) {
 }
 
 bool AbstractSocket::connect(const std::string &address, uint16_t port) {
+  checkCurrentThread();
   int _fd = socket(private_.pa.ss_family, private_.type, private_.protocol);
   if (_fd < 0) {
     lsError() << "socket descriptor error";
@@ -259,19 +248,6 @@ bool AbstractSocket::connect(const std::string &address, uint16_t port) {
   u_long _nb = 1;
   ioctlsocket(_fd, FIONBIO, &_nb);
 #endif
-  /*
-  int _val = 1;
-  if (setsockopt(_fd, SOL_TCP, TCP_NODELAY, &_val, sizeof _val) < 0) lsError("set TCP_NODELAY");
-  _val = 8192;  //!!! need test
-  if (setsockopt(_fd, SOL_SOCKET, SO_SNDBUF, &_val, sizeof _val) < 0) lsError("set SO_SNDBUF");
-  _val = 16384;
-  if (setsockopt(_fd, SOL_SOCKET, SO_RCVBUF, &_val, sizeof _val) < 0) lsError("set SO_RCVBUF");
-  _l = sizeof _val;
-  if (getsockopt(_fd, SOL_SOCKET, SO_SNDBUF, &_val, &_l) < 0) lsError("SO_SNDBUF");
-  else { lsDebug() << "SO_SNDBUF" << LogStream::Color::Red << _val; }
-  if (getsockopt(_fd, SOL_SOCKET, SO_RCVBUF, &_val, &_l) < 0) lsError("SO_RCVBUF");
-  else { lsDebug() << "SO_RCVBUF" << LogStream::Color::Red << _val; }
-*/
   socklen_t _sa_len;
   if (private_.pa.ss_family == AF_INET) {
     sockaddr_in *_sa = reinterpret_cast<sockaddr_in *>(&private_.pa);
@@ -364,6 +340,7 @@ void AbstractSocket::read_fd(DataArray &da) {
 }
 
 int AbstractSocket::read(uint8_t *data, int size) {
+  checkCurrentThread();
   warning_if(size <= 0) << LogStream::Color::Red << "size for read is null";
   int _s;
   if (!private_.rda.empty()) {
@@ -406,6 +383,7 @@ DataArray AbstractSocket::read(int size) {
 }
 
 int AbstractSocket::write(const uint8_t *data, int size) {
+  checkCurrentThread();
   warning_if(size <= 0 || state_ != Active) << LogStream::Color::Red << "size <= 0 || state_ != Active" << size << (int)state_;
   if ((private_.flags & 0x01) && !private_.wda.empty()) {
     trace() << LogStream::Color::DarkCyan << "private_.wda.insert" << size << private_.wda.size();
@@ -443,6 +421,7 @@ int AbstractSocket::write(const uint8_t *data, int size) {
 int AbstractSocket::write(const DataArrayView &da) { return write(reinterpret_cast<const uint8_t *>(da.data()), da.size()); }
 
 void AbstractSocket::close() {
+  checkCurrentThread();
   if (fd_ == -1) return;
   thread_->removePollDescriptor(fd_);
   lsTrace() << LogStream::Color::Red << fd_;
@@ -471,6 +450,7 @@ int AbstractSocket::pendingWrite() const {
 }
 
 std::string AbstractSocket::address() const {
+  checkCurrentThread();
   if (private_.la.ss_family == AF_INET) {
     char _ip[INET_ADDRSTRLEN];
     inet_ntop(AF_INET, &reinterpret_cast<const sockaddr_in *>(&private_.la)->sin_addr, _ip, sizeof _ip);
@@ -482,11 +462,13 @@ std::string AbstractSocket::address() const {
 }
 
 uint16_t AbstractSocket::port() const {
+  checkCurrentThread();
   if (private_.la.ss_family == AF_INET) return ntohs(((struct sockaddr_in *)&private_.la)->sin_port);
   return ntohs(((struct sockaddr_in6 *)&private_.la)->sin6_port);
 }
 
 std::string AbstractSocket::peerAddress() const {
+  checkCurrentThread();
   if (private_.pa.ss_family == AF_INET) {
     char _ip[INET_ADDRSTRLEN];
     inet_ntop(AF_INET, &reinterpret_cast<const sockaddr_in *>(&private_.pa)->sin_addr, _ip, sizeof _ip);
@@ -498,6 +480,7 @@ std::string AbstractSocket::peerAddress() const {
 }
 
 uint16_t AbstractSocket::peerPort() const {
+  checkCurrentThread();
   if (private_.pa.ss_family == AF_INET) return ntohs(((struct sockaddr_in *)&private_.pa)->sin_port);
   return ntohs(((struct sockaddr_in6 *)&private_.pa)->sin6_port);
 }
