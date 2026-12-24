@@ -22,10 +22,10 @@ struct Invocable<R(Args...)> {
     valuation types passed into it without performing any implicit rvalue casting.
 
   - WHY NOT std::forward?
-    If this class is instantiated with an lvalue-reference signature (e.g., Invocable<void(T&)>),
-    std::forward collapses into std::forward<T&>, returning a strict LVALUE reference. If the
-    underlying callable f_ accepts parameters BY VALUE, this forces an implicit COPY, silently
-    destroying multicast signal-slot performance.
+    For lvalue-reference signatures (Invocable<void(T&)>), forward<T&> is a
+    no-op: it returns the same lvalue, so it adds nothing. For rvalue-ref
+    signatures it would re-cast an lvalue expression back into an xvalue and
+    enable exactly the move-steal this class exists to prevent.
 
   - WHY NOT std::move?
     If we forced std::move here, it would turn arguments into rvalues, causing the VERY FIRST

@@ -595,25 +595,19 @@ void test_tst_direct_exact_count_xvalue() {
 // TST — Queued path semantics
 // ---------------------------------------------------------------------------
 //
-// QueuedTask stores a per-task tuple (args_ = std::tuple<decay_t<Args>...>).
-// The tuple lives exactly until ~QueuedTask, so moving from it into the
-// subscriber's value-param is safe and intended — unlike Direct/Sync, where
-// the dispatcher's parameter is shared across the emit loop and must be
-// copied.
+// One emit creates a single ref-counted Tuple (one copy/move of each
+// argument, lazy: only if any Queued/Sync slot needs it). Every QueuedTask
+// of that emit holds a pointer to the same Tuple; ~QueuedTask only releases
+// the ref. There is NO move out of the tuple: QueuedTask::operator() calls
+// std::apply(*f_, t_->data) with an lvalue tuple, so subscribers with
+// value-params receive COPIES — exactly like Direct/Sync. This matches the
+// CRITICAL WARNING in core/invocable.hpp: multicast must never move-steal.
 //
-// std::apply(*f_, args_) calls AbstractFunction::operator()(Args&...)
-// (lvalue-ref), then Function::operator() forwards Args to the subscriber:
-//   operator()(Args&... args) { f_(std::forward<Args>(args)...); }
-// std::forward<TST>(lvalue) yields an xvalue → move into the value-param
-// subscriber. So the tuple element is moved-from, but it is per-task and
-// about to be destroyed anyway.
-//
-// Expected deltas:
-//   lvalue emit: 1 copy (param) + N copies (tuple) + N moves (apply→subscriber).
-//   xvalue emit: 1 move (param) + N copies (tuple) + N moves (apply→subscriber).
-// Zero move-steal: each subscriber receives its own per-task tuple element.
+// Expected deltas (N value-param Queued subscribers):
+//   lvalue emit: 1 copy (shared Tuple init) + N copies (subscribers), 0 moves.
+//   xvalue emit: 1 move (shared Tuple init) + N copies (subscribers), 0 further moves.
 
-void test_tst_queued_cross_thread_per_task_move() {
+void test_tst_queued_cross_thread_shared_tuple_copy() {
   TSTMeter meter;
   {
     Thread target("tst-queued");
@@ -834,7 +828,7 @@ void test_tst_policy_direct_only_no_move() {
   EXPECT(meter.liveDelta() == 0);
 }
 
-// QueuedOnly: per-task tuple move applies; do not pin exact counts.
+// QueuedOnly: shared-tuple copy applies; exact counts not pinned here.
 void test_tst_policy_queued_only() {
   TSTMeter meter;
   {
@@ -863,7 +857,8 @@ void test_tst_policy_queued_only() {
     EXPECT(v1.load() == 7);
     EXPECT(v2.load() == 7);
     EXPECT(!isMovedFrom(original));
-    // No invariant on moves: Queued uses per-task tuple move by design.
+    // No move invariant: Queued copies into value-param subscribers by design
+    // (zero move-steal); original stays intact — see Group A Queued header.
   }
   EXPECT(meter.liveDelta() == 0);
 }
@@ -998,11 +993,10 @@ void test_tst_emit_from_std_thread_sync() {
 // Mirror of example/FunctionConnector/main.cpp: TST captured into a lambda
 // connected Queued, then read inside the subscriber on every emit.
 //
-// Emit counters reflect per-task tuple move (see Group D header):
-//   lvalue emit: 1 param copy + 2 tuple copies + 2 subscriber moves
-//                = c_emit=3, m_emit=2.
+// Emit counters reflect shared-Tuple copies (no moves in multicast):
+//   lvalue emit: 1 shared-Tuple copy + 2 subscriber copies = c_emit=3, m_emit=0.
 // Counters must be read AFTER both queued tasks complete (wait_for) because
-// the subscriber-side moves run on the target thread.
+// the subscriber-side copies run on the target thread.
 void test_tst_queued_lambda_capture_read_inside_subscriber() {
   TSTMeter meter;
   {
@@ -2444,7 +2438,7 @@ int main(int, char **) {
     test_tst_direct_exact_count_xvalue();
 
     // TST — Queued path
-    test_tst_queued_cross_thread_per_task_move();
+    test_tst_queued_cross_thread_shared_tuple_copy();
     test_tst_queued_cross_thread_xvalue();
     test_tst_mixed_direct_queued_xvalue();
 
