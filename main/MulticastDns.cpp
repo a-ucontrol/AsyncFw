@@ -337,28 +337,27 @@ void MulticastDns::querierPollEvent(int fd) {
   mdns_querier_event(fd, &private_.qd, &ctx);
   if (ctx.resultHost) {
     auto *_host = static_cast<Host *>(ctx.resultHost);
-    for (auto host = private_.hosts.begin(); host != private_.hosts.end();) {
-      if (_host->name == host->name) {
-        if (*_host == *host) {
-          std::lock_guard<std::mutex> lock(private_.mutex);
-          host->expire = std::chrono::steady_clock::now() + std::chrono::seconds(private_.expireTimeout);
-          return;
-        }
-        {  //lock scope
-          std::lock_guard<std::mutex> lock(private_.mutex);
+    _host->expire = std::chrono::steady_clock::now() + std::chrono::seconds(private_.expireTimeout);
+    bool added = false;
+    {  //lock scope
+      std::lock_guard<std::mutex> lock(private_.mutex);
+      for (auto host = private_.hosts.begin(); host != private_.hosts.end(); ++host) {
+        if (_host->name == host->name) {
+          if (*_host == *host) {
+            host->expire = _host->expire;
+            return;
+          }
           lsDebug() << (*host).name << (*host).ipv4 << (*host).llipv4 << (*host).port << (*host).misc << std::endl << _host->name << _host->ipv4 << _host->llipv4 << _host->port << _host->misc;
           *host = *_host;
-          host->expire = std::chrono::steady_clock::now() + std::chrono::seconds(private_.expireTimeout);
+          goto CHANGED;
         }
-        hostChanged(*host);
-        return;
       }
-      host++;
+      private_.hosts.push_back(*_host);
+      added = true;
     }
-    std::lock_guard<std::mutex> lock(private_.mutex);
-    _host->expire = std::chrono::steady_clock::now() + std::chrono::seconds(private_.expireTimeout);
-    private_.hosts.push_back(*_host);
-    hostAdded(*_host);
+  CHANGED:
+    if (added) hostAdded(*_host);
+    else hostChanged(*_host);
   }
   trace() << LogStream::Color::Magenta << fd;
 }

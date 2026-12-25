@@ -222,7 +222,7 @@ void Log::finality() {
     autoSave = -1;
     AbstractLog::finality();
   }
-  thread_ = nullptr;
+  AbstractLog::thread_ = Rrd::thread_ = nullptr;
   lsTrace();
 }
 

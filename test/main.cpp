@@ -2242,6 +2242,67 @@ void test_rrd_legacy_file_interval_positive_wrapped() {
   std::filesystem::remove(fn);
 }
 
+// Regression: concurrent Rrd::append() and Rrd::save() -> saveToFile()
+// (both same-thread and cross-thread invoke paths).
+// Without thread_->lockGuard() around DataStream serialization in saveToFile(),
+// TSan flags a data race between append() mutating dataBase/last_ and
+// saveToFile() reading them.
+void test_rrd_concurrent_append_and_save() {
+  const std::string fn = "/tmp/AsyncFw-test-rrd-concurrent-save.db";
+  std::filesystem::remove(fn);
+
+  Thread rrdThread("rrd-save-race");
+  rrdThread.start();
+
+  std::unique_ptr<Rrd> rrd;
+  rrdThread.invoke([&]() { rrd = std::make_unique<Rrd>(64, fn); }, true);
+  EXPECT_MSG(rrd != nullptr, "Rrd allocation failed");
+  if (!rrd) return;
+
+  std::atomic<bool> stop {false};
+  std::atomic<uint64_t> appended {0};
+
+  // 1. Writer thread continuously appends records (acquires rrdThread.lockGuard())
+  std::thread writer([&]() {
+    uint64_t counter = 0;
+    while (!stop.load(std::memory_order_relaxed)) {
+      rrd->append(DataArray("payload-" + std::to_string(++counter)));
+      appended.store(counter, std::memory_order_relaxed);
+    }
+  });
+
+  // Ensure writer started producing records
+  EXPECT(wait_for([&]() { return appended.load(std::memory_order_relaxed) > 0; }));
+
+  // 2. Cross-thread save(): enters thread_->invoke([this, fn]() { saveToFile(fn); }, true)
+  for (int i = 0; i < 100; ++i) { rrd->save(); }
+
+  // 3. Same-thread save(): enters saveToFile(fn) directly on rrdThread
+  rrdThread.invoke([&]() {
+    for (int i = 0; i < 100; ++i) { rrd->save(); }
+  }, true);
+
+  stop.store(true, std::memory_order_relaxed);
+  writer.join();
+
+  // Final save & reload check to verify archive integrity
+  rrd->save();
+  const uint64_t expectedLast = rrd->lastIndex();
+  const uint32_t expectedCount = rrd->count();
+
+  rrdThread.invoke([&]() { rrd.reset(); }, true);
+  rrdThread.quit();
+  rrdThread.waitFinished();
+
+  {
+    Rrd reloaded(64, fn);
+    EXPECT_MSG(reloaded.lastIndex() == expectedLast, "reloaded lastIndex=" + std::to_string(reloaded.lastIndex()) + " (expected " + std::to_string(expectedLast) + ")");
+    EXPECT_MSG(reloaded.count() == expectedCount, "reloaded count=" + std::to_string(reloaded.count()) + " (expected " + std::to_string(expectedCount) + ")");
+  }
+
+  std::filesystem::remove(fn);
+}
+
 // ============================================================================
 // Group F. MainThread::exit(int) signal safety
 // ============================================================================
@@ -2847,6 +2908,7 @@ int main(int, char **) {
   test_rrd_legacy_file_interval0_wrapped();
   test_rrd_legacy_file_interval0_single_high();
   test_rrd_legacy_file_interval_positive_wrapped();
+  test_rrd_concurrent_append_and_save();
 
   // --- Group G: MainThread re-exec ------------------------------------
   // Must run BEFORE Group F (exit-signal), which leaves mt_.eventfd_ with

@@ -205,9 +205,15 @@ bool Rrd::readFromFile() {
 
 bool Rrd::saveToFile(const std::string &_fileToSave) {
   DataStream _ds;
-  _ds << last_;
-  _ds << dataBase;
-  if (interval_) _ds << first_;
+  auto _fn = [this, &_ds]() {
+    _ds << last_;
+    _ds << dataBase;
+    if (interval_) _ds << first_;
+  };
+  if (Thread *_t = thread_) {
+    Thread::LockGuard lock = _t->lockGuard();
+    _fn();
+  } else _fn();
 
   if (_ds.fail()) {
     trace() << "(ds.fail())";
