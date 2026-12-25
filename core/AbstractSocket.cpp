@@ -96,7 +96,7 @@ AbstractSocket::AbstractSocket(int family, int type, int protocol, OutputBufferM
 }
 
 AbstractSocket::~AbstractSocket() {
-  lsTrace() << thread_ << address() + ':' + std::to_string(port()) + '/' + peerAddress() + ':' + std::to_string(peerPort());
+  lsTrace() << this << thread_;
   if (state_ != Destroy && thread_) {
     trace() << this << "thread is not nullptr and not destroy state" << static_cast<int>(state_);
     if (fd_ >= 0) thread_->removePollDescriptor(fd_);
@@ -226,7 +226,7 @@ void AbstractSocket::setDescriptor(int fd) {
   _l = sizeof(private_.pa);
   if (getpeername(fd, reinterpret_cast<struct sockaddr *>(&private_.pa), &_l) < 0) lsError() << "error peer address";
 
-  lsTrace() << fd << LogStream::Color::DarkGreen << "local:" << address() + ':' + std::to_string(port()) << "peer:" << peerAddress() + ':' + std::to_string(peerPort());
+  lsTrace() << this << fd << LogStream::Color::DarkGreen << "local:" << address() + ':' + std::to_string(port()) << "peer:" << peerAddress() + ':' + std::to_string(peerPort());
 
   changeDescriptor(fd);
   state_ = State::Connected;
@@ -284,7 +284,7 @@ bool AbstractSocket::connect(const std::string &address, uint16_t port) {
   _sa_len = sizeof(private_.la);
   if (getsockname(_fd, reinterpret_cast<struct sockaddr *>(&private_.la), &_sa_len) < 0) lsError() << "error socket address";
 
-  lsTrace() << _fd << LogStream::Color::DarkGreen << "local:" << this->address() + ':' + std::to_string(this->port()) << "peer:" << peerAddress() + ':' + std::to_string(peerPort());
+  lsTrace() << this << _fd << LogStream::Color::DarkGreen << "local:" << this->address() + ':' + std::to_string(this->port()) << "peer:" << peerAddress() + ':' + std::to_string(peerPort());
 
   error_ = None;
   errorString_.clear();
@@ -673,11 +673,12 @@ void AbstractSocket::pollEvent(int _e) {
 
 namespace AsyncFw {
 LogStream &operator<<(LogStream &log, const AbstractSocket &s) {
+  log << &s;
   if (Thread *_t = s.thread_) {
     auto _f = [&log, &s]() { log << '(' + s.thread_->name() + ')' << s.fd_ << static_cast<int>(s.state_) << '-' << s.address() + ':' + std::to_string(s.port()) + '/' + s.peerAddress() + ':' + std::to_string(s.peerPort()); };
     if (_t != Thread::current()) _t->invoke(_f, true);
     else _f();
-  } else log << "destroying:" << s.address() + ':' + std::to_string(s.port()) + '/' + s.peerAddress() + ':' + std::to_string(s.peerPort());
+  } else log << "thread is nullptr";
   return log;
 }
 }  // namespace AsyncFw

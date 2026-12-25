@@ -276,7 +276,7 @@ void DataArraySocket::setErrorString(const std::string &string) {
 bool DataArraySocket::transmit(const DataArrayView &ba, uint32_t pi) const {
   Thread *_t = thread();
   if (!_t) {
-    lsError("thread is nullptr") << static_cast<int>(state_);
+    lsError() << "thread is nullptr";
     return false;
   }
   if (state() != AbstractSocket::State::Active) {
