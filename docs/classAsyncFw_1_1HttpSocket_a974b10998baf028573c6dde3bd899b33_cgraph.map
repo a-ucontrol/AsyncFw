@@ -1,22 +1,34 @@
 <map id="AsyncFw::HttpSocket::connect" name="AsyncFw::HttpSocket::connect">
-<area shape="rect" id="Node000001" title="Initiates an asynchronous connection to the specified host and port on the socket&#39;s thread." alt="" coords="5,139,156,181"/>
+<area shape="rect" id="Node000001" title="Initiates an asynchronous connection to the specified host and port on the socket&#39;s thread." alt="" coords="5,205,156,248"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html#a3dd69e137ca3cf50f90607c17bbdc312" title="Return local address bound to this socket interface." alt="" coords="666,5,841,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,136,283,95,443,57,550,41,654,33,648,34,551,46,445,63,285,101,150,141"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractTlsSocket.html#a2d9c3d5d540b82fb516f5c56def48a02" title="Initiates an outbound client TCP connection, automatically determining the TLS role." alt="" coords="204,139,396,181"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,157,190,159,185,161,157,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,203,202,154,320,98,373,78,443,59,550,39,653,30,649,32,551,44,445,64,375,83,322,103,205,158,118,207"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractTlsSocket.html#a2d9c3d5d540b82fb516f5c56def48a02" title="Initiates an outbound client TCP connection, automatically determining the TLS role." alt="" coords="204,168,396,211"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,212,190,207,186,210,157,216"/>
 <area shape="rect" id="Node000007" href="$classAsyncFw_1_1AbstractSocket.html#aa29d033332c09e341d159b2189c774e9" title="Return local network port bound to this socket interface." alt="" coords="666,272,841,315"/>
-<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="156,178,204,191,324,225,445,253,551,270,654,285,648,285,550,276,443,259,322,230,203,196,156,183"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="350,136,443,100,550,69,654,47,649,49,551,75,445,105,352,141"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#ac4b8765d203b4d4bc77d9d6e00d5dd85" title="Initiates an asynchronous connection to a remote host." alt="" coords="444,139,618,181"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="396,157,431,159,426,161,397,163"/>
-<area shape="poly" id="edge11_Node000003_Node000007" title=" " alt="" coords="376,179,665,266,661,268,375,184"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="561,136,617,94,640,75,665,58,674,56,678,54,668,62,643,79,620,98,563,140"/>
-<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="489,137,487,129,494,120,509,114,531,112,555,114,571,123,566,123,554,120,531,117,510,119,497,124,492,130,494,139"/>
+<area shape="poly" id="edge19_Node000001_Node000007" title=" " alt="" coords="156,231,652,281,650,286,156,237"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a" title="Returns a pointer to the AsyncFw::Thread that manages the currently executing thread." alt="" coords="214,331,386,357"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="116,246,205,298,255,324,250,324,202,302,116,251"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="331,165,383,134,443,104,549,68,653,45,649,47,550,73,445,109,385,139,334,170"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html#ac4b8765d203b4d4bc77d9d6e00d5dd85" title="Initiates an asynchronous connection to a remote host." alt="" coords="444,143,618,185"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="395,176,431,174,426,176,397,181"/>
+<area shape="poly" id="edge11_Node000003_Node000007" title=" " alt="" coords="396,209,654,269,649,271,396,214"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="560,140,617,97,640,76,665,58,673,56,678,54,668,62,643,80,620,101,563,144"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="489,141,487,133,494,124,509,118,531,116,555,118,571,127,566,127,554,124,531,121,510,123,497,128,492,134,494,143"/>
 <area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractSocket.html#ab05320fcb1c111e06a56587b4abbb639" title="Return remote peer destination IP address string." alt="" coords="666,72,841,115"/>
-<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="604,136,663,120,668,119,605,141"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="600,140,672,119,667,121,602,145"/>
 <area shape="rect" id="Node000006" href="$classAsyncFw_1_1AbstractSocket.html#aa91adbe0ea3297083d63e26531daa266" title="Return remote peer network port." alt="" coords="666,139,841,181"/>
-<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="618,157,653,160,648,160,619,163"/>
-<area shape="poly" id="edge9_Node000004_Node000007" title=" " alt="" coords="582,179,620,203,635,218,644,232,653,245,668,258,675,265,670,264,665,262,649,248,640,235,631,221,617,207,581,184"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="618,160,653,161,648,162,619,165"/>
+<area shape="poly" id="edge9_Node000004_Node000007" title=" " alt="" coords="585,183,620,205,635,219,644,232,653,245,668,258,676,265,670,264,665,262,649,249,640,235,631,222,617,209,584,188"/>
 <area shape="rect" id="Node000008" href="$classAsyncFw_1_1AbstractSocket.html#a5db12267a6d2241e81f570463f2d7ef5" title="Called when the connection state changes." alt="" coords="666,205,841,248"/>
-<area shape="poly" id="edge10_Node000004_Node000008" title=" " alt="" coords="605,179,668,200,663,200,604,184"/>
+<area shape="poly" id="edge10_Node000004_Node000008" title=" " alt="" coords="609,183,664,201,658,201,609,189"/>
+<area shape="rect" id="Node000010" href="$classAsyncFw_1_1AbstractThread.html#af33c5949edb374d673a7a9ac0c81ec32" title="Returns a pointer to the AsyncFw::AbstractThread that manages the currently executing thread." alt="" coords="444,323,618,365"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="386,341,431,344,426,344,387,347"/>
+<area shape="rect" id="Node000013" href="$classAsyncFw_1_1Thread.html#afc5e422090767dd84020381fb9a4d490" title="Constructs a thread." alt="" coords="445,389,617,416"/>
+<area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="356,355,464,385,458,385,355,361"/>
+<area shape="rect" id="Node000011" href="$classAsyncFw_1_1AbstractThread.html#a8c9202c90ac101522f26c4260cb01b59" title="Constructs a thread." alt="" coords="667,339,840,381"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="618,348,654,353,649,353,618,353"/>
+<area shape="rect" id="Node000012" href="$classAsyncFw_1_1AbstractThread.html#a0cd916251e061aaf3d456575ef052edd" title="Returns name of managed thread." alt="" coords="889,368,1062,411"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="841,369,876,376,870,376,841,374"/>
+<area shape="poly" id="edge17_Node000013_Node000011" title=" " alt="" coords="604,386,649,380,654,379,605,391"/>
+<area shape="poly" id="edge18_Node000013_Node000012" title=" " alt="" coords="618,397,870,392,876,392,618,403"/>
 </map>
