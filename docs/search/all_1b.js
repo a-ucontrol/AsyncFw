@@ -84,11 +84,10 @@ var searchData=
   ['store_81',['store',['../classAsyncFw_1_1Cache.html#a1508969e5cbd6a7b8e7a6a8fc04aa901',1,'AsyncFw::Cache']]],
   ['str_82',['str',['../structAsyncFw_1_1Version.html#a51085d376b8a991727c7c1d2921be595',1,'AsyncFw::Version']]],
   ['string_83',['string',['../structAsyncFw_1_1LogStream_1_1Message.html#a7d55dbc7e3fd3c5b106977df3ca2bbbb',1,'AsyncFw::LogStream::Message']]],
-  ['style_20dispatch_3a_20coinvoke_84',['3. Coroutines and RPC-Style Dispatch: &lt;span class=&quot;tt&quot;&gt;coInvoke&lt;/span&gt;',['../index.html#autotoc_md5',1,'']]],
-  ['switchingprotocols_85',['switchingProtocols',['../classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96',1,'AsyncFw::HttpServer::Request::switchingProtocols()'],['../classAsyncFw_1_1HttpSocket.html#ab8c131a526669bdc6510821bfe66cae3',1,'AsyncFw::HttpSocket::switchingProtocols()']]],
-  ['sync_86',['Sync',['../classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a5c9e5da34d6f0f6d7d4f11cdbbac4f97',1,'AsyncFw::AbstractFunctionConnector::Connection::Sync'],['../classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368aa337dbe9151a9446d65ecebf21f57cc7',1,'AsyncFw::AbstractFunctionConnector::Sync']]],
-  ['sync_87',['sync',['../classAsyncFw_1_1ThreadPool.html#aa0ce3b893c647f007858e43a7b6182b1',1,'AsyncFw::ThreadPool']]],
-  ['synconly_88',['SyncOnly',['../classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368a067289a8bc60cc7b0be0e021db9ce81d',1,'AsyncFw::AbstractFunctionConnector']]],
-  ['systemprocess_89',['SystemProcess',['../classAsyncFw_1_1SystemProcess.html',1,'AsyncFw::SystemProcess'],['../classAsyncFw_1_1SystemProcess.html#a1bde4a1c283de9102f6ae581cfc011e5',1,'AsyncFw::SystemProcess::SystemProcess()']]],
-  ['systemprocess_2eh_90',['SystemProcess.h',['../SystemProcess_8h.html',1,'']]]
+  ['switchingprotocols_84',['switchingProtocols',['../classAsyncFw_1_1HttpServer_1_1Request.html#a2af52a5e15a5072bc2ae2561eb631a96',1,'AsyncFw::HttpServer::Request::switchingProtocols()'],['../classAsyncFw_1_1HttpSocket.html#ab8c131a526669bdc6510821bfe66cae3',1,'AsyncFw::HttpSocket::switchingProtocols()']]],
+  ['sync_85',['Sync',['../classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a5c9e5da34d6f0f6d7d4f11cdbbac4f97',1,'AsyncFw::AbstractFunctionConnector::Connection::Sync'],['../classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368aa337dbe9151a9446d65ecebf21f57cc7',1,'AsyncFw::AbstractFunctionConnector::Sync']]],
+  ['sync_86',['sync',['../classAsyncFw_1_1ThreadPool.html#aa0ce3b893c647f007858e43a7b6182b1',1,'AsyncFw::ThreadPool']]],
+  ['synconly_87',['SyncOnly',['../classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368a067289a8bc60cc7b0be0e021db9ce81d',1,'AsyncFw::AbstractFunctionConnector']]],
+  ['systemprocess_88',['SystemProcess',['../classAsyncFw_1_1SystemProcess.html',1,'AsyncFw::SystemProcess'],['../classAsyncFw_1_1SystemProcess.html#a1bde4a1c283de9102f6ae581cfc011e5',1,'AsyncFw::SystemProcess::SystemProcess()']]],
+  ['systemprocess_2eh_89',['SystemProcess.h',['../SystemProcess_8h.html',1,'']]]
 ];

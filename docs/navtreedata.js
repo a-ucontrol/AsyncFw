@@ -28,7 +28,7 @@ var NAVTREE =
     [ "Core Architecture &amp; Components", "index.html#autotoc_md2", [
       [ "1. The Core Backbone: <span class=\"tt\">AbstractThread</span>", "index.html#autotoc_md3", null ],
       [ "2. Cross-Thread Signals: <span class=\"tt\">FunctionConnector</span>", "index.html#autotoc_md4", null ],
-      [ "3. Coroutines and RPC-Style Dispatch: <span class=\"tt\">coInvoke</span>", "index.html#autotoc_md5", null ],
+      [ "3. Coroutines and Cross-Thread Dispatch: <span class=\"tt\">coInvoke</span>", "index.html#autotoc_md5", null ],
       [ "4. Network Worker Thread: <span class=\"tt\">Thread</span> and Sockets", "index.html#autotoc_md6", null ],
       [ "5. TLS Configuration: <span class=\"tt\">TlsContext</span>", "index.html#autotoc_md7", null ],
       [ "6. Task Distribution: <span class=\"tt\">ThreadPool</span>", "index.html#autotoc_md8", null ],

@@ -36,6 +36,7 @@ Connection policies are chosen per subscriber:
 | `Queued` | Posts a task to the receiver's thread event loop. |
 | `Sync` | Posts to the receiver's thread and blocks the emitter until done. |
 | `Auto` (default) | `Direct` if emitter and receiver share a thread, `Queued` otherwise. |
+| `DirectOnly` / `QueuedOnly` / `SyncOnly` | Enforces the corresponding mode via `FunctionConnector::Policy<...>` and triggers a `static_assert` if a subscriber requests a different `Connection::Type`. |
 
 ```cpp
 #include <string>
@@ -112,12 +113,13 @@ int main(int, char **) {
 }
 ```
 
-### 3. Coroutines and RPC-Style Dispatch: `coInvoke`
+### 3. Coroutines and Cross-Thread Dispatch: `coInvoke`
 
 The coroutine layer (`CoroutineTask`, `CoroutineAwait`, `CoroutineInvokeAwait`) ties C++23 coroutines into the cross-thread infrastructure.
 
 * **Suspension and thread marshalling**: `CoroutineAwait` suspends a coroutine until an asynchronous callback resumes its handle (such as `Timer::coTimeout()`), while `CoroutineInvokeAwait` (via `coInvoke`) dispatches a callable to a target thread or thread pool. When the work completes, `promise_type::resume_queued()` schedules the continuation back onto the thread where the coroutine was created.
 * **State transport**: the `promise_type` inherits from `UniqueAnyData`, so a background task can store its result (including move-only types such as `std::unique_ptr`) in the coroutine frame and `await_resume` can retrieve it via `takeData()`.
+* **Deferred execution**: `CoroutineTask<T>::Deferred` (created via `CoroutineTask<>::deferred(...)`) wraps a coroutine callable and its decayed arguments without starting execution until `start()`, `co_await`, or `wait()` is called, allowing lazy or batch-scheduled launches and type-erased storage in `UniqueAny`.
 * **`coInvoke`**: awaitable helper for calling free functions, lambdas, or member methods and getting the return value back. Without an explicit target thread the call is scheduled onto the global `ThreadPool` instance, which must have been created during bootstrap.
 
 ```cpp
@@ -227,7 +229,7 @@ int main(int, char **) {
 * **Event-loop integration**: descriptor readiness for mDNS sockets is registered with the owning `AbstractThread`, so no extra thread is required.
 * **Multiple instances**: each `MulticastDns` instance owns its own sockets and buffers, so different instances can browse or publish independent service types concurrently.
 * **Thread safety**: the internal host list is guarded by a `std::mutex`; sockets and buffers are released on destruction.
-* **Signals**: `hostAdded`, `hostChanged`, and `hostRemoved` are `FunctionConnector`s. A goodbye packet (TTL=0) is reported through `hostChanged` with `port == 0`; removal (expiry or explicit deletion) is reported through `hostRemoved`.
+* **Signals**: `hostAdded`, `hostChanged`, and `hostRemoved` are `FunctionConnector`s. A goodbye packet (TTL=0) is reported through `hostChanged` with `port == 0`; removal (expiry or `stopQuerier()`) is reported through `hostRemoved`.
 
 ### 10. HTTP & WebSocket: `HttpServer` and `HttpSocket`
 

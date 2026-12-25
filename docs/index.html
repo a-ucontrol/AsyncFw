@@ -133,6 +133,8 @@ Core Architecture &amp; Components</h1>
 <td class="markdownTableBodyNone"><span class="tt">Sync</span>  </td><td class="markdownTableBodyNone">Posts to the receiver's thread and blocks the emitter until done.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">Auto</span> (default)  </td><td class="markdownTableBodyNone"><span class="tt">Direct</span> if emitter and receiver share a thread, <span class="tt">Queued</span> otherwise.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">DirectOnly</span> / <span class="tt">QueuedOnly</span> / <span class="tt">SyncOnly</span>  </td><td class="markdownTableBodyNone">Enforces the corresponding mode via <span class="tt">FunctionConnector::Policy&lt;...&gt;</span> and triggers a <span class="tt">static_assert</span> if a subscriber requests a different <span class="tt">Connection::Type</span>.  </td></tr>
 </table>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;AsyncFw/FunctionConnector&gt;</span></div>
@@ -213,11 +215,12 @@ Core Architecture &amp; Components</h1>
 <div class="ttc" id="aclassAsyncFw_1_1MainThread_html_ad12e620772820ad751868c7b49fa4190"><div class="ttname"><a href="classAsyncFw_1_1MainThread.html#ad12e620772820ad751868c7b49fa4190">AsyncFw::MainThread::exec</a></div><div class="ttdeci">static int exec()</div><div class="ttdoc">Starts the master application event loop on the current thread. This call is blocking.</div><div class="ttdef"><b>Definition</b> MainThread.h:58</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1Thread_html"><div class="ttname"><a href="classAsyncFw_1_1Thread.html">AsyncFw::Thread</a></div><div class="ttdoc">AsyncFw::Thread thread with sockets.</div><div class="ttdef"><b>Definition</b> Thread.h:18</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
-3. Coroutines and RPC-Style Dispatch: <span class="tt">coInvoke</span></h2>
+3. Coroutines and Cross-Thread Dispatch: <span class="tt">coInvoke</span></h2>
 <p>The coroutine layer (<span class="tt">CoroutineTask</span>, <span class="tt">CoroutineAwait</span>, <span class="tt">CoroutineInvokeAwait</span>) ties C++23 coroutines into the cross-thread infrastructure.</p>
 <ul>
 <li><b>Suspension and thread marshalling</b>: <span class="tt">CoroutineAwait</span> suspends a coroutine until an asynchronous callback resumes its handle (such as <span class="tt">Timer::coTimeout()</span>), while <span class="tt">CoroutineInvokeAwait</span> (via <span class="tt">coInvoke</span>) dispatches a callable to a target thread or thread pool. When the work completes, <span class="tt">promise_type::resume_queued()</span> schedules the continuation back onto the thread where the coroutine was created.</li>
 <li><b>State transport</b>: the <span class="tt">promise_type</span> inherits from <span class="tt">UniqueAnyData</span>, so a background task can store its result (including move-only types such as <span class="tt">std::unique_ptr</span>) in the coroutine frame and <span class="tt">await_resume</span> can retrieve it via <span class="tt">takeData()</span>.</li>
+<li><b>Deferred execution</b>: <span class="tt">CoroutineTask&lt;T&gt;::Deferred</span> (created via <span class="tt">CoroutineTask&lt;&gt;::deferred(...)</span>) wraps a coroutine callable and its decayed arguments without starting execution until <span class="tt">start()</span>, <span class="tt">co_await</span>, or <span class="tt">wait()</span> is called, allowing lazy or batch-scheduled launches and type-erased storage in <span class="tt">UniqueAny</span>.</li>
 <li><b><span class="tt">coInvoke</span></b>: awaitable helper for calling free functions, lambdas, or member methods and getting the return value back. Without an explicit target thread the call is scheduled onto the global <span class="tt">ThreadPool</span> instance, which must have been created during bootstrap.</li>
 </ul>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;AsyncFw/MainThread&gt;</span></div>
@@ -328,7 +331,7 @@ Core Architecture &amp; Components</h1>
 <li><b>Event-loop integration</b>: descriptor readiness for mDNS sockets is registered with the owning <span class="tt">AbstractThread</span>, so no extra thread is required.</li>
 <li><b>Multiple instances</b>: each <span class="tt">MulticastDns</span> instance owns its own sockets and buffers, so different instances can browse or publish independent service types concurrently.</li>
 <li><b>Thread safety</b>: the internal host list is guarded by a <span class="tt">std::mutex</span>; sockets and buffers are released on destruction.</li>
-<li><b>Signals</b>: <span class="tt">hostAdded</span>, <span class="tt">hostChanged</span>, and <span class="tt">hostRemoved</span> are <span class="tt">FunctionConnector</span>s. A goodbye packet (TTL=0) is reported through <span class="tt">hostChanged</span> with <span class="tt">port == 0</span>; removal (expiry or explicit deletion) is reported through <span class="tt">hostRemoved</span>.</li>
+<li><b>Signals</b>: <span class="tt">hostAdded</span>, <span class="tt">hostChanged</span>, and <span class="tt">hostRemoved</span> are <span class="tt">FunctionConnector</span>s. A goodbye packet (TTL=0) is reported through <span class="tt">hostChanged</span> with <span class="tt">port == 0</span>; removal (expiry or <span class="tt">stopQuerier()</span>) is reported through <span class="tt">hostRemoved</span>.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 10. HTTP &amp; WebSocket: <span class="tt">HttpServer</span> and <span class="tt">HttpSocket</span></h2>
