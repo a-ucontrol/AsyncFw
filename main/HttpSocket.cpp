@@ -790,6 +790,11 @@ READ:
     if (_da.size() < _n + _s + 4) return;
     _da.erase(_da.begin(), _da.begin() + _s + 2);
     private_.received += read(_n);
+    if (_da[0] != '\r' || _da[1] != '\n') {
+      lsWarning("invalid chunk terminator");
+      disconnect();
+      return;
+    }
     _da.erase(_da.begin(), _da.begin() + 2);
 
     lsTrace() << "read:" << _n;
