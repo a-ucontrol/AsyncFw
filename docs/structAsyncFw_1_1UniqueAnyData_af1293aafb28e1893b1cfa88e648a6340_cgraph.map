@@ -1,0 +1,6 @@
+<map id="AsyncFw::UniqueAnyData::setData" name="AsyncFw::UniqueAnyData::setData">
+<area shape="rect" id="Node000001" title="Move&#45;assigns a new type&#45;safe payload inside the storage box without copying the contained value...." alt="" coords="5,29,182,72"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="51,28,49,19,56,10,71,5,94,3,118,5,134,13,128,14,116,10,93,8,72,10,59,15,54,21,56,29"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1UniqueAnyData.html#a92f0b79633296798c2f93edbe65cf314" title="Type&#45;safely extracts and returns a reference to the stored data value." alt="" coords="230,29,406,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,48,217,50,211,51,182,53"/>
+</map>

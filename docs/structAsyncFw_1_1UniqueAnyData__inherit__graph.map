@@ -1,9 +1,5 @@
 <map id="AsyncFw::UniqueAnyData" name="AsyncFw::UniqueAnyData">
-<area shape="rect" id="Node000001" title="A generic, type&#45;safe move&#45;only data container block wrapper utilizing UniqueAny." alt="" coords="12,212,188,239"/>
-<area shape="rect" id="Node000004" href="$structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html" title="Base promise type object required by the C++20 coroutine standard." alt="" coords="5,288,195,331"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="102,252,103,289,97,287,98,256"/>
-<area shape="rect" id="Node000002" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="20,120,180,163"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,176,103,212,97,211,99,181"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ..." alt="" coords="29,5,171,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,61,103,120,97,119,99,66"/>
+<area shape="rect" id="Node000001" title="A generic, type&#45;safe move&#45;only data container block wrapper utilizing UniqueAny." alt="" coords="12,5,188,32"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AbstractCoroutineTask_1_1promise__type.html" title="Base promise type object required by the C++20 coroutine standard." alt="" coords="5,80,195,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,46,102,81,98,79,98,50"/>
 </map>

@@ -1,25 +1,21 @@
 <map id="AsyncFw::AnyData" name="AsyncFw::AnyData">
-<area shape="rect" id="Node000001" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="430,212,565,239"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="218,296,393,323"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="452,247,336,298,334,293,456,243"/>
-<area shape="rect" id="Node000010" href="$classAsyncFw_1_1AbstractTask.html" title="Base polymorphic class for tasks with dynamic runtime data encapsulation." alt="" coords="417,296,578,323"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="499,252,500,297,495,294,496,256"/>
-<area shape="rect" id="Node000012" href="$structAsyncFw_1_1ApplicationNotifier_1_1Value.html" title="The Value struct." alt="" coords="602,288,793,331"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="542,242,649,287,644,288,542,248"/>
-<area shape="rect" id="Node000002" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="426,120,569,163"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="499,176,500,213,495,210,496,181"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ..." alt="" coords="427,5,568,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="499,61,500,121,495,119,496,66"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractTlsSocket.html" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="17,380,210,407"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="261,331,144,382,141,377,264,327"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1ListenSocket.html" title="Server&#45;side socket wrapper specialized for listening and accepting incoming network connections." alt="" coords="233,380,394,407"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="309,336,315,380,310,379,307,340"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1DataArraySocket.html" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support...." alt="" coords="5,456,190,483"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="109,419,103,457,98,455,106,424"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption." alt="" coords="214,456,365,483"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="158,410,262,454,257,457,157,416"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1HttpServer_1_1TcpSocket.html" title=" " alt="" coords="216,532,363,575"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="291,496,292,533,287,530,288,500"/>
-<area shape="rect" id="Node000011" href="$classAsyncFw_1_1Task.html" title="A template container to execute custom callable payloads with dynamic data binding." alt="" coords="425,380,570,407"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="499,336,500,381,495,378,496,340"/>
+<area shape="rect" id="Node000001" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="510,5,645,32"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="298,88,473,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="531,40,416,90,414,85,536,37"/>
+<area shape="rect" id="Node000008" href="$classAsyncFw_1_1AbstractTask.html" title="Base polymorphic class for tasks with dynamic runtime data encapsulation." alt="" coords="497,88,658,115"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="579,45,580,89,575,87,576,50"/>
+<area shape="rect" id="Node000010" href="$structAsyncFw_1_1ApplicationNotifier_1_1Value.html" title="The Value struct." alt="" coords="682,80,873,123"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="623,36,729,79,723,80,623,41"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractTlsSocket.html" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="97,171,290,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="339,123,225,173,222,168,343,119"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1ListenSocket.html" title="Server&#45;side socket wrapper specialized for listening and accepting incoming network connections." alt="" coords="313,171,474,197"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="390,128,395,172,390,169,387,133"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1DataArraySocket.html" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support...." alt="" coords="5,245,190,272"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,209,116,247,112,243,167,205"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption." alt="" coords="214,245,365,272"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="223,204,276,245,270,245,221,209"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpServer_1_1TcpSocket.html" title=" " alt="" coords="216,320,363,363"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="291,286,292,321,287,318,288,290"/>
+<area shape="rect" id="Node000009" href="$classAsyncFw_1_1Task.html" title="A template container to execute custom callable payloads with dynamic data binding." alt="" coords="505,171,650,197"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="579,128,580,172,575,169,576,132"/>
 </map>

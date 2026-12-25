@@ -1,13 +1,9 @@
 <map id="AsyncFw::DataArraySocket" name="AsyncFw::DataArraySocket">
-<area shape="rect" id="Node000001" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support...." alt="" coords="9,440,194,467"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="5,364,198,391"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,404,104,441,99,439,100,408"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="14,288,189,315"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,327,104,364,99,363,100,332"/>
-<area shape="rect" id="Node000004" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="34,212,169,239"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="102,251,104,288,99,287,101,256"/>
-<area shape="rect" id="Node000005" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="30,120,173,163"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="102,176,104,212,99,211,101,181"/>
-<area shape="rect" id="Node000006" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ..." alt="" coords="31,5,172,48"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="102,61,104,120,99,119,101,66"/>
+<area shape="rect" id="Node000001" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support...." alt="" coords="9,229,194,256"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractTlsSocket.html" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="5,155,198,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,195,104,230,99,228,100,199"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractSocket.html" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="14,80,189,107"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,120,104,155,99,154,100,125"/>
+<area shape="rect" id="Node000004" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="34,5,169,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="102,45,104,80,99,79,101,50"/>
 </map>

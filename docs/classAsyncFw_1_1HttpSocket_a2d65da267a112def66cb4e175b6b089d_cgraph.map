@@ -1,5 +1,5 @@
 <map id="AsyncFw::HttpSocket::makeWebSocketFrame" name="AsyncFw::HttpSocket::makeWebSocketFrame">
 <area shape="rect" id="Node000001" title="Creates a WebSocket frame from a payload." alt="" coords="5,5,171,48"/>
-<area shape="rect" id="Node000002" href="$structAsyncFw_1_1internal_1_1AnyData.html#af58dc6d61f5b804cbb63e29c1d357890" title=" " alt="" coords="219,5,395,48"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AnyData.html#aeb50a51c43fad44c820a0ff66254c02e" title="Type&#45;safely extracts and returns a reference to the stored data value." alt="" coords="219,13,387,40"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,24,206,26,200,27,171,29"/>
 </map>

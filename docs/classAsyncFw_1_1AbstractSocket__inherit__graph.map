@@ -1,19 +1,15 @@
 <map id="AsyncFw::AbstractSocket" name="AsyncFw::AbstractSocket">
-<area shape="rect" id="Node000001" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="126,288,301,315"/>
-<area shape="rect" id="Node000005" href="$classAsyncFw_1_1AbstractTlsSocket.html" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="17,364,210,391"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="182,326,132,365,129,362,186,322"/>
-<area shape="rect" id="Node000009" href="$classAsyncFw_1_1ListenSocket.html" title="Server&#45;side socket wrapper specialized for listening and accepting incoming network connections." alt="" coords="233,364,394,391"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="243,322,299,363,294,364,243,327"/>
-<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="146,212,281,239"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,251,216,288,211,287,213,256"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1internal_1_1AnyData.html" title=" " alt="" coords="142,120,285,163"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,176,216,212,211,211,213,181"/>
-<area shape="rect" id="Node000004" href="$structAsyncFw_1_1internal_1_1AnyData.html" title="Base template for generic, type&#45;safe data container wrappers parameterized by the underlying Storage ..." alt="" coords="143,5,284,48"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="214,61,216,120,211,119,213,66"/>
-<area shape="rect" id="Node000006" href="$classAsyncFw_1_1DataArraySocket.html" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support...." alt="" coords="5,440,190,467"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="109,403,103,441,98,439,106,408"/>
-<area shape="rect" id="Node000007" href="$classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption." alt="" coords="214,440,365,467"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="158,394,262,438,257,441,157,400"/>
-<area shape="rect" id="Node000008" href="$classAsyncFw_1_1HttpServer_1_1TcpSocket.html" title=" " alt="" coords="216,516,363,559"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="291,480,292,517,287,514,288,484"/>
+<area shape="rect" id="Node000001" title="Abstract base class providing core network socket functionality and OS descriptor abstraction." alt="" coords="206,80,381,107"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1AbstractTlsSocket.html" title="Abstract base class providing Transport Layer Security (TLS/SSL) encryption layers on top of standard..." alt="" coords="97,155,290,181"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="262,118,213,156,209,152,266,114"/>
+<area shape="rect" id="Node000007" href="$classAsyncFw_1_1ListenSocket.html" title="Server&#45;side socket wrapper specialized for listening and accepting incoming network connections." alt="" coords="313,155,474,181"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="323,113,379,154,373,154,323,119"/>
+<area shape="rect" id="Node000002" href="$structAsyncFw_1_1AnyData.html" title="A generic, type&#45;safe copyable data container block wrapper utilizing std::any." alt="" coords="226,5,361,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="295,45,296,81,291,79,292,50"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1DataArraySocket.html" title="An asynchronous socket class for transmitting data arrays (DataArray) with TLS support...." alt="" coords="5,229,190,256"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,193,116,231,112,227,167,189"/>
+<area shape="rect" id="Node000005" href="$classAsyncFw_1_1HttpSocket.html" title="Asynchronous HTTP/1.1 client and server socket with optional TLS encryption." alt="" coords="214,229,365,256"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="223,188,276,229,270,229,221,193"/>
+<area shape="rect" id="Node000006" href="$classAsyncFw_1_1HttpServer_1_1TcpSocket.html" title=" " alt="" coords="216,304,363,347"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="291,270,292,305,287,302,288,274"/>
 </map>

@@ -122,14 +122,15 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ae1f65144956b3b1247d58614e4080f63" id="r_ae1f65144956b3b1247d58614e4080f63"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = static_cast&lt;AbstractFunctionConnector::Connection::Type&gt;(0x80), typename F&gt; </td></tr>
-<tr class="memitem:ae1f65144956b3b1247d58614e4080f63 template"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae1f65144956b3b1247d58614e4080f63">connect</a> (F f) const</td></tr>
-<tr class="memdesc:ae1f65144956b3b1247d58614e4080f63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establishes a connection to a callable target.  <br /></td></tr>
-<tr class="memitem:af022579793868d73d23c179298930724" id="r_af022579793868d73d23c179298930724"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = static_cast&lt;AbstractFunctionConnector::Connection::Type&gt;(0x80), typename M, typename O&gt; </td></tr>
+<tr class="memitem:a1322cacb9813769739e2db4aa7f66154" id="r_a1322cacb9813769739e2db4aa7f66154"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename F&gt; </td></tr>
+<tr class="memitem:a1322cacb9813769739e2db4aa7f66154 template"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1322cacb9813769739e2db4aa7f66154">connect</a> (F &amp;&amp;f) const</td></tr>
+<tr class="memdesc:a1322cacb9813769739e2db4aa7f66154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establishes a connection to a callable target.  <br /></td></tr>
+<tr class="memitem:af022579793868d73d23c179298930724" id="r_af022579793868d73d23c179298930724"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename M, typename O&gt; </td></tr>
 <tr class="memitem:af022579793868d73d23c179298930724 template"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af022579793868d73d23c179298930724">connect</a> (M m, O *o) const</td></tr>
 <tr class="memdesc:af022579793868d73d23c179298930724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connects a specific class member method.  <br /></td></tr>
-<tr class="memitem:acc31eb4d17c3cc86ef80c37b169f846d" id="r_acc31eb4d17c3cc86ef80c37b169f846d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acc31eb4d17c3cc86ef80c37b169f846d">operator()</a> (Args... args) const</td></tr>
-<tr class="memdesc:acc31eb4d17c3cc86ef80c37b169f846d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emits/Sends the signal, notifying all connected receivers.  <br /></td></tr>
+<tr class="memitem:afdd7da3172d06597b4a2432fe0ba982e" id="r_afdd7da3172d06597b4a2432fe0ba982e"><td class="memTemplParams" colspan="2">template&lt;typename... A&gt; </td></tr>
+<tr class="memitem:afdd7da3172d06597b4a2432fe0ba982e template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afdd7da3172d06597b4a2432fe0ba982e">operator()</a> (A &amp;&amp;...args) const</td></tr>
+<tr class="memdesc:afdd7da3172d06597b4a2432fe0ba982e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emits/Sends the signal, notifying all connected receivers.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Args&gt;<br />
@@ -141,11 +142,11 @@ class AsyncFw::FunctionConnector&lt; Args &gt;</div><p>Provides a thread-safe, p
 <div class="ttc" id="aclassAsyncFw_1_1FunctionConnector_html"><div class="ttname"><a href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a></div><div class="ttdoc">Provides a thread-safe, publisher-subscriber mechanism to establish sender-to-receivers connections.</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:238</div></div>
 </div><!-- fragment --></li>
 <li><b><a class="el" href="#a9fb8f282c88da90aeaab52a3c174d82b" title="A protected connector variant where only a single designated owner class can emit messages.">Protected</a> Variant (Auto policy, emission restricted to Sender):</b> <div class="fragment"><div class="line"><a class="code hl_typedef" href="#a9fb8f282c88da90aeaab52a3c174d82b">AsyncFw::FunctionConnector&lt;int, std::string&gt;::Protected</a>&lt;Sender&gt; connector; </div>
-<div class="ttc" id="aclassAsyncFw_1_1FunctionConnector_html_a9fb8f282c88da90aeaab52a3c174d82b"><div class="ttname"><a href="#a9fb8f282c88da90aeaab52a3c174d82b">AsyncFw::FunctionConnector::Protected</a></div><div class="ttdeci">internal::FunctionConnectorProtected&lt; AbstractFunctionConnector::Auto, T, Args... &gt; Protected</div><div class="ttdoc">A protected connector variant where only a single designated owner class can emit messages.</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:275</div></div>
+<div class="ttc" id="aclassAsyncFw_1_1FunctionConnector_html_a9fb8f282c88da90aeaab52a3c174d82b"><div class="ttname"><a href="#a9fb8f282c88da90aeaab52a3c174d82b">AsyncFw::FunctionConnector::Protected</a></div><div class="ttdeci">internal::FunctionConnectorProtected&lt; AbstractFunctionConnector::Auto, T, Args... &gt; Protected</div><div class="ttdoc">A protected connector variant where only a single designated owner class can emit messages.</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:276</div></div>
 </div><!-- fragment --></li>
 <li><b>Strict Compile-Time Variant (Emission restricted to Sender and strict connection type validation):</b> <div class="fragment"><div class="line"><a class="code hl_struct" href="structAsyncFw_1_1FunctionConnector_1_1Policy.html">AsyncFw::FunctionConnector&lt;int, std::string&gt;::Policy</a>&lt;<a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368a3b1695a20470728ef441d8ccdd549b78">AsyncFw::AbstractFunctionConnector::DirectOnly</a>&gt;<a class="code hl_typedef" href="#a9fb8f282c88da90aeaab52a3c174d82b">::Protected&lt;Sender&gt;</a> connector; </div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractFunctionConnector_html_ab248bd16cbfcac609f58d401abec4368a3b1695a20470728ef441d8ccdd549b78"><div class="ttname"><a href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368a3b1695a20470728ef441d8ccdd549b78">AsyncFw::AbstractFunctionConnector::DirectOnly</a></div><div class="ttdeci">@ DirectOnly</div><div class="ttdoc">Enforces Direct mode. Error if a subscriber explicitly requests type.</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:38</div></div>
-<div class="ttc" id="astructAsyncFw_1_1FunctionConnector_1_1Policy_html"><div class="ttname"><a href="structAsyncFw_1_1FunctionConnector_1_1Policy.html">AsyncFw::FunctionConnector::Policy</a></div><div class="ttdef"><b>Definition</b> FunctionConnector.h:279</div></div>
+<div class="ttc" id="astructAsyncFw_1_1FunctionConnector_1_1Policy_html"><div class="ttname"><a href="structAsyncFw_1_1FunctionConnector_1_1Policy.html">AsyncFw::FunctionConnector::Policy</a></div><div class="ttdef"><b>Definition</b> FunctionConnector.h:280</div></div>
 </div><!-- fragment --> </li>
 </ol>
 </dd></dl>
@@ -243,20 +244,20 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ae1f65144956b3b1247d58614e4080f63" name="ae1f65144956b3b1247d58614e4080f63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1f65144956b3b1247d58614e4080f63">&#9670;&#160;</a></span>connect() <span class="overload">[1/2]</span></h2>
+<a id="a1322cacb9813769739e2db4aa7f66154" name="a1322cacb9813769739e2db4aa7f66154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1322cacb9813769739e2db4aa7f66154">&#9670;&#160;</a></span>connect() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename... Args&gt; </div>
 <div class="memtemplate">
-template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = static_cast&lt;AbstractFunctionConnector::Connection::Type&gt;(0x80), typename F&gt; </div>
+template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename F&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp; <a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; Args &gt;::connect </td>
           <td>(</td>
-          <td class="paramtype">F</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -289,7 +290,7 @@ template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Con
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1FunctionConnector_ae1f65144956b3b1247d58614e4080f63_icgraph.svg" width="446" height="120"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1FunctionConnector_a1322cacb9813769739e2db4aa7f66154_icgraph.svg" width="446" height="120"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -302,7 +303,7 @@ template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Con
 <div class="memtemplate">
 template&lt;typename... Args&gt; </div>
 <div class="memtemplate">
-template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = static_cast&lt;AbstractFunctionConnector::Connection::Type&gt;(0x80), typename M, typename O&gt; </div>
+template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename M, typename O&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp; <a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; Args &gt;::connect </td>
@@ -340,25 +341,27 @@ template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Con
 
 </div>
 </div>
-<a id="acc31eb4d17c3cc86ef80c37b169f846d" name="acc31eb4d17c3cc86ef80c37b169f846d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc31eb4d17c3cc86ef80c37b169f846d">&#9670;&#160;</a></span>operator()()</h2>
+<a id="afdd7da3172d06597b4a2432fe0ba982e" name="afdd7da3172d06597b4a2432fe0ba982e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdd7da3172d06597b4a2432fe0ba982e">&#9670;&#160;</a></span>operator()()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename... Args&gt; </div>
+<div class="memtemplate">
+template&lt;typename... A&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">void <a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; Args &gt;::operator() </td>
           <td>(</td>
-          <td class="paramtype">Args...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td class="paramtype">A &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Emits/Sends the signal, notifying all connected receivers. </p>
-<p>Iterates through the delivery list and dispatches arguments to each slot based on their configured Connection::Type. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Iterates through the delivery list and dispatches arguments to each slot based on their configured Connection::Type. Supports forwarding, implicit conversions, and braced-init-lists for Args. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">args</td><td>The pack of arguments to forward to all subscribed receivers. </td></tr>
   </table>

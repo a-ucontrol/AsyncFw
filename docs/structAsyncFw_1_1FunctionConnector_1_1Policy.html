@@ -104,6 +104,17 @@ Public Types</h2></td></tr>
 <tr class="memitem:aebce8d43d58646603a213814cd8968d9" id="r_aebce8d43d58646603a213814cd8968d9"><td class="memTemplParams" colspan="2"><a id="aebce8d43d58646603a213814cd8968d9" name="aebce8d43d58646603a213814cd8968d9"></a>
 template&lt;typename T&gt; </td></tr>
 <tr class="memitem:aebce8d43d58646603a213814cd8968d9 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>Protected</b> = internal::FunctionConnectorProtected&lt;P, T, Args...&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a095d88c669c61120552481e30da592b8" id="r_a095d88c669c61120552481e30da592b8"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename F&gt; </td></tr>
+<tr class="memitem:a095d88c669c61120552481e30da592b8 template"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a095d88c669c61120552481e30da592b8">connect</a> (F &amp;&amp;f) const</td></tr>
+<tr class="memdesc:a095d88c669c61120552481e30da592b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establishes a connection to a callable target.     <br /></td></tr>
+<tr class="memitem:adab6b1c40fa612d0f46267cea32ff20d" id="r_adab6b1c40fa612d0f46267cea32ff20d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename M, typename O&gt; </td></tr>
+<tr class="memitem:adab6b1c40fa612d0f46267cea32ff20d template"><td class="memItemLeft"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#adab6b1c40fa612d0f46267cea32ff20d">connect</a> (M m, O *o) const</td></tr>
+<tr class="memdesc:adab6b1c40fa612d0f46267cea32ff20d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connects a specific class member method.     <br /></td></tr>
+<tr class="memitem:ab32bd4b9cf050c61cd487ca51b5e56e5" id="r_ab32bd4b9cf050c61cd487ca51b5e56e5"><td class="memTemplParams" colspan="2">template&lt;typename... A&gt; </td></tr>
+<tr class="memitem:ab32bd4b9cf050c61cd487ca51b5e56e5 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab32bd4b9cf050c61cd487ca51b5e56e5">operator()</a> (A &amp;&amp;...args) const</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Args&gt;<br />
@@ -114,7 +125,126 @@ struct AsyncFw::FunctionConnector&lt; Args &gt;::Policy&lt; P &gt;</div><p>confi
   </table>
   </dd>
 </dl>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a095d88c669c61120552481e30da592b8" name="a095d88c669c61120552481e30da592b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a095d88c669c61120552481e30da592b8">&#9670;&#160;</a></span>connect() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<div class="memtemplate">
+template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368">AbstractFunctionConnector::ConnectionPolicy</a> P&gt; </div>
+<div class="memtemplate">
+template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename F&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp; <a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; Args &gt;<a class="el" href="structAsyncFw_1_1FunctionConnector_1_1Policy.html">::Policy</a>&lt; P &gt;::connect </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establishes a connection to a callable target.    </p>
+<p>Allows registering lambdas, static functions, and functors. <br  />
+ If the connector has a strict policy (like DirectOnly), requesting an incompatible type at compile time will trigger a static_assert error. </p><dl class="section note"><dt>Note</dt><dd><b>Usage styles:</b> <div class="fragment"><div class="line"><span class="comment">// Style 1: Use default policy configuration</span></div>
+<div class="line">sender-&gt;connector.connect(lambda);</div>
+<div class="line"><span class="comment">// Style 2: Explicitly enforce connection behavior via template argument</span></div>
+<div class="line">sender-&gt;connector.connect&lt;<a class="code hl_enumvalue" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f">AsyncFw::AbstractFunctionConnector::Connection::Queued</a>&gt;(lambda);</div>
+<div class="ttc" id="aclassAsyncFw_1_1AbstractFunctionConnector_1_1Connection_html_a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f"><div class="ttname"><a href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6a6c561775a673adbed77c380ee036a01f">AsyncFw::AbstractFunctionConnector::Connection::Queued</a></div><div class="ttdeci">@ Queued</div><div class="ttdoc">Posts a task containing a copy of the arguments into the receiver thread&#39;s event loop....</div><div class="ttdef"><b>Definition</b> FunctionConnector.h:55</div></div>
+</div><!-- fragment --> </dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The thread execution context strategy.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>The callable target object representing the receiver slot. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the managed <a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html" title="Represents an active linkage between a sender&#39;s signal/connector and a specific receiver slot.">Connection</a>.    </dd></dl>
+
+</div>
+</div>
+<a id="adab6b1c40fa612d0f46267cea32ff20d" name="adab6b1c40fa612d0f46267cea32ff20d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adab6b1c40fa612d0f46267cea32ff20d">&#9670;&#160;</a></span>connect() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<div class="memtemplate">
+template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368">AbstractFunctionConnector::ConnectionPolicy</a> P&gt; </div>
+<div class="memtemplate">
+template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html#a860b83046c90e62d768e0acde74626c6">AbstractFunctionConnector::Connection::Type</a> T = AbstractFunctionConnector::Connection::Default, typename M, typename O&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html">AbstractFunctionConnector::Connection</a> &amp; <a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; Args &gt;<a class="el" href="structAsyncFw_1_1FunctionConnector_1_1Policy.html">::Policy</a>&lt; P &gt;::connect </td>
+          <td>(</td>
+          <td class="paramtype">M</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">O *</td>          <td class="paramname"><span class="paramname"><em>o</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Connects a specific class member method.    </p>
+<dl class="section note"><dt>Note</dt><dd><b>Usage styles:</b> <div class="fragment"><div class="line"><span class="comment">// Style 1: Use default policy configuration</span></div>
+<div class="line">sender-&gt;connector.connect(&amp;MethodConnectionExample::method, &amp;<span class="keywordtype">object</span>);</div>
+<div class="line"><span class="comment">// Style 2: Explicitly enforce connection behavior via template argument</span></div>
+<div class="line">sender-&gt;connector.connect&lt;Connection::Direct&gt;(&amp;MethodConnectionExample::method, &amp;object);</div>
+</div><!-- fragment --> </dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The thread execution context strategy.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>The pointer to the member function of the target object.</td></tr>
+    <tr><td class="paramname">o</td><td>The pointer to the specific instance of the object containing the member function. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the managed <a class="el" href="classAsyncFw_1_1AbstractFunctionConnector_1_1Connection.html" title="Represents an active linkage between a sender&#39;s signal/connector and a specific receiver slot.">Connection</a>.    </dd></dl>
+
+</div>
+</div>
+<a id="ab32bd4b9cf050c61cd487ca51b5e56e5" name="ab32bd4b9cf050c61cd487ca51b5e56e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab32bd4b9cf050c61cd487ca51b5e56e5">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<div class="memtemplate">
+template&lt;<a class="el" href="classAsyncFw_1_1AbstractFunctionConnector.html#ab248bd16cbfcac609f58d401abec4368">AbstractFunctionConnector::ConnectionPolicy</a> P&gt; </div>
+<div class="memtemplate">
+template&lt;typename... A&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classAsyncFw_1_1FunctionConnector.html">AsyncFw::FunctionConnector</a>&lt; Args &gt;<a class="el" href="structAsyncFw_1_1FunctionConnector_1_1Policy.html">::Policy</a>&lt; P &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">A &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p></p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>core/<a class="el" href="FunctionConnector_8h_source.html">FunctionConnector.h</a></li>
 </ul>
 </div><!-- contents -->

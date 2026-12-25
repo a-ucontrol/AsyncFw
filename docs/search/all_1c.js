@@ -1,7 +1,7 @@
 var searchData=
 [
   ['take_0',['take',['../classAsyncFw_1_1UniqueAny.html#a78c85f52833a3edbdbd9e061105d23a1',1,'AsyncFw::UniqueAny']]],
-  ['takedata_1',['takeData',['../structAsyncFw_1_1internal_1_1AnyData.html#a19c5b15284623be87cd8ac8127a80618',1,'AsyncFw::internal::AnyData']]],
+  ['takedata_1',['takeData',['../structAsyncFw_1_1AnyData.html#abc774429dc4e15d1cf62d7928f1c53ba',1,'AsyncFw::AnyData::takeData()'],['../structAsyncFw_1_1UniqueAnyData.html#aca2d09171609eadacde17262ad950e1f',1,'AsyncFw::UniqueAnyData::takeData()']]],
   ['task_2',['Task',['../classAsyncFw_1_1Task.html',1,'AsyncFw::Task&lt; F &gt;'],['../classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368',1,'AsyncFw::Task::Task()']]],
   ['task_20distribution_3a_20threadpool_3',['6. Task Distribution: &lt;span class=&quot;tt&quot;&gt;ThreadPool&lt;/span&gt;',['../index.html#autotoc_md8',1,'']]],
   ['task_2eh_4',['Task.h',['../Task_8h.html',1,'']]],

@@ -1,0 +1,6 @@
+<map id="AsyncFw::UniqueAnyData::setData" name="AsyncFw::UniqueAnyData::setData">
+<area shape="rect" id="Node000001" title="Move&#45;assigns a new type&#45;safe payload inside the storage box without copying the contained value...." alt="" coords="238,29,414,72"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="361,13,349,10,326,8,304,10,291,15,286,21,287,30,283,27,281,19,288,10,303,5,326,3,350,5,367,14"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1AddressResolver.html#a59f08f5d62fba62538b9094548fa1fd0" title="Asynchronously resolves the specified hostname (for coroutines)." alt="" coords="5,29,190,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,51,190,53,190,48,225,50"/>
+</map>

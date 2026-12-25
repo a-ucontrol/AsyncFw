@@ -248,8 +248,8 @@ public:
   sender->connector.connect<AsyncFw::AbstractFunctionConnector::Connection::Queued>(lambda);
   @endcode
   @tparam T The thread execution context strategy. @param f The callable target object representing the receiver slot. @return Reference to the managed Connection. */
-  template <AbstractFunctionConnector::Connection::Type T = static_cast<AbstractFunctionConnector::Connection::Type>(0x80), typename F>
-  AbstractFunctionConnector::Connection &connect(F f) const;
+  template <AbstractFunctionConnector::Connection::Type T = AbstractFunctionConnector::Connection::Default, typename F>
+  AbstractFunctionConnector::Connection &connect(F &&f) const;
 
   /** @brief Connects a specific class member method.
   @note **Usage styles:**
@@ -260,13 +260,14 @@ public:
   sender->connector.connect<Connection::Direct>(&MethodConnectionExample::method, &object);
   @endcode
   @tparam T The thread execution context strategy. @param m The pointer to the member function of the target object. @param o The pointer to the specific instance of the object containing the member function. @return Reference to the managed Connection. */
-  template <AbstractFunctionConnector::Connection::Type T = static_cast<AbstractFunctionConnector::Connection::Type>(0x80), typename M, typename O>
+  template <AbstractFunctionConnector::Connection::Type T = AbstractFunctionConnector::Connection::Default, typename M, typename O>
   AbstractFunctionConnector::Connection &connect(M m, O *o) const;
 
   /** @brief Emits/Sends the signal, notifying all connected receivers.
-  @details Iterates through the delivery list and dispatches arguments to each slot based on their configured Connection::Type.
+  @details Iterates through the delivery list and dispatches arguments to each slot based on their configured Connection::Type. Supports forwarding, implicit conversions, and braced-init-lists for Args.
   @param args The pack of arguments to forward to all subscribed receivers. */
-  void operator()(Args... args) const;
+  template <typename... A>
+  void operator()(A &&...args) const;
 #endif
   /** @brief A protected connector variant where only a single designated owner class can emit messages.
   @details Enhances encapsulation by preventing external code from triggering the connector. External code can only subscribe to notifications. Uses the default ConnectionPolicy::Auto.
@@ -279,6 +280,17 @@ public:
   struct Policy : internal::FunctionConnector<P, Args...> {
     template <typename T>
     using Protected = internal::FunctionConnectorProtected<P, T, Args...>;
+#ifdef __AsyncFw_DOC__  // for doxygen
+    /** @copydoc FunctionConnector::connect(F &&f) const */
+    template <AbstractFunctionConnector::Connection::Type T = AbstractFunctionConnector::Connection::Default, typename F>
+    AbstractFunctionConnector::Connection &connect(F &&f) const;
+    /** @copydoc FunctionConnector::connect(M m, O *o) const */
+    template <AbstractFunctionConnector::Connection::Type T = AbstractFunctionConnector::Connection::Default, typename M, typename O>
+    AbstractFunctionConnector::Connection &connect(M m, O *o) const;
+    /** @copydoc FunctionConnector::operator()(A &&...args) const */
+    template <typename... A>
+    void operator()(A &&...args) const;
+#endif
   };
 };
 

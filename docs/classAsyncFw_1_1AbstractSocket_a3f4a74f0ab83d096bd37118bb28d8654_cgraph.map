@@ -2,6 +2,6 @@
 <area shape="rect" id="Node000001" title="Non&#45;destructively inspects the internal unread data buffer without consuming it." alt="" coords="5,5,180,48"/>
 <area shape="rect" id="Node000002" href="$classAsyncFw_1_1AbstractSocket.html#acb6850773f2a617d9beb1bac6f0bf2f0" title="Low&#45;level native operating system read operation proxying requests directly down to the fd handle." alt="" coords="228,5,402,48"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,24,215,26,209,27,180,29"/>
-<area shape="rect" id="Node000003" href="$structAsyncFw_1_1internal_1_1AnyData.html#af58dc6d61f5b804cbb63e29c1d357890" title=" " alt="" coords="450,5,626,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,24,437,27,432,27,402,29"/>
+<area shape="rect" id="Node000003" href="$structAsyncFw_1_1AnyData.html#aeb50a51c43fad44c820a0ff66254c02e" title="Type&#45;safely extracts and returns a reference to the stored data value." alt="" coords="450,13,618,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,24,437,27,431,27,402,29"/>
 </map>

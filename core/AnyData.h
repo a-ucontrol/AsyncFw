@@ -74,23 +74,16 @@ private:
 };
 
 namespace internal {
-/** @brief Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or UniqueAny).
-@details Serves as a lightweight polymorphic data attachment layer. It allows high-level framework components (such as asynchronous sockets or compiler-generated coroutine promises) to store, transport, and retrieve arbitrary user context or state data without modifying underlying class hierarchies. */
 template <typename Storage>
 struct AnyData {
-  /** @brief Type-safely extracts and returns a reference to the stored data value (for std::any storage). @tparam T The expected concrete type of the stored data payload. @return Reference to the managed data object of type T.
-  @note Throws std::bad_any_cast if the requested type T does not match the actual stored type. */
   template <typename T>
   T &data() const requires std::same_as<Storage, std::any> {
     return std::any_cast<T &>(data_);
   }
-  /** @brief Type-safely extracts and returns a reference to the stored data value (for UniqueAny storage). @tparam T The expected concrete type of the stored data payload. @return Reference to the managed data object of type T.
-  @note Throws std::bad_cast if empty or if the requested type T does not match the actual stored type. */
   template <typename T>
   T &data() const requires std::same_as<Storage, UniqueAny> {
     return data_.template cast<T>();
   }
-  /** @brief Moves the stored value out of the container and resets it to empty. @tparam T The expected concrete type of the stored data payload. @return The extracted data object of type T. @note Throws std::bad_any_cast (for std::any) or std::bad_cast (for UniqueAny) if empty or if T does not match the stored type. */
   template <typename T>
   std::remove_cvref_t<T> takeData() const requires std::same_as<Storage, std::any> {
     std::remove_cvref_t<T> result = std::move(std::any_cast<std::remove_cvref_t<T> &>(data_));
@@ -103,22 +96,16 @@ struct AnyData {
   }
 
   AnyData() = default;
-  /** @brief Constructs an AnyData storage shell with a copy of an initial type-safe payload. */
   AnyData(const Storage &data) requires std::copy_constructible<Storage> : data_(data) {}
-  /** @brief Constructs an AnyData storage shell by moving an initial type-safe payload. */
   AnyData(Storage &&data) noexcept : data_(std::move(data)) {}
 
-  /** @brief Retrieves a mutable reference to the underlying raw storage container. */
   Storage &data() const noexcept { return data_; }
-  /** @brief Overwrites or assigns a copy of a new type-safe payload inside the storage box. */
   void setData(const Storage &data) const requires std::copyable<Storage> { data_ = data; }
-  /** @brief Move-assigns a new type-safe payload inside the storage box without copying the contained value. */
   void setData(Storage &&data) const noexcept { data_ = std::move(data); }
-  /** @brief Checks if the container currently holds no data payload values. */
   bool empty() const { return !data_.has_value(); }
 
 protected:
-  mutable Storage data_;  ///< Storage container for holding type-safe variables on the fly. Mutable data is independent of the constness of the owning object.
+  mutable Storage data_;
 };
 }  // namespace internal
 
@@ -127,10 +114,44 @@ protected:
 struct AnyData : internal::AnyData<std::any> {
   using internal::AnyData<std::any>::AnyData;
   AnyData(const std::any &data = {}) : internal::AnyData<std::any>(data) {}
+#ifdef __AsyncFw_DOC__  // for doxygen
+  /** @brief Type-safely extracts and returns a reference to the stored data value. @tparam T The expected concrete type of the stored data payload. @return Reference to the managed data object of type T.
+  @note Throws std::bad_any_cast if the requested type T does not match the actual stored type. */
+  template <typename T>
+  T &data() const;
+  /** @brief Moves the stored value out of the container and resets it to empty. @tparam T The expected concrete type of the stored data payload. @return The extracted data object of type T.
+  @note Throws std::bad_any_cast if empty or if T does not match the stored type. */
+  template <typename T>
+  std::remove_cvref_t<T> takeData() const;
+  /** @brief Retrieves a mutable reference to the underlying std::any storage container. */
+  std::any &data() const noexcept;
+  /** @brief Overwrites or assigns a copy of a new type-safe payload inside the storage box. */
+  void setData(const std::any &data) const;
+  /** @brief Move-assigns a new type-safe payload inside the storage box without copying the contained value. */
+  void setData(std::any &&data) const noexcept;
+  /** @brief Checks if the container currently holds no data payload values. */
+  bool empty() const;
+#endif
 };
 /** @struct UniqueAnyData AnyData.h <AsyncFw/AnyData> @brief A generic, type-safe move-only data container block wrapper utilizing UniqueAny.
 @details Serves as a lightweight polymorphic data attachment layer for non-copyable components supporting move-only payloads such as std::unique_ptr. */
 struct UniqueAnyData : internal::AnyData<UniqueAny> {
   using internal::AnyData<UniqueAny>::AnyData;
+#ifdef __AsyncFw_DOC__  // for doxygen
+  /** @brief Type-safely extracts and returns a reference to the stored data value. @tparam T The expected concrete type of the stored data payload. @return Reference to the managed data object of type T.
+  @note Throws std::bad_cast if empty or if the requested type T does not match the actual stored type. */
+  template <typename T>
+  T &data() const;
+  /** @brief Moves the stored value out of the container and resets it to empty. @tparam T The expected concrete type of the stored data payload. @return The extracted data object of type T.
+  @note Throws std::bad_cast if empty or if T does not match the stored type. */
+  template <typename T>
+  std::remove_cvref_t<T> takeData() const;
+  /** @brief Retrieves a mutable reference to the underlying UniqueAny storage container. */
+  UniqueAny &data() const noexcept;
+  /** @copydoc AnyData::setData(std::any &&) const noexcept */
+  void setData(UniqueAny &&data) const noexcept;
+  /** @copydoc AnyData::empty() const */
+  bool empty() const;
+#endif
 };
 }  // namespace AsyncFw

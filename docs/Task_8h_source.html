@@ -135,13 +135,13 @@ $(function(){initNavTree('Task_8h_source.html','',''); });
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classAsyncFw_1_1Task.html#af8d5f8f89323935f98976293c1b16300">   43</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classAsyncFw_1_1Task.html#af8d5f8f89323935f98976293c1b16300">operator()</a>()<span class="keyword"> override </span>{</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    running_.store(<span class="keyword">true</span>, std::memory_order_relaxed);</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">if</span> (!thread_) {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>      function(&amp;<a class="code hl_variable" href="structAsyncFw_1_1internal_1_1AnyData.html#ab81fa76cba33c2975899b78902444997">data_</a>);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>      function(&amp;data_);</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>      running_.store(<span class="keyword">false</span>, std::memory_order_relaxed);</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>      <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    thread_-&gt;invoke([_p = shared_from_this()]() {</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>      <a class="code hl_function" href="classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368">Task&lt;F&gt;</a> *_task = <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368">Task&lt;F&gt;</a> *<span class="keyword">&gt;</span>(_p.get());</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>      _task-&gt;function(&amp;_task-&gt;<a class="code hl_variable" href="structAsyncFw_1_1internal_1_1AnyData.html#ab81fa76cba33c2975899b78902444997">data_</a>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>      _task-&gt;function(&amp;_task-&gt;data_);</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>      _task-&gt;running_.store(<span class="keyword">false</span>, std::memory_order_relaxed);</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    });</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  }</div>
@@ -161,7 +161,6 @@ $(function(){initNavTree('Task_8h_source.html','',''); });
 <div class="ttc" id="aclassAsyncFw_1_1AbstractThread_html_af2a69c1875d42b8daa41a82f000e4c2a"><div class="ttname"><a href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AsyncFw::AbstractThread::AbstractTask</a></div><div class="ttdeci">Invocable&lt; void()&gt;::Abstract AbstractTask</div><div class="ttdoc">The AbstractTask type.</div><div class="ttdef"><b>Definition</b> AbstractThread.h:48</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1Task_html_a66a8f9dd8f4f46945a073aef2d62a368"><div class="ttname"><a href="classAsyncFw_1_1Task.html#a66a8f9dd8f4f46945a073aef2d62a368">AsyncFw::Task::Task</a></div><div class="ttdeci">Task(F &amp;&amp;function, AbstractThread *thread=nullptr)</div><div class="ttdoc">Constructs a task by moving the custom callable function payload.</div><div class="ttdef"><b>Definition</b> Task.h:41</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1Task_html_af8d5f8f89323935f98976293c1b16300"><div class="ttname"><a href="classAsyncFw_1_1Task.html#af8d5f8f89323935f98976293c1b16300">AsyncFw::Task::operator()</a></div><div class="ttdeci">void operator()() override</div><div class="ttdoc">Invokes the internal callable function, safely passing a pointer to the encapsulated AnyData.</div><div class="ttdef"><b>Definition</b> Task.h:43</div></div>
-<div class="ttc" id="astructAsyncFw_1_1internal_1_1AnyData_html_ab81fa76cba33c2975899b78902444997"><div class="ttname"><a href="structAsyncFw_1_1internal_1_1AnyData.html#ab81fa76cba33c2975899b78902444997">AsyncFw::internal::AnyData&lt; std::any &gt;::data_</a></div><div class="ttdeci">std::any data_</div><div class="ttdef"><b>Definition</b> AnyData.h:121</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
