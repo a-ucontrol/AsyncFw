@@ -50,19 +50,27 @@ void AbstractLog::finality() {
 void AbstractLog::append(uint8_t type, const std::string &message, const std::string &sender, const std::string &note) { append({type, sender, message, note}); }
 
 void AbstractLog::setExtendOut(bool b) {
-  thread_->invoke([this, b]() { (b) ? flags |= LOG_STREAM_CONSOLE_EXTEND : flags &= ~LOG_STREAM_CONSOLE_EXTEND; }, true);
+  auto _f = [this, b]() { (b) ? flags |= LOG_STREAM_CONSOLE_EXTEND : flags &= ~LOG_STREAM_CONSOLE_EXTEND; };
+  if (thread_ != Thread::current()) thread_->invoke(_f, true);
+  else _f();
 }
 
 void AbstractLog::setColorOut(bool b) {
-  thread_->invoke([this, b]() { (b) ? flags |= LOG_STREAM_CONSOLE_COLOR : flags &= ~LOG_STREAM_CONSOLE_COLOR; }, true);
+  auto _f = [this, b]() { (b) ? flags |= LOG_STREAM_CONSOLE_COLOR : flags &= ~LOG_STREAM_CONSOLE_COLOR; };
+  if (thread_ != Thread::current()) thread_->invoke(_f, true);
+  else _f();
 }
 
 void AbstractLog::setNotesOut(bool b) {
-  thread_->invoke([this, b]() { (b) ? flags |= LOG_STREAM_CONSOLE_LINE : flags &= ~LOG_STREAM_CONSOLE_LINE; }, true);
+  auto _f = [this, b]() { (b) ? flags |= LOG_STREAM_CONSOLE_LINE : flags &= ~LOG_STREAM_CONSOLE_LINE; };
+  if (thread_ != Thread::current()) thread_->invoke(_f, true);
+  else _f();
 }
 
 void AbstractLog::setHideDuplicates(bool b) {
-  thread_->invoke([this, b]() { hideDuplicates = b; }, true);
+  auto _f = [this, b]() { hideDuplicates = b; };
+  if (thread_ != Thread::current()) thread_->invoke(_f, true);
+  else _f();
 }
 
 void AbstractLog::setLevel(int i) { level.store(i, std::memory_order_relaxed); }

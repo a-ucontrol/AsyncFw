@@ -65,7 +65,7 @@ void DataArrayTcpClient::connectToHost(DataArraySocket *socket, const std::strin
     lsWarning() << "socket thread is null";
     return;
   }
-  _t->invoke([socket, &address, port]() { socket->setHost(address, port); }, true);
+  _t->invoke([socket, address, port]() { socket->setHost(address, port); });
   connectToHost(socket);
 }
 

@@ -257,7 +257,9 @@ void DataArraySocket::disconnect() {
 
 std::string DataArraySocket::errorString() const {
   std::string _e;
-  if (Thread *_t = thread_) _t->invoke([this, &_e]() { _e = !private_.errorString.empty() ? private_.errorString : errorString_; }, true);
+  auto _f = [this, &_e]() { _e = !private_.errorString.empty() ? private_.errorString : errorString_; };
+  Thread *_t = thread_;
+  if (_t == Thread::current() || !_t || !_t->invoke(_f, true)) _f();
   return _e;
 }
 
@@ -266,7 +268,9 @@ void DataArraySocket::writeEvent() {
 }
 
 void DataArraySocket::setErrorString(const std::string &string) {
-  if (thread_) thread_->invoke([this, string]() { private_.errorString = string; }, true);
+  auto _f = [this, string]() { private_.errorString = string; };
+  Thread *_t = thread_;
+  if (_t == Thread::current() || !_t || !_t->invoke(_f, true)) _f();
 }
 
 bool DataArraySocket::transmit(const DataArrayView &ba, uint32_t pi) const {

@@ -823,7 +823,9 @@ void HttpSocket::writeEvent() {
 
 bool HttpSocket::connect(const std::string &address, uint16_t port) {
   bool _r = false;
-  thread_->invoke([this, &address, port, &_r]() { _r = AbstractTlsSocket::connect(address, port); }, true);
+  auto _f = [this, &address, port, &_r]() { _r = AbstractTlsSocket::connect(address, port); };
+  if (thread_ != Thread::current()) thread_->invoke(_f, true);
+  else _f();
   return _r;
 }
 
