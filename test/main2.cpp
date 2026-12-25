@@ -32,8 +32,8 @@
 // connection targets of DataArrayAbstractTcp / DataArrayTcpClient, not of
 // application code. The pool-level connectors re-emit the same events:
 //   - DataArrayTcpClient::connectionStateChanged(const DataArraySocket *)
-//   - DataArrayTcpClient::received(const DataArraySocket *, const DataArray *,
-//                                  uint32_t)
+//   - DataArrayTcpClient::received(const DataArraySocket *,
+//                                  DataArraySocket::ReceivedData, uint32_t)
 //   - DataArrayTcpServer::received(...) -- same shape
 // Tests subscribe to the pool connectors and filter by socket pointer.
 //
@@ -98,6 +98,8 @@
 #include <AsyncFw/HttpServer>
 #include <AsyncFw/RrdServer>
 #include <AsyncFw/RrdClient>
+
+#include "../core/endian.hpp"
 
 using namespace AsyncFw;
 
@@ -2181,12 +2183,16 @@ void test_rrd_client_server_sync(AbstractThread *poolOwner) {
 }
 
 // ============================================================================
-// Concurrent transmit() overflow & errorString() thread-safety + reconnect clear
+// Concurrent transmit() limits (maxWriteBuffers / maxWriteSize) &
+// errorString() thread-safety + reconnect clear
 // ============================================================================
-void test_da_transmit_error_string_concurrency(AbstractThread *poolOwner) {
-  lsNotice() << "=== transmit() overflow & errorString() concurrency ===";
+void test_da_transmit_limits_and_error_string_concurrency(AbstractThread *poolOwner) {
+  lsNotice() << "=== transmit() limits (maxWriteBuffers / maxWriteSize) & errorString() concurrency ===";
   constexpr uint16_t kPort = 18995;
 
+  // --------------------------------------------------------------------------
+  // 1. Single-packet maxWriteSize overflow & concurrent errorString() reads
+  // --------------------------------------------------------------------------
   DataArrayTcpServer *server = nullptr;
   bool listenOk = false;
   poolOwner->invoke([&]() {
@@ -2223,7 +2229,7 @@ void test_da_transmit_error_string_concurrency(AbstractThread *poolOwner) {
   client->connectToHost(socket, "127.0.0.1", kPort);
   EXPECT_MSG(wait_for([&] { return active.load(std::memory_order_acquire); }, 2000), "socket did not reach Active");
 
-  // Фоновый поток непрерывно читает errorString(), пока другой поток провоцирует ошибку transmit()
+  // Background thread continuously reads errorString() while another thread triggers a transmit() error
   std::thread reader([&]() {
     while (!stopReader.load(std::memory_order_acquire)) {
       volatile auto err = socket->errorString();
@@ -2243,7 +2249,7 @@ void test_da_transmit_error_string_concurrency(AbstractThread *poolOwner) {
   stopReader.store(true, std::memory_order_release);
   reader.join();
 
-  // Проверяем, что при повторном подключении старая ошибка очищается
+  // Verify that the previous error string is cleared upon reconnection
   active.store(false, std::memory_order_release);
   client->connectToHost(socket, "127.0.0.1", kPort);
   EXPECT_MSG(wait_for([&] { return active.load(std::memory_order_acquire); }, 2000), "socket did not reconnect");
@@ -2254,6 +2260,309 @@ void test_da_transmit_error_string_concurrency(AbstractThread *poolOwner) {
   poolOwner->invoke([&]() {
     delete client;
     delete server;
+  }, true);
+
+  // --------------------------------------------------------------------------
+  // 2. Many transmit buffers (maxWriteBuffers exceeded) &
+  //    Transmit overflow (cumulative queued bytes > maxWriteSize)
+  // --------------------------------------------------------------------------
+  {
+    struct HoldPeer : public AbstractSocket {
+      void pauseRead() { thread_->modifyPollDescriptor(fd_, AbstractThread::PollNo); }
+    };
+
+    ListenSocket *rawListener = nullptr;
+    std::unique_ptr<HoldPeer> holdPeer;
+    FunctionConnectionGuard acceptGuard;
+    uint16_t holdPort = 0;
+
+    poolOwner->invoke([&]() {
+      rawListener = new ListenSocket;
+      acceptGuard = rawListener->incoming.connect([&](int fd, const std::string &, bool *accept) {
+        holdPeer = std::make_unique<HoldPeer>();
+        holdPeer->setDescriptor(fd);
+        holdPeer->pauseRead();  // Stop reading on server side so TCP window fills and wda grows
+        *accept = true;
+      });
+      if (rawListener->listen("127.0.0.1", 0)) holdPort = rawListener->port();
+    }, true);
+
+    EXPECT_MSG(holdPort > 0, "rawListener.listen failed");
+
+    if (holdPort > 0) {
+      // Subcase A: Many transmit buffers (maxWriteBuffers = 4, maxWriteSize = 1 MiB)
+      {
+        DataArrayTcpClient *bufClient = nullptr;
+        poolOwner->invoke([&]() {
+          bufClient = new DataArrayTcpClient("MaxWriteBuffersClient");
+          bufClient->init(30000, 0, 10000, 1, 8, 16, 1024 * 1024, 4, 1024 * 1024);
+          bufClient->setReconnectTimeout(0);
+        }, true);
+
+        DataArraySocket *s = bufClient->createSocket();
+        std::atomic<bool> isActive {false};
+        std::atomic<int> unconn {0};
+
+        FunctionConnectionGuard g;
+        poolOwner->invoke([&]() {
+          g = bufClient->connectionStateChanged.connect([&](const DataArraySocket *sock) {
+            if (sock != s) return;
+            if (sock->state() == AbstractSocket::State::Active) isActive.store(true, std::memory_order_release);
+            else if (sock->state() == AbstractSocket::State::Unconnected) unconn.fetch_add(1, std::memory_order_release);
+          });
+        }, true);
+
+        bufClient->connectToHost(s, "127.0.0.1", holdPort);
+        EXPECT_MSG(wait_for([&] { return isActive.load(std::memory_order_acquire); }, 2000), "ManyBuffers socket did not connect");
+
+        // Send 32 KiB chunks until the socket leaves Active (enters Closing on maxWriteBuffers = 4)
+        DataArray chunk(32 * 1024, 'A');
+        for (int i = 0; i < 256 && s->state() == AbstractSocket::State::Active; ++i) {
+          s->transmit(chunk, i);
+          std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+
+        EXPECT_MSG(wait_for([&] { return s->state() != AbstractSocket::State::Active; }, 2000), "socket did not trigger disconnect on Many transmit buffers");
+        EXPECT_MSG(s->errorString().find("Many transmit buffers") != std::string::npos, "expected 'Many transmit buffers' error, got: '" + s->errorString() + "'");
+
+        poolOwner->invoke([&]() {
+          g = {};
+          if (holdPeer) {
+            holdPeer->close();
+            holdPeer.reset();
+          }
+        }, true);
+        bufClient->destroySocket(s);
+        poolOwner->invoke([&]() { delete bufClient; }, true);
+      }
+
+      // Subcase B: Transmit overflow (maxWriteBuffers = 1024, maxWriteSize = 128 KiB)
+      {
+        DataArrayTcpClient *ovfClient = nullptr;
+        poolOwner->invoke([&]() {
+          ovfClient = new DataArrayTcpClient("MaxWriteSizeOverflowClient");
+          ovfClient->init(30000, 0, 10000, 1, 8, 16, 1024 * 1024, 1024, 128 * 1024);
+          ovfClient->setReconnectTimeout(0);
+        }, true);
+
+        DataArraySocket *s = ovfClient->createSocket();
+        std::atomic<bool> isActive {false};
+        std::atomic<int> unconn {0};
+
+        FunctionConnectionGuard g;
+        poolOwner->invoke([&]() {
+          g = ovfClient->connectionStateChanged.connect([&](const DataArraySocket *sock) {
+            if (sock != s) return;
+            if (sock->state() == AbstractSocket::State::Active) isActive.store(true, std::memory_order_release);
+            else if (sock->state() == AbstractSocket::State::Unconnected) unconn.fetch_add(1, std::memory_order_release);
+          });
+        }, true);
+
+        ovfClient->connectToHost(s, "127.0.0.1", holdPort);
+        EXPECT_MSG(wait_for([&] { return isActive.load(std::memory_order_acquire); }, 2000), "TransmitOverflow socket did not connect");
+
+        // Send 32 KiB chunks (each < 128 KiB) until queued bytes (pending + size) exceed maxWriteSize (128 KiB)
+        DataArray chunk(32 * 1024, 'B');
+        for (int i = 0; i < 256 && s->state() == AbstractSocket::State::Active; ++i) {
+          s->transmit(chunk, i);
+          std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+
+        EXPECT_MSG(wait_for([&] { return s->state() != AbstractSocket::State::Active; }, 2000), "socket did not trigger disconnect on Transmit overflow");
+        EXPECT_MSG(s->errorString().find("Transmit overflow") != std::string::npos, "expected 'Transmit overflow' error, got: '" + s->errorString() + "'");
+
+        poolOwner->invoke([&]() {
+          g = {};
+          if (holdPeer) {
+            holdPeer->close();
+            holdPeer.reset();
+          }
+        }, true);
+        ovfClient->destroySocket(s);
+        poolOwner->invoke([&]() { delete ovfClient; }, true);
+      }
+    }
+
+    poolOwner->invoke([&]() {
+      acceptGuard = {};
+      if (rawListener) {
+        rawListener->close();
+        delete rawListener;
+      }
+    }, true);
+  }
+}
+
+// ============================================================================
+// Incoming receive limits: Big received size, Many receive buffers &
+// Receive overflow (maxReadBuffers / maxReadSize)
+// ============================================================================
+void test_da_receive_limits(AbstractThread *poolOwner) {
+  lsNotice() << "=== receive() limits (maxReadBuffers / maxReadSize) ===";
+
+  ListenSocket *rawListener = nullptr;
+  FunctionConnectionGuard acceptGuard;
+  uint16_t port = 0;
+
+  // Server sends a burst of frames immediately upon accepting each client:
+  //   mode 0: single oversized frame header (size = 2048 > maxReadSize = 1024)
+  //   mode 1: 5 small frames (8 bytes each) to exceed maxReadBuffers = 3 while retained
+  //   mode 2: 3 frames (400 bytes each = 1200 >= maxReadSize = 1024) while retained
+  std::atomic<int> serverMode {0};
+
+  auto sendFrame = [](int fd, uint32_t id, const std::string &payload) {
+    uint64_t hdr = endian::to_le((static_cast<uint64_t>(id) << 32) | static_cast<uint32_t>(payload.size()));
+    (void)!::write(fd, &hdr, sizeof(hdr));
+    if (!payload.empty()) (void)!::write(fd, payload.data(), payload.size());
+  };
+
+  poolOwner->invoke([&]() {
+    rawListener = new ListenSocket;
+    acceptGuard = rawListener->incoming.connect([&](int fd, const std::string &, bool *accept) {
+      const int mode = serverMode.load(std::memory_order_acquire);
+      if (mode == 0) {
+        // Advertise 2048-byte payload (exceeds maxReadSize = 1024); socket must disconnect on header
+        uint64_t hdr = endian::to_le((static_cast<uint64_t>(1) << 32) | 2048u);
+        (void)!::write(fd, &hdr, sizeof(hdr));
+      } else if (mode == 1) {
+        for (uint32_t i = 0; i < 5; ++i) sendFrame(fd, i, "12345678");
+      } else if (mode == 2) {
+        const std::string block(400, 'R');
+        for (uint32_t i = 0; i < 4; ++i) sendFrame(fd, i, block);
+      }
+      // Keep server fd open until client disconnects so FIN does not race with errorString()
+      ::shutdown(fd, SHUT_WR);
+      std::thread([fd]() {
+        char tmp[16];
+        while (::recv(fd, tmp, sizeof(tmp), 0) > 0) {}
+        ::close(fd);
+      }).detach();
+      *accept = true;
+    });
+    if (rawListener->listen("127.0.0.1", 0)) port = rawListener->port();
+  }, true);
+
+  EXPECT_MSG(port > 0, "rawListener.listen failed");
+  if (port == 0) {
+    poolOwner->invoke([&]() {
+      acceptGuard = {};
+      delete rawListener;
+    }, true);
+    return;
+  }
+
+  // --------------------------------------------------------------------------
+  // Subcase A: Big received size (single frame > maxReadSize)
+  // --------------------------------------------------------------------------
+  {
+    serverMode.store(0, std::memory_order_release);
+    DataArrayTcpClient *client = nullptr;
+    poolOwner->invoke([&]() {
+      client = new DataArrayTcpClient("BigRecvSizeClient");
+      client->init(30000, 0, 10000, 1, 8, 16, 1024, 16, 1024 * 1024);  // maxReadSize = 1024
+      client->setReconnectTimeout(0);
+    }, true);
+
+    DataArraySocket *s = client->createSocket();
+    std::atomic<int> unconn {0};
+    FunctionConnectionGuard g;
+    poolOwner->invoke([&]() {
+      g = client->connectionStateChanged.connect([&](const DataArraySocket *sock) {
+        if (sock == s && sock->state() == AbstractSocket::State::Unconnected) unconn.fetch_add(1, std::memory_order_release);
+      });
+    }, true);
+
+    client->connectToHost(s, "127.0.0.1", port);
+    EXPECT_MSG(waitForUnconnectedFires(unconn, 0, 2000), "socket did not disconnect on Big received size");
+    EXPECT_MSG(s->errorString().find("Big received size: 2048") != std::string::npos, "expected 'Big received size: 2048' error, got: '" + s->errorString() + "'");
+
+    poolOwner->invoke([&]() { g = {}; }, true);
+    client->destroySocket(s);
+    poolOwner->invoke([&]() { delete client; }, true);
+  }
+
+  // --------------------------------------------------------------------------
+  // Subcase B: Many receive buffers (retained ReceivedData count >= maxReadBuffers)
+  // --------------------------------------------------------------------------
+  {
+    serverMode.store(1, std::memory_order_release);
+    DataArrayTcpClient *client = nullptr;
+    poolOwner->invoke([&]() {
+      client = new DataArrayTcpClient("ManyRecvBuffersClient");
+      client->init(30000, 0, 10000, 1, 8, 3, 1024 * 1024, 16, 1024 * 1024);  // maxReadBuffers = 3
+      client->setReconnectTimeout(0);
+    }, true);
+
+    DataArraySocket *s = client->createSocket();
+    std::atomic<int> unconn {0};
+    std::vector<DataArraySocket::ReceivedData> retained;
+    FunctionConnectionGuardList guards;
+
+    poolOwner->invoke([&]() {
+      guards += client->connectionStateChanged.connect([&](const DataArraySocket *sock) {
+        if (sock == s && sock->state() == AbstractSocket::State::Unconnected) unconn.fetch_add(1, std::memory_order_release);
+      });
+      // Hold shared_ptr references so receiveStats->count stays at maxReadBuffers (3)
+      guards += client->received.connect([&](const DataArraySocket *sock, DataArraySocket::ReceivedData da, uint32_t) {
+        if (sock == s) retained.push_back(std::move(da));
+      });
+    }, true);
+
+    client->connectToHost(s, "127.0.0.1", port);
+    EXPECT_MSG(waitForUnconnectedFires(unconn, 0, 2000), "socket did not disconnect on Many receive buffers");
+    EXPECT_MSG(s->errorString().find("Many receive buffers") != std::string::npos, "expected 'Many receive buffers' error, got: '" + s->errorString() + "'");
+
+    poolOwner->invoke([&]() {
+      guards.clear();
+      retained.clear();
+    }, true);
+    client->destroySocket(s);
+    poolOwner->invoke([&]() { delete client; }, true);
+  }
+
+  // --------------------------------------------------------------------------
+  // Subcase C: Receive overflow (retained ReceivedData bytes >= maxReadSize)
+  // --------------------------------------------------------------------------
+  {
+    serverMode.store(2, std::memory_order_release);
+    DataArrayTcpClient *client = nullptr;
+    poolOwner->invoke([&]() {
+      client = new DataArrayTcpClient("RecvOverflowClient");
+      client->init(30000, 0, 10000, 1, 8, 16, 1024, 16, 1024 * 1024);  // maxReadBuffers = 16, maxReadSize = 1024
+      client->setReconnectTimeout(0);
+    }, true);
+
+    DataArraySocket *s = client->createSocket();
+    std::atomic<int> unconn {0};
+    std::vector<DataArraySocket::ReceivedData> retained;
+    FunctionConnectionGuardList guards;
+
+    poolOwner->invoke([&]() {
+      guards += client->connectionStateChanged.connect([&](const DataArraySocket *sock) {
+        if (sock == s && sock->state() == AbstractSocket::State::Unconnected) unconn.fetch_add(1, std::memory_order_release);
+      });
+      // First 3 frames of 400 bytes each reach 1200 >= maxReadSize (1024); the 4th header triggers Receive overflow
+      guards += client->received.connect([&](const DataArraySocket *sock, DataArraySocket::ReceivedData da, uint32_t) {
+        if (sock == s) retained.push_back(std::move(da));
+      });
+    }, true);
+
+    client->connectToHost(s, "127.0.0.1", port);
+    EXPECT_MSG(waitForUnconnectedFires(unconn, 0, 2000), "socket did not disconnect on Receive overflow");
+    EXPECT_MSG(s->errorString().find("Receive overflow") != std::string::npos, "expected 'Receive overflow' error, got: '" + s->errorString() + "'");
+
+    poolOwner->invoke([&]() {
+      guards.clear();
+      retained.clear();
+    }, true);
+    client->destroySocket(s);
+    poolOwner->invoke([&]() { delete client; }, true);
+  }
+
+  poolOwner->invoke([&]() {
+    acceptGuard = {};
+    rawListener->close();
+    delete rawListener;
   }, true);
 }
 
@@ -2294,7 +2603,8 @@ int main(int, char **) {
     test_da_no_reconnect_with_zero_timeout(*dac);
     test_tcp_server_roundtrip(&poolOwner, *dac);
     test_rrd_client_server_sync(&poolOwner);
-    test_da_transmit_error_string_concurrency(&poolOwner);
+    test_da_transmit_limits_and_error_string_concurrency(&poolOwner);
+    test_da_receive_limits(&poolOwner);
 
     poolOwner.invoke([&dac]() {
       delete dac;

@@ -245,7 +245,7 @@ bool MulticastDns::startService(const std::string &hostname, const std::string &
         lsError() << "service poll descriptor error:" << e;
         return;
       }
-      private_.thread->modifyPollDescriptor(fd, AbstractThread::PollNo);  //Убираем fd из epoll
+      private_.thread->modifyPollDescriptor(fd, AbstractThread::PollNo);  // Temporarily disable fd polling during response delay
       uint16_t _val = ntohl(private_.sd.service_address_llipv4.sin_addr.s_addr) & 0xFFFF;
       if (_val == 0) {
         static thread_local std::mt19937 generator(std::random_device {}());
@@ -258,7 +258,7 @@ bool MulticastDns::startService(const std::string &hostname, const std::string &
           private_.thread->removeTimer(private_.sd.tid[i]);
           private_.sd.tid[i] = -1;
           if (serviceRunning()) {
-            private_.thread->modifyPollDescriptor(fd, AbstractThread::PollIn);  //Возвращаем fd в epoll
+            private_.thread->modifyPollDescriptor(fd, AbstractThread::PollIn);  // Re-enable fd polling
             servicePollEvent(fd);
           }
         });

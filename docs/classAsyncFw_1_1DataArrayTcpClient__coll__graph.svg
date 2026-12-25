@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="An asynchronous TCP client class managing outgoing server connections and synchronous exchanges....">
+<g id="a_Node000001"><a xlink:title="An asynchronous TCP client class managing outgoing server connections across a worker thread pool....">
 <polygon fill="#999999" stroke="#666666" points="1377.25,-57 1229.25,-57 1229.25,-37 1377.25,-37 1377.25,-57"/>
 <text xml:space="preserve" text-anchor="middle" x="1303.25" y="-43.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::DataArrayTcpClient</text>
 </a>

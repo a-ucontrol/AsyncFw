@@ -64,7 +64,7 @@ protected:
   /** @brief Signal / Connector triggered when the socket state changes. */
   FunctionConnector<AbstractSocket::State>::Policy<AbstractFunctionConnector::Direct>::Protected<DataArraySocket> stateChanged;
   /** @brief Signal / Connector triggered when a complete data array is successfully received and parsed.
-  @note Passes a pointer to the DataArray and its ID. */
+  @note Passes a shared pointer (ReceivedData) to the const DataArray and its packet ID. */
   FunctionConnector<ReceivedData, uint32_t>::Policy<AbstractFunctionConnector::Direct>::Protected<DataArraySocket> received;
 
   DataArraySocket();

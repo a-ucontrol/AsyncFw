@@ -60,8 +60,8 @@ public:
   void setTlsContext(const TlsContext &context) { tlsContext = context; }
 
   /** @brief Signal / Connector emitted when a complete DataArray packet is received by any pool socket.
-  @note Emits the specific socket pointer, the received DataArraySocket::ReceivedData, and its packet ID.
-  @warning Buffer cleanup is fully automated internally after this signal processing completes. */
+  @details Emits the specific socket pointer, the received DataArraySocket::ReceivedData (std::shared_ptr<const DataArray>), and its packet ID.
+  @note The underlying buffer is reference-counted via std::shared_ptr and freed automatically when the last ReceivedData reference is destroyed. */
   FunctionConnector<const DataArraySocket *, DataArraySocket::ReceivedData, uint32_t>::Policy<AbstractFunctionConnector::DirectOnly>::Protected<DataArrayAbstractTcp> received;
 
 protected:

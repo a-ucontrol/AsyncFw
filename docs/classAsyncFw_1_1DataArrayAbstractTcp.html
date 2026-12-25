@@ -204,7 +204,7 @@ static <a class="el" href="structAsyncFw_1_1LockData.html">LockData</a>&lt; cons
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Abstract base class implementing a multi-threaded TCP pool for socket and packet management. </p>
-<p>Serves as the foundation for both <a class="el" href="classAsyncFw_1_1DataArrayTcpServer.html" title="An asynchronous TCP server class managing client connections and TLS security. Inherits from DataArra...">DataArrayTcpServer</a> and <a class="el" href="classAsyncFw_1_1DataArrayTcpClient.html" title="An asynchronous TCP client class managing outgoing server connections and synchronous exchanges....">DataArrayTcpClient</a>. It manages internal worker threads, applies uniform memory/buffer constraints, handles packet routing, and controls encryption policy rules. </p>
+<p>Serves as the foundation for both <a class="el" href="classAsyncFw_1_1DataArrayTcpServer.html" title="An asynchronous TCP server class managing client connections and TLS security. Inherits from DataArra...">DataArrayTcpServer</a> and <a class="el" href="classAsyncFw_1_1DataArrayTcpClient.html" title="An asynchronous TCP client class managing outgoing server connections across a worker thread pool....">DataArrayTcpClient</a>. It manages internal worker threads, applies uniform memory/buffer constraints, handles packet routing, and controls encryption policy rules. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adbdfede75d80d1c6c76800415d51b35c" name="adbdfede75d80d1c6c76800415d51b35c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adbdfede75d80d1c6c76800415d51b35c">&#9670;&#160;</a></span>DataArrayAbstractTcp()</h2>
@@ -599,8 +599,7 @@ template&lt;typename T, typename = std::enable_if_t&lt;!std::is_convertible_v&lt
 </div><div class="memdoc">
 
 <p>Signal / Connector emitted when a complete <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> packet is received by any pool socket. </p>
-<dl class="section note"><dt>Note</dt><dd>Emits the specific socket pointer, the received DataArraySocket::ReceivedData, and its packet ID. </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Buffer cleanup is fully automated internally after this signal processing completes. </dd></dl>
+<p>Emits the specific socket pointer, the received DataArraySocket::ReceivedData (std::shared_ptr&lt;const DataArray&gt;), and its packet ID. </p><dl class="section note"><dt>Note</dt><dd>The underlying buffer is reference-counted via std::shared_ptr and freed automatically when the last ReceivedData reference is destroyed. </dd></dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="DataArrayTcp_2main_8cpp-example.html#a17">DataArrayTcp/main.cpp</a>.</dd>
 </dl>
 

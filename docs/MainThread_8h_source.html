@@ -317,108 +317,109 @@ $(function(){initNavTree('MainThread_8h_source.html','',''); });
 <div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        }</div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>      }</div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    }</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a">invokeTask</a>(_t)) {</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>      (*_t)();</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>      <span class="keyword">delete</span> _t;</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    }</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>  }</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>  <span class="keywordtype">void</span> timerEvent(QTimerEvent *e)<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordtype">int</span> qid = e-&gt;timerId();</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractTask</a> *_t = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    {  <span class="comment">//lock scope</span></div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>      <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>      <span class="keywordflow">for</span> (std::vector&lt;Timer&gt;::iterator it = timers.begin(); it != timers.end(); ++it) {</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="keywordflow">if</span> (it-&gt;qid == qid) {</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>          _t = it-&gt;task;</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>          <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        }</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>      }</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    }</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keywordflow">if</span> (_t) (*_t)();</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>  }</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a">invokeTask</a>(<a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractTask</a> *task)<span class="keyword"> const override </span>{</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordflow">if</span> (state_ == 2) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    QMetaObject::invokeMethod(<span class="keyword">const_cast&lt;</span>MainThread *<span class="keyword">&gt;</span>(<span class="keyword">this</span>), [task]() {</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>      (*task)();</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>      <span class="keyword">delete</span> task;</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    }, Qt::QueuedConnection);</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>  }</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>  <span class="keyword">struct </span>Poll {</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    Poll(<span class="keywordtype">int</span> fd) : in(fd, QSocketNotifier::Read), out(fd, QSocketNotifier::Write) {</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>      QObject::connect(&amp;in, &amp;QSocketNotifier::activated, [<span class="keyword">this</span>]() { (*task)(AbstractThread::PollIn); });</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>      QObject::connect(&amp;out, &amp;QSocketNotifier::activated, [<span class="keyword">this</span>]() { (*task)(AbstractThread::PollOut); });</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    }</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    QSocketNotifier in;</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    QSocketNotifier out;</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    AbstractPollTask *task;</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>  };</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a9a4001da757d31945c4e6be4e20c31ed">appendPollDescriptor</a>(<span class="keywordtype">int</span> fd, <a class="code hl_enumeration" href="classAsyncFw_1_1AbstractThread.html#a654efa5f41b38ff679e48211e8904a59">AbstractThread::PollEvents</a> e, <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#ad3dad9f7e0852a4c24c2bae48c701802">AbstractPollTask</a> *task)<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> std::shared_ptr&lt;Poll&gt; &amp;poll : notifiers)</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>      <span class="keywordflow">if</span> (poll-&gt;in.socket() == fd) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    std::shared_ptr&lt;Poll&gt; poll = std::make_shared&lt;Poll&gt;(fd);</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    poll-&gt;in.setEnabled(e &amp; AbstractThread::PollIn);</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    poll-&gt;out.setEnabled(e &amp; AbstractThread::PollOut);</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    poll-&gt;task = task;</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    notifiers.append(std::move(poll));</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>  }</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af295f768757d3c7d6cf32e5248cbc2e0">modifyPollDescriptor</a>(<span class="keywordtype">int</span> fd, <a class="code hl_enumeration" href="classAsyncFw_1_1AbstractThread.html#a654efa5f41b38ff679e48211e8904a59">PollEvents</a> e)<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> std::shared_ptr&lt;Poll&gt; &amp;poll : notifiers)</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>      <span class="keywordflow">if</span> (poll-&gt;in.socket() == fd) {</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        poll-&gt;in.setEnabled(e &amp; AbstractThread::PollIn);</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        poll-&gt;out.setEnabled(e &amp; AbstractThread::PollOut);</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>      }</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>  }</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span> </div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a499a70b1d68a82fcded917a331f4cdef">removePollDescriptor</a>(<span class="keywordtype">int</span> fd)<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractTask</a> *_t = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    {  <span class="comment">//lock scope</span></div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>      <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> std::shared_ptr&lt;Poll&gt; &amp;poll : notifiers)</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <span class="keywordflow">if</span> (poll-&gt;in.socket() == fd) {</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>          _t = <span class="keyword">new</span> Invocable&lt;void()&gt;::Function([p = poll-&gt;task] { delete p; });</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>          notifiers.removeAll(poll);</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>          <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        }</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    }</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    <span class="keywordflow">if</span> (!_t) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a">invokeTask</a>(_t)) {</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>      (*_t)();</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>      <span class="keyword">delete</span> _t;</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    }</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>  }</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>  QList&lt;std::shared_ptr&lt;Poll&gt;&gt; notifiers;</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>  <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractThread::AbstractTask</a> *exitTask = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>  std::atomic&lt;int&gt; code_;</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span><span class="preprocessor">#ifdef EXIT_ON_UNIX_SIGNAL</span></div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span><span class="preprocessor">  #ifdef EXIT_EVENTFD</span></div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>  <span class="keywordtype">int</span> eventfd_ = -1;</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="preprocessor">  #else</span></div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>  <span class="keywordtype">int</span> exit_pipe[2] = {-1, -1};</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span><span class="preprocessor">  #endif</span></div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="preprocessor">#ifdef USE_QAPPLICATION</span></div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>  <span class="keywordtype">int</span> state_ = 0;</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>  <span class="keyword">static</span> MainThread mt_;</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>};</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordflow">if</span> (!_t) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a">invokeTask</a>(_t)) {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>      (*_t)();</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>      <span class="keyword">delete</span> _t;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    }</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>  }</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>  <span class="keywordtype">void</span> timerEvent(QTimerEvent *e)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordtype">int</span> qid = e-&gt;timerId();</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractTask</a> *_t = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    {  <span class="comment">//lock scope</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>      <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>      <span class="keywordflow">for</span> (std::vector&lt;Timer&gt;::iterator it = timers.begin(); it != timers.end(); ++it) {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordflow">if</span> (it-&gt;qid == qid) {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>          _t = it-&gt;task;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>          <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        }</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>      }</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    }</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordflow">if</span> (_t) (*_t)();</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>  }</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a">invokeTask</a>(<a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractTask</a> *task)<span class="keyword"> const override </span>{</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keywordflow">if</span> (state_ == 2) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    QMetaObject::invokeMethod(<span class="keyword">const_cast&lt;</span>MainThread *<span class="keyword">&gt;</span>(<span class="keyword">this</span>), [task]() {</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>      (*task)();</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>      <span class="keyword">delete</span> task;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    }, Qt::QueuedConnection);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>  }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span> </div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>  <span class="keyword">struct </span>Poll {</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    Poll(<span class="keywordtype">int</span> fd) : in(fd, QSocketNotifier::Read), out(fd, QSocketNotifier::Write) {</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>      QObject::connect(&amp;in, &amp;QSocketNotifier::activated, [<span class="keyword">this</span>]() { (*task)(AbstractThread::PollIn); });</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>      QObject::connect(&amp;out, &amp;QSocketNotifier::activated, [<span class="keyword">this</span>]() { (*task)(AbstractThread::PollOut); });</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    }</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    QSocketNotifier in;</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    QSocketNotifier out;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    AbstractPollTask *task;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>  };</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a9a4001da757d31945c4e6be4e20c31ed">appendPollDescriptor</a>(<span class="keywordtype">int</span> fd, <a class="code hl_enumeration" href="classAsyncFw_1_1AbstractThread.html#a654efa5f41b38ff679e48211e8904a59">AbstractThread::PollEvents</a> e, <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#ad3dad9f7e0852a4c24c2bae48c701802">AbstractPollTask</a> *task)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> std::shared_ptr&lt;Poll&gt; &amp;poll : notifiers)</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>      <span class="keywordflow">if</span> (poll-&gt;in.socket() == fd) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    std::shared_ptr&lt;Poll&gt; poll = std::make_shared&lt;Poll&gt;(fd);</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    poll-&gt;in.setEnabled(e &amp; AbstractThread::PollIn);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    poll-&gt;out.setEnabled(e &amp; AbstractThread::PollOut);</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    poll-&gt;task = task;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    notifiers.append(std::move(poll));</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>  }</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#af295f768757d3c7d6cf32e5248cbc2e0">modifyPollDescriptor</a>(<span class="keywordtype">int</span> fd, <a class="code hl_enumeration" href="classAsyncFw_1_1AbstractThread.html#a654efa5f41b38ff679e48211e8904a59">PollEvents</a> e)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> std::shared_ptr&lt;Poll&gt; &amp;poll : notifiers)</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>      <span class="keywordflow">if</span> (poll-&gt;in.socket() == fd) {</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        poll-&gt;in.setEnabled(e &amp; AbstractThread::PollIn);</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        poll-&gt;out.setEnabled(e &amp; AbstractThread::PollOut);</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      }</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  }</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a499a70b1d68a82fcded917a331f4cdef">removePollDescriptor</a>(<span class="keywordtype">int</span> fd)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractTask</a> *_t = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    {  <span class="comment">//lock scope</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>      <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#a4e97803ef650d36ba80ef1471c4b643c">LockGuard</a> lock = <a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#a6e17293ccd9683f5bd8ca9a3dcd52e7d">lockGuard</a>();</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> std::shared_ptr&lt;Poll&gt; &amp;poll : notifiers)</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keywordflow">if</span> (poll-&gt;in.socket() == fd) {</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>          _t = <span class="keyword">new</span> Invocable&lt;void()&gt;::Function([p = poll-&gt;task] { delete p; });</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>          notifiers.removeAll(poll);</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>          <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        }</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    }</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">if</span> (!_t) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classAsyncFw_1_1AbstractThread.html#abe96e6b2a1de041f0d25390a6b77e50a">invokeTask</a>(_t)) {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>      (*_t)();</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>      <span class="keyword">delete</span> _t;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    }</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>  }</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>  QList&lt;std::shared_ptr&lt;Poll&gt;&gt; notifiers;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>  <a class="code hl_typedef" href="classAsyncFw_1_1AbstractThread.html#af2a69c1875d42b8daa41a82f000e4c2a">AbstractThread::AbstractTask</a> *exitTask = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>  std::atomic&lt;int&gt; code_;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span><span class="preprocessor">#ifdef EXIT_ON_UNIX_SIGNAL</span></div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span><span class="preprocessor">  #ifdef EXIT_EVENTFD</span></div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>  <span class="keywordtype">int</span> eventfd_ = -1;</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span><span class="preprocessor">  #else</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>  <span class="keywordtype">int</span> exit_pipe[2] = {-1, -1};</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="preprocessor">  #endif</span></div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span><span class="preprocessor">#ifdef USE_QAPPLICATION</span></div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>  <span class="keywordtype">int</span> state_ = 0;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>  <span class="keyword">static</span> MainThread mt_;</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>};</div>
 </div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="keyword">inline</span> MainThread MainThread::mt_;</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>}  <span class="comment">// namespace AsyncFw</span></div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="keyword">inline</span> MainThread MainThread::mt_;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>}  <span class="comment">// namespace AsyncFw</span></div>
 <div class="ttc" id="aInstance_8h_html"><div class="ttname"><a href="Instance_8h.html">Instance.h</a></div><div class="ttdoc">The AbstractInstance and Instance classes.</div></div>
 <div class="ttc" id="aThread_8h_html"><div class="ttname"><a href="Thread_8h.html">Thread.h</a></div><div class="ttdoc">The Thread class.</div></div>
 <div class="ttc" id="aclassAsyncFw_1_1AbstractInstance_html_a53843084f7ba8d6f9fbefcdc5cfead27"><div class="ttname"><a href="classAsyncFw_1_1AbstractInstance.html#a53843084f7ba8d6f9fbefcdc5cfead27">AsyncFw::AbstractInstance::destroyValues</a></div><div class="ttdeci">static void destroyValues()</div><div class="ttdoc">Destroys stored values across all registered global instances.</div><div class="ttdef"><b>Definition</b> Instance.cpp:34</div></div>

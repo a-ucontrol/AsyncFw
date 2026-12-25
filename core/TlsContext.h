@@ -123,7 +123,7 @@ public:
   @param hostname The exact domain name or host IP string expected from the remote peer. */
   void setVerifyName(const std::string &);
   /** @brief Configures specific handshake validation bypass flags.
-  @warning This method modifies the global internal verification registry. Calling it concurrently or post-initialization will corrupt the verification state. */
+  @warning Thread Affinity: Must only be called during the initialization phase before the context is shared with active network sockets. */
   void setIgnoreErrors(IgnoreErrors);
 
 protected:

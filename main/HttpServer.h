@@ -135,7 +135,9 @@ public:
   void addRoute(const O object, const std::string &url, Request::Method method, A action, const std::any &data = {}) {
     addRoute(url, method, [object, action](const Request &request) { return (object->*action)(request); }, data);
   }
-  /** @brief Broadcasts a binary array payload to active WebSocket connections matching a specific filter criteria. @n Iterates through connected channels, matching their internal socketData against the provided key. @tparam T Type of the verification value stored inside the socket state. @param data Reference value used to filter recipient sockets. @param da Raw payload data to package inside the WebSocket framing layer. @return Count of successfully messaged channels, or -1 if framing layout serialization failed. */
+  /** @brief Broadcasts a binary array payload to active WebSocket connections matching a specific filter criteria. @n Iterates through connected channels, matching their internal socketData against the provided key.
+  @warning All sockets with a non-empty socketData must hold values of the exact same type T, otherwise std::any_cast<T> throws std::bad_any_cast.
+  @tparam T Type of the verification value stored inside the socket state. @param data Reference value used to filter recipient sockets. @param da Raw payload data to package inside the WebSocket framing layer. @return Count of successfully messaged channels, or -1 if framing layout serialization failed. */
   template <typename T>
   int sendToWebSockets(const T &data, const AsyncFw::DataArray &da, bool bin = false) {
     AsyncFw::DataArray _f;
@@ -160,7 +162,9 @@ public:
   void setPeek(T &&f) {
     peek = new Invocable<bool(const Request &, std::any)>::Function(std::forward<T>(f));
   }
-  /** @brief Explicitly severs connections with active sockets holding custom user metadata matching data. @tparam T Type identifier matching the socket data context block. @param data Target match signature identifying channels to be dropped. */
+  /** @brief Explicitly severs connections with active sockets holding custom user metadata matching data.
+  @warning All sockets with a non-empty socketData must hold values of the exact same type T, otherwise std::any_cast<T> throws std::bad_any_cast.
+  @tparam T Type identifier matching the socket data context block. @param data Target match signature identifying channels to be dropped. */
   template <typename T>
   void clearConnections(const T &data) {
     for (TcpSocket *socket : sockets) {

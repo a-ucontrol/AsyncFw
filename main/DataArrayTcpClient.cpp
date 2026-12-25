@@ -75,8 +75,10 @@ void DataArrayTcpClient::connectToHost(const DataArraySocket *socket) {
     lsWarning() << "socket thread is null";
     return;
   }
-  if (std::find(disabledEncryptionHosts_.begin(), disabledEncryptionHosts_.end(), socket->hostAddress()) != disabledEncryptionHosts_.end()) const_cast<DataArraySocket *>(socket)->setContext(TlsContext());
-  _t->invoke([socket]() { const_cast<DataArraySocket *>(socket)->connectToHost(); });
+  _t->invoke([socket, this]() {
+    if (std::find(disabledEncryptionHosts_.begin(), disabledEncryptionHosts_.end(), socket->hostAddress()) != disabledEncryptionHosts_.end()) const_cast<DataArraySocket *>(socket)->setContext(TlsContext());
+    const_cast<DataArraySocket *>(socket)->connectToHost();
+  });
   lsTrace("readTimeout: {}, waitKeepAliveAnswerTimeout: {}, waitForEncryptionTimeout: {}, maxThreads: {}, maxSockets: {}, maxReadBuffers = {}, maxReadSize = {}, maxWriteBuffers = {}, maxWriteSize = {}", readTimeout, waitKeepAliveAnswerTimeout, waitForEncryptionTimeout, maxThreads, maxSockets, maxReadBuffers, maxReadSize, maxWriteBuffers, maxWriteSize);
 }
 

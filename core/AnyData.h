@@ -74,7 +74,7 @@ private:
 };
 
 namespace internal {
-/** @struct AnyData AnyData.h <AsyncFw/AnyData> @brief Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or UniqueAny).
+/** @brief Base template for generic, type-safe data container wrappers parameterized by the underlying Storage type (std::any or UniqueAny).
 @details Serves as a lightweight polymorphic data attachment layer. It allows high-level framework components (such as asynchronous sockets or compiler-generated coroutine promises) to store, transport, and retrieve arbitrary user context or state data without modifying underlying class hierarchies. */
 template <typename Storage>
 struct AnyData {

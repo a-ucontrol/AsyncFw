@@ -19,7 +19,7 @@ namespace AsyncFw {
 @note **Important Design Constraints:**
 - **File-Centric Design:** This class is engineered primarily to monitor specific file paths.
 - **Windows Wildcard Limitation:** Broad directory masks or wildcard paths (e.g., /tmp/\*) are **not supported on Windows + Qt6** and will cause addPath to fail. This usage is valid only under native Linux implementations.
-- **Debouncing Mechanism:** In-flight modifications (continuous bursts of write operations) are automatically aggregated. A single Changed notification is dispatched exactly 1 second after the file system activity settles down.
+- **Debouncing Mechanism:** In-flight modifications (continuous bursts of write operations) are automatically aggregated. A single Changed notification is dispatched after the file system activity settles down (1000 ms in the Linux implementation, 200 ms in the Qt implementation).
 @par Example
 @snippet FileSystemWatcher/main.cpp snippet */
 class FileSystemWatcher {

@@ -508,6 +508,7 @@ template&lt;typename T&gt; </div>
 
 <p>Broadcasts a binary array payload to active WebSocket connections matching a specific filter criteria. <br  />
  Iterates through connected channels, matching their internal socketData against the provided key. </p>
+<dl class="section warning"><dt>Warning</dt><dd>All sockets with a non-empty socketData must hold values of the exact same type T, otherwise std::any_cast&lt;T&gt; throws std::bad_any_cast. </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Type of the verification value stored inside the socket state.</td></tr>
@@ -601,6 +602,7 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Explicitly severs connections with active sockets holding custom user metadata matching data. </p>
+<dl class="section warning"><dt>Warning</dt><dd>All sockets with a non-empty socketData must hold values of the exact same type T, otherwise std::any_cast&lt;T&gt; throws std::bad_any_cast. </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Type identifier matching the socket data context block.</td></tr>

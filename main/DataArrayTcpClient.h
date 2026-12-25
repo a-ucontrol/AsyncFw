@@ -12,7 +12,7 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 #include "DataArrayAbstractTcp.h"
 
 namespace AsyncFw {
-/** @class DataArrayTcpClient DataArrayTcpClient.h <AsyncFw/DataArrayTcpClient> @brief An asynchronous TCP client class managing outgoing server connections and synchronous exchanges. Provides capabilities to create managed sockets, handle background threads for data transmission, and execute blocking request-response cycles (exchanges) with timeouts. */
+/** @class DataArrayTcpClient DataArrayTcpClient.h <AsyncFw/DataArrayTcpClient> @brief An asynchronous TCP client class managing outgoing server connections across a worker thread pool. Provides capabilities to create managed sockets, handle background threads for data transmission, and manage automatic reconnection and timeouts. */
 class DataArrayTcpClient : public DataArrayAbstractTcp {
 protected:
   /** @class Thread @brief Internal worker thread class dedicated to managing client sockets. */

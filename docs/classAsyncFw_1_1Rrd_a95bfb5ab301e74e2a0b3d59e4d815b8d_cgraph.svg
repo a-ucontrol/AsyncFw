@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Slices historical time&#45;series data records from a given timestamp and extracts them into a provided d...">
+<g id="a_Node000001"><a xlink:title="Slices historical data records starting from a given record index (or timestamp / interval) and extra...">
 <polygon fill="#999999" stroke="#666666" points="103.75,-39 0,-39 0,-19 103.75,-19 103.75,-39"/>
 <text xml:space="preserve" text-anchor="middle" x="51.88" y="-25.5" font-family="Helvetica,sans-Serif" font-size="10.00">AsyncFw::Rrd::read</text>
 </a>

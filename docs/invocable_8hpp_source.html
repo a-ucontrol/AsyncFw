@@ -122,10 +122,10 @@ $(function(){initNavTree('invocable_8hpp_source.html','',''); });
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">    valuation types passed into it without performing any implicit rvalue casting.</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"></span> </div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">  - WHY NOT std::forward?</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">    If this class is instantiated with an lvalue-reference signature (e.g., Invocable&lt;void(T&amp;)&gt;),</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">    std::forward collapses into std::forward&lt;T&amp;&gt;, returning a strict LVALUE reference. If the</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">    underlying callable f_ accepts parameters BY VALUE, this forces an implicit COPY, silently</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">    destroying multicast signal-slot performance.</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">    For lvalue-reference signatures (Invocable&lt;void(T&amp;)&gt;), forward&lt;T&amp;&gt; is a</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">    no-op: it returns the same lvalue, so it adds nothing. For rvalue-ref</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">    signatures it would re-cast an lvalue expression back into an xvalue and</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">    enable exactly the move-steal this class exists to prevent.</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"></span> </div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">  - WHY NOT std::move?</span></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">    If we forced std::move here, it would turn arguments into rvalues, causing the VERY FIRST</span></div>

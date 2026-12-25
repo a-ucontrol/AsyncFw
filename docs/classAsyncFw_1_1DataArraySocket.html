@@ -310,7 +310,7 @@ int&#160;</td><td class="memItemRight"><b>fd_</b> = -1</td></tr>
 <tr class="memdesc:aa4b74ce0259d4424ef41b2d10290351c inherit pro_attribs_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current tracking state of this socket. <br /></td></tr>
 <tr class="memitem:ac9eb110582766f627b200f4f3225b815 inherit pro_attribs_classAsyncFw_1_1AbstractSocket" id="r_ac9eb110582766f627b200f4f3225b815"><td class="memItemLeft">
 <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415">Error</a>&#160;</td><td class="memItemRight"><b>error_</b> = <a class="el" href="classAsyncFw_1_1AbstractSocket.html#a940a10b5f063e970cb7e46a61cab2415a906f37e70a41b6af3e5be5ca47662a45">None</a></td></tr>
-<tr class="memdesc:ac9eb110582766f627b200f4f3225b815 inherit pro_attribs_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most recent runtime error category flag assigned to this socket.. <br /></td></tr>
+<tr class="memdesc:ac9eb110582766f627b200f4f3225b815 inherit pro_attribs_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most recent runtime error category flag assigned to this socket. <br /></td></tr>
 <tr class="memitem:add778d242ec84f3e17a4c60b2570798d inherit pro_attribs_classAsyncFw_1_1AbstractSocket" id="r_add778d242ec84f3e17a4c60b2570798d"><td class="memItemLeft">
 std::string&#160;</td><td class="memItemRight"><b>errorString_</b></td></tr>
 <tr class="memdesc:add778d242ec84f3e17a4c60b2570798d inherit pro_attribs_classAsyncFw_1_1AbstractSocket"><td class="mdescLeft">&#160;</td><td class="mdescRight">Human-readable text string describing the last runtime socket error. <br /></td></tr>
@@ -917,7 +917,7 @@ class&#160;</td><td class="memItemRight"><b>RrdClient</b></td></tr>
 </div><div class="memdoc">
 
 <p>Signal / Connector triggered when a complete data array is successfully received and parsed. </p>
-<dl class="section note"><dt>Note</dt><dd>Passes a pointer to the <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> and its ID. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Passes a shared pointer (ReceivedData) to the const <a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a> and its packet ID. </dd></dl>
 
 </div>
 </div>

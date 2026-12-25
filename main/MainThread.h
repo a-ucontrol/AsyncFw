@@ -212,6 +212,7 @@ private:
         }
       }
     }
+    if (!_t) return;
     if (!invokeTask(_t)) {
       (*_t)();
       delete _t;

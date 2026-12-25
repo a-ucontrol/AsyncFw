@@ -99,7 +99,7 @@ $(function(){initNavTree('classAsyncFw_1_1DataArrayTcpClient.html','','classAsyn
 </div><!--header-->
 <div class="contents">
 
-<p>An asynchronous TCP client class managing outgoing server connections and synchronous exchanges. Provides capabilities to create managed sockets, handle background threads for data transmission, and execute blocking request-response cycles (exchanges) with timeouts.  
+<p>An asynchronous TCP client class managing outgoing server connections across a worker thread pool. Provides capabilities to create managed sockets, handle background threads for data transmission, and manage automatic reconnection and timeouts.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="DataArrayTcpClient_8h_source.html">AsyncFw/DataArrayTcpClient</a>&gt;</code></p>
@@ -123,7 +123,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac15595fca2d28f650f05557cb85c15ef" id="r_ac15595fca2d28f650f05557cb85c15ef"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac15595fca2d28f650f05557cb85c15ef">DataArrayTcpClient</a> (const std::string &amp;=&quot;TcpClient&quot;)</td></tr>
-<tr class="memdesc:ac15595fca2d28f650f05557cb85c15ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a new <a class="el" href="classAsyncFw_1_1DataArrayTcpClient.html" title="An asynchronous TCP client class managing outgoing server connections and synchronous exchanges....">DataArrayTcpClient</a> object.  <br /></td></tr>
+<tr class="memdesc:ac15595fca2d28f650f05557cb85c15ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a new <a class="el" href="classAsyncFw_1_1DataArrayTcpClient.html" title="An asynchronous TCP client class managing outgoing server connections across a worker thread pool....">DataArrayTcpClient</a> object.  <br /></td></tr>
 <tr class="memitem:aa32fc80e269557f5f5fba45cb5372750" id="r_aa32fc80e269557f5f5fba45cb5372750"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa32fc80e269557f5f5fba45cb5372750">connectToHost</a> (<a class="el" href="classAsyncFw_1_1DataArraySocket.html">DataArraySocket</a> *, const std::string &amp;, uint16_t)</td></tr>
 <tr class="memdesc:aa32fc80e269557f5f5fba45cb5372750"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicitly connects a specific socket to a target host and port.  <br /></td></tr>
 <tr class="memitem:a9e4fb42a4804ad479c78123fb4a7a1f0" id="r_a9e4fb42a4804ad479c78123fb4a7a1f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9e4fb42a4804ad479c78123fb4a7a1f0">connectToHost</a> (const <a class="el" href="classAsyncFw_1_1DataArraySocket.html">DataArraySocket</a> *)</td></tr>
@@ -222,7 +222,7 @@ std::vector&lt; <a class="el" href="classAsyncFw_1_1AbstractThreadPool_1_1Thread
 <a class="el" href="classAsyncFw_1_1Thread.html">AsyncFw::Thread</a> *&#160;</td><td class="memItemRight"><b>thread_</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>An asynchronous TCP client class managing outgoing server connections and synchronous exchanges. Provides capabilities to create managed sockets, handle background threads for data transmission, and execute blocking request-response cycles (exchanges) with timeouts. </p>
+<div class="textblock"><p>An asynchronous TCP client class managing outgoing server connections across a worker thread pool. Provides capabilities to create managed sockets, handle background threads for data transmission, and manage automatic reconnection and timeouts. </p>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="DataArrayTcp_2main_8cpp-example.html#_a12">DataArrayTcp/main.cpp</a>, and <a class="el" href="LogTcp_2main_8cpp-example.html#_a9">LogTcp/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -241,7 +241,7 @@ std::vector&lt; <a class="el" href="classAsyncFw_1_1AbstractThreadPool_1_1Thread
       </table>
 </div><div class="memdoc">
 
-<p>Constructs a new <a class="el" href="classAsyncFw_1_1DataArrayTcpClient.html" title="An asynchronous TCP client class managing outgoing server connections and synchronous exchanges....">DataArrayTcpClient</a> object. </p>
+<p>Constructs a new <a class="el" href="classAsyncFw_1_1DataArrayTcpClient.html" title="An asynchronous TCP client class managing outgoing server connections across a worker thread pool....">DataArrayTcpClient</a> object. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>Optional name identifier for the client thread/instance (defaults to "TcpClient"). </td></tr>
