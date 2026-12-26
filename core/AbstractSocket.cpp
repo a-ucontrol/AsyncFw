@@ -290,7 +290,7 @@ bool AbstractSocket::connect(const std::string &address, uint16_t port) {
   errorString_.clear();
   state_ = State::Connecting;
   changeDescriptor(_fd);
-  thread_->appendPollTask(_fd, AbstractThread::PollOut, [this](AbstractThread::PollEvents _e) { pollEvent(_e); });
+  thread_->appendPollTask(_fd, AbstractThread::PollIn | AbstractThread::PollOut, [this](AbstractThread::PollEvents _e) { pollEvent(_e); });
   stateEvent();
   return true;
 }
