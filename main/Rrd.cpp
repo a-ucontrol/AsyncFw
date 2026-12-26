@@ -240,9 +240,15 @@ bool Rrd::saveToFile(const std::string &_fileToSave) {
   }
 
 #ifdef EXTEND_RRD_TRACE
-  std::chrono::time_point<std::chrono::steady_clock> t = std::chrono::steady_clock::now();
-  int size = _ds.array().size();
-  trace() << "Rrd: saved:" << fileToSave << std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t).count()) + "ms, mem size: " + std::to_string(size) + ", count:" + std::to_string((first_ == 0) ? 0 : last_ - first_ + 1) + '/' + std::to_string(dbSize) + ", file size:" + std::to_string(_buf.size()) + ", ratio: " + std::to_string(size / static_cast<int>(_buf.size()));
+  auto _fn_et = [this, &_ds, &fileToSave, &_buf]() {
+    std::chrono::time_point<std::chrono::steady_clock> t = std::chrono::steady_clock::now();
+    int size = _ds.array().size();
+    trace() << "Rrd: saved:" << fileToSave << std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t).count()) + "ms, mem size: " + std::to_string(size) + ", count:" + std::to_string((first_ == 0) ? 0 : last_ - first_ + 1) + '/' + std::to_string(dbSize) + ", file size:" + std::to_string(_buf.size()) + ", ratio: " + std::to_string(size / static_cast<int>(_buf.size()));
+  };
+  if (Thread *_t = thread_) {
+    Thread::LockGuard lock = _t->lockGuard();
+    _fn_et();
+  } else _fn_et();
 #endif
   return true;
 }

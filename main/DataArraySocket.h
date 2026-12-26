@@ -15,7 +15,8 @@ See {Link: LICENSE file https://mit-license.org} in the project root for full li
 
 namespace AsyncFw {
 class TlsContext;
-/** @class DataArraySocket DataArraySocket.h <AsyncFw/DataArraySocket> @brief An asynchronous socket class for transmitting data arrays (DataArray) with TLS support. Manages high-level data packet processing, read/write buffer boundaries, timeout intervals, keep-alive monitoring, and integration with TLS layers. */
+/** @class DataArraySocket DataArraySocket.h <AsyncFw/DataArraySocket> @brief An asynchronous socket class for transmitting data arrays (DataArray) with TLS support. Manages high-level data packet processing, read/write buffer boundaries, timeout intervals, keep-alive monitoring, and integration with TLS layers.
+@warning Configuration setters (setConnectTimeout(), setReconnectTimeout(), setReadTimeout(), setWaitForEncryptionTimeout(), setWaitKeepAliveResponseTimeout(), setReadBuffers(), setWriteBuffers(), setHost()) are not thread-safe and must be called only while the socket is inactive (before connecting or accepting a connection). */
 class DataArraySocket : public AbstractTlsSocket {
   friend class DataArrayAbstractTcp;
   friend class DataArrayTcpServer;

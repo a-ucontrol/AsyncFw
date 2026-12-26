@@ -119,10 +119,7 @@ void DataArraySocket::stateEvent() {
       lsWarning("disconnected while receive");
     }
     lsTrace() << LogStream::Blue << "socket unconnected (" + peerString() + ')';
-  } else if (state_ == AbstractSocket::State::Connecting) {
-    private_.errorString.clear();
-    return;
-  }
+  } else if (state_ == AbstractSocket::State::Connecting) return;
 
   stateChanged(state_);
 }
@@ -274,7 +271,7 @@ void DataArraySocket::setErrorString(const std::string &string) {
 }
 
 bool DataArraySocket::transmit(const DataArrayView &ba, uint32_t pi) const {
-  Thread *_t = thread();
+  Thread *_t = thread_;
   if (!_t) {
     lsError() << "thread is nullptr";
     return false;
@@ -285,10 +282,12 @@ bool DataArraySocket::transmit(const DataArrayView &ba, uint32_t pi) const {
   }
   const std::size_t size = ba.size();
   if (size > static_cast<std::size_t>(private_.maxWriteSize)) {
-    _t->invoke([this, size]() {
+    auto _f = [this, size]() {
       private_.errorString = "Big transmit size: " + std::to_string(size) + " (" + peerString() + ')';
       const_cast<DataArraySocket *>(this)->disconnect();
-    }, true);
+    };
+    if (_t != Thread::current()) _t->invoke(_f);
+    else _f();
     return false;
   }
 
@@ -372,6 +371,7 @@ AbstractSocket::State DataArraySocket::state() const { return private_.state.loa
 
 bool DataArraySocket::connectToHost() {
   checkCurrentThread();
+  private_.errorString.clear();
   if (private_.address.empty() || !private_.port) {
     lsWarning("empty host address or port");
     return false;

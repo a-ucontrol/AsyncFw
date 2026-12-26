@@ -15,6 +15,7 @@
 
 #ifndef _WIN32
   #include <sys/socket.h>
+  #include <unistd.h>
 #else
   #include <winsock2.h>
 #endif
@@ -884,7 +885,110 @@ void test_data_array_concat_and_move() {
   }
 }
 
+// ============================================================================
+// Group H. AbstractSocket: DATA + FIN arriving before first connect() poll
+// ============================================================================
+//
+// Regression for AbstractSocket::connect() registering only PollOut instead of
+// PollIn | PollOut: when the server (on a separate thread) accepts, sends
+// data, and immediately shuts down its write half (FIN / POLLRDHUP) before
+// the client's event loop polls connect(), io_uring / edge-triggered epoll
+// masks out POLLIN if PollIn was not requested, closing the socket via 0x2000
+// before readEvent() drains the buffered payload.
+void test_socket_connect_early_data_and_fin() {
+  lsNotice() << "=== Group H: AbstractSocket early DATA + FIN on connect ===";
+
+  class EarlyFinClient : public AbstractSocket {
+  public:
+    FunctionConnector<>::Protected<EarlyFinClient> disconnected;
+    DataArray rxBuffer;
+    bool reachedActive = false;
+
+  protected:
+    void stateEvent() override {
+      if (state_ == Active) reachedActive = true;
+      else if (state_ == Unconnected) disconnected();
+    }
+    void readEvent() override { rxBuffer += read(); }
+  };
+
+  Thread serverThread("early-fin-server");
+  serverThread.start();
+
+  ListenSocket *listener = nullptr;
+  uint16_t port = 0;
+  int acceptedFd = -1;
+  std::atomic<bool> serverSentFin {false};
+  const DataArray expectedPayload("early-payload-before-fin");
+
+  FunctionConnectionGuard acceptGuard;
+  serverThread.invoke([&]() {
+    listener = new ListenSocket;
+    acceptGuard = listener->incoming.connect([&](int fd, const std::string &, bool *accept) {
+      acceptedFd = fd;
+#ifndef _WIN32
+      (void)!::send(fd, reinterpret_cast<const char *>(expectedPayload.data()), expectedPayload.size(), 0);
+      ::shutdown(fd, SHUT_WR);
+#else
+      ::send(fd, reinterpret_cast<const char *>(expectedPayload.data()), static_cast<int>(expectedPayload.size()), 0);
+      ::shutdown(fd, SD_SEND);
+#endif
+      serverSentFin.store(true, std::memory_order_release);
+      *accept = true;
+    });
+    if (listener->listen("127.0.0.1", 0)) port = listener->port();
+  }, true);
+
+  EXPECT(listener != nullptr && port > 0);
+
+  EarlyFinClient client;
+  AbstractThread::Waiter waiter;
+  bool timedOut = false;
+
+  FunctionConnectionGuardList guards;
+  guards += client.disconnected.connect([&]() {
+    if (waiter.waiting()) waiter.complete();
+  });
+
+  int timeoutId = AbstractThread::current()->appendTimerTask(3000, [&]() {
+    timedOut = true;
+    if (waiter.waiting()) waiter.complete();
+  });
+
+  EXPECT(client.connect("127.0.0.1", port));
+  // Hold the client's event loop until the server thread has accepted, sent
+  // the payload, and issued FIN — ensuring POLLOUT | POLLIN | POLLRDHUP
+  // arrive together on the very first connect() poll.
+  while (!serverSentFin.load(std::memory_order_acquire)) std::this_thread::yield();
+  std::this_thread::sleep_for(std::chrono::milliseconds(5));
+
+  waiter.wait();
+  AbstractThread::current()->removeTimer(timeoutId);
+  guards.clear();
+
+  client.close();
+  serverThread.invoke([&]() {
+    acceptGuard = {};
+#ifndef _WIN32
+    if (acceptedFd >= 0) ::close(acceptedFd);
+#else
+    if (acceptedFd >= 0) ::closesocket(acceptedFd);
+#endif
+    if (listener) {
+      listener->close();
+      delete listener;
+    }
+  }, true);
+  serverThread.quit();
+  serverThread.waitFinished();
+
+  EXPECT_MSG(!timedOut, "early DATA + FIN test timed out");
+  EXPECT_MSG(client.reachedActive, "client did not transition through Active before closing");
+  EXPECT_MSG(client.rxBuffer == expectedPayload, "client lost data sent before FIN (got " + std::to_string(client.rxBuffer.size()) + " bytes, expected " + std::to_string(expectedPayload.size()) + ")");
+}
+
 }  // namespace
+
 // ============================================================================
 // main
 // ============================================================================
@@ -898,6 +1002,7 @@ int main(int, char **) {
     test_socket_handshake_write_buffer_drain();
     test_tls_shutdown_close_notify();
     test_unique_any_and_any_data_take();
+    test_socket_connect_early_data_and_fin();
     tst_thread.quit();
   });
   test_log_stream_zero_copy();
