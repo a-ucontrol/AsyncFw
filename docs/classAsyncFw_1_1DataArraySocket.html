@@ -337,6 +337,7 @@ class&#160;</td><td class="memItemRight"><b>RrdClient</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>An asynchronous socket class for transmitting data arrays (<a class="el" href="classAsyncFw_1_1DataArray.html" title="The DataArray class, provides an array of bytes.">DataArray</a>) with TLS support. Manages high-level data packet processing, read/write buffer boundaries, timeout intervals, keep-alive monitoring, and integration with TLS layers. </p>
+<dl class="section warning"><dt>Warning</dt><dd>Configuration setters (<a class="el" href="#aa54790ba28da3f83e8252fe5abaf6676" title="Sets the timeout interval for connection establishment.">setConnectTimeout()</a>, <a class="el" href="#a2d5f4259d7ac3b4689f6cdb236c72a59" title="Sets the timeout interval for automatic reconnection upon disconnection.">setReconnectTimeout()</a>, <a class="el" href="#a72836b04feb74cca75bee3369d1970d7" title="Sets the data read operation timeout interval.">setReadTimeout()</a>, <a class="el" href="#acd4f5a119c8c2919bb1d3471f79c19bd" title="Sets the timeout interval for establishing a TLS handshake.">setWaitForEncryptionTimeout()</a>, <a class="el" href="#a69849ab5c5e5070d4352656897733618" title="Sets the timeout interval for receiving a keep-alive response.">setWaitKeepAliveResponseTimeout()</a>, <a class="el" href="#a3778eda861efa9039c358a72c28b12d6" title="Configures limits for incoming (read) data buffers.">setReadBuffers()</a>, <a class="el" href="#a6536b3ffa53f1461b8db3c0de6c4c5ba" title="Configures limits for outgoing (write) data buffers.">setWriteBuffers()</a>, <a class="el" href="#ace65cd7f4fb86d24ef6588508738404c" title="Configures the remote host address and port for subsequent connection attempts.">setHost()</a>) are not thread-safe and must be called only while the socket is inactive (before connecting or accepting a connection). </dd></dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="DataArrayTcp_2main_8cpp-example.html#_a13">DataArrayTcp/main.cpp</a>, and <a class="el" href="LogTcp_2main_8cpp-example.html#_a10">LogTcp/main.cpp</a>.</dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -374,7 +375,7 @@ class&#160;</td><td class="memItemRight"><b>RrdClient</b></td></tr>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-2-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArraySocket_aaaf6bdb7daa4042368d6a0727c3ec21b_cgraph.svg" width="1335" height="543"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classAsyncFw_1_1DataArraySocket_aaaf6bdb7daa4042368d6a0727c3ec21b_cgraph.svg" width="1335" height="422"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

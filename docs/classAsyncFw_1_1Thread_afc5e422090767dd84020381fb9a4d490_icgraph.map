@@ -1,27 +1,29 @@
 <map id="AsyncFw::Thread::Thread" name="AsyncFw::Thread::Thread">
-<area shape="rect" id="Node000001" title="Constructs a thread." alt="" coords="821,173,993,200"/>
-<area shape="rect" id="Node000002" href="$classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a" title="Returns a pointer to the AsyncFw::Thread that manages the currently executing thread." alt="" coords="600,173,773,200"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="802,187,773,189,773,184,808,186"/>
-<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a974b10998baf028573c6dde3bd899b33" title="Initiates an asynchronous connection to the specified host and port on the socket&#39;s thread." alt="" coords="400,15,550,57"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="659,161,612,118,551,72,532,61,532,55,554,67,615,114,664,162"/>
-<area shape="rect" id="Node000004" href="$classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1" title="Constructs a persistent circular archive database with physical disk backing." alt="" coords="408,81,542,108"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="644,166,551,122,522,111,522,106,553,118,649,165"/>
-<area shape="rect" id="Node000010" href="$classAsyncFw_1_1AbstractLog.html#ad3d69f8e4e65e11f777961ff199cc305" title="Toggles ANSI terminal color highlights for outgoing console log sequences." alt="" coords="398,132,552,175"/>
-<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="582,171,553,168,553,163,587,170"/>
-<area shape="rect" id="Node000011" href="$classAsyncFw_1_1AbstractLog.html#a7e3f17c4c8069f79fe143da589ecc87c" title="Toggles extended console output mode containing timestamps and level names." alt="" coords="398,199,552,241"/>
-<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="582,203,553,210,552,205,587,202"/>
-<area shape="rect" id="Node000012" href="$classAsyncFw_1_1AbstractLog.html#a6cb17ac08086ff708d7b3d9ac07a7680" title="Toggles automated runtime aggregation to compress high&#45;frequency duplicate log messages." alt="" coords="398,265,552,308"/>
-<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="647,207,553,256,528,267,526,262,551,251,642,208"/>
-<area shape="rect" id="Node000013" href="$classAsyncFw_1_1AbstractLog.html#a4e3e81544937c12613ad37b12d7f14b0" title="Toggles the display of notes, such as source code lines (file:line), at the end of console entries." alt="" coords="398,332,552,375"/>
-<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="667,211,618,267,587,296,554,322,534,334,532,329,551,318,584,292,615,263,663,213"/>
+<area shape="rect" id="Node000001" title="Constructs a thread." alt="" coords="851,207,1023,233"/>
+<area shape="rect" id="Node000002" href="$classAsyncFw_1_1Thread.html#a0a3bd6a54db28f73ff59cfea6a40b07a" title="Returns a pointer to the AsyncFw::Thread that manages the currently executing thread." alt="" coords="630,207,803,233"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="832,220,803,223,803,217,838,220"/>
+<area shape="rect" id="Node000003" href="$classAsyncFw_1_1HttpSocket.html#a974b10998baf028573c6dde3bd899b33" title="Initiates an asynchronous connection to the specified host and port on the socket&#39;s thread." alt="" coords="415,15,565,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="696,193,648,134,616,100,581,72,562,61,562,55,584,67,620,97,652,130,701,194"/>
+<area shape="rect" id="Node000004" href="$classAsyncFw_1_1Rrd.html#a2fd20dd3470a11ef179577c565c333f1" title="Constructs a persistent circular archive database with physical disk backing." alt="" coords="423,81,557,108"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="687,196,640,159,581,122,553,111,553,106,584,118,643,155,692,196"/>
+<area shape="rect" id="Node000010" href="$classAsyncFw_1_1AbstractLog.html#ad3d69f8e4e65e11f777961ff199cc305" title="Toggles ANSI terminal color highlights for outgoing console log sequences." alt="" coords="413,132,567,175"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="651,202,565,178,565,173,656,201"/>
+<area shape="rect" id="Node000011" href="$classAsyncFw_1_1AbstractLog.html#a7e3f17c4c8069f79fe143da589ecc87c" title="Toggles extended console output mode containing timestamps and level names." alt="" coords="413,199,567,241"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="612,221,568,223,567,217,618,219"/>
+<area shape="rect" id="Node000012" href="$classAsyncFw_1_1AbstractLog.html#a6cb17ac08086ff708d7b3d9ac07a7680" title="Toggles automated runtime aggregation to compress high&#45;frequency duplicate log messages." alt="" coords="413,265,567,308"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="651,239,566,267,564,262,656,238"/>
+<area shape="rect" id="Node000013" href="$classAsyncFw_1_1AbstractLog.html#a4e3e81544937c12613ad37b12d7f14b0" title="Toggles the display of notes, such as source code lines (file:line), at the end of console entries." alt="" coords="413,332,567,375"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="691,243,642,284,584,322,559,334,557,329,581,318,639,280,686,245"/>
+<area shape="rect" id="Node000014" href="$classAsyncFw_1_1DataArraySocket.html#aaaf6bdb7daa4042368d6a0727c3ec21b" title="Asynchronously transmits a data array through the socket." alt="" coords="398,399,582,441"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="703,245,655,318,622,356,584,389,564,401,562,396,581,385,618,352,651,314,698,248"/>
 <area shape="rect" id="Node000005" href="$classAsyncFw_1_1Log.html#a832d13f4e9231eee37d8decb5b9b96d7" title="Constructs a persistent log system with a specific circular database size and file name context." alt="" coords="216,5,350,32"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="411,76,397,72,349,46,323,35,322,30,351,42,399,67,416,75"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="415,77,397,72,349,46,323,35,322,30,351,42,399,67,420,76"/>
 <area shape="rect" id="Node000007" href="$classAsyncFw_1_1Rrd.html#aa54ae298c96e9efe88b644931b12f734" title="Constructs a minimal in&#45;memory anonymous circular database with default system tracking intervals." alt="" coords="216,56,350,83"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="390,85,351,81,350,76,395,83"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="405,86,351,80,350,75,410,84"/>
 <area shape="rect" id="Node000008" href="$classAsyncFw_1_1Rrd.html#aaea6a63444ab427f801be34f26d930d5" title="Constructs a persistent circular archive database using default system tracking intervals." alt="" coords="216,107,350,133"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="390,107,351,114,349,109,395,104"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="405,106,352,114,350,109,410,103"/>
 <area shape="rect" id="Node000009" href="$classAsyncFw_1_1Rrd.html#a98c7829cc6177c80245cf95095deb3ba" title="Constructs an in&#45;memory anonymous circular database without file serialization." alt="" coords="216,157,350,184"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="411,115,399,122,351,148,324,159,322,154,349,143,397,118,416,112"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="415,114,399,122,351,148,324,159,321,154,349,143,397,118,419,112"/>
 <area shape="rect" id="Node000006" href="$classAsyncFw_1_1Log.html#a00e9a20e7303e9a24403046af176b6b2" title="Global service locator shortcut to fetch the current engine&#45;wide default log pointer." alt="" coords="5,5,168,32"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="198,20,169,21,167,16,202,17"/>
 </map>
